@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_report_clipboard_label">Registro de error</string>
+
+    <string name="crash_report_date_line">Fecha: %1$s</string>
+
+    <string name="crash_report_error_label">Error:</string>
+
+    <string name="crash_report_share_chooser">Compartir informe de error</string>
+
+    <string name="crash_report_share_subject">Informe de error de Meloa</string>
+
+    <string name="crash_report_stack_preview_label">Pila de llamadas (vista previa):</string>
+
+    <string name="crash_report_subtitle">La app se cerró en la última sesión. Ayúdanos a solucionarlo compartiendo el informe de error.</string>
+
+    <string name="crash_report_title">¡Vaya! Algo salió mal</string>
+
+    <string name="toast_crash_log_copied">Registro copiado al portapapeles</string>
+</resources>

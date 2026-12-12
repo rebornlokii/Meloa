@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_app_version">إصدار التطبيق</string>
+
+    <string name="backup_cd_clear_selection">مسح التحديد</string>
+
+    <string name="backup_cd_select_all">تحديد الكل</string>
+
+    <string name="backup_confirm_export_pxpl">تصدير ملف .pxpl</string>
+
+    <string name="backup_created">تم الإنشاء</string>
+
+    <string name="backup_details">تفاصيل النسخة الاحتياطية</string>
+
+    <string name="backup_device">الجهاز</string>
+
+    <string name="backup_dialog_creating">جاري إنشاء النسخة الاحتياطية</string>
+
+    <string name="backup_dialog_restoring">جاري استعادة النسخة الاحتياطية</string>
+
+    <string name="backup_dialog_supporting_export">اختر بدقة ما ترغب في تضمينه داخل حزمة النسخ الاحتياطي.</string>
+
+    <string name="backup_encrypt_subtitle">احمِ الملف بكلمة مرور (AES-256). ستحتاج إليها عند الاستعادة.</string>
+
+    <string name="backup_encrypt_title">تشفير النسخة الاحتياطية</string>
+
+    <string name="backup_encrypted_prompt_body">هذه النسخة الاحتياطية محمية بكلمة مرور. أدخلها للمتابعة.</string>
+
+    <string name="backup_encrypted_prompt_title">نسخة احتياطية مشفرة</string>
+
+    <string name="backup_entries_replace_current">%1$d إدخالات · سوف تستبدل البيانات الحالية</string>
+
+    <string name="backup_entries_will_replace">إدخالات عدد %1$d · ستستبدل البيانات الحالية بالكامل</string>
+
+    <string name="backup_exporting">جاري التصدير</string>
+
+    <string name="backup_history_modules_line">وحدات عدد %1$d · إصدار %2$s · إصدار المخطط البرمجي %3$d</string>
+
+    <string name="backup_how_body">اختر الأقسام، وقم بتصدير ملف بصيغة .pxpl، واستورده لاحقاً. الاستعادة ستقوم فقط باستبدال الأقسام التي تحددها بنفسك.</string>
+
+    <string name="backup_how_title">كيفية عمل النسخ الاحتياطي</string>
+
+    <string name="backup_importing">جاري الاستيراد</string>
+
+    <string name="backup_invalid_format">نسخة احتياطية غير صالحة: %1$s</string>
+
+    <string name="backup_manifest_device_line">%1$s %2$s</string>
+
+    <string name="backup_manifest_schema_v">إصدار %1$d</string>
+
+    <string name="backup_modules_selected">تم تحديد %1$d من أصل %2$d وحدة</string>
+
+    <string name="backup_password_confirm_hint">تأكيد كلمة المرور</string>
+
+    <string name="backup_password_hint">كلمة مرور النسخة الاحتياطية</string>
+
+    <string name="backup_password_mismatch">كلمتا المرور غير متطابقتين.</string>
+
+    <string name="backup_password_too_short">استخدم 4 أحرف على الأقل.</string>
+
+    <string name="backup_progress_preparing_backup">جاري تحضير النسخ الاحتياطي</string>
+
+    <string name="backup_progress_preparing_restore">جاري تحضير الاستعادة</string>
+
+    <string name="backup_progress_starting_backup_task">جاري بدء مهمة النسخ الاحتياطي.</string>
+
+    <string name="backup_progress_starting_task">جاري بدء مهمة الاستعادة.</string>
+
+    <string name="backup_restore_modules">استعادة الوحدات</string>
+
+    <string name="backup_restore_selected">استعادة المحدد</string>
+
+    <string name="backup_restoring">جاري الاستعادة</string>
+
+    <string name="backup_schema">المخطط (Schema)</string>
+
+    <string name="backup_sections_selected_format">تم تحديد %1$d من أصل %2$d أقسام</string>
+
+    <string name="backup_step_format">الخطوة %1$d من أصل %2$d</string>
+
+    <string name="backup_summary_all">تم اختيار جميع الأقسام.</string>
+
+    <string name="backup_summary_none">لم يتم اختيار أي قسم.</string>
+
+    <string name="backup_summary_partial">تم اختيار %1$d من أصل %2$d من الأقسام.</string>
+
+    <string name="backup_transfer_in_progress">عملية النقل جارية…</string>
+
+    <string name="backup_transfer_progress">النقل جارٍ الآن…</string>
+
+    <string name="backup_unknown">غير معروف</string>
+
+    <string name="backup_unlock">إلغاء القفل</string>
+
+    <string name="backup_wrong_password">كلمة المرور غير صحيحة. حاول مرة أخرى.</string>
+
+    <string name="data_exported_successfully">تم تصدير البيانات بنجاح</string>
+
+    <string name="data_restored_successfully">تم استعادة البيانات بنجاح</string>
+
+    <string name="export_failed_format">فشل التصدير: %1$s</string>
+
+    <string name="import_backup_hint">اختر ملف نسخة احتياطية بصيغة .pxpl لفحصه. ستتمكن من اختيار الأقسام المراد استعادتها في الخطوة التالية.</string>
+
+    <string name="import_backup_toolbar_title">استيراد نسخة احتياطية</string>
+
+    <string name="import_browse_file">تصفح لاختيار الملف</string>
+
+    <string name="import_inspecting">جاري الفحص المعمق…</string>
+
+    <string name="import_no_recent_subtitle">النسخ الاحتياطية التي تم استيرادها سابقاً ستظهر هنا.</string>
+
+    <string name="import_no_recent_title">لا توجد نسخ احتياطية حديثة</string>
+
+    <string name="import_recent_backups">النسخ الاحتياطية الأخيرة</string>
+
+    <string name="restore_completed_partial_issues">اكتملت الاستعادة مع وجود بعض المشكلات غير المحلولة.</string>
+
+    <string name="restore_completed_success">تم استعادة النسخة الاحتياطية بنجاح</string>
+
+    <string name="restore_could_not_complete">تعذر إكمال الاستعادة: %1$s</string>
+
+    <string name="restore_failed_format">فشلت الاستعادة: %1$s</string>
+
+    <string name="restore_partial_unresolved_format">اكتملت الاستعادة مع وجود مشكلات غير محلولة. الفشل: %1$s</string>
+</resources>

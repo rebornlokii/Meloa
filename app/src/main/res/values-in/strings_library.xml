@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_cover_for">Sampul %1$s</string>
+
+    <string name="album_detail_meta_line">%1$s · %2$s</string>
+
+    <string name="album_id_not_found">ID album tidak ditemukan</string>
+
+    <string name="album_not_found">Album tidak ditemukan</string>
+
+    <string name="artist_id_not_found">ID artis tidak ditemukan</string>
+
+    <string name="cd_artist">Artis</string>
+
+    <string name="cd_artist_format">Artis: %1$s</string>
+
+    <string name="cd_folder">Folder</string>
+
+    <string name="cd_generic_artist">Artis umum</string>
+
+    <string name="cd_no_songs_in_library">Tidak ada lagu ditemukan</string>
+
+    <string name="cd_play_album">Putar album</string>
+
+    <string name="cd_play_artist">Putar artis</string>
+
+    <string name="cd_play_playlist">Putar playlist</string>
+
+    <string name="cd_shuffle_play_album">Putar acak album</string>
+
+    <string name="cd_sort_options">Opsi pengurutan</string>
+
+    <string name="cd_toggle_grid_list">Alihkan tampilan kisi/daftar</string>
+
+    <string name="cloud_only">Hanya Cloud</string>
+
+    <string name="cloud_sources_heading">Cloud</string>
+
+    <string name="could_not_find_artist">Tidak dapat menemukan artis</string>
+
+    <plurals name="delete_songs_confirmation_title">
+        <item quantity="one">Hapus %d lagu?</item>
+        <item quantity="other">Hapus %d lagu?</item>
+    </plurals>
+
+    <string name="delete_songs_permanent_message">Lagu-lagu ini akan dihapus secara permanen dari perangkat Anda dan tidak dapat dipulihkan.</string>
+
+    <string name="detail_hero_add_to_playlist">Tambah ke playlist</string>
+
+    <string name="detail_hero_add_to_queue">Tambah ke antrean</string>
+
+    <string name="detail_hero_album_count_many">%1$d Album</string>
+
+    <string name="detail_hero_album_count_one">1 Album</string>
+
+    <string name="detail_hero_duration_hours">%1$d j %2$d mnt</string>
+
+    <string name="detail_hero_duration_minutes">%1$d menit</string>
+
+    <string name="detail_hero_more_actions">Opsi lainnya</string>
+
+    <string name="detail_hero_pause">Jeda</string>
+
+    <string name="detail_hero_play">Putar</string>
+
+    <string name="detail_hero_play_next">Putar berikutnya</string>
+
+    <string name="detail_hero_resume">Lanjutkan</string>
+
+    <string name="detail_hero_shuffle">Acak</string>
+
+    <string name="dialog_delete_song_message">\"%1$s\" oleh %2$s\n\nLagu ini akan dihapus secara permanen dari perangkat Anda dan tidak dapat dipulihkan.</string>
+
+    <string name="dialog_delete_song_title">Hapus lagu?</string>
+
+    <string name="disc_number_header">Disc %d</string>
+
+    <string name="edit_library_tabs_cd">Edit</string>
+
+    <string name="error_loading_album">Kesalahan memuat data album: %s</string>
+
+    <string name="error_loading_artist">Kesalahan memuat data artis: %s</string>
+
+    <string name="folder_name_fallback">Folder</string>
+
+    <string name="invalid_album_id">ID album tidak valid</string>
+
+    <string name="invalid_artist_id">ID artis tidak valid</string>
+
+    <string name="lib_empty_albums_all_subtitle">Album akan muncul di sini segera setelah pustaka Anda memiliki trek yang dikelompokkan.</string>
+
+    <string name="lib_empty_albums_all_title">Tidak ada album yang tersedia</string>
+
+    <string name="lib_empty_albums_offline_subtitle">Lagu lokal diperlukan untuk membangun grup album lokal.</string>
+
+    <string name="lib_empty_albums_offline_title">Tidak ada album lokal ditemukan</string>
+
+    <string name="lib_empty_albums_online_subtitle">Lagu cloud dengan data album akan muncul di sini setelah sinkronisasi.</string>
+
+    <string name="lib_empty_albums_online_title">Tidak ada album cloud ditemukan</string>
+
+    <string name="lib_empty_artists_all_subtitle">Artis ditampilkan setelah lagu diindeks dari sumber mana pun.</string>
+
+    <string name="lib_empty_artists_all_title">Tidak ada artis yang tersedia</string>
+
+    <string name="lib_empty_artists_offline_subtitle">Tidak ada metadata artis yang tersedia untuk lagu lokal saat ini.</string>
+
+    <string name="lib_empty_artists_offline_title">Tidak ada artis lokal ditemukan</string>
+
+    <string name="lib_empty_artists_online_subtitle">Entri artis cloud muncul ketika lagu jarak jauh disinkronkan.</string>
+
+    <string name="lib_empty_artists_online_title">Tidak ada artis cloud ditemukan</string>
+
+    <string name="lib_empty_folders_subtitle">Folder penyimpanan internal dengan musik akan muncul di sini.</string>
+
+    <string name="lib_empty_folders_title">Folder tidak ditemukan</string>
+
+    <string name="lib_empty_liked_all_subtitle">Ketuk ikon hati saat memutar lagu untuk menyimpannya di sini.</string>
+
+    <string name="lib_empty_liked_all_title">Belum ada lagu yang disukai</string>
+
+    <string name="lib_empty_liked_offline_subtitle">Ubah filter sumber atau sukai lagu dari perangkat Anda.</string>
+
+    <string name="lib_empty_liked_offline_title">Tidak ada lagu lokal yang disukai</string>
+
+    <string name="lib_empty_liked_online_subtitle">Sukai trek Navidrome atau Jellyfin agar muncul di tampilan ini.</string>
+
+    <string name="lib_empty_liked_online_title">Tidak ada lagu cloud yang disukai</string>
+
+    <string name="lib_empty_playlists_subtitle">Buat playlist pertama Anda untuk mengatur pustaka Anda.</string>
+
+    <string name="lib_empty_playlists_title">Belum ada playlist</string>
+
+    <string name="lib_empty_songs_all_subtitle">Tambahkan musik ke perangkat Anda atau sinkronkan sumber cloud untuk mulai mendengarkan.</string>
+
+    <string name="lib_empty_songs_all_title">Belum ada lagu</string>
+
+    <string name="lib_empty_songs_offline_subtitle">Coba filter sumber lain atau pindai ulang pustaka perangkat Anda.</string>
+
+    <string name="lib_empty_songs_offline_title">Tidak ada lagu lokal ditemukan</string>
+
+    <string name="lib_empty_songs_online_subtitle">Sinkronkan lagu Navidrome atau Jellyfin, atau beralih ke sumber lokal.</string>
+
+    <string name="lib_empty_songs_online_title">Tidak ada lagu cloud ditemukan</string>
+
+    <string name="library_action_new">Baru</string>
+
+    <string name="library_error_loading_albums">Gagal memuat album</string>
+
+    <string name="library_error_loading_artists">Gagal memuat artis</string>
+
+    <string name="library_error_loading_songs">Gagal memuat lagu</string>
+
+    <string name="library_no_songs_in_library_message">Tidak ada lagu ditemukan di pustaka Anda.</string>
+
+    <string name="library_no_songs_rescan_hint">Coba pindai ulang pustaka Anda di pengaturan jika Anda memiliki musik di perangkat Anda.</string>
+
+    <string name="library_retry">Coba lagi</string>
+
+    <string name="library_storage_filter_all_songs">Semua Lagu</string>
+
+    <string name="library_storage_filter_offline">Lokal</string>
+
+    <string name="library_storage_filter_online">Cloud</string>
+
+    <string name="library_tab_albums">Album</string>
+
+    <string name="library_tab_artists">Artis</string>
+
+    <string name="library_tab_folders">Folder</string>
+
+    <string name="library_tab_liked">Disukai</string>
+
+    <string name="library_tab_playlists">Playlist</string>
+
+    <string name="library_tab_songs">Lagu</string>
+
+    <string name="library_tabs_sheet_subtitle">Lompat langsung ke tab mana pun atau urutkan ulang.</string>
+
+    <string name="library_tabs_sheet_title">Tab pustaka</string>
+
+    <string name="library_title">Pustaka</string>
+
+    <string name="merge_playlists_body">Ini akan menggabungkan %1$d playlist terpilih menjadi satu.</string>
+
+    <string name="merge_playlists_placeholder">Playlist Gabungan</string>
+
+    <string name="merge_playlists_prompt">Masukkan nama untuk playlist gabungan:</string>
+
+    <string name="merge_playlists_title">Gabungkan Playlist</string>
+
+    <plurals name="n_files_deleted">
+        <item quantity="one">%d file dihapus</item>
+        <item quantity="other">%d file dihapus</item>
+    </plurals>
+
+    <string name="no_valid_songs">Tidak ditemukan lagu yang valid untuk diputar</string>
+
+    <string name="playlist_view">Tampilan Playlist</string>
+
+    <string name="reorder_tabs_cd">Urutkan ulang tab</string>
+
+    <string name="reorder_tabs_hidden_title">Tab tersembunyi</string>
+
+    <string name="reorder_tabs_hide_action">Sembunyikan tab</string>
+
+    <string name="reorder_tabs_label">Urutkan ulang tab</string>
+
+    <string name="reorder_tabs_reordering">Mengurutkan ulang tab…</string>
+
+    <string name="reorder_tabs_reset_dialog_body">Reset urutan tab ke default?</string>
+
+    <string name="reorder_tabs_reset_dialog_title">Reset urutan</string>
+
+    <string name="reorder_tabs_sheet_title">Urutkan ulang tab pustaka</string>
+
+    <string name="reorder_tabs_show_action">Tampilkan tab</string>
+
+    <string name="reorder_tabs_visible_title">Tab yang terlihat</string>
+
+    <string name="sd_card_unavailable">Kartu SD tidak tersedia saat ini.</string>
+
+    <string name="storage_internal">Internal</string>
+
+    <string name="storage_sd_card">Kartu SD</string>
+
+    <string name="switch_is_on">Sakelar aktif</string>
+
+    <string name="unknown_album">Album tidak dikenal</string>
+
+    <string name="unknown_artist">Artis tidak dikenal</string>
+
+    <string name="unknown_song_title">Trek tidak dikenal</string>
+
+    <string name="view_section_layout">Tata letak</string>
+
+    <string name="view_section_view">Tampilan</string>
+</resources>

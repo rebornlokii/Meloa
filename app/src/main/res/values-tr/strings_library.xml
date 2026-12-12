@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_cover_for">%1$s kapağı</string>
+
+    <string name="album_detail_meta_line">%1$s · %2$s</string>
+
+    <string name="album_id_not_found">Albüm kimliği bulunamadı</string>
+
+    <string name="album_not_found">Albüm bulunamadı</string>
+
+    <string name="artist_id_not_found">Sanatçı kimliği bulunamadı</string>
+
+    <string name="cd_artist">Sanatçı</string>
+
+    <string name="cd_artist_format">Sanatçı: %1$s</string>
+
+    <string name="cd_folder">Klasör</string>
+
+    <string name="cd_generic_artist">Genel sanatçı</string>
+
+    <string name="cd_no_songs_in_library">Şarkı bulunamadı</string>
+
+    <string name="cd_play_album">Albümü oynat</string>
+
+    <string name="cd_play_artist">Sanatçıyı oynat</string>
+
+    <string name="cd_play_playlist">Çalma listesini oynat</string>
+
+    <string name="cd_shuffle_play_album">Albümü karışık oynat</string>
+
+    <string name="cd_sort_options">Sıralama seçenekleri</string>
+
+    <string name="cd_toggle_grid_list">Izgara/liste görünümünü değiştir</string>
+
+    <string name="cloud_only">Sadece Bulut</string>
+
+    <string name="cloud_sources_heading">Bulut</string>
+
+    <string name="could_not_find_artist">Sanatçı bulunamadı</string>
+
+    <plurals name="delete_songs_confirmation_title">
+        <item quantity="one">%d şarkı silinsin mi?</item>
+        <item quantity="other">%d şarkı silinsin mi?</item>
+    </plurals>
+
+    <string name="delete_songs_permanent_message">Bu şarkılar cihazınızdan kalıcı olarak silinecektir ve geri getirilemez.</string>
+
+    <string name="detail_hero_add_to_playlist">Çalma listesine ekle</string>
+
+    <string name="detail_hero_add_to_queue">Kuyruğa ekle</string>
+
+    <string name="detail_hero_album_count_many">%1$d Albüm</string>
+
+    <string name="detail_hero_album_count_one">1 Albüm</string>
+
+    <string name="detail_hero_duration_hours">%1$d sa %2$d dk</string>
+
+    <string name="detail_hero_duration_minutes">%1$d dk</string>
+
+    <string name="detail_hero_more_actions">Daha fazla eylem</string>
+
+    <string name="detail_hero_pause">Duraklat</string>
+
+    <string name="detail_hero_play">Oynat</string>
+
+    <string name="detail_hero_play_next">Sıradaki olarak oynat</string>
+
+    <string name="detail_hero_resume">Devam et</string>
+
+    <string name="detail_hero_shuffle">Karıştır</string>
+
+    <string name="dialog_delete_song_message">\"%1$s\" - %2$s\n\nBu şarkı cihazınızdan kalıcı olarak silinecektir ve geri kurtarılamaz.</string>
+
+    <string name="dialog_delete_song_title">Şarkı silinsin mi?</string>
+
+    <string name="disc_number_header">Disk %d</string>
+
+    <string name="edit_library_tabs_cd">Düzenle</string>
+
+    <string name="error_loading_album">Albüm verileri yüklenirken hata oluştu: %s</string>
+
+    <string name="error_loading_artist">Sanatçı verileri yüklenirken hata oluştu: %s</string>
+
+    <string name="folder_name_fallback">Klasör</string>
+
+    <string name="invalid_album_id">Geçersiz albüm kimliği</string>
+
+    <string name="invalid_artist_id">Geçersiz sanatçı kimliği</string>
+
+    <string name="lib_empty_albums_all_subtitle">Kitaplığınızdaki parçalar gruplandığında albümler burada görünecektir.</string>
+
+    <string name="lib_empty_albums_all_title">Kullanılabilir albüm yok</string>
+
+    <string name="lib_empty_albums_offline_subtitle">Yerel albüm grupları oluşturmak için yerel şarkılar gereklidir.</string>
+
+    <string name="lib_empty_albums_offline_title">Yerel albüm bulunamadı</string>
+
+    <string name="lib_empty_albums_online_subtitle">Albüm verisi içeren bulut şarkıları senkronizasyondan sonra burada görünecektir.</string>
+
+    <string name="lib_empty_albums_online_title">Bulut albümü bulunamadı</string>
+
+    <string name="lib_empty_artists_all_subtitle">Herhangi bir kaynaktan şarkılar dizine eklendikten sonra sanatçılar gösterilir.</string>
+
+    <string name="lib_empty_artists_all_title">Kullanılabilir sanatçı yok</string>
+
+    <string name="lib_empty_artists_offline_subtitle">Şu anda yerel şarkılar için kullanılabilir sanatçı meta verisi yok.</string>
+
+    <string name="lib_empty_artists_offline_title">Yerel sanatçı bulunamadı</string>
+
+    <string name="lib_empty_artists_online_subtitle">Uzak şarkılar senkronize edildiğinde bulut sanatçı girişleri görünür.</string>
+
+    <string name="lib_empty_artists_online_title">Bulut sanatçısı bulunamadı</string>
+
+    <string name="lib_empty_folders_subtitle">Müzik içeren dahili depolama klasörleri burada görünecektir.</string>
+
+    <string name="lib_empty_folders_title">Klasör bulunamadı</string>
+
+    <string name="lib_empty_liked_all_subtitle">Bir şarkıyı buraya kaydetmek için oynatılırken kalp simgesine dokunun.</string>
+
+    <string name="lib_empty_liked_all_title">Henüz beğenilen şarkı yok</string>
+
+    <string name="lib_empty_liked_offline_subtitle">Kaynak filtresini değiştirin veya cihazınızdaki şarkıları beğenin.</string>
+
+    <string name="lib_empty_liked_offline_title">Beğenilen yerel şarkı yok</string>
+
+    <string name="lib_empty_liked_online_subtitle">Navidrome veya Jellyfin parçalarını bu görünümde görmek için beğenin.</string>
+
+    <string name="lib_empty_liked_online_title">Beğenilen bulut şarkısı yok</string>
+
+    <string name="lib_empty_playlists_subtitle">Kitaplığınızı düzenlemek için ilk çalma listenizi oluşturun.</string>
+
+    <string name="lib_empty_playlists_title">Henüz çalma listesi yok</string>
+
+    <string name="lib_empty_songs_all_subtitle">Dinlemeye başlamak için cihazınıza müzik ekleyin veya bir bulut kaynağını senkronize edin.</string>
+
+    <string name="lib_empty_songs_all_title">Henüz şarkı yok</string>
+
+    <string name="lib_empty_songs_offline_subtitle">Başka bir kaynak filtresi deneyin veya cihaz kitaplığını yeniden tarayın.</string>
+
+    <string name="lib_empty_songs_offline_title">Yerel şarkı bulunamadı</string>
+
+    <string name="lib_empty_songs_online_subtitle">Navidrome veya Jellyfin şarkılarını senkronize edin ya da yerel kaynağa geçin.</string>
+
+    <string name="lib_empty_songs_online_title">Bulut şarkısı bulunamadı</string>
+
+    <string name="library_action_new">Yeni</string>
+
+    <string name="library_error_loading_albums">Albümler yüklenirken hata oluştu</string>
+
+    <string name="library_error_loading_artists">Sanatçılar yüklenirken hata oluştu</string>
+
+    <string name="library_error_loading_songs">Şarkılar yüklenirken hata oluştu</string>
+
+    <string name="library_no_songs_in_library_message">Kitaplığınızda şarkı bulunamadı.</string>
+
+    <string name="library_no_songs_rescan_hint">Cihazınızda müzik varsa, ayarlardan kitaplığınızı yeniden taramayı deneyin.</string>
+
+    <string name="library_retry">Yeniden Dene</string>
+
+    <string name="library_storage_filter_all_songs">Tüm Şarkılar</string>
+
+    <string name="library_storage_filter_offline">Yerel</string>
+
+    <string name="library_storage_filter_online">Bulut</string>
+
+    <string name="library_tab_albums">Albümler</string>
+
+    <string name="library_tab_artists">Sanatçılar</string>
+
+    <string name="library_tab_folders">Klasörler</string>
+
+    <string name="library_tab_liked">Beğenilenler</string>
+
+    <string name="library_tab_playlists">Çalma Listeleri</string>
+
+    <string name="library_tab_songs">Şarkılar</string>
+
+    <string name="library_tabs_sheet_subtitle">Doğrudan herhangi bir sekmeye atlayın veya onları yeniden sıralayın.</string>
+
+    <string name="library_tabs_sheet_title">Kitaplık sekmeleri</string>
+
+    <string name="library_title">Kitaplık</string>
+
+    <string name="merge_playlists_body">Bu işlem seçilen %1$d çalma listesini tek bir listede birleştirecektir.</string>
+
+    <string name="merge_playlists_placeholder">Birleştirilmiş Çalma Listesi</string>
+
+    <string name="merge_playlists_prompt">Birleştirilmiş çalma listesi için bir ad girin:</string>
+
+    <string name="merge_playlists_title">Çalma Listelerini Birleştir</string>
+
+    <plurals name="n_files_deleted">
+        <item quantity="one">%d dosya silindi</item>
+        <item quantity="other">%d dosya silindi</item>
+    </plurals>
+
+    <string name="no_valid_songs">Oynatılacak geçerli şarkı bulunamadı</string>
+
+    <string name="playlist_view">Çalma Listesi Görünümü</string>
+
+    <string name="reorder_tabs_cd">Sekmeleri yeniden sırala</string>
+
+    <string name="reorder_tabs_hidden_title">Gizli sekmeler</string>
+
+    <string name="reorder_tabs_hide_action">Sekmeyi gizle</string>
+
+    <string name="reorder_tabs_label">Sekmeleri yeniden sırala</string>
+
+    <string name="reorder_tabs_reordering">Sekmeler yeniden sıralanıyor…</string>
+
+    <string name="reorder_tabs_reset_dialog_body">Sekme sırası varsayılana sıfırlansın mı?</string>
+
+    <string name="reorder_tabs_reset_dialog_title">Sırayı sıfırla</string>
+
+    <string name="reorder_tabs_sheet_title">Kitaplık sekmelerini yeniden sırala</string>
+
+    <string name="reorder_tabs_show_action">Sekmeyi göster</string>
+
+    <string name="reorder_tabs_visible_title">Görünen sekmeler</string>
+
+    <string name="sd_card_unavailable">SD kart şu anda kullanılamıyor.</string>
+
+    <string name="storage_internal">Dahili</string>
+
+    <string name="storage_sd_card">SD Kart</string>
+
+    <string name="switch_is_on">Anahtar açık</string>
+
+    <string name="unknown_album">Bilinmeyen albüm</string>
+
+    <string name="unknown_artist">Bilinmeyen sanatçı</string>
+
+    <string name="unknown_song_title">Bilinmeyen parça</string>
+
+    <string name="view_section_layout">Düzen</string>
+
+    <string name="view_section_view">Görünüm</string>
+</resources>

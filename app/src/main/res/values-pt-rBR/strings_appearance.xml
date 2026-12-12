@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="collage_pattern_arrow_fanfare">Fanfara de setas</string>
+
+    <string name="collage_pattern_cosmic_swirl">Redemoinho cósmico</string>
+
+    <string name="collage_pattern_heart_garden">Jardim de corações</string>
+
+    <string name="collage_pattern_honeycomb_groove">Ritmo em colmeia</string>
+
+    <string name="collage_pattern_pixel_cookie">Biscoito pixelado</string>
+
+    <string name="collage_pattern_pixel_mosaic">Mosaico de pixels</string>
+
+    <string name="collage_pattern_soft_orbit">Órbita suave</string>
+
+    <string name="collage_pattern_stardust_scatter">Chuva de poeira estelar</string>
+
+    <string name="collage_pattern_sunny_bloom">Flor ao sol</string>
+
+    <string name="collage_pattern_vinyl_stack">Pilha de vinis</string>
+</resources>

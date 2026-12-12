@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="daily_mix_based_on_history">На основе истории</string>
+
+    <string name="daily_mix_heading">DAILY MIX</string>
+
+    <string name="daily_mix_queue_name">Daily Mix</string>
+
+    <string name="daily_mix_see_all">Посмотреть весь Daily Mix</string>
+
+    <string name="daily_mix_title">Daily Mix</string>
+
+    <string name="date_today">Сегодня</string>
+
+    <string name="date_yesterday">Вчера</string>
+
+    <string name="home_empty_placeholder_refresh">Обновить</string>
+
+    <string name="home_empty_placeholder_subtitle">Ваш микс появится здесь, когда Meloa найдёт треки или синхронизирует источник.</string>
+
+    <string name="home_empty_placeholder_title">Пока нет данных для отображения</string>
+
+    <string name="home_option_dj_mashup">DJ Mashup</string>
+
+    <string name="home_recently_added_play_cd">Воспроизвести недавно добавленные треки</string>
+
+    <string name="home_recently_added_title">Недавно добавленные</string>
+
+    <string name="home_your_mix_queue_name">Ваш микс</string>
+
+    <string name="home_your_mix_subtitle">Микс дня для вас</string>
+
+    <string name="home_your_mix_title">Ваш\nмикс</string>
+
+    <string name="play_latest">Воспроизвести последнее</string>
+
+    <string name="queue_recently_played">Недавно прослушанные</string>
+
+    <string name="recent_empty_subtitle">Измените период или прослушайте больше песен, чтобы заполнить эту временную шкалу.</string>
+
+    <string name="recent_empty_title">Нет недавних прослушиваний за %1$s</string>
+
+    <string name="recently_played_section_title">Недавно прослушанные</string>
+
+    <string name="recently_played_title">Недавно прослушанные</string>
+
+    <plurals name="songs_dot_duration">
+        <item quantity="one">%1$d песня • %2$s</item>
+        <item quantity="few">%1$d песни • %2$s</item>
+        <item quantity="many">%1$d песен • %2$s</item>
+        <item quantity="other">%1$d песни • %2$s</item>
+    </plurals>
+</resources>

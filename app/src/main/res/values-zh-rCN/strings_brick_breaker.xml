@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brick_cd_close">关闭</string>
+
+    <string name="brick_drag_paddle">拖动控制挡板</string>
+
+    <string name="brick_game_over">游戏结束</string>
+
+    <string name="brick_high">最高分 %1$d</string>
+
+    <string name="brick_high_score">最高分 %1$d</string>
+
+    <string name="brick_level_complete">关卡通关！</string>
+
+    <string name="brick_next_level">下一关</string>
+
+    <string name="brick_play">开始游戏</string>
+
+    <string name="brick_play_random">随机播放音乐</string>
+
+    <string name="brick_restart">重新开始游戏</string>
+
+    <string name="brick_score_line">得分：%1$d</string>
+
+    <string name="brick_stat_lives">生命</string>
+
+    <string name="brick_stat_lvl">等级 %1$d</string>
+
+    <string name="brick_stat_score">分数</string>
+
+    <string name="brick_tap_relaunch">点击重新启动</string>
+
+    <string name="brick_title">打砖块</string>
+
+    <string name="brick_try_again">再来一局？</string>
+</resources>

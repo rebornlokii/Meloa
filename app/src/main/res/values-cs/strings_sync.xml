@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_rebuild_database_message">Místní soubory se načtou znovu z MediaStore. Jejich importované texty, označení oblíbených a vlastní metadata se odstraní. Skladby z Navidrome a Jellyfinu zůstanou zachovány. Tuto akci nelze vrátit zpět.</string>
+
+    <string name="dialog_rebuild_database_title">Sestavit databázi znovu?</string>
+
+    <string name="library_background_sync_cache">Čištění mezipaměti obalů alb…</string>
+
+    <string name="library_background_sync_cloud">Synchronizace cloudových zdrojů…</string>
+
+    <string name="library_background_sync_lyrics">Hledání textů skladeb…</string>
+
+    <string name="rebuild">Sestavit znovu</string>
+
+    <string name="sync_complete">Synchronizace dokončena</string>
+
+    <string name="sync_failed_toast">Synchronizace knihovny se nezdařila. Tažením dolů ji zkuste obnovit.</string>
+
+    <string name="sync_files_progress">Soubory: %1$d z %2$d</string>
+
+    <string name="sync_in_progress">Synchronizace knihovny…</string>
+
+    <string name="sync_indicator_rebuilding">Obnovování databáze</string>
+
+    <string name="sync_pending">Čekání…</string>
+
+    <string name="sync_percent">%1$d %%</string>
+
+    <string name="sync_phase_cleaning_cache">Čištění mezipaměti obalů alb</string>
+
+    <string name="sync_phase_completing">Dokončování synchronizace</string>
+
+    <string name="sync_phase_preparing">Příprava synchronizace</string>
+
+    <string name="sync_phase_processing_tracks">Zpracování skladeb</string>
+
+    <string name="sync_phase_reading_mediastore">Čtení z MediaStore</string>
+
+    <string name="sync_phase_saving_db">Ukládání do databáze</string>
+
+    <string name="sync_phase_scanning_lrc">Hledání souborů s texty</string>
+
+    <string name="sync_phase_syncing_cloud">Synchronizace cloudových zdrojů</string>
+
+    <string name="sync_preparing_library">Příprava knihovny…</string>
+
+    <string name="sync_processing">Zpracování souborů…</string>
+
+    <string name="sync_progress_detailed">%1$s • %2$d %% (%3$d/%4$d)</string>
+
+    <string name="sync_scanned_count">Prohledané skladby: %1$d z %2$d</string>
+
+    <string name="sync_scanning">Prohledávání hudebních souborů…</string>
+
+    <string name="syncing_library">Synchronizace knihovny…</string>
+
+    <string name="toast_rebuilding_database">Obnovování databáze…</string>
+</resources>

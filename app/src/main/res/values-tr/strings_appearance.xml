@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accuracy_current">Mevcut</string>
+
+    <string name="accuracy_more_accurate">Daha doğru</string>
+
+    <string name="accuracy_summary_balanced">%1$d • Dengeli</string>
+
+    <string name="accuracy_summary_current">0 • Mevcut</string>
+
+    <string name="accuracy_summary_precise">%1$d • Hassas</string>
+
+    <string name="accuracy_summary_subtle">%1$d • Hafif</string>
+
+    <string name="apply">Uygula</string>
+
+    <string name="collage_pattern_arrow_fanfare">Ok Şöleni</string>
+
+    <string name="collage_pattern_cosmic_swirl">Kozmik Girdap</string>
+
+    <string name="collage_pattern_heart_garden">Kalp Bahçesi</string>
+
+    <string name="collage_pattern_honeycomb_groove">Petek Ritmi</string>
+
+    <string name="collage_pattern_pixel_cookie">Piksel Kurabiye</string>
+
+    <string name="collage_pattern_pixel_mosaic">Piksel Mozaiği</string>
+
+    <string name="collage_pattern_soft_orbit">Yumuşak Yörünge</string>
+
+    <string name="collage_pattern_stardust_scatter">Yıldız Tozu Serpintisi</string>
+
+    <string name="collage_pattern_sunny_bloom">Güneşli Çiçek</string>
+
+    <string name="collage_pattern_vinyl_stack">Plak Yığını</string>
+
+    <string name="color_accuracy_subtitle">0 mevcut ayarı korur. Daha yüksek değerler, albüm kapağının baskın tonuna daha yakın kalır.</string>
+
+    <string name="color_accuracy_title">Renk doğruluğu</string>
+
+    <string name="colors_title">Renkler</string>
+
+    <string name="corner_dp_format">%1$d dp</string>
+
+    <string name="corner_radius_label">Köşe Yarıçapı</string>
+
+    <string name="dialog_palette_progress_format">%1$d / %2$d tamamlandı</string>
+
+    <string name="dialog_palette_regenerate_failed">%1$s için palet yeniden oluşturulamadı</string>
+
+    <string name="dialog_palette_regenerated">%1$s için palet yeniden oluşturuldu</string>
+
+    <string name="dialog_regenerate_palettes_confirm_body">Bu işlem, önbelleğe alınmış tema verilerini temizleyecek ve %1$d benzersiz albüm kapağı için tüm palet stillerini yeniden oluşturacaktır.</string>
+
+    <string name="dialog_regenerate_palettes_progress_body">%1$d benzersiz albüm kapağı için önbelleğe alınmış palet varyasyonları yeniden oluşturuluyor. Büyük kitaplıklarda bu işlem biraz zaman alabilir.</string>
+
+    <string name="dialog_regenerate_palettes_title">Tüm albüm paletleri yeniden oluşturulsun mu?</string>
+
+    <string name="dialog_regenerating_palettes_title">Albüm paletleri yeniden oluşturuluyor…</string>
+
+    <string name="navbar_adjust_subtitle">Kusursuz bir görünüm için gezinme çubuğunun köşelerini cihazınızın fiziksel köşeleriyle eşleştirin.</string>
+
+    <string name="navbar_adjust_title">Köşe Yarıçapını Ayarla</string>
+
+    <string name="navigation_rail_collapse">Gezinmeyi daralt</string>
+
+    <string name="navigation_rail_expand">Gezinmeyi genişlet</string>
+
+    <string name="palette_force_regenerate_subtitle">Önbelleğe alınmış tema verilerini temizlemek ve albüm kapağından tüm palet stillerini yeniden oluşturmak için bir şarkı seçin.</string>
+
+    <string name="palette_force_regenerate_title">Albüm Paletini Yeniden Oluşturmaya Zorla</string>
+
+    <string name="palette_label_expressive">İfadeci</string>
+
+    <string name="palette_label_fruit_salad">Meyve Salatası</string>
+
+    <string name="palette_label_tonal_spot">Tonal Spot</string>
+
+    <string name="palette_label_vibrant">Canlı</string>
+
+    <string name="palette_regenerating_progress">Palet yeniden oluşturuluyor…</string>
+
+    <string name="palette_style_expressive_desc">Belirgin ton geçişleri ve kontrast.</string>
+
+    <string name="palette_style_fruit_salad_desc">Eğlenceli döndürülmüş vurgular.</string>
+
+    <string name="palette_style_heading">Palet stili</string>
+
+    <string name="palette_style_subtitle">Oyantıcı arayüzü için albüm renklerini seçin.</string>
+
+    <string name="palette_style_tonal_spot_desc">Dengeli ve sakin.</string>
+
+    <string name="palette_style_vibrant_desc">Yüksek doygunluklu vurgular.</string>
+
+    <string name="toast_regenerated_palettes_all">%1$d albüm kapağı paleti yeniden oluşturuldu</string>
+
+    <string name="toast_regenerated_palettes_partial">%2$d albüm kapağı paletinden %1$d tanesi yeniden oluşturuldu</string>
+</resources>

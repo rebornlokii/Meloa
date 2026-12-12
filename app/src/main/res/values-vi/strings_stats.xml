@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="stats_active_days_count">
+        <item quantity="other">%d ngày nghe</item>
+    </plurals>
+
+    <plurals name="stats_artists_count">
+        <item quantity="other">%d nghệ sĩ</item>
+    </plurals>
+
+    <string name="stats_avatar_placeholder">Ảnh đại diện</string>
+
+    <string name="stats_avg_plays_per_track">Lượt phát trung bình mỗi bài</string>
+
+    <string name="stats_cd_refresh">Làm mới số liệu</string>
+
+    <plurals name="stats_days_count">
+        <item quantity="other">%d ngày</item>
+    </plurals>
+
+    <string name="stats_em_dash">—</string>
+
+    <string name="stats_empty_no_albums_subtitle">Nghe thêm album để xem phân tích tại đây.</string>
+
+    <string name="stats_empty_no_albums_title">Chưa có album nào</string>
+
+    <string name="stats_empty_no_artists_subtitle">Nghe thêm các nghệ sĩ để xem bảng xếp hạng.</string>
+
+    <string name="stats_empty_no_artists_title">Chưa có nghệ sĩ nào</string>
+
+    <string name="stats_empty_no_category_subtitle">Chưa có đủ thông tin cho mục này.</string>
+
+    <string name="stats_empty_no_category_title">Không có dữ liệu</string>
+
+    <string name="stats_empty_no_concentration_subtitle">Cần thêm dữ liệu nghe nhạc để phân tích mức độ tập trung.</string>
+
+    <string name="stats_empty_no_concentration_title">Chưa đủ dữ liệu</string>
+
+    <string name="stats_empty_no_timeline_subtitle">Hãy nghe thêm nhạc để tạo biểu đồ dòng thời gian.</string>
+
+    <string name="stats_empty_no_timeline_title">Chưa có dữ liệu dòng thời gian</string>
+
+    <string name="stats_empty_no_tracks_subtitle">Các bài hát nghe nhiều nhất sẽ hiển thị ở đây.</string>
+
+    <string name="stats_empty_no_tracks_title">Chưa có bài hát nào</string>
+
+    <string name="stats_grouped_4h">Nhóm theo 4 giờ</string>
+
+    <string name="stats_grouped_by_month">Theo tháng</string>
+
+    <string name="stats_grouped_by_year">Theo năm</string>
+
+    <string name="stats_grouped_dow">Theo ngày trong tuần</string>
+
+    <string name="stats_grouped_week_of_month">Theo tuần trong tháng</string>
+
+    <string name="stats_habit_avg_session">Trung bình một phiên</string>
+
+    <string name="stats_habit_longest_session">Phiên nghe dài nhất</string>
+
+    <string name="stats_habit_longest_streak">Chuỗi ngày nghe dài nhất</string>
+
+    <string name="stats_habit_most_active_day">Ngày nghe nhiều nhất</string>
+
+    <string name="stats_habit_no_playback_yet">Chưa có lượt phát nào</string>
+
+    <string name="stats_habit_sessions_per_day">Số phiên mỗi ngày</string>
+
+    <string name="stats_heavy_rotation_subtitle">Các bản nhạc và nghệ sĩ bạn nghe lặp lại nhiều nhất</string>
+
+    <string name="stats_hero_listening">Thời gian nghe</string>
+
+    <string name="stats_hero_per_day">%1$s / ngày</string>
+
+    <string name="stats_hero_plays">Lượt phát</string>
+
+    <string name="stats_n_plays">%1$d lượt phát</string>
+
+    <string name="stats_overview_avg_per_day">Trung bình mỗi ngày</string>
+
+    <string name="stats_overview_title">Thống kê nghe nhạc</string>
+
+    <string name="stats_overview_top_track">Bài hát hàng đầu</string>
+
+    <string name="stats_overview_top_track_line">%1$s • %2$d lượt phát</string>
+
+    <string name="stats_overview_total_plays">Tổng lượt phát</string>
+
+    <string name="stats_peak_segment">Khung giờ cao điểm</string>
+
+    <string name="stats_percent">%1$d%%</string>
+
+    <plurals name="stats_plays_count">
+        <item quantity="other">%d lượt phát</item>
+    </plurals>
+
+    <string name="stats_range_all_time">Tất cả</string>
+
+    <string name="stats_range_month_to_date">Tháng này</string>
+
+    <string name="stats_range_today">Hôm nay</string>
+
+    <string name="stats_range_week_to_date">Tuần này</string>
+
+    <string name="stats_range_year_to_date">Năm nay</string>
+
+    <string name="stats_rhythm_all_time">Tất cả thời gian</string>
+
+    <string name="stats_rhythm_daily">Hàng ngày</string>
+
+    <string name="stats_rhythm_monthly">Hàng tháng</string>
+
+    <string name="stats_rhythm_weekly">Hàng tuần</string>
+
+    <string name="stats_rhythm_year">Hàng năm</string>
+
+    <string name="stats_section_heavy_rotation">Nghe nhiều nhất</string>
+
+    <string name="stats_section_listening_habits">Thói quen nghe nhạc</string>
+
+    <string name="stats_section_listening_timeline">Dòng thời gian nghe nhạc</string>
+
+    <string name="stats_section_listening_variety">Độ đa dạng âm nhạc</string>
+
+    <plurals name="stats_sessions_count">
+        <item quantity="other">%d phiên</item>
+    </plurals>
+
+    <string name="stats_slice_others">Khác</string>
+
+    <string name="stats_slice_top_1">Top 1</string>
+
+    <string name="stats_slice_top_2_3">Top 2–3</string>
+
+    <string name="stats_tab_albums">Album</string>
+
+    <string name="stats_tab_artists">Nghệ sĩ</string>
+
+    <string name="stats_tab_genres">Thể loại</string>
+
+    <string name="stats_tab_tracks">Bài hát</string>
+
+    <string name="stats_timeline_metric_avg_session">Trung bình một phiên</string>
+
+    <string name="stats_timeline_metric_avg_session_desc">Độ dài trung bình mỗi phiên nghe</string>
+
+    <string name="stats_timeline_metric_listening_time">Thời gian nghe</string>
+
+    <string name="stats_timeline_metric_listening_time_desc">Tổng thời lượng phát nhạc</string>
+
+    <string name="stats_timeline_metric_play_count">Số lượt phát</string>
+
+    <string name="stats_timeline_metric_play_count_desc">Số lần bài hát được phát</string>
+
+    <string name="stats_timeline_support_all">Toàn bộ thời gian</string>
+
+    <string name="stats_timeline_support_day">Ngày hôm nay</string>
+
+    <string name="stats_timeline_support_month">Tháng này</string>
+
+    <string name="stats_timeline_support_week">Tuần này</string>
+
+    <string name="stats_timeline_support_year">Năm nay</string>
+
+    <string name="stats_title">Thống kê</string>
+
+    <string name="stats_top_pick">Nghe nhiều nhất</string>
+
+    <string name="stats_top_three_share_label">Tỷ trọng Top 3 bài hát</string>
+
+    <string name="stats_track_concentration_subtitle">Mức độ tập trung vào các bài hát hàng đầu</string>
+
+    <plurals name="stats_tracks_count">
+        <item quantity="other">%d bài hát</item>
+    </plurals>
+
+    <string name="stats_week_label">Tuần %1$d</string>
+</resources>

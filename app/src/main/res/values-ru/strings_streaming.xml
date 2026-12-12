@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_logout">Выйти</string>
+
+    <string name="cd_sync">Синхронизировать</string>
+
+    <string name="dash_action_disconnect">Отключить</string>
+
+    <string name="dash_action_sync">Синхронизировать</string>
+
+    <string name="dash_action_sync_library">Синхронизировать медиатеку</string>
+
+    <string name="dash_jellyfin_sync_favorites_failed">Не удалось синхронизировать избранное с Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_subtitle">Двусторонняя синхронизация понравившихся треков с избранным Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_synced">Избранное синхронизировано с Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_title">Синхронизация избранного</string>
+
+    <string name="dash_last_synced_format">Последняя синхронизация: %1$s</string>
+
+    <string name="dash_libraries_all">Все библиотеки</string>
+
+    <string name="dash_libraries_all_subtitle">Включить все библиотеки, доступные на этом сервере</string>
+
+    <string name="dash_libraries_change">Изменить</string>
+
+    <string name="dash_libraries_folder_subtitle">Включить эту библиотеку в следующую синхронизацию</string>
+
+    <string name="dash_libraries_load_failed">Не удалось загрузить библиотеки; синхронизируются все</string>
+
+    <string name="dash_libraries_more_count">ещё %1$d</string>
+
+    <string name="dash_libraries_not_music">Не музыкальная библиотека</string>
+
+    <string name="dash_libraries_selected_count">Выбрано %1$d из %2$d</string>
+
+    <string name="dash_libraries_sheet_subtitle">Выберите, какие библиотеки сервера включать при синхронизации основной медиатеки.</string>
+
+    <string name="dash_libraries_sync_needed">Синхронизируйте медиатеку, чтобы применить изменения</string>
+
+    <string name="dash_libraries_title">Библиотеки</string>
+
+    <string name="dash_library_playlist_title">Медиатека</string>
+
+    <string name="dash_playlists_empty_hint_jellyfin">Нажмите «Синхронизировать», чтобы получить плейлисты Jellyfin</string>
+
+    <string name="dash_playlists_empty_hint_subsonic">Нажмите «Синхронизировать», чтобы загрузить плейлисты</string>
+
+    <string name="dash_playlists_empty_title">Плейлисты ещё не синхронизированы</string>
+
+    <string name="dash_playlists_synced_count">%1$d плейлистов синхронизировано</string>
+
+    <string name="dash_quick_actions">Быстрые действия</string>
+
+    <string name="dash_quick_actions_jellyfin_subtitle">Управление подключением к серверу Jellyfin.</string>
+
+    <string name="dash_quick_actions_subsonic_subtitle">Управляйте серверами Navidrome, Airsonic и другими совместимыми с Subsonic.</string>
+
+    <string name="dash_song_count">%1$d песен</string>
+
+    <string name="dash_status_fetching_albums">Получение списка альбомов…</string>
+
+    <string name="dash_status_fetching_playlists">Получение плейлистов…</string>
+
+    <string name="dash_status_fetching_songs_from_format">Получение песен из %1$s…</string>
+
+    <string name="dash_status_library_sync_complete">Синхронизация медиатеки завершена</string>
+
+    <string name="dash_status_no_songs_found">Песни в медиатеке не найдены</string>
+
+    <string name="dash_status_saving_songs_format">Сохранение %1$d песен в базу данных…</string>
+
+    <string name="dash_status_sync_complete">Синхронизация завершена</string>
+
+    <string name="dash_status_syncing">Синхронизация</string>
+
+    <string name="dash_status_syncing_library">Синхронизация медиатеки…</string>
+
+    <string name="dash_status_syncing_playlist_format">Синхронизация плейлиста: %1$s</string>
+
+    <string name="dash_status_updating_local">Обновление локальной медиатеки…</string>
+
+    <string name="dash_title_playlists">Плейлисты</string>
+
+    <string name="error_share_song_format">Не удалось поделиться треком: %1$s</string>
+
+    <string name="screen_subsonic_dashboard_title">Subsonic</string>
+
+    <string name="streaming_subtitle">Слушайте музыку из своих облачных аккаунтов</string>
+
+    <string name="streaming_title">Облачный стриминг</string>
+
+    <string name="toast_added_to_queue">Добавлено в очередь</string>
+
+    <string name="toast_playing_next">Будет воспроизведено следующим</string>
+
+    <string name="toast_playlist_created">Плейлист успешно создан</string>
+</resources>

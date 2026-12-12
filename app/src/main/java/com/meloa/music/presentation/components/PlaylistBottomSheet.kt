@@ -162,8 +162,8 @@ fun PlaylistBottomSheet(
                         }
                     )
                     val layoutDescription = stringResource(
-                        if (isGridView) R.string.presentation_batch_d_view_grid
-                        else R.string.presentation_batch_d_view_list
+                        if (isGridView) R.string.view_grid
+                        else R.string.view_list
                     )
                     FilledTonalIconButton(
                         onClick = { isGridView = !isGridView },

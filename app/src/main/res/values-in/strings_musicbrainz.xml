@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="musicbrainz_applied">ID MusicBrainz disimpan. Tahun yang hilang dan nama placeholder telah dilengkapi.</string>
+
+    <string name="musicbrainz_choose_match">Pilih kecocokan MusicBrainz</string>
+
+    <string name="musicbrainz_lookup">Cari di MusicBrainz</string>
+
+    <string name="musicbrainz_lookup_failed">Pencarian MusicBrainz gagal</string>
+
+    <string name="musicbrainz_match_score">Tingkat kecocokan: %1$d%%</string>
+
+    <string name="musicbrainz_no_results">Tidak ditemukan rekaman yang sesuai.</string>
+
+    <string name="musicbrainz_save_failed_fallback">Metadata MusicBrainz tidak dapat disimpan</string>
+
+    <string name="musicbrainz_search_failed_fallback">Pencarian MusicBrainz gagal</string>
+
+    <string name="musicbrainz_searching">Mencari kecocokan rekaman…</string>
+</resources>

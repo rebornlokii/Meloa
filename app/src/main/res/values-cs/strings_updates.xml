@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_action_allow_installs">Povolit instalaci</string>
+
+    <string name="updates_action_cancel">Zrušit</string>
+
+    <string name="updates_action_check">Zkontrolovat aktualizace</string>
+
+    <string name="updates_action_check_again">Zkontrolovat znovu</string>
+
+    <string name="updates_action_dismiss">Zavřít</string>
+
+    <string name="updates_action_install">Stáhnout a nainstalovat</string>
+
+    <string name="updates_action_open_prompt">Otevřít výzvu k instalaci</string>
+
+    <string name="updates_action_release_notes">Poznámky k vydání</string>
+
+    <string name="updates_action_switch">Jak změnit kanál</string>
+
+    <string name="updates_auto_check_subtitle">Jednou denně zkontroluje aktualizace a upozorní vás, pokud je některá dostupná.</string>
+
+    <string name="updates_auto_check_title">Kontrolovat automaticky</string>
+
+    <string name="updates_channel_alpha">Alfa</string>
+
+    <string name="updates_channel_alpha_description">Každá začleněná změna se na GitHubu vydává jako nové sestavení. Může obsahovat chyby.</string>
+
+    <string name="updates_channel_alpha_source">Alfa · GitHub</string>
+
+    <string name="updates_channel_stable">Stabilní</string>
+
+    <string name="updates_channel_stable_description">Otestované verze sestavené a podepsané službou F-Droid.</string>
+
+    <string name="updates_channel_stable_source">Stabilní · F-Droid</string>
+
+    <string name="updates_channel_title">Kanál vydání</string>
+
+    <string name="updates_check_row_title">Zkontrolovat aktualizace</string>
+
+    <string name="updates_error_check">Nepodařilo se připojit k aktualizačnímu serveru. Zkontrolujte připojení a zkuste to znovu.</string>
+
+    <string name="updates_error_download">Stahování selhalo. Zkuste to znovu.</string>
+
+    <string name="updates_error_install">Android nemohl aktualizaci nainstalovat.</string>
+
+    <string name="updates_error_invalid_apk">Stažený soubor není aktualizací této aplikace.</string>
+
+    <string name="updates_error_not_newer">Stažená verze není novější než nainstalovaná verze.</string>
+
+    <string name="updates_error_nothing_published">V tomto kanálu zatím nebyla vydána žádná verze pro toto zařízení.</string>
+
+    <string name="updates_installed_version">Nainstalováno: %1$s</string>
+
+    <string name="updates_notification_channel">Aktualizace aplikace</string>
+
+    <string name="updates_notification_confirm_text">Klepnutím potvrďte instalaci.</string>
+
+    <string name="updates_notification_confirm_title">Dokončete aktualizaci Meloa</string>
+
+    <string name="updates_notification_text">Meloa %1$s je připraven k instalaci.</string>
+
+    <string name="updates_notification_title">Je k dispozici aktualizace</string>
+
+    <string name="updates_settings_subtitle">Kontrola verzí a kanál vydání</string>
+
+    <string name="updates_status_available">Je k dispozici verze %1$s.</string>
+
+    <string name="updates_status_checking">Kontrola aktualizací…</string>
+
+    <string name="updates_status_confirm">Potvrďte instalaci verze %1$s v systémové výzvě.</string>
+
+    <string name="updates_status_downloading">Stahování verze %1$s…</string>
+
+    <string name="updates_status_downloading_progress">Stahování verze %1$s… %2$d %%</string>
+
+    <string name="updates_status_idle">Zkontrolujte, jestli je k dispozici novější sestavení.</string>
+
+    <string name="updates_status_installing">Instalace verze %1$s…</string>
+
+    <string name="updates_status_permission">Aby se aktualizace na verzi %1$s dokončila, povolte aplikaci Meloa instalovat aplikace.</string>
+
+    <string name="updates_status_reinstall">Verze %1$s je v kanálu %2$s. Změna kanálu vyžaduje přeinstalaci aplikace.</string>
+
+    <string name="updates_status_reinstall_signature">Verzi %1$s nelze nainstalovat přes tuto verzi. Má jiný podpisový klíč nebo název balíčku (například u ladicí verze).</string>
+
+    <string name="updates_status_up_to_date">Máte nejnovější sestavení kanálu %1$s.</string>
+
+    <string name="updates_switch_action_backup">Zálohovat</string>
+
+    <string name="updates_switch_action_close">Zavřít</string>
+
+    <string name="updates_switch_action_download">Stáhnout APK</string>
+
+    <string name="updates_switch_action_open_fdroid">Otevřít stránku na F-Droidu</string>
+
+    <string name="updates_switch_action_uninstall">Odinstalovat</string>
+
+    <string name="updates_switch_dialog_body">Stabilní verze pocházejí z F-Droidu a alfa verze z GitHubu. Jsou podepsané různými klíči, takže Android nemůže jednu aktualizovat druhou. Odinstalace smaže data aplikace, proto je nejdřív zazálohujte.</string>
+
+    <string name="updates_switch_dialog_title">Je nutná přeinstalace</string>
+
+    <string name="updates_switch_step_backup">1. Vytvořte zálohu a uložte ji mimo aplikaci.</string>
+
+    <string name="updates_switch_step_download_alpha">2. Stáhněte soubor APK verze %1$s.</string>
+
+    <string name="updates_switch_step_download_stable">2. Pokud F-Droid ještě nemáte, nainstalujte ho a otevřete v něm stránku Meloa.</string>
+
+    <string name="updates_switch_step_uninstall">3. Odinstalujte tuto aplikaci, nainstalujte novou verzi a obnovte zálohu.</string>
+
+    <string name="updates_title">Aktualizace</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_rebuild_database_message">Questo ricostruirà completamente la tua libreria musicale da zero. Tutti i testi importati, preferiti e metadati personalizzati andranno persi. Questa azione non può essere annullata.</string>
+
+    <string name="dialog_rebuild_database_title">Ricostruire database?</string>
+
+    <string name="library_background_sync_cache">Pulizia cache copertine…</string>
+
+    <string name="library_background_sync_cloud">Sincronizzazione sorgenti cloud…</string>
+
+    <string name="library_background_sync_lyrics">Scansione testi…</string>
+
+    <string name="rebuild">Ricostruisci</string>
+
+    <string name="sync_complete">Sincronizzazione completata</string>
+
+    <string name="sync_failed_toast">Sincronizzazione della libreria non riuscita. Trascina verso il basso per aggiornare e riprova.</string>
+
+    <string name="sync_files_progress">%1$d di %2$d file</string>
+
+    <string name="sync_in_progress">Sincronizzazione libreria in corso…</string>
+
+    <string name="sync_indicator_rebuilding">Ricostruzione database</string>
+
+    <string name="sync_pending">In attesa…</string>
+
+    <string name="sync_percent">%1$d%%</string>
+
+    <string name="sync_phase_cleaning_cache">Pulizia della cache delle copertine in corso</string>
+
+    <string name="sync_phase_completing">Completamento della sincronizzazione in corso</string>
+
+    <string name="sync_phase_preparing">Preparazione sincronizzazione</string>
+
+    <string name="sync_phase_processing_tracks">Elaborazione tracce in corso</string>
+
+    <string name="sync_phase_reading_mediastore">Lettura di MediaStore</string>
+
+    <string name="sync_phase_saving_db">Salvataggio nel database in corso</string>
+
+    <string name="sync_phase_scanning_lrc">Scansione dei file di testo in corso</string>
+
+    <string name="sync_phase_syncing_cloud">Sincronizzazione delle sorgenti cloud in corso</string>
+
+    <string name="sync_preparing_library">Preparazione della libreria…</string>
+
+    <string name="sync_processing">Elaborazione file in corso…</string>
+
+    <string name="sync_progress_detailed">%1$s • %2$d%% (%3$d/%4$d)</string>
+
+    <string name="sync_progress_indeterminate">%1$s…</string>
+
+    <string name="sync_scanned_count">Scansionati %1$d di %2$d brani</string>
+
+    <string name="sync_scanning">Scansione file musicali in corso…</string>
+
+    <string name="syncing_library">Sincronizzazione libreria…</string>
+
+    <string name="toast_rebuilding_database">Ricostruzione database…</string>
+</resources>

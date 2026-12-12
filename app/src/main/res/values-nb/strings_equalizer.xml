@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_hidden">Skjult</string>
+
+    <string name="cd_reset_presets_default">Nullstill til standard</string>
+
+    <string name="cd_visible">Synlig</string>
+
+    <string name="eq_band_bass">Bass</string>
+
+    <string name="eq_band_bass_low">Bass / Lav</string>
+
+    <string name="eq_band_high_mids">Høy mellomtone</string>
+
+    <string name="eq_band_low_mids">Lav mellomtone</string>
+
+    <string name="eq_band_mid_high">Midt / Høy</string>
+
+    <string name="eq_band_treble">Diskant</string>
+
+    <string name="eq_bass_boost">Bass Boost</string>
+
+    <string name="eq_change_view_mode_cd">Endre visningsmodus</string>
+
+    <string name="eq_custom_preset_cd">Egendefinert forhåndsinnstilling</string>
+
+    <string name="eq_disable_cd">Deaktiver equalizer</string>
+
+    <string name="eq_edit_presets_cd">Rediger forhåndsinnstillinger</string>
+
+    <string name="eq_edit_tab_title">Rediger</string>
+
+    <string name="eq_effect_not_supported">Ikke støttet</string>
+
+    <string name="eq_effect_not_supported_device">Ikke støttet på denne enheten</string>
+
+    <string name="eq_enable_cd">Aktiver equalizer</string>
+
+    <string name="eq_frequency_response">Frekvensrespons</string>
+
+    <string name="eq_loudness">Loudness</string>
+
+    <string name="eq_page_n">Side %1$d</string>
+
+    <string name="eq_presets_cd">Forhåndsinnstillinger</string>
+
+    <string name="eq_unit_hz">Hz</string>
+
+    <string name="eq_virtualizer">Virtualizer</string>
+
+    <string name="eq_volume">Volum</string>
+
+    <string name="equalizer_action_save_new">Lagre ny</string>
+
+    <string name="equalizer_preset_name_label">Navn på forhåndsinnstilling</string>
+
+    <string name="equalizer_rename_preset_title">Gi nytt navn til forhåndsinnstilling</string>
+
+    <string name="equalizer_save_custom_preset_body">Skriv inn et navn for din egendefinerte equalizer-forhåndsinnstilling.</string>
+
+    <string name="equalizer_save_custom_preset_title">Lagre egendefinert forhåndsinnstilling</string>
+
+    <string name="error_name_empty">Navnet kan ikke være tomt</string>
+
+    <string name="manage_presets_title">Administrer forhåndsinnstillinger</string>
+
+    <string name="presets_cd_delete">Slett</string>
+
+    <string name="presets_cd_pin">Fest</string>
+
+    <string name="presets_cd_rename">Gi nytt navn</string>
+
+    <string name="presets_cd_unpin">Løsne</string>
+
+    <string name="presets_drag_hint">Dra for å endre rekkefølge • Trykk på øyet for å vise/skjule</string>
+
+    <string name="presets_empty">Ingen egendefinerte forhåndsinnstillinger ennå.</string>
+
+    <string name="presets_saved_title">Lagrede forhåndsinnstillinger</string>
+
+    <string name="reset_presets_message">Dette vil gjenopprette standard rekkefølge og synlighet. Fortsette?</string>
+
+    <string name="reset_presets_title">Nullstill forhåndsinnstillinger</string>
+</resources>

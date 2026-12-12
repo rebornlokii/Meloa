@@ -47,7 +47,7 @@ object SettingsRegistry {
             SettingSpec(
                 id = "artist_char_delimiters",
                 itemKey = "item_artist_char_delimiters",
-                titleRes = R.string.presentation_batch_g_artist_item_char_delimiters,
+                titleRes = R.string.artist_item_char_delimiters,
                 subtitleRes = R.string.setcat_artists_subtitle,
                 category = SettingsCategory.LIBRARY,
                 subscreenRoute = Screen.ArtistSettings.createRoute(),
@@ -59,7 +59,7 @@ object SettingsRegistry {
             SettingSpec(
                 id = "artist_word_delimiters",
                 itemKey = "item_artist_word_delimiters",
-                titleRes = R.string.presentation_batch_g_artist_item_word_delimiters,
+                titleRes = R.string.artist_item_word_delimiters,
                 subtitleRes = R.string.setcat_artists_subtitle,
                 category = SettingsCategory.LIBRARY,
                 subscreenRoute = Screen.ArtistSettings.createRoute(),
@@ -71,8 +71,8 @@ object SettingsRegistry {
             SettingSpec(
                 id = "artist_extract_from_title",
                 itemKey = "item_artist_extract_from_title",
-                titleRes = R.string.presentation_batch_g_artist_extract_from_title,
-                subtitleRes = R.string.presentation_batch_g_artist_extract_from_title_sub,
+                titleRes = R.string.artist_extract_from_title,
+                subtitleRes = R.string.artist_extract_from_title_sub,
                 category = SettingsCategory.LIBRARY,
                 subscreenRoute = Screen.ArtistSettings.createRoute(),
                 type = SettingType.NAVIGABLE_CARD,
@@ -81,8 +81,8 @@ object SettingsRegistry {
             SettingSpec(
                 id = "artist_group_by_album_artist",
                 itemKey = "item_artist_group_by_album_artist",
-                titleRes = R.string.presentation_batch_g_artist_group_by_album_artist,
-                subtitleRes = R.string.presentation_batch_g_artist_group_by_album_artist_sub,
+                titleRes = R.string.artist_group_by_album_artist,
+                subtitleRes = R.string.artist_group_by_album_artist_sub,
                 category = SettingsCategory.LIBRARY,
                 subscreenRoute = Screen.ArtistSettings.createRoute(),
                 type = SettingType.NAVIGABLE_CARD,
@@ -102,7 +102,7 @@ object SettingsRegistry {
             SettingSpec(
                 id = "listening_stats",
                 itemKey = "item_listening_stats",
-                titleRes = R.string.presentation_batch_g_stats_title,
+                titleRes = R.string.stats_title,
                 category = SettingsCategory.LIBRARY,
                 subscreenRoute = Screen.Stats.route,
                 type = SettingType.ACTION,
@@ -150,8 +150,8 @@ object SettingsRegistry {
             SettingSpec(
                 id = "library_refresh",
                 itemKey = "item_library_refresh",
-                titleRes = R.string.presentation_batch_f_refresh_library_title,
-                subtitleRes = R.string.presentation_batch_f_refresh_library_subtitle,
+                titleRes = R.string.refresh_library_title,
+                subtitleRes = R.string.refresh_library_subtitle,
                 category = SettingsCategory.LIBRARY,
                 subscreenRoute = Screen.SettingsCategory.createRoute("library"),
                 type = SettingType.ACTION,
@@ -307,8 +307,8 @@ object SettingsRegistry {
             SettingSpec(
                 id = "lyrics_animated_blur",
                 itemKey = "item_lyrics_animated_blur",
-                titleRes = R.string.presentation_batch_f_exp_lyric_blur_title,
-                subtitleRes = R.string.presentation_batch_f_exp_lyric_blur_subtitle,
+                titleRes = R.string.exp_lyric_blur_title,
+                subtitleRes = R.string.exp_lyric_blur_subtitle,
                 category = SettingsCategory.PLAYBACK,
                 subscreenRoute = Screen.LyricsSettings.createRoute(),
                 type = SettingType.SWITCH,

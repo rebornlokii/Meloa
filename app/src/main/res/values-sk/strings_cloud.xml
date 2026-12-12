@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_album_download">Stiahnuť album</string>
+
+    <string name="cloud_album_remove_downloads">Odstrániť stiahnuté súbory</string>
+
+    <string name="cloud_download_action">Stiahnuť</string>
+
+    <string name="cloud_download_all_action">Stiahnuť všetky skladby z cloudu</string>
+
+    <string name="cloud_download_all_description">Skladby zo synchronizovaných cloudových knižníc sa pridajú do frontu na stiahnutie a počúvanie offline. Skladby, ktoré už sú stiahnuté alebo sa sťahujú, sa preskočia.</string>
+
+    <string name="cloud_download_all_title">Stiahnuť všetky skladby z cloudu?</string>
+
+    <string name="cloud_download_batch_failed">Nie všetky sťahovania z cloudu sa podarilo zaradiť do frontu. V časti Stiahnuté súbory nájdete tie, ktoré už sú vo fronte.</string>
+
+    <string name="cloud_download_batch_queued">Sťahovania vo fronte: %1$d</string>
+
+    <string name="cloud_download_export_change_folder">Zmeniť priečinok</string>
+
+    <string name="cloud_download_export_choose_folder">Vybrať priečinok</string>
+
+    <string name="cloud_download_export_completed">Kópia je uložená v priečinku exportu.</string>
+
+    <string name="cloud_download_export_copy">Exportovať kópiu</string>
+
+    <string name="cloud_download_export_disable">Prestať ukladať kópie</string>
+
+    <string name="cloud_download_export_failed">Kópiu sa nepodarilo uložiť. Skontrolujte prístup k priečinku exportu.</string>
+
+    <string name="cloud_download_export_folder_description">Kópie na počúvanie offline zostávajú prístupné len v aplikácii Meloa. Ak chcete ukladať aj samostatné kópie nových súborov, vyberte priečinok, napríklad Hudba.</string>
+
+    <string name="cloud_download_export_folder_failed">Tento priečinok sa nedá použiť. Vyberte priečinok s povolením na zápis.</string>
+
+    <string name="cloud_download_export_folder_selected">Kópie sa ukladajú do: %1$s</string>
+
+    <string name="cloud_download_export_folder_title">Priečinok exportu</string>
+
+    <string name="cloud_download_no_synced_tracks">Nie sú k dispozícii žiadne synchronizované skladby z cloudu. Najprv synchronizujte cloudovú knižnicu.</string>
+
+    <string name="cloud_download_nothing_to_queue">Všetky synchronizované skladby z cloudu už sú stiahnuté alebo čakajú vo fronte.</string>
+
+    <string name="cloud_download_progress">%1$d %%</string>
+
+    <string name="cloud_download_queued">Vo fronte</string>
+
+    <string name="cloud_download_queueing">Sťahovania sa pridávajú do frontu…</string>
+
+    <string name="cloud_download_results_channel">Výsledky sťahovania z cloudu</string>
+
+    <string name="cloud_download_retry">Skúsiť znova</string>
+
+    <string name="cloud_download_saved_and_exported">Skladba je uložená na počúvanie offline aj exportovaná</string>
+
+    <string name="cloud_download_saved_export_failed">Skladba je uložená na počúvanie offline, ale export zlyhal</string>
+
+    <string name="cloud_download_saved_offline">Skladba je uložená na počúvanie offline</string>
+
+    <string name="cloud_download_selected">Stiahnuť vybrané skladby z cloudu</string>
+
+    <string name="cloud_download_selected_count">Stiahnuť skladby z cloudu (počet: %1$d)</string>
+
+    <plurals name="cloud_download_selected_started">
+        <item quantity="one">Pripravuje sa %1$d skladba z cloudu na prehrávanie offline</item>
+        <item quantity="few">Pripravujú sa %1$d skladby z cloudu na prehrávanie offline</item>
+        <item quantity="many">Pripravuje sa %1$d skladby z cloudu na prehrávanie offline</item>
+        <item quantity="other">Pripravuje sa %1$d skladieb z cloudu na prehrávanie offline</item>
+    </plurals>
+
+    <string name="cloud_downloading">Sťahuje sa…</string>
+
+    <string name="cloud_downloads_active_section">Čakajúce a prebiehajúce sťahovania</string>
+
+    <string name="cloud_downloads_completed_section">Dokončené</string>
+
+    <string name="cloud_downloads_downloaded_size">Stiahnuté · %1$s</string>
+
+    <string name="cloud_downloads_empty_subtitle">Tu sa zobrazia skladby, ktoré stiahnete z cloudu.</string>
+
+    <string name="cloud_downloads_empty_title">Žiadne súbory na počúvanie offline</string>
+
+    <string name="cloud_downloads_failed_fallback">Sťahovanie zlyhalo</string>
+
+    <string name="cloud_downloads_failed_section">Neúspešné</string>
+
+    <string name="cloud_downloads_settings_subtitle">Správa skladieb stiahnutých z cloudu a využitého úložiska</string>
+
+    <string name="cloud_downloads_storage_summary">Dokončené: %1$d z %2$d</string>
+
+    <string name="cloud_downloads_storage_used">Miesto využité na počúvanie offline</string>
+
+    <string name="cloud_downloads_title">Stiahnuté súbory</string>
+
+    <string name="cloud_downloads_unknown_track">Neznáma skladba</string>
+
+    <string name="cloud_playlist_download">Stiahnuť zoznam skladieb</string>
+
+    <string name="cloud_remove_download">Odstrániť stiahnutý súbor</string>
+</resources>

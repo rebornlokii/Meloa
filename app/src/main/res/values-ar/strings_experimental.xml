@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_art_quality_high_line">عالية (800 بكسل) - جودة أفضل</string>
+
+    <string name="album_art_quality_low_line">منخفضة (256 بكسل) - أداء أفضل</string>
+
+    <string name="album_art_quality_medium_line">متوسطة (512 بكسل) - متوازنة</string>
+
+    <string name="album_art_quality_original_line">الأصلية - الجودة القصوى</string>
+
+    <string name="exp_album_art_resolution">دقة غلاف الألبوم</string>
+
+    <string name="exp_album_carousel_subtitle">تأخير عرض غلاف الألبوم والعرض الدوار حتى تتمدد اللوحة السفلية.</string>
+
+    <string name="exp_album_carousel_title">العرض الدوار للألبومات</string>
+
+    <string name="exp_animated_lyrics_subtitle">تستخدم تأثيرات بصرية ورسوم زنبركية متحركة للكلمات. قد تسبب سقوطاً في معدل الإطارات على الأجهزة الضعيفة.</string>
+
+    <string name="exp_animated_lyrics_title">كلمات الأغاني المتحركة (للأجهزة القوية)</string>
+
+    <string name="exp_apply_on_close_subtitle">استخدام عتبة الإغلاق للتحول مجدداً إلى العناصر النائبة أثناء الطي.</string>
+
+    <string name="exp_apply_on_close_title">التطبيق أيضاً عند إغلاق المشغل</string>
+
+    <string name="exp_close_threshold_subtitle">مقدار الطي المطلوب قبل أن تتولى العناصر النائبة العرض مرة أخرى.</string>
+
+    <string name="exp_close_threshold_title">عتبة الإغلاق</string>
+
+    <string name="exp_content_appears_at">يظهر المحتوى عند تمدد بنسبة %1$d%%</string>
+
+    <string name="exp_delay_all_active_hint">جميع المكونات المؤجلة نشطة حالياً. قم بتعطيل \"تأخير كل شيء\" لتخصيص كل جزء على حدة.</string>
+
+    <string name="exp_delay_everything_subtitle">تجميد محتوى المشغل بالكامل حتى تتمدد خلفية اللوحة بالكامل.</string>
+
+    <string name="exp_delay_everything_title">تأخير كل شيء</string>
+
+    <string name="exp_drag_release_bypass">يتجاوز وضع إفلات السحب العتبات وسلوك الإغلاق. يحدث التبديل فقط عندما تنتهي إيماءة سحب اللوحة.</string>
+
+    <string name="exp_drag_release_subtitle">يتحول فقط بعد إفلات إيماءة السحب.</string>
+
+    <string name="exp_drag_release_title">إفلات السحب</string>
+
+    <string name="exp_expand_threshold_subtitle">مدى التمدد المطلوب للوحة قبل أن تصبح المكونات المؤجلة مرئية.</string>
+
+    <string name="exp_expand_threshold_title">عتبة التمدد</string>
+
+    <string name="exp_placeholders_after_collapse">تظهر العناصر النائبة بعد طي بنسبة %1$d%%</string>
+
+    <string name="exp_playback_controls_subtitle">تأخير أزرار التشغيل/الإيقاف المؤقت، التقديم، وعناصر الإعجاب.</string>
+
+    <string name="exp_playback_controls_title">عناصر التحكم في التشغيل</string>
+
+    <string name="exp_player_ui_tweaks_section">تعديلات تحميل واجهة المشغل</string>
+
+    <string name="exp_progress_bar_subtitle">تأخير الخط الزمني وعلامات الوقت حتى يكتمل التمدد.</string>
+
+    <string name="exp_progress_bar_title">شريط التقدم</string>
+
+    <string name="exp_screen_title">ميزات تجريبية</string>
+
+    <string name="exp_song_metadata_subtitle">تأخير العنوان، الفنان، وإجراءات الكلمات/قائمة الانتظار.</string>
+
+    <string name="exp_song_metadata_title">البيانات الوصفية للأغنية</string>
+
+    <string name="exp_step1_delay_header">الخطوة 1 · اختر ما تريد تأخيره</string>
+
+    <string name="exp_step2_placeholders_header">الخطوة 2 · تكوين سلوك العناصر النائبة (Placeholders)</string>
+
+    <string name="exp_step3_trigger_header">الخطوة 3 · اختر وقت تحول العناصر النائبة إلى المحتوى الحقيقي</string>
+
+    <string name="exp_threshold_subtitle">يعتمد على النسبة المئوية للتمدد.</string>
+
+    <string name="exp_threshold_title">العتبة (Threshold)</string>
+
+    <string name="exp_transparent_placeholders_subtitle">تحتفظ العناصر النائبة بمساحة تخطيطها ولكن تصبح غير مرئية.</string>
+
+    <string name="exp_transparent_placeholders_title">جعل العناصر النائبة شفافة</string>
+
+    <string name="exp_trigger_mode_locked">قم بتمكين مكون مؤجل واحد على الأقل لإلغاء قفل وضع التفعيل.</string>
+
+    <string name="exp_trigger_mode_unlocked">اختر وضعاً واحداً. يعتمد وضع العتبة على أشرطة التمرير؛ بينما ينتظر وضع إفلات السحب حتى تترك إيماءة اللوحة.</string>
+
+    <string name="exp_use_placeholders_subtitle">الحفاظ على استقرار الواجهة عبر عرض عناصر نائبة خفيفة الوزن أثناء انتظار المكونات للتمدد.</string>
+
+    <string name="exp_use_placeholders_title">استخدام عناصر نائبة للمكونات المؤجلة</string>
+
+    <string name="exp_visual_quality">الجودة البصرية</string>
+
+    <string name="experimental_cd_selected">محدد</string>
+</resources>

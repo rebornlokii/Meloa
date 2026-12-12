@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_path_delimiter">Pridať oddeľovač</string>
+
+    <string name="cd_add_word_delimiter">Pridať slovný oddeľovač</string>
+
+    <string name="cd_reset_defaults">Obnoviť predvolené nastavenia</string>
+
+    <string name="delimiter_add_title">Pridať oddeľovač</string>
+
+    <string name="delimiter_defaults_title">Predvolené oddeľovače</string>
+
+    <string name="delimiter_hint">napr. / alebo ;</string>
+
+    <string name="delimiter_label_space">Medzera</string>
+
+    <string name="delimiter_reset_message">Vlastné oddeľovače sa odstránia a obnovia sa predvolené. Túto akciu nemožno vrátiť späť.</string>
+
+    <string name="delimiter_reset_title">Obnoviť predvolené oddeľovače?</string>
+
+    <string name="delimiter_section_subtitle">Ťuknutím oddeľovač odstránite. Musí zostať aspoň jeden.</string>
+
+    <string name="delimiter_section_title">Aktuálne oddeľovače</string>
+
+    <string name="delimiter_toast_added">Oddeľovač bol pridaný</string>
+
+    <string name="delimiter_toast_at_least_one">Vyžaduje sa aspoň jeden oddeľovač</string>
+
+    <string name="delimiter_toast_invalid">Oddeľovač už existuje alebo je neplatný</string>
+
+    <string name="delimiter_toast_reset">Predvolené oddeľovače boli obnovené</string>
+
+    <string name="file_explorer_cd_close">Zavrieť</string>
+
+    <string name="file_explorer_cd_done">Hotovo</string>
+
+    <string name="file_explorer_cd_go_root">Prejsť do koreňového priečinka</string>
+
+    <string name="file_explorer_cd_navigate_up">Prejsť o úroveň vyššie</string>
+
+    <string name="file_explorer_cd_refresh">Obnoviť</string>
+
+    <string name="file_explorer_done">Hotovo</string>
+
+    <string name="file_explorer_empty_folders">Nie sú tu žiadne podpriečinky</string>
+
+    <string name="file_explorer_hint">Predvolene sú zahrnuté všetky priečinky. Priečinok môžete vylúčiť alebo ho otvoriť a zahrnúť jednotlivé podpriečinky.</string>
+
+    <string name="file_explorer_loading_all_subfolders">Vyhľadávajú sa všetky priečinky s hudbou…</string>
+
+    <string name="file_explorer_mode_all_subfolders">Všetky podpriečinky</string>
+
+    <string name="file_explorer_mode_folders">Priečinky</string>
+
+    <string name="folder_state_excluded">Vylúčené</string>
+
+    <string name="folder_state_included">Zahrnuté</string>
+
+    <string name="path_delimiters_toolbar_title">Oddeľovače</string>
+
+    <string name="word_delimiter_add_title">Pridať slovný oddeľovač</string>
+
+    <string name="word_delimiter_empty">Nie sú nastavené žiadne slovné oddeľovače</string>
+
+    <string name="word_delimiter_help_body">Slovné oddeľovače sa hľadajú medzi medzerami bez ohľadu na veľkosť písmen.\n\nPri oddeľovači z jedného znaku (napríklad „x“) sú na oboch stranách potrebné medzery, aby sa nesprávne nerozdelilo meno.\n\nPríklady:\n  „Drake feat. Rihanna“ → Drake, Rihanna\n  „Marshmello x Bastille“ → Marshmello, Bastille\n  „A vs. B“ → A, B</string>
+
+    <string name="word_delimiter_help_title">Ako fungujú slovné oddeľovače</string>
+
+    <string name="word_delimiter_hint">napr. feat. alebo ft.</string>
+
+    <string name="word_delimiter_reset_message">Vlastné slovné oddeľovače sa odstránia a obnovia sa predvolené. Túto akciu nemožno vrátiť späť.</string>
+
+    <string name="word_delimiter_reset_title">Obnoviť predvolené slovné oddeľovače?</string>
+
+    <string name="word_delimiter_section_subtitle">Tieto slová oddeľujú mená interpretov, ak sú obklopené medzerami. Na veľkosti písmen nezáleží. Ťuknutím oddeľovač odstránite.</string>
+
+    <string name="word_delimiter_section_title">Aktuálne slovné oddeľovače</string>
+
+    <string name="word_delimiter_toast_added">Slovný oddeľovač bol pridaný</string>
+
+    <string name="word_delimiter_toast_invalid">Oddeľovač už existuje alebo je neplatný</string>
+
+    <string name="word_delimiter_toast_reset">Predvolené slovné oddeľovače boli obnovené</string>
+
+    <string name="word_delimiters_screen_title">Slovné oddeľovače</string>
+</resources>

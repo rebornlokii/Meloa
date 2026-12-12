@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_art_quality_high_line">Yüksek (800px) - En iyi kalite</string>
+
+    <string name="album_art_quality_low_line">Düşük (256px) - Daha iyi performans</string>
+
+    <string name="album_art_quality_medium_line">Orta (512px) - Dengeli</string>
+
+    <string name="album_art_quality_original_line">Orijinal - Maksimum kalite</string>
+
+    <string name="exp_album_art_resolution">Albüm Kapağı Çözünürlüğü</string>
+
+    <string name="exp_album_carousel_subtitle">Panel genişletilene kadar albüm kapağını ve atlıkarıncayı geciktirin.</string>
+
+    <string name="exp_album_carousel_title">Albüm atlıkarıncası</string>
+
+    <string name="exp_animated_lyrics_subtitle">Şarkı sözleri için yay animasyonları ve görsel efektler kullanır. Düşük donanımlı cihazlarda kare düşmelerine yol açabilir.</string>
+
+    <string name="exp_animated_lyrics_title">Animasyonlu Şarkı Sözleri (Üst seviye cihazlar)</string>
+
+    <string name="exp_apply_on_close_subtitle">Daraltılırken yer tutuculara geri dönmek için kapatma eşiğini kullanın.</string>
+
+    <string name="exp_apply_on_close_title">Oynatıcı kapatıldığında da uygula</string>
+
+    <string name="exp_close_threshold_subtitle">Yer tutucuların tekrar devralması için ne kadar daraltma gerektiği.</string>
+
+    <string name="exp_close_threshold_title">Kapatma eşiği</string>
+
+    <string name="exp_content_appears_at">İçerik %1$d%% genişlemede görünür</string>
+
+    <string name="exp_delay_all_active_hint">Tüm geciktirilmiş bileşenler etkin. Her parçayı özelleştirmek için \"Her şeyi geciktir\" seçeneğini devre dışı bırakın.</string>
+
+    <string name="exp_delay_everything_subtitle">Panel arka planı tamamen açılana kadar tüm oynatıcı içeriğini bekletin.</string>
+
+    <string name="exp_delay_everything_title">Her şeyi geciktir</string>
+
+    <string name="exp_drag_release_bypass">Sürükleyip bırakma modu, eşikleri ve kapatma davranışını baypas eder. Geçiş yalnızca panel sürükleme hareketi sona erdiğinde gerçekleşir.</string>
+
+    <string name="exp_drag_release_subtitle">Yalnızca hareket bırakıldıktan sonra geçiş yapar.</string>
+
+    <string name="exp_drag_release_title">Sürükleyip bırakma</string>
+
+    <string name="exp_expand_threshold_subtitle">Gecikmeli bileşenlerin görünür olması için panelin ne kadar genişletilmesi gerektiği.</string>
+
+    <string name="exp_expand_threshold_title">Genişletme eşiği</string>
+
+    <string name="exp_placeholders_after_collapse">Yer tutucular %1$d%% daraltmadan sonra görünür</string>
+
+    <string name="exp_playback_controls_subtitle">Oynat/duraklat, sarma ve favori kontrollerini geciktirin.</string>
+
+    <string name="exp_playback_controls_title">Oynatma kontrolleri</string>
+
+    <string name="exp_player_ui_tweaks_section">PlayerUI yükleme ince ayarları</string>
+
+    <string name="exp_progress_bar_subtitle">Genişleme tamamlanana kadar zaman çizelgesini ve zaman etiketlerini geciktirin.</string>
+
+    <string name="exp_progress_bar_title">İlerleme çubuğu</string>
+
+    <string name="exp_screen_title">Deneysel</string>
+
+    <string name="exp_song_metadata_subtitle">Başlık, sanatçı ve şarkı sözleri/kuyruk eylemlerini geciktirin.</string>
+
+    <string name="exp_song_metadata_title">Şarkı meta verileri</string>
+
+    <string name="exp_step1_delay_header">Adım 1 · Nelerin geciktirileceğini seçin</string>
+
+    <string name="exp_step2_placeholders_header">Adım 2 · Yer tutucu davranışını yapılandırın</string>
+
+    <string name="exp_step3_trigger_header">Adım 3 · Yer tutucuların ne zaman gerçek içeriğe geçeceğini seçin</string>
+
+    <string name="exp_threshold_subtitle">Genişleme yüzdesini kullanır.</string>
+
+    <string name="exp_threshold_title">Eşik</string>
+
+    <string name="exp_transparent_placeholders_subtitle">Yer tutucular düzen alanlarını korurlar ancak görünmez olurlar.</string>
+
+    <string name="exp_transparent_placeholders_title">Yer tutucuları şeffaf yap</string>
+
+    <string name="exp_trigger_mode_locked">Tetikleme modunun kilidini açmak için en az bir gecikmeli bileşeni etkinleştirin.</string>
+
+    <string name="exp_trigger_mode_unlocked">Bir mod seçin. Eşik modu sürgüleri kullanır; Sürükleyip bırakma modu panel hareketini bırakana kadar bekler.</string>
+
+    <string name="exp_use_placeholders_subtitle">Bileşenler genişlemeyi beklerken hafif yer tutucular oluşturarak düzeni kararlı tutun.</string>
+
+    <string name="exp_use_placeholders_title">Geciken ögeler için yer tutucular kullan</string>
+
+    <string name="exp_visual_quality">Görsel Kalite</string>
+
+    <string name="experimental_cd_selected">Seçildi</string>
+</resources>

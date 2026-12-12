@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_rebuild_database_message">Thao tác này sẽ quét lại tệp từ MediaStore và xóa lời bài hát đã nhập, mục yêu thích cùng siêu dữ liệu tùy chỉnh của các bài hát nội bộ đó. Nhạc Navidrome và Jellyfin vẫn được giữ nguyên. Không thể hoàn tác.</string>
+
+    <string name="dialog_rebuild_database_title">Xây dựng lại cơ sở dữ liệu?</string>
+
+    <string name="library_background_sync_cache">Đang làm mới bộ nhớ đệm ảnh bìa…</string>
+
+    <string name="library_background_sync_cloud">Đang đồng bộ nguồn đám mây…</string>
+
+    <string name="library_background_sync_lyrics">Đang đồng bộ lời bài hát dưới nền…</string>
+
+    <string name="rebuild">Xây dựng lại</string>
+
+    <string name="sync_complete">Đồng bộ thư viện hoàn tất</string>
+
+    <string name="sync_failed_toast">Đồng bộ thư viện thất bại. Hãy kéo xuống để làm mới và thử lại.</string>
+
+    <string name="sync_files_progress">%1$d trên %2$d tệp</string>
+
+    <string name="sync_in_progress">Đang đồng bộ thư viện…</string>
+
+    <string name="sync_indicator_rebuilding">Đang xây dựng lại…</string>
+
+    <string name="sync_pending">Đang chờ đồng bộ…</string>
+
+    <string name="sync_percent">%1$d%%</string>
+
+    <string name="sync_phase_cleaning_cache">Đang dọn dẹp bộ nhớ đệm ảnh bìa</string>
+
+    <string name="sync_phase_completing">Đang hoàn tất đồng bộ</string>
+
+    <string name="sync_phase_preparing">Đang chuẩn bị đồng bộ</string>
+
+    <string name="sync_phase_processing_tracks">Đang xử lý bài hát</string>
+
+    <string name="sync_phase_reading_mediastore">Đang đọc MediaStore</string>
+
+    <string name="sync_phase_saving_db">Đang lưu vào cơ sở dữ liệu</string>
+
+    <string name="sync_phase_scanning_lrc">Đang quét tệp lời bài hát</string>
+
+    <string name="sync_phase_syncing_cloud">Đang đồng bộ nguồn đám mây</string>
+
+    <string name="sync_preparing_library">Đang chuẩn bị thư viện…</string>
+
+    <string name="sync_processing">Đang xử lý các bài hát…</string>
+
+    <string name="sync_progress_detailed">%1$s • %2$d%% (%3$d/%4$d)</string>
+
+    <string name="sync_progress_indeterminate">%1$s…</string>
+
+    <string name="sync_scanned_count">Đã quét %1$d trên %2$d bài hát</string>
+
+    <string name="sync_scanning">Đang quét thư viện…</string>
+
+    <string name="syncing_library">Đang đồng bộ thư viện…</string>
+
+    <string name="toast_rebuilding_database">Đang xây dựng lại cơ sở dữ liệu thư viện</string>
+</resources>

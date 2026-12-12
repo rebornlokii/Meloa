@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="daily_mix_based_on_history">基于收听历史</string>
+
+    <string name="daily_mix_heading">每日精选</string>
+
+    <string name="daily_mix_queue_name">每日精选</string>
+
+    <string name="daily_mix_see_all">查看全部每日精选</string>
+
+    <string name="daily_mix_title">每日推荐</string>
+
+    <string name="date_today">今天</string>
+
+    <string name="date_yesterday">昨天</string>
+
+    <string name="home_empty_placeholder_refresh">刷新</string>
+
+    <string name="home_empty_placeholder_subtitle">当程序扫描到歌曲或者同步服务器源后，推荐内容就会显示在这里。</string>
+
+    <string name="home_empty_placeholder_title">暂无内容</string>
+
+    <string name="home_option_dj_mashup">DJ混音模式</string>
+
+    <string name="home_recently_added_play_cd">播放最近添加的歌曲</string>
+
+    <string name="home_recently_added_title">最近添加</string>
+
+    <string name="home_your_mix_queue_name">为你推荐</string>
+
+    <string name="home_your_mix_subtitle">为你准备的今日精选</string>
+
+    <string name="home_your_mix_title">为你\n推荐</string>
+
+    <string name="play_latest">播放最新</string>
+
+    <string name="queue_recently_played">最近播放</string>
+
+    <string name="recent_empty_subtitle">更改时间范围或多播放一些歌曲来填充此时间线。</string>
+
+    <string name="recent_empty_title">%1$s 内暂无播放记录</string>
+
+    <string name="recently_played_section_title">最近播放</string>
+
+    <string name="recently_played_title">最近播放</string>
+
+    <plurals name="songs_dot_duration">
+        <item quantity="other">%1$d 首歌曲 · %2$s</item>
+    </plurals>
+</resources>

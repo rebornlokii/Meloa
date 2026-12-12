@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="musicbrainz_applied">Identifikátory MusicBrainz byly uloženy. Chybějící rok byl doplněn a zástupné názvy nahrazeny.</string>
+
+    <string name="musicbrainz_choose_match">Vyberte odpovídající záznam v MusicBrainz</string>
+
+    <string name="musicbrainz_lookup">Najít v MusicBrainz</string>
+
+    <string name="musicbrainz_lookup_failed">Vyhledání v MusicBrainz se nezdařilo</string>
+
+    <string name="musicbrainz_match_score">Spolehlivost shody: %1$d %%</string>
+
+    <string name="musicbrainz_no_results">Nenašly se žádné vhodné nahrávky.</string>
+
+    <string name="musicbrainz_save_failed_fallback">Metadata z MusicBrainz se nepodařilo uložit</string>
+
+    <string name="musicbrainz_search_failed_fallback">Vyhledávání v MusicBrainz selhalo</string>
+
+    <string name="musicbrainz_searching">Vyhledávání odpovídajících nahrávek…</string>
+</resources>

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_lyrics_align_center">Sözleri ortala</string>
+
+    <string name="cd_lyrics_align_left">Sözleri sola hizala</string>
+
+    <string name="cd_lyrics_align_right">Sözleri sağa hizala</string>
+
+    <string name="cd_refresh_lyrics">Şarkı sözlerini yenile</string>
+
+    <string name="exp_blur_strength">Bulanıklık Derecesi</string>
+
+    <string name="exp_blur_strength_subtitle">Bulanıklık efektinin yoğunluğunu ayarlar.</string>
+
+    <string name="exp_blur_strength_value">%1$.1fx</string>
+
+    <string name="exp_lyric_blur_subtitle">Aktif olmayan şarkı sözlerine alan derinliği bulanıklığı uygular.</string>
+
+    <string name="exp_lyric_blur_title">Şarkı Sözü Bulanıklaştırma Efekti</string>
+
+    <string name="failed_to_fetch_lyrics_from_remote">Şarkı sözleri sunucudan alınamadı</string>
+
+    <string name="failed_to_search_for_lyrics">Şarkı sözleri aranamadı</string>
+
+    <string name="fetch_lyrics_show_options_subtitle">İlk eşleşmeyi otomatik uygulamak yerine her zaman seçiciyi aç</string>
+
+    <string name="fetch_lyrics_show_options_title">Söz seçeneklerini göster</string>
+
+    <string name="found_n_matches_format">%d eşleşme bulundu</string>
+
+    <string name="loading_lyrics">Şarkı sözleri yükleniyor…</string>
+
+    <string name="local_lrc_already_available">Yerel (.lrc) şarkı sözleri zaten bulundu. Çevrimiçi arama atlandı.</string>
+
+    <string name="lyrics">Şarkı Sözleri</string>
+
+    <string name="lyrics_already_available">Şarkı sözleri zaten mevcut. Çevrimiçi arama atlandı.</string>
+
+    <string name="lyrics_background_vocals_subtitle">Arka vokalleri ana satırın altında daha küçük yazıyla göster</string>
+
+    <string name="lyrics_background_vocals_title">Arka vokaller</string>
+
+    <string name="lyrics_cd_options">Şarkı sözü seçenekleri</string>
+
+    <string name="lyrics_copied">Şarkı sözleri panoya kopyalandı</string>
+
+    <string name="lyrics_copy_line_action">Satırı kopyala</string>
+
+    <string name="lyrics_custom_search_hint">Şarkı sözlerini otomatik olarak bulamadık. Başlığı veya sanatçıyı düzenleyip manuel aramayı deneyebilirsiniz.</string>
+
+    <string name="lyrics_duet_layout_subtitle">Şarkı sözleri sesleri işaretlediğinde (v1:, v2:) her şarkıcıyı kendi tarafına yerleştir</string>
+
+    <string name="lyrics_duet_layout_title">Düet düzeni</string>
+
+    <string name="lyrics_embedded_already_available">Gömülü şarkı sözleri zaten bulundu. Çevrimiçi arama atlandı.</string>
+
+    <string name="lyrics_fetch_timeout">Bağlantı zaman aşımına uğradı. Lütfen internet bağlantınızı kontrol edin.</string>
+
+    <string name="lyrics_highlight_style_classic">Anında</string>
+
+    <string name="lyrics_highlight_style_classic_desc">Her hece başladığı anda parlar</string>
+
+    <string name="lyrics_highlight_style_fade">Belirme</string>
+
+    <string name="lyrics_highlight_style_fade_desc">Her hece söylenirken yavaşça belirir</string>
+
+    <string name="lyrics_highlight_style_subtitle">Kelime kelime senkronize şarkı sözlerinin söylenirken nasıl parladığı</string>
+
+    <string name="lyrics_highlight_style_title">Kelime vurgusu</string>
+
+    <string name="lyrics_highlight_style_wipe">Degrade süpürme</string>
+
+    <string name="lyrics_highlight_style_wipe_desc">Yumuşak bir kenar, söylenen her kelimenin üzerinden kayar</string>
+
+    <string name="lyrics_line_copied">Satır panoya kopyalandı</string>
+
+    <string name="lyrics_mode_static">Statik</string>
+
+    <string name="lyrics_mode_synced">Senkronize</string>
+
+    <string name="lyrics_more_adjust_sync">Senkronizasyonu ayarla</string>
+
+    <string name="lyrics_more_alignment">Hizalama</string>
+
+    <string name="lyrics_more_appearance">Görünüm</string>
+
+    <string name="lyrics_more_controls">Kontroller</string>
+
+    <string name="lyrics_more_copy_lyrics">Şarkı sözlerini kopyala</string>
+
+    <string name="lyrics_more_dialog_reset_message">Bu şarkının sözlerini sıfırlamak istediğinizden emin misiniz?</string>
+
+    <string name="lyrics_more_dialog_reset_title">Şarkı sözleri sıfırlansın mı?</string>
+
+    <string name="lyrics_more_disable_immersive_once">Tam ekranı devre dışı bırak (bir kez)</string>
+
+    <string name="lyrics_more_hide_sync_controls">Senkronizasyon kontrollerini gizle</string>
+
+    <string name="lyrics_more_keep_screen_on">Ekranı açık tut</string>
+
+    <string name="lyrics_more_show_romanization">Romanizasyonu göster</string>
+
+    <string name="lyrics_more_show_translations">Çevirileri göster</string>
+
+    <string name="lyrics_network_error">Ağ hatası. Lütfen internet bağlantınızı kontrol edin.</string>
+
+    <string name="lyrics_not_found">Şarkı sözü bulunamadı</string>
+
+    <string name="lyrics_offset_minus_half">−.5</string>
+
+    <string name="lyrics_offset_minus_point_one">−.1</string>
+
+    <string name="lyrics_offset_plus_half">+.5</string>
+
+    <string name="lyrics_offset_plus_point_one">+.1</string>
+
+    <string name="lyrics_offset_seconds_fmt">%1$+.1fs</string>
+
+    <string name="lyrics_offset_zero">0s</string>
+
+    <string name="lyrics_provided_by">Şarkı sözü sağlayıcısı:</string>
+
+    <string name="lyrics_remote_disabled">Çevrimiçi şarkı sözleri ayarlardan devre dışı bırakıldı.</string>
+
+    <string name="lyrics_save_failed">Şarkı sözleri kaydedilemedi</string>
+
+    <string name="lyrics_saved_successfully">Şarkı sözleri başarıyla kaydedildi</string>
+
+    <string name="lyrics_server_error">Sunucu hatası (kod %d). Lütfen daha sonra tekrar deneyin.</string>
+
+    <string name="lyrics_synced_badge">SENKRONİZE</string>
+
+    <string name="no_lyrics_to_save">Kaydedilecek şarkı sözü yok</string>
+
+    <string name="refresh_lyrics_processing">%2$d şarkıdan %1$d tanesi işleniyor</string>
+
+    <string name="refresh_lyrics_subtitle">lrclib kullanarak tüm şarkıların sözlerini otomatik olarak getirin.</string>
+
+    <string name="refresh_lyrics_title">Şarkı Sözlerini Yenile</string>
+
+    <string name="reset_imported_lyrics">İçe aktarılan sözleri sıfırla</string>
+
+    <string name="save_lyrics_dialog_message">Hangi sürümün kaydedileceğini seçin:</string>
+
+    <string name="save_lyrics_dialog_title">Şarkı Sözlerini Kaydet</string>
+
+    <string name="save_plain_lyrics">Düz metin (yalnızca metin)</string>
+
+    <string name="save_synced_lyrics">Senkronize (zaman damgalı)</string>
+
+    <string name="search_lyrics_online_prompt">Çevrimiçi şarkı sözü aramak ister misiniz?</string>
+
+    <string name="searched_for_x_format">\"%s\" için arama yapıldı</string>
+
+    <string name="searching_lyrics">Şarkı sözleri aranıyor…</string>
+
+    <string name="song_field_artist_optional">Sanatçı (isteğe bağlı)</string>
+</resources>

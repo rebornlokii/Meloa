@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adjust_cover_hint">استخدم إيماءات التكبير والسحب للحصول على الإطار المثالي</string>
+
+    <string name="adjust_cover_title">ضبط غلافك الفني</string>
+
+    <string name="auto_generated_collage">تجميعة صور منشأة تلقائياً</string>
+
+    <string name="background_color">لون الخلفية</string>
+
+    <string name="cd_add_photo">إضافة صورة</string>
+
+    <string name="cd_back_or_cancel">الرجوع أو الإلغاء</string>
+
+    <string name="change">تغيير</string>
+
+    <string name="corner_radius">نصف قطر الزوايا</string>
+
+    <string name="create">إنشاء</string>
+
+    <string name="create_playlist_add_songs">إضافة أغانٍ</string>
+
+    <string name="create_playlist_creation_mode_manual">يدوي</string>
+
+    <string name="create_playlist_dialog_title">قائمة تشغيل جديدة</string>
+
+    <string name="create_playlist_edit_title">تعديل قائمة التشغيل</string>
+
+    <string name="create_playlist_name_label">اسم قائمة التشغيل</string>
+
+    <string name="create_playlist_name_placeholder">قائمة التشغيل الخاصة بي</string>
+
+    <string name="create_playlist_subtitle">اختر طريقة الإنشاء.</string>
+
+    <string name="create_playlist_title">إنشاء قائمة تشغيل</string>
+
+    <string name="creation_mode_manual_subtitle">صمم الغلاف، الأيقونة، الشكل، واشحن الأغاني بنفسك.</string>
+
+    <string name="creation_mode_smart">ذكي</string>
+
+    <string name="curve">الانحناء</string>
+
+    <string name="delete_playlist">حذف قائمة التشغيل</string>
+
+    <string name="delete_playlist_confirm_body">هل أنت متأكد من أنك تريد حذف قائمة التشغيل هذه؟</string>
+
+    <string name="delete_playlist_confirm_title">حذف قائمة التشغيل؟</string>
+
+    <plurals name="delete_playlists_confirmation_body">
+        <item quantity="zero">هل أنت متأكد من أنك تريد حذف قوائم التشغيل؟</item>
+        <item quantity="one">هل أنت متأكد من أنك تريد حذف قائمة تشغيل واحدة؟</item>
+        <item quantity="two">هل أنت متأكد من أنك تريد حذف قائمتي التشغيل هاتين؟</item>
+        <item quantity="few">هل أنت متأكد من أنك تريد حذف %d قوائم تشغيل؟</item>
+        <item quantity="many">هل أنت متأكد من أنك تريد حذف %d قائمة تشغيل؟</item>
+        <item quantity="other">هل أنت متأكد من أنك تريد حذف %d قائمة تشغيل؟</item>
+    </plurals>
+
+    <plurals name="delete_playlists_confirmation_title">
+        <item quantity="zero">هل تريد حذف قوائم التشغيل؟</item>
+        <item quantity="one">هل تريد حذف قائمة تشغيل واحدة؟</item>
+        <item quantity="two">هل تريد حذف قائمتي تشغيل؟</item>
+        <item quantity="few">هل تريد حذف %d قوائم تشغيل؟</item>
+        <item quantity="many">هل تريد حذف %d قائمة تشغيل؟</item>
+        <item quantity="other">هل تريد حذف %d قائمة تشغيل؟</item>
+    </plurals>
+
+    <string name="done">تم</string>
+
+    <string name="edit_cover_title">تعديل الغلاف</string>
+
+    <string name="export_playlist">تصدير قائمة التشغيل</string>
+
+    <plurals name="exported_playlists_message">
+        <item quantity="zero">لم يتم تصدير أي قوائم تشغيل إلى %2$s</item>
+        <item quantity="one">تم تصدير قائمة تشغيل واحدة إلى %2$s</item>
+        <item quantity="two">تم تصدير قائمتي تشغيل إلى %2$s</item>
+        <item quantity="few">تم تصدير %1$d قوائم تشغيل إلى %2$s</item>
+        <item quantity="many">تم تصدير %1$d قائمة تشغيل إلى %2$s</item>
+        <item quantity="other">تم تصدير %1$d قائمة تشغيل إلى %2$s</item>
+    </plurals>
+
+    <string name="icon_symbol">رمز الأيقونة</string>
+
+    <plurals name="n_songs_added_to_favorites">
+        <item quantity="zero">لم يتم إضافة أي أغنية إلى المفضلة</item>
+        <item quantity="one">تمت إضافة أغنية واحدة إلى المفضلة</item>
+        <item quantity="two">تمت إضافة أغنيتين إلى المفضلة</item>
+        <item quantity="few">تمت إضافة %d أغانٍ إلى المفضلة</item>
+        <item quantity="many">تمت إضافة %d أغنية إلى المفضلة</item>
+        <item quantity="other">تمت إضافة %d أغنية إلى المفضلة</item>
+    </plurals>
+
+    <plurals name="n_songs_added_to_queue">
+        <item quantity="zero">لم يتم إضافة أي أغنية إلى قائمة الانتظار</item>
+        <item quantity="one">تمت إضافة أغنية واحدة إلى قائمة الانتظار</item>
+        <item quantity="two">تمت إضافة أغنيتين إلى قائمة الانتظار</item>
+        <item quantity="few">تمت إضافة %d أغانٍ إلى قائمة الانتظار</item>
+        <item quantity="many">تمت إضافة %d أغنية إلى قائمة الانتظار</item>
+        <item quantity="other">تمت إضافة %d أغنية إلى قائمة الانتظار</item>
+    </plurals>
+
+    <plurals name="n_songs_removed_from_favorites">
+        <item quantity="zero">لم يتم إزالة أي أغنية من المفضلة</item>
+        <item quantity="one">تمت إزالة أغنية واحدة من المفضلة</item>
+        <item quantity="two">تمت إزالة أغنيتين من المفضلة</item>
+        <item quantity="few">تمت إزالة %d أغانٍ من المفضلة</item>
+        <item quantity="many">تمت إزالة %d أغنية من المفضلة</item>
+        <item quantity="other">تمت إزالة %d أغنية من المفضلة</item>
+    </plurals>
+
+    <plurals name="n_songs_will_play_next">
+        <item quantity="zero">لن يتم تشغيل أي أغنية تالياً</item>
+        <item quantity="one">سيتم تشغيل أغنية واحدة تالياً</item>
+        <item quantity="two">سيتم تشغيل أغنيتين تالياً</item>
+        <item quantity="few">سيتم تشغيل %d أغانٍ تالياً</item>
+        <item quantity="many">سيتم تشغيل %d أغنية تالياً</item>
+        <item quantity="other">سيتم تشغيل %d أغنية تالياً</item>
+    </plurals>
+
+    <string name="new_name">الاسم الجديد</string>
+
+    <string name="new_playlist">قائمة تشغيل جديدة</string>
+
+    <string name="new_playlist_hint">المس زر "قائمة تشغيل جديدة" للبدء.</string>
+
+    <string name="new_smart_playlist">قائمة تشغيل ذكية جديدة</string>
+
+    <string name="next">التالي</string>
+
+    <string name="no_playlist_created">لم يتم إنشاء أي قائمة تشغيل بعد.</string>
+
+    <string name="pick_image">اختر صورة</string>
+
+    <string name="play_it">تشغيل</string>
+
+    <string name="playlist_add_songs">إضافة أغانٍ</string>
+
+    <string name="playlist_created_songs_added_toast">تم إنشاء قائمة التشغيل وإضافة الأغاني</string>
+
+    <string name="playlist_creation_mode_manual">يدوياً</string>
+
+    <string name="playlist_dismissed_message">تم تجاهل قائمة التشغيل</string>
+
+    <string name="playlist_edit_action">تعديل قائمة التشغيل</string>
+
+    <string name="playlist_empty_add_hint">انقر على "إضافة أغانٍ" للبدء.</string>
+
+    <string name="playlist_empty_folder_body">هذا المجلد لا يحتوي على أغانٍ.</string>
+
+    <string name="playlist_empty_smart_body">لا توجد أغانٍ تطابق هذه القاعدة الذكية بعد.</string>
+
+    <string name="playlist_empty_title">قائمة التشغيل هذه فارغة.</string>
+
+    <string name="playlist_export_failed">فشل التصدير: %1$s</string>
+
+    <string name="playlist_name_label">اسم قائمة التشغيل</string>
+
+    <string name="playlist_name_placeholder">مزيجي الرائع</string>
+
+    <string name="playlist_none_to_export">لا توجد قوائم تشغيل لتصديرها</string>
+
+    <string name="playlist_none_to_share">لا توجد قوائم تشغيل لمشاركتها</string>
+
+    <string name="playlist_not_found">لم يتم العثور على قائمة التشغيل.</string>
+
+    <string name="playlist_options_title">خيارات قائمة التشغيل</string>
+
+    <string name="playlist_picker_add_songs_title">إضافة %1$d أغانٍ إلى…</string>
+
+    <string name="playlist_picker_select_playlists">اختر قوائم التشغيل</string>
+
+    <string name="playlist_restored_toast">تم استعادة قائمة التشغيل</string>
+
+    <string name="playlist_saved_toast">تم الحفظ</string>
+
+    <string name="playlist_share_chooser_title">مشاركة قوائم التشغيل</string>
+
+    <string name="playlist_share_failed">فشلت المشاركة: %1$s</string>
+
+    <string name="playlist_songs_added_toast">تمت إضافة الأغاني إلى قوائم التشغيل</string>
+
+    <string name="remove">إزالة</string>
+
+    <string name="remove_songs">إزالة الأغاني</string>
+
+    <string name="rename_playlist_dialog_title">إعادة تسمية قائمة التشغيل</string>
+
+    <string name="reorder_song">إعادة ترتيب الأغنية</string>
+
+    <string name="reorder_songs">إعادة ترتيب الأغاني</string>
+
+    <string name="rotation">الدوران</string>
+
+    <string name="save">حفظ</string>
+
+    <string name="save_as_format">حفظ باسم: %1$s</string>
+
+    <string name="save_as_playlist_name_label">اسم قائمة التشغيل</string>
+
+    <string name="save_as_playlist_sheet_title">حفظ كقائمة تشغيل</string>
+
+    <string name="scale">المقاس</string>
+
+    <string name="search_playlists_hint">البحث عن قوائم التشغيل…</string>
+
+    <string name="set_default_transition">تعيين الانتقال الافتراضي</string>
+
+    <string name="shape_parameters">معلمات الشكل</string>
+
+    <string name="shape_style">نمط الشكل</string>
+
+    <plurals name="sharing_playlists_message">
+        <item quantity="zero">لا يتم مشاركة أي قوائم تشغيل</item>
+        <item quantity="one">جاري مشاركة قائمة تشغيل واحدة</item>
+        <item quantity="two">جاري مشاركة قائمتي تشغيل</item>
+        <item quantity="few">جاري مشاركة %d قوائم تشغيل</item>
+        <item quantity="many">جاري مشاركة %d قائمة تشغيل</item>
+        <item quantity="other">جاري مشاركة %d قائمة تشغيل</item>
+    </plurals>
+
+    <string name="sides">الأضلاع</string>
+
+    <string name="smart_rule">قاعدة ذكية</string>
+
+    <string name="smart_rule_forgotten_favorites_subtitle">المسارات المفضلة التي لم تقم بتشغيلها منذ فترة.</string>
+
+    <string name="smart_rule_forgotten_favorites_title">المفضلات المنسية</string>
+
+    <string name="smart_rule_new_gems_subtitle">المسارات المضافة حديثاً مع نسب تشغيل منخفضة.</string>
+
+    <string name="smart_rule_new_gems_title">جواهر جديدة</string>
+
+    <string name="smart_rule_recently_played_subtitle">الأغاني التي استمعت إليها مؤخراً.</string>
+
+    <string name="smart_rule_recently_played_title">المشغلة حديثاً</string>
+
+    <string name="smart_rule_top_played_subtitle">المسارات الأكثر تشغيلاً لديك.</string>
+
+    <string name="smart_rule_top_played_title">الأكثر تشغيلاً</string>
+
+    <string name="smoothness">النعومة</string>
+
+    <string name="song_picker_action_add">إضافة</string>
+
+    <string name="song_picker_error_load_failed">فشل تحميل الأغاني</string>
+
+    <string name="song_picker_filter_favorites">المحبوبة</string>
+
+    <string name="song_picker_load_more">تحميل المزيد</string>
+
+    <string name="song_picker_search_label">بحث أو تصفية الأغاني…</string>
+
+    <string name="song_picker_title">إضافة أغانٍ</string>
+
+    <string name="sort_songs">فرز الأغاني</string>
+
+    <string name="tab_default">الافتراضي</string>
+
+    <string name="tab_icon">أيقونة</string>
+
+    <string name="tab_image">صورة</string>
+</resources>

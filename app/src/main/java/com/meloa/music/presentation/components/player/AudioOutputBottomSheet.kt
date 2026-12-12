@@ -169,7 +169,7 @@ private fun AudioOutputList(
                 if (output.isActive) {
                     Icon(
                         imageVector = Icons.Rounded.Check,
-                        contentDescription = stringResource(R.string.presentation_batch_g_cd_selected),
+                        contentDescription = stringResource(R.string.cd_selected),
                         tint = contentColor,
                         modifier = Modifier.size(20.dp)
                     )

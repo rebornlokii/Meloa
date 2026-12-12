@@ -69,9 +69,9 @@ class DeletePlaylistsConfirmationDialogTest {
     fun aSinglePlaylistUsesTheSingularWording() {
         showDialog(count = 1)
 
-        composeRule.onNodeWithText(string(R.string.presentation_batch_b_delete_playlist_confirm_title))
+        composeRule.onNodeWithText(string(R.string.delete_playlist_confirm_title))
             .assertIsDisplayed()
-        composeRule.onNodeWithText(string(R.string.presentation_batch_b_delete_playlist_confirm_body))
+        composeRule.onNodeWithText(string(R.string.delete_playlist_confirm_body))
             .assertIsDisplayed()
     }
 

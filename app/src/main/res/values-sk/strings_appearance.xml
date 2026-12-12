@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accuracy_current">Aktuálna</string>
+
+    <string name="accuracy_more_accurate">Vernejšie farby</string>
+
+    <string name="accuracy_summary_balanced">%1$d • Vyvážená</string>
+
+    <string name="accuracy_summary_current">0 • Aktuálna</string>
+
+    <string name="accuracy_summary_precise">%1$d • Verná</string>
+
+    <string name="accuracy_summary_subtle">%1$d • Jemná</string>
+
+    <string name="apply">Použiť</string>
+
+    <string name="collage_pattern_arrow_fanfare">Šípová fanfára</string>
+
+    <string name="collage_pattern_cosmic_swirl">Kozmický vír</string>
+
+    <string name="collage_pattern_heart_garden">Záhrada sŕdc</string>
+
+    <string name="collage_pattern_honeycomb_groove">Rytmus včelích plástov</string>
+
+    <string name="collage_pattern_pixel_cookie">Pixelová sušienka</string>
+
+    <string name="collage_pattern_pixel_mosaic">Pixelová mozaika</string>
+
+    <string name="collage_pattern_soft_orbit">Jemná obežná dráha</string>
+
+    <string name="collage_pattern_stardust_scatter">Rozsypaný hviezdny prach</string>
+
+    <string name="collage_pattern_sunny_bloom">Slnečný kvet</string>
+
+    <string name="collage_pattern_vinyl_stack">Kopa platní</string>
+
+    <string name="color_accuracy_subtitle">Hodnota 0 zachová aktuálne ladenie. Vyššie hodnoty sa viac priblížia prevládajúcemu odtieňu obalu.</string>
+
+    <string name="color_accuracy_title">Vernosť farieb</string>
+
+    <string name="colors_title">Farby</string>
+
+    <string name="corner_radius_label">Zaoblenie rohov</string>
+
+    <string name="dialog_palette_progress_format">Dokončené: %1$d z %2$d</string>
+
+    <string name="dialog_palette_regenerate_failed">Paletu pre %1$s sa nepodarilo obnoviť</string>
+
+    <string name="dialog_palette_regenerated">Paleta pre %1$s bola obnovená</string>
+
+    <string name="dialog_regenerate_palettes_confirm_body">Údaje motívov z vyrovnávacej pamäte sa vymažú a všetky štýly paliet pre obaly albumov sa znova vytvoria (počet: %1$d).</string>
+
+    <string name="dialog_regenerate_palettes_progress_body">Znova sa vytvárajú uložené varianty paliet pre obaly albumov (počet: %1$d). Pri veľkých knižniciach to môže chvíľu trvať.</string>
+
+    <string name="dialog_regenerate_palettes_title">Obnoviť všetky palety albumov?</string>
+
+    <string name="dialog_regenerating_palettes_title">Obnovujú sa palety albumov…</string>
+
+    <string name="navbar_adjust_subtitle">Prispôsobte zaoblenie navigačnej lišty rohom zariadenia, aby spolu ladili.</string>
+
+    <string name="navbar_adjust_title">Upraviť zaoblenie rohov</string>
+
+    <string name="navigation_rail_collapse">Zbaliť navigáciu</string>
+
+    <string name="navigation_rail_expand">Rozbaliť navigáciu</string>
+
+    <string name="palette_force_regenerate_subtitle">Vyberte skladbu, ktorej údaje motívu sa majú odstrániť z vyrovnávacej pamäte a všetky štýly paliet znova vytvoriť z obalu albumu.</string>
+
+    <string name="palette_force_regenerate_title">Vynútiť obnovu palety albumu</string>
+
+    <string name="palette_label_expressive">Výrazné farby</string>
+
+    <string name="palette_label_fruit_salad">Ovocný šalát</string>
+
+    <string name="palette_label_tonal_spot">Jemné odtiene</string>
+
+    <string name="palette_label_vibrant">Sýte farby</string>
+
+    <string name="palette_regenerating_progress">Paleta sa vytvára znova…</string>
+
+    <string name="palette_style_expressive_desc">Výrazné zmeny odtieňov a kontrastu.</string>
+
+    <string name="palette_style_fruit_salad_desc">Hravé zvýraznenie posunutými odtieňmi.</string>
+
+    <string name="palette_style_heading">Štýl palety</string>
+
+    <string name="palette_style_subtitle">Vyberte farby albumu pre rozhranie prehrávača.</string>
+
+    <string name="palette_style_tonal_spot_desc">Vyvážené a pokojné farby.</string>
+
+    <string name="palette_style_vibrant_desc">Sýte zvýrazňujúce farby.</string>
+
+    <string name="toast_regenerated_palettes_all">Počet obnovených paliet obalov albumov: %1$d</string>
+
+    <string name="toast_regenerated_palettes_partial">Obnovené palety obalov albumov: %1$d z %2$d</string>
+</resources>

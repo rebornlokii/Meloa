@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_capabilities_advanced_diagnostics_description">Ve výchozím stavu vypnuto. Zaznamenává krátkou časovou osu zpomalení pro ladění beta verze.</string>
+
+    <string name="device_capabilities_advanced_diagnostics_expires">Aktivní do %1$s</string>
+
+    <string name="device_capabilities_advanced_diagnostics_mark_lag">Označit zpomalení</string>
+
+    <string name="device_capabilities_advanced_diagnostics_marked">Okamžik zpomalení byl označen</string>
+
+    <string name="device_capabilities_advanced_diagnostics_title">Pokročilá diagnostika výkonu</string>
+
+    <string name="device_capabilities_buffer_frames">Snímků v každé vyrovnávací paměti: %1$d</string>
+
+    <string name="device_capabilities_finding_clear_body">Skladbám v knihovně odpovídají dekodéry, které Android hlásí na tomto zařízení.</string>
+
+    <string name="device_capabilities_finding_clear_title">Žádné závažné problémy s kompatibilitou</string>
+
+    <string name="device_capabilities_finding_resample_body">Knihovna obsahuje skladby až s frekvencí %1$d Hz, což je více než u aktuálního výstupu.</string>
+
+    <string name="device_capabilities_finding_resample_title">Možné převzorkování místních skladeb: %1$d</string>
+
+    <string name="device_capabilities_finding_unknown_body">Úplné prohledání knihovny může doplnit chybějící typ MIME, datový tok a vzorkovací frekvenci.</string>
+
+    <string name="device_capabilities_finding_unknown_title">Skladby s neznámými metadaty: %1$d</string>
+
+    <string name="device_capabilities_finding_unsupported_body">Formáty ke kontrole: %1$s.</string>
+
+    <string name="device_capabilities_finding_unsupported_title">Možné potíže s nativním dekódováním: %1$d</string>
+
+    <string name="device_capabilities_findings_title">Výsledky kontroly kompatibility</string>
+
+    <string name="device_capabilities_format_hardware">Hardwarový dekodér</string>
+
+    <string name="device_capabilities_format_library_count">V knihovně: %1$d</string>
+
+    <string name="device_capabilities_format_offload">Hardwarové zpracování</string>
+
+    <string name="device_capabilities_format_software">Softwarový dekodér</string>
+
+    <string name="device_capabilities_format_unsupported">Nenahlášen žádný dekodér</string>
+
+    <string name="device_capabilities_formats_supported_count">Podporovaných skladeb: %1$d</string>
+
+    <string name="device_capabilities_formats_title">Kompatibilita formátů</string>
+
+    <string name="device_capabilities_formats_unknown_count">Neznámý formát: %1$d</string>
+
+    <string name="device_capabilities_hifi_pcm_float">Hi-Fi PCM s plovoucí řádovou čárkou</string>
+
+    <string name="device_capabilities_hifi_pcm_float_supporting">32bitový výstup s plovoucí řádovou čárkou</string>
+
+    <string name="device_capabilities_memory_available_of">k dispozici z %1$s</string>
+
+    <string name="device_capabilities_memory_title">Paměť</string>
+
+    <string name="device_capabilities_metric_formats">Formáty</string>
+
+    <string name="device_capabilities_metric_hw_decoders">Hardwarové dekodéry</string>
+
+    <string name="device_capabilities_metric_local_music">Místní skladby</string>
+
+    <string name="device_capabilities_more_count">A dalších %1$d</string>
+
+    <string name="device_capabilities_no">Ne</string>
+
+    <string name="device_capabilities_offload_empty">Žádný komprimovaný formát nehlásí podporu hardwarového zpracování.</string>
+
+    <string name="device_capabilities_offload_title">Formáty s hardwarovým zpracováním</string>
+
+    <string name="device_capabilities_output_bluetooth">Zvuk přes Bluetooth</string>
+
+    <string name="device_capabilities_output_builtin">Vestavěný výstup</string>
+
+    <string name="device_capabilities_output_digital">Digitální výstup</string>
+
+    <string name="device_capabilities_output_other">Jiný výstup</string>
+
+    <string name="device_capabilities_output_usb">Zvuk přes USB</string>
+
+    <string name="device_capabilities_output_wired">Kabelový výstup</string>
+
+    <string name="device_capabilities_outputs_empty">Android nenahlásil žádné výstupy.</string>
+
+    <string name="device_capabilities_outputs_title">Zjištěné výstupy</string>
+
+    <string name="device_capabilities_playback_path_title">Cesta zvukového signálu</string>
+
+    <string name="device_capabilities_ready_title">Připraveno k přehrávání</string>
+
+    <string name="device_capabilities_renderers_count">Přehrávací moduly: %1$s</string>
+
+    <string name="device_capabilities_report_copied">Zpráva byla zkopírována do schránky</string>
+
+    <string name="device_capabilities_report_copy">Kopírovat</string>
+
+    <string name="device_capabilities_report_description">Vytvořte diagnostickou zprávu a sdílejte ji s námi, abychom mohli určit příčinu zpoždění při přehrávání nebo prohledávání. Obsahuje jen údaje o zařízení, knihovně a časování. Neobsahuje cesty k souborům, názvy skladeb ani jména interpretů.</string>
+
+    <string name="device_capabilities_report_generate">Vytvořit zprávu</string>
+
+    <string name="device_capabilities_report_regenerate">Vytvořit znovu</string>
+
+    <string name="device_capabilities_report_share">Sdílet</string>
+
+    <string name="device_capabilities_report_share_title">Zpráva o výkonu Meloau</string>
+
+    <string name="device_capabilities_report_title">Zpráva o výkonu</string>
+
+    <string name="device_capabilities_review_title">Zkontrolujte možnosti přehrávání</string>
+
+    <string name="device_capabilities_storage_available">K dispozici</string>
+
+    <string name="device_capabilities_storage_cloud_count">Skladeb z cloudu: %1$d</string>
+
+    <string name="device_capabilities_storage_device_used">Využité úložiště</string>
+
+    <string name="device_capabilities_storage_less_than_one_percent">&lt; 1 %</string>
+
+    <string name="device_capabilities_storage_music_count">Místních skladeb: %1$d</string>
+
+    <string name="device_capabilities_storage_music_footprint">Místo zabrané hudbou</string>
+
+    <string name="device_capabilities_storage_music_size">Velikost hudební knihovny</string>
+
+    <string name="device_capabilities_storage_percent">%1$d %%</string>
+
+    <string name="device_capabilities_storage_title">Úložiště místní hudby</string>
+
+    <string name="device_capabilities_storage_total">Celkem %1$s</string>
+
+    <string name="device_capabilities_storage_unavailable_count">Nečitelných souborů: %1$d</string>
+
+    <string name="device_capabilities_yes">Ano</string>
+
+    <string name="device_info_title">Informace o zařízení</string>
+
+    <string name="device_key_android_version">Verze Androidu</string>
+
+    <string name="device_key_brand">Značka</string>
+
+    <string name="device_key_device">Zařízení</string>
+
+    <string name="device_key_manufacturer">Výrobce</string>
+
+    <string name="device_key_sdk_version">Verze SDK</string>
+
+    <string name="device_label_low_latency">Podpora nízké latence</string>
+
+    <string name="device_label_pro_audio">Podpora profesionálního zvuku</string>
+
+    <string name="device_label_sample_rate">Vzorkovací frekvence</string>
+
+    <string name="device_section_exoplayer">Přehrávací modul ExoPlayer</string>
+</resources>

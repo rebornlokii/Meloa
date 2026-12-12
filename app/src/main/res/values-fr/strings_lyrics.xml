@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_lyrics_align_center">Aligner les paroles au centre</string>
+
+    <string name="cd_lyrics_align_left">Aligner les paroles à gauche</string>
+
+    <string name="cd_lyrics_align_right">Aligner les paroles à droite</string>
+
+    <string name="cd_refresh_lyrics">Actualiser les paroles</string>
+
+    <string name="exp_blur_strength">Intensité du flou</string>
+
+    <string name="exp_blur_strength_subtitle">Ajuster l\'intensité de l\'effet de flou.</string>
+
+    <string name="exp_blur_strength_value">%1$.1fx</string>
+
+    <string name="exp_lyric_blur_subtitle">Applique un flou de profondeur de champ aux paroles inactives.</string>
+
+    <string name="exp_lyric_blur_title">Effet de flou des paroles</string>
+
+    <string name="failed_to_fetch_lyrics_from_remote">Échec de la récupération des paroles en ligne</string>
+
+    <string name="failed_to_search_for_lyrics">Échec de la recherche de paroles</string>
+
+    <string name="fetch_lyrics_show_options_subtitle">Toujours ouvrir le sélecteur au lieu d\'appliquer automatiquement le premier résultat</string>
+
+    <string name="fetch_lyrics_show_options_title">Afficher les options de paroles</string>
+
+    <string name="found_n_matches_format">Found %d match(es)</string>
+
+    <string name="loading_lyrics">Chargement des paroles…</string>
+
+    <string name="local_lrc_already_available">Paroles locales (.lrc) déjà trouvées. Recherche en ligne ignorée.</string>
+
+    <string name="lyrics">Paroles</string>
+
+    <string name="lyrics_already_available">Paroles déjà disponibles. Recherche en ligne ignorée.</string>
+
+    <string name="lyrics_background_vocals_subtitle">Affiche les chœurs en plus petit sous la ligne principale</string>
+
+    <string name="lyrics_background_vocals_title">Chœurs</string>
+
+    <string name="lyrics_cd_options">Options des paroles</string>
+
+    <string name="lyrics_copied">Paroles copiées dans le presse-papiers</string>
+
+    <string name="lyrics_copy_line_action">Copier la ligne</string>
+
+    <string name="lyrics_custom_search_hint">Nous n\'avons pas pu trouver les paroles automatiquement. Vous pouvez modifier le titre ou l\'artiste et essayer de rechercher manuellement.</string>
+
+    <string name="lyrics_duet_layout_subtitle">Place chaque chanteur de son côté quand les paroles indiquent les voix (v1:, v2:)</string>
+
+    <string name="lyrics_duet_layout_title">Disposition en duo</string>
+
+    <string name="lyrics_embedded_already_available">Paroles intégrées déjà trouvées. Recherche en ligne ignorée.</string>
+
+    <string name="lyrics_fetch_timeout">Délai de connexion dépassé. Veuillez vérifier votre connexion Internet.</string>
+
+    <string name="lyrics_highlight_style_classic">Instantané</string>
+
+    <string name="lyrics_highlight_style_classic_desc">Chaque syllabe s\'allume dès qu\'elle commence</string>
+
+    <string name="lyrics_highlight_style_fade">Fondu</string>
+
+    <string name="lyrics_highlight_style_fade_desc">Chaque syllabe apparaît en fondu pendant qu\'elle est chantée</string>
+
+    <string name="lyrics_highlight_style_subtitle">Comment les paroles synchronisées mot à mot s\'illuminent pendant le chant</string>
+
+    <string name="lyrics_highlight_style_title">Surlignage des mots</string>
+
+    <string name="lyrics_highlight_style_wipe">Balayage en dégradé</string>
+
+    <string name="lyrics_highlight_style_wipe_desc">Un bord doux glisse sur chaque mot pendant qu\'il est chanté</string>
+
+    <string name="lyrics_line_copied">Ligne copiée dans le presse-papiers</string>
+
+    <string name="lyrics_mode_static">Statiques</string>
+
+    <string name="lyrics_mode_synced">Synchronisées</string>
+
+    <string name="lyrics_more_adjust_sync">Ajuster la synchronisation</string>
+
+    <string name="lyrics_more_alignment">Alignement</string>
+
+    <string name="lyrics_more_appearance">Apparence</string>
+
+    <string name="lyrics_more_controls">Commandes</string>
+
+    <string name="lyrics_more_copy_lyrics">Copier les paroles</string>
+
+    <string name="lyrics_more_dialog_reset_message">Voulez-vous vraiment réinitialiser les paroles de cette chanson ?</string>
+
+    <string name="lyrics_more_dialog_reset_title">Réinitialiser les paroles ?</string>
+
+    <string name="lyrics_more_disable_immersive_once">Désactiver l\'immersion (une fois)</string>
+
+    <string name="lyrics_more_hide_sync_controls">Masquer les commandes de synchronisation</string>
+
+    <string name="lyrics_more_keep_screen_on">Garder l\'écran allumé</string>
+
+    <string name="lyrics_more_show_romanization">Afficher la romanisation</string>
+
+    <string name="lyrics_more_show_translations">Afficher les traductions</string>
+
+    <string name="lyrics_network_error">Erreur réseau. Veuillez vérifier votre connexion Internet.</string>
+
+    <string name="lyrics_not_found">Paroles non trouvées</string>
+
+    <string name="lyrics_offset_minus_half">−.5</string>
+
+    <string name="lyrics_offset_minus_point_one">−.1</string>
+
+    <string name="lyrics_offset_plus_half">+.5</string>
+
+    <string name="lyrics_offset_plus_point_one">+.1</string>
+
+    <string name="lyrics_offset_seconds_fmt">%1$+.1fs</string>
+
+    <string name="lyrics_offset_zero">0s</string>
+
+    <string name="lyrics_provided_by">Paroles fournies par</string>
+
+    <string name="lyrics_remote_disabled">Les paroles en ligne sont désactivées dans les paramètres.</string>
+
+    <string name="lyrics_save_failed">Échec de l\'enregistrement des paroles</string>
+
+    <string name="lyrics_saved_successfully">Paroles enregistrées avec succès</string>
+
+    <string name="lyrics_server_error">Erreur serveur (code %d). Veuillez réessayer plus tard.</string>
+
+    <string name="lyrics_synced_badge">SYNCHRONISÉ</string>
+
+    <string name="no_lyrics_to_save">Aucune parole disponible à enregistrer</string>
+
+    <string name="refresh_lyrics_processing">Traitement de %1$d sur %2$d chansons</string>
+
+    <string name="refresh_lyrics_subtitle">Récupérer automatiquement les paroles pour toutes les chansons via lrclib.</string>
+
+    <string name="refresh_lyrics_title">Actualiser les paroles</string>
+
+    <string name="reset_imported_lyrics">Réinitialiser les paroles importées</string>
+
+    <string name="save_lyrics_dialog_message">Choisissez la version à enregistrer :</string>
+
+    <string name="save_lyrics_dialog_title">Enregistrer les paroles</string>
+
+    <string name="save_plain_lyrics">Simples (texte brut)</string>
+
+    <string name="save_synced_lyrics">Synchronisées (avec repères temporels)</string>
+
+    <string name="search_lyrics_online_prompt">Souhaitez-vous rechercher des paroles en ligne ?</string>
+
+    <string name="searched_for_x_format">Recherche de \"%s\"</string>
+
+    <string name="searching_lyrics">Recherche des paroles…</string>
+
+    <string name="song_field_artist_optional">Artiste (facultatif)</string>
+</resources>

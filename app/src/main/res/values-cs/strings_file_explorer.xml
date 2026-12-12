@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_path_delimiter">Přidat oddělovač</string>
+
+    <string name="cd_add_word_delimiter">Přidat slovní oddělovač</string>
+
+    <string name="cd_reset_defaults">Obnovit výchozí nastavení</string>
+
+    <string name="delimiter_add_title">Přidat oddělovač</string>
+
+    <string name="delimiter_defaults_title">Výchozí oddělovače</string>
+
+    <string name="delimiter_hint">např. / nebo ;</string>
+
+    <string name="delimiter_label_space">Mezera</string>
+
+    <string name="delimiter_reset_message">Vlastní oddělovače budou odstraněny a nahradí je výchozí. Tuto akci nelze vrátit zpět.</string>
+
+    <string name="delimiter_reset_title">Obnovit výchozí oddělovače?</string>
+
+    <string name="delimiter_section_subtitle">Klepnutím oddělovač odeberete. Musí zůstat alespoň jeden.</string>
+
+    <string name="delimiter_section_title">Aktuální oddělovače</string>
+
+    <string name="delimiter_toast_added">Oddělovač byl přidán</string>
+
+    <string name="delimiter_toast_at_least_one">Musí zůstat alespoň jeden oddělovač</string>
+
+    <string name="delimiter_toast_invalid">Oddělovač už existuje nebo není platný</string>
+
+    <string name="delimiter_toast_reset">Výchozí oddělovače byly obnoveny</string>
+
+    <string name="file_explorer_cd_close">Zavřít</string>
+
+    <string name="file_explorer_cd_done">Hotovo</string>
+
+    <string name="file_explorer_cd_go_root">Přejít do kořenové složky</string>
+
+    <string name="file_explorer_cd_navigate_up">O složku výš</string>
+
+    <string name="file_explorer_cd_refresh">Obnovit</string>
+
+    <string name="file_explorer_done">Hotovo</string>
+
+    <string name="file_explorer_empty_folders">Tady nejsou žádné podsložky</string>
+
+    <string name="file_explorer_hint">Ve výchozím stavu jsou zahrnuté všechny složky. Složku můžete vyloučit nebo uvnitř vyloučené složky ručně zahrnout podsložku.</string>
+
+    <string name="file_explorer_loading_all_subfolders">Vyhledávání všech složek s hudbou…</string>
+
+    <string name="file_explorer_mode_all_subfolders">Všechny podsložky</string>
+
+    <string name="file_explorer_mode_folders">Složky</string>
+
+    <string name="folder_state_excluded">Vyloučeno</string>
+
+    <string name="folder_state_included">Zahrnuto</string>
+
+    <string name="path_delimiters_toolbar_title">Oddělovače</string>
+
+    <string name="word_delimiter_add_title">Přidat slovní oddělovač</string>
+
+    <string name="word_delimiter_empty">Nejsou nastavené žádné slovní oddělovače</string>
+
+    <string name="word_delimiter_help_body">Při hledání slovních oddělovačů se nerozlišují velká a malá písmena. Před oddělovačem i za ním musí být mezera.\n\nU jednoznakových oddělovačů (například „x“) mezery zabrání chybnému rozdělení jmen.\n\nPříklady:\n  „Drake feat. Rihanna“ → Drake, Rihanna\n  „Marshmello x Bastille“ → Marshmello, Bastille\n  „A vs. B“ → A, B</string>
+
+    <string name="word_delimiter_help_title">Jak fungují slovní oddělovače</string>
+
+    <string name="word_delimiter_hint">např. feat. nebo ft.</string>
+
+    <string name="word_delimiter_reset_message">Vlastní slovní oddělovače budou odstraněny a nahradí je výchozí. Tuto akci nelze vrátit zpět.</string>
+
+    <string name="word_delimiter_reset_title">Obnovit výchozí slovní oddělovače?</string>
+
+    <string name="word_delimiter_section_subtitle">Tato slova oddělují jména interpretů, pokud jsou obklopená mezerami. Na velikosti písmen nezáleží. Klepnutím oddělovač odeberete.</string>
+
+    <string name="word_delimiter_section_title">Aktuální slovní oddělovače</string>
+
+    <string name="word_delimiter_toast_added">Slovní oddělovač byl přidán</string>
+
+    <string name="word_delimiter_toast_invalid">Oddělovač už existuje nebo není platný</string>
+
+    <string name="word_delimiter_toast_reset">Výchozí slovní oddělovače byly obnoveny</string>
+
+    <string name="word_delimiters_screen_title">Slovní oddělovače</string>
+</resources>

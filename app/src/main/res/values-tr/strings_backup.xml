@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_app_version">Uygulama Sürümü</string>
+
+    <string name="backup_cd_clear_selection">Seçimi temizle</string>
+
+    <string name="backup_cd_select_all">Tümünü seç</string>
+
+    <string name="backup_confirm_export_pxpl">.pxpl Olarak Dışa Aktar</string>
+
+    <string name="backup_created">Oluşturulma</string>
+
+    <string name="backup_details">Yedek Ayrıntıları</string>
+
+    <string name="backup_device">Cihaz</string>
+
+    <string name="backup_dialog_creating">Yedek Oluşturuluyor</string>
+
+    <string name="backup_dialog_restoring">Yedek Geri Yükleniyor</string>
+
+    <string name="backup_dialog_supporting_export">Yedekleme paketine tam olarak neleri dahil etmek istediğinizi seçin.</string>
+
+    <string name="backup_encrypt_subtitle">Dosyayı bir şifreyle koruyun (AES-256). Geri yükleme için bu şifre gerekir.</string>
+
+    <string name="backup_encrypt_title">Yedeği şifrele</string>
+
+    <string name="backup_encrypted_prompt_body">Bu yedek bir şifreyle korunuyor. Devam etmek için şifreyi girin.</string>
+
+    <string name="backup_encrypted_prompt_title">Şifrelenmiş yedek</string>
+
+    <string name="backup_entries_replace_current">%1$d öge · Mevcut verilerin yerine geçecek</string>
+
+    <string name="backup_entries_will_replace">%1$d öge · Mevcut verilerin yerine geçecek</string>
+
+    <string name="backup_exporting">Dışa aktarılıyor</string>
+
+    <string name="backup_history_modules_line">%1$d modül · v%2$s · şema v%3$d</string>
+
+    <string name="backup_how_body">Bölümleri seçin, bir .pxpl dosyası olarak dışa aktarın ve daha sonra içe aktarın. Geri yükleme işlemi yalnızca seçtiğiniz bölümleri değiştirir.</string>
+
+    <string name="backup_how_title">Yedekleme nasıl çalışır?</string>
+
+    <string name="backup_importing">İçe aktarılıyor</string>
+
+    <string name="backup_invalid_format">Geçersiz yedek: %1$s</string>
+
+    <string name="backup_manifest_device_line">%1$s %2$s</string>
+
+    <string name="backup_manifest_schema_v">v%1$d</string>
+
+    <string name="backup_modules_selected">%2$d modülden %1$d tanesi seçildi</string>
+
+    <string name="backup_password_confirm_hint">Şifreyi onaylayın</string>
+
+    <string name="backup_password_hint">Yedek şifresi</string>
+
+    <string name="backup_password_mismatch">Şifreler eşleşmiyor.</string>
+
+    <string name="backup_password_too_short">En az 4 karakter kullanın.</string>
+
+    <string name="backup_progress_preparing_backup">Yedekleme hazırlanıyor</string>
+
+    <string name="backup_progress_preparing_restore">Geri yükleme hazırlanıyor</string>
+
+    <string name="backup_progress_starting_backup_task">Yedekleme görevi başlatılıyor.</string>
+
+    <string name="backup_progress_starting_task">Geri yükleme görevi başlatılıyor.</string>
+
+    <string name="backup_restore_modules">Modülleri Geri Yükle</string>
+
+    <string name="backup_restore_selected">Seçilenleri Geri Yükle</string>
+
+    <string name="backup_restoring">Geri yükleniyor</string>
+
+    <string name="backup_schema">Şema</string>
+
+    <string name="backup_sections_selected_format">%2$d bölümden %1$d tanesi seçildi</string>
+
+    <string name="backup_step_format">Adım %1$d / %2$d</string>
+
+    <string name="backup_summary_all">Tüm bölümler seçildi.</string>
+
+    <string name="backup_summary_none">Hiçbir bölüm seçilmedi.</string>
+
+    <string name="backup_summary_partial">%2$d bölümden %1$d tanesi seçildi.</string>
+
+    <string name="backup_transfer_in_progress">Aktarım devam ediyor…</string>
+
+    <string name="backup_transfer_progress">Aktarım devam ediyor…</string>
+
+    <string name="backup_unknown">Bilinmeyen</string>
+
+    <string name="backup_unlock">Kilidi aç</string>
+
+    <string name="backup_wrong_password">Şifre yanlış. Tekrar deneyin.</string>
+
+    <string name="data_exported_successfully">Veriler başarıyla dışa aktarıldı</string>
+
+    <string name="data_restored_successfully">Veriler başarıyla geri yüklendi</string>
+
+    <string name="export_failed_format">Dışa aktarma başarısız oldu: %1$s</string>
+
+    <string name="import_backup_hint">İncelemek için bir .pxpl yedekleme dosyası seçin. Bir sonraki adımda hangi bölümlerin geri yükleneceğini seçeceksiniz.</string>
+
+    <string name="import_backup_toolbar_title">Yedeği İçe Aktar</string>
+
+    <string name="import_browse_file">Dosyaya göz at</string>
+
+    <string name="import_inspecting">İnceleniyor…</string>
+
+    <string name="import_no_recent_subtitle">Daha önce içe aktarılan yedeklemeler burada görünecektir.</string>
+
+    <string name="import_no_recent_title">Son yedekleme yok</string>
+
+    <string name="import_recent_backups">Son Yedeklemeler</string>
+
+    <string name="restore_completed_partial_issues">Geri yükleme bazı çözülmemiş sorunlarla tamamlandı.</string>
+
+    <string name="restore_completed_success">Yedekleme başarıyla geri yüklendi</string>
+
+    <string name="restore_could_not_complete">Geri yükleme tamamlanamadı: %1$s</string>
+
+    <string name="restore_failed_format">Geri yükleme başarısız oldu: %1$s</string>
+
+    <string name="restore_partial_unresolved_format">Geri yükleme çözülmemiş sorunlarla tamamlandı. Başarısız olanlar: %1$s</string>
+</resources>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_app_version">Verze aplikace</string>
+
+    <string name="backup_cd_clear_selection">Zrušit výběr</string>
+
+    <string name="backup_cd_select_all">Vybrat vše</string>
+
+    <string name="backup_confirm_export_pxpl">Exportovat .pxpl</string>
+
+    <string name="backup_created">Vytvořeno</string>
+
+    <string name="backup_details">Podrobnosti o záloze</string>
+
+    <string name="backup_device">Zařízení</string>
+
+    <string name="backup_dialog_creating">Vytváření zálohy</string>
+
+    <string name="backup_dialog_restoring">Obnovování zálohy</string>
+
+    <string name="backup_dialog_supporting_export">Vyberte, co přesně chcete zahrnout do zálohy.</string>
+
+    <string name="backup_encrypt_subtitle">Chraňte soubor heslem (AES-256). Bez něj zálohu neobnovíte.</string>
+
+    <string name="backup_encrypt_title">Zašifrovat zálohu</string>
+
+    <string name="backup_encrypted_prompt_body">Tato záloha je chráněná heslem. Pokračujte zadáním hesla.</string>
+
+    <string name="backup_encrypted_prompt_title">Zašifrovaná záloha</string>
+
+    <string name="backup_entries_replace_current">Položek: %1$d · nahradí aktuální data</string>
+
+    <string name="backup_entries_will_replace">Položek: %1$d · nahradí aktuální data</string>
+
+    <string name="backup_exporting">Exportování</string>
+
+    <string name="backup_history_modules_line">Modulů: %1$d · v%2$s · schéma v%3$d</string>
+
+    <string name="backup_how_body">Vyberte sekce, exportujte soubor .pxpl a později ho importujte. Při obnovení se nahradí jen vybrané sekce.</string>
+
+    <string name="backup_how_title">Jak funguje zálohování</string>
+
+    <string name="backup_importing">Importování</string>
+
+    <string name="backup_invalid_format">Neplatná záloha: %1$s</string>
+
+    <string name="backup_modules_selected">Vybráno modulů: %1$d z %2$d</string>
+
+    <string name="backup_password_confirm_hint">Potvrdit heslo</string>
+
+    <string name="backup_password_hint">Heslo zálohy</string>
+
+    <string name="backup_password_mismatch">Zadaná hesla se neshodují.</string>
+
+    <string name="backup_password_too_short">Použijte alespoň 4 znaky.</string>
+
+    <string name="backup_progress_preparing_backup">Příprava zálohy</string>
+
+    <string name="backup_progress_preparing_restore">Příprava obnovení</string>
+
+    <string name="backup_progress_starting_backup_task">Spouštění zálohování.</string>
+
+    <string name="backup_progress_starting_task">Spouštění obnovení.</string>
+
+    <string name="backup_restore_modules">Obnovit moduly</string>
+
+    <string name="backup_restore_selected">Obnovit vybrané</string>
+
+    <string name="backup_restoring">Obnovování</string>
+
+    <string name="backup_schema">Schéma</string>
+
+    <string name="backup_sections_selected_format">Vybráno sekcí: %1$d z %2$d</string>
+
+    <string name="backup_step_format">Krok %1$d z %2$d</string>
+
+    <string name="backup_summary_all">Jsou vybrány všechny sekce.</string>
+
+    <string name="backup_summary_none">Nejsou vybrány žádné sekce.</string>
+
+    <string name="backup_summary_partial">Vybráno sekcí: %1$d z %2$d.</string>
+
+    <string name="backup_transfer_in_progress">Probíhá přenos…</string>
+
+    <string name="backup_transfer_progress">Probíhá přenos…</string>
+
+    <string name="backup_unknown">Neznámé</string>
+
+    <string name="backup_unlock">Odemknout</string>
+
+    <string name="backup_wrong_password">Nesprávné heslo. Zkuste to znovu.</string>
+
+    <string name="data_exported_successfully">Data byla exportována</string>
+
+    <string name="data_restored_successfully">Data byla obnovena</string>
+
+    <string name="export_failed_format">Export se nezdařil: %1$s</string>
+
+    <string name="import_backup_hint">Vyberte soubor zálohy .pxpl ke kontrole. V dalším kroku vyberete, které sekce chcete obnovit.</string>
+
+    <string name="import_backup_toolbar_title">Importovat zálohu</string>
+
+    <string name="import_browse_file">Vyhledat soubor</string>
+
+    <string name="import_inspecting">Kontrola…</string>
+
+    <string name="import_no_recent_subtitle">Dříve importované zálohy se zobrazí tady.</string>
+
+    <string name="import_no_recent_title">Žádné nedávné zálohy</string>
+
+    <string name="import_recent_backups">Nedávné zálohy</string>
+
+    <string name="restore_completed_partial_issues">Obnovení je hotové, ale některé problémy se nepodařilo vyřešit.</string>
+
+    <string name="restore_completed_success">Záloha byla úspěšně obnovena</string>
+
+    <string name="restore_could_not_complete">Obnovení se nepodařilo dokončit: %1$s</string>
+
+    <string name="restore_failed_format">Obnovení se nezdařilo: %1$s</string>
+
+    <string name="restore_partial_unresolved_format">Obnovení je hotové, ale některé položky selhaly: %1$s</string>
+</resources>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_hidden">Nascosto</string>
+
+    <string name="cd_reset_presets_default">Reimposta a predefinito</string>
+
+    <string name="cd_visible">Visibile</string>
+
+    <string name="eq_band_bass">Bassi</string>
+
+    <string name="eq_band_bass_low">Bassi / Bassi medi</string>
+
+    <string name="eq_band_high_mids">Medi alti</string>
+
+    <string name="eq_band_low_mids">Medi bassi</string>
+
+    <string name="eq_band_mid_high">Medi / Alti</string>
+
+    <string name="eq_band_treble">Alti</string>
+
+    <string name="eq_bass_boost">Potenziamento bassi</string>
+
+    <string name="eq_change_view_mode_cd">Cambia modalità vista</string>
+
+    <string name="eq_custom_preset_cd">Preset personalizzato</string>
+
+    <string name="eq_disable_cd">Disabilita equalizzatore</string>
+
+    <string name="eq_edit_presets_cd">Modifica preset</string>
+
+    <string name="eq_edit_tab_title">Modifica</string>
+
+    <string name="eq_effect_not_supported">Non supportato</string>
+
+    <string name="eq_effect_not_supported_device">Non supportato su questo dispositivo</string>
+
+    <string name="eq_enable_cd">Abilita equalizzatore</string>
+
+    <string name="eq_frequency_response">Risposta in frequenza</string>
+
+    <string name="eq_loudness">Loudness</string>
+
+    <string name="eq_page_n">Pagina %1$d</string>
+
+    <string name="eq_presets_cd">Preset</string>
+
+    <string name="eq_unit_hz">Hz</string>
+
+    <string name="eq_virtualizer">Virtualizzatore</string>
+
+    <string name="eq_volume">Volume</string>
+
+    <string name="equalizer_action_save_new">Salva nuovo</string>
+
+    <string name="equalizer_preset_name_label">Nome preset</string>
+
+    <string name="equalizer_rename_preset_title">Rinomina preset</string>
+
+    <string name="equalizer_save_custom_preset_body">Inserisci un nome per il tuo preset equalizzatore personalizzato.</string>
+
+    <string name="equalizer_save_custom_preset_title">Salva preset personalizzato</string>
+
+    <string name="error_name_empty">Il nome non può essere vuoto</string>
+
+    <string name="manage_presets_title">Gestisci preset</string>
+
+    <string name="presets_cd_delete">Elimina</string>
+
+    <string name="presets_cd_pin">Fissa</string>
+
+    <string name="presets_cd_rename">Rinomina</string>
+
+    <string name="presets_cd_unpin">Stacca</string>
+
+    <string name="presets_drag_hint">Trascina per riordinare • Tocca l\'occhio per mostrare o nascondere</string>
+
+    <string name="presets_empty">Ancora nessun preset personalizzato salvato.</string>
+
+    <string name="presets_saved_title">Preset salvati</string>
+
+    <string name="reset_presets_message">Questo ripristinerà l\'ordine predefinito e la visibilità dei preset. Continuare?</string>
+
+    <string name="reset_presets_title">Reimposta preset</string>
+</resources>

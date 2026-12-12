@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_rebuild_database_message">Dadurch werden die lokalen Dateien aus dem MediaStore neu aufgebaut und importierte Lyrics, Favoriten und eigene Metadaten dieser Songs entfernt. Songs aus Navidrome und Jellyfin bleiben erhalten. Das lässt sich nicht rückgängig machen.</string>
+
+    <string name="dialog_rebuild_database_title">Datenbank neu aufbauen?</string>
+
+    <string name="library_background_sync_cache">Cover-Cache wird bereinigt…</string>
+
+    <string name="library_background_sync_cloud">Cloud-Quellen werden synchronisiert…</string>
+
+    <string name="library_background_sync_lyrics">Lyrics werden gescannt…</string>
+
+    <string name="rebuild">Neu aufbauen</string>
+
+    <string name="sync_complete">Sync abgeschlossen</string>
+
+    <string name="sync_failed_toast">Bibliotheks-Sync fehlgeschlagen. Zum Aktualisieren nach unten ziehen und nochmal versuchen.</string>
+
+    <string name="sync_files_progress">%1$d von %2$d Dateien</string>
+
+    <string name="sync_in_progress">Bibliothek wird synchronisiert…</string>
+
+    <string name="sync_indicator_rebuilding">Datenbank wird neu aufgebaut</string>
+
+    <string name="sync_pending">Warten…</string>
+
+    <string name="sync_percent">%1$d%%</string>
+
+    <string name="sync_phase_cleaning_cache">Cover-Cache bereinigen</string>
+
+    <string name="sync_phase_completing">Sync wird abgeschlossen</string>
+
+    <string name="sync_phase_preparing">Sync wird vorbereitet</string>
+
+    <string name="sync_phase_processing_tracks">Titel werden verarbeitet</string>
+
+    <string name="sync_phase_reading_mediastore">MediaStore wird gelesen</string>
+
+    <string name="sync_phase_saving_db">In Datenbank speichern</string>
+
+    <string name="sync_phase_scanning_lrc">Lyrics-Dateien scannen</string>
+
+    <string name="sync_phase_syncing_cloud">Cloud-Quellen synchronisieren</string>
+
+    <string name="sync_preparing_library">Bibliothek wird vorbereitet…</string>
+
+    <string name="sync_processing">Dateien werden verarbeitet…</string>
+
+    <string name="sync_progress_detailed">%1$s • %2$d%% (%3$d/%4$d)</string>
+
+    <string name="sync_progress_indeterminate">%1$s…</string>
+
+    <string name="sync_scanned_count">%1$d von %2$d Songs gescannt</string>
+
+    <string name="sync_scanning">Musikdateien werden gescannt…</string>
+
+    <string name="syncing_library">Bibliothek wird synchronisiert…</string>
+
+    <string name="toast_rebuilding_database">Datenbank wird neu aufgebaut…</string>
+</resources>

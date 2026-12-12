@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beta_sheet_avoid_1">Generelle rapporter som \"Det fungerer ikke\".</string>
+
+    <string name="beta_sheet_avoid_2">Flere urelaterte problemer i én issue.</string>
+
+    <string name="beta_sheet_avoid_3">Uredigerte logger eller skjermbilder med private data.</string>
+
+    <string name="beta_sheet_avoid_title">Vennligst unngå</string>
+
+    <string name="beta_sheet_before_1">Søk i eksisterende åpne og lukkede issues for å unngå duplikater.</string>
+
+    <string name="beta_sheet_before_2">Oppdater til den nyeste Meloa-versjonen og bekreft at problemet fortsatt oppstår.</string>
+
+    <string name="beta_sheet_before_3">Start appen på nytt og bekreft at problemet vedvarer.</string>
+
+    <string name="beta_sheet_before_4">Prøv å reprodusere det og skriv ned de nøyaktige trinnene.</string>
+
+    <string name="beta_sheet_before_title">Før du åpner en issue</string>
+
+    <string name="beta_sheet_bug_actual">Nåværende oppførsel:</string>
+
+    <string name="beta_sheet_bug_expected">Forventet oppførsel:</string>
+
+    <string name="beta_sheet_bug_frequency">Hvor ofte skjer det? Alltid / Noen ganger / Sjelden.</string>
+
+    <string name="beta_sheet_bug_logs">Logger / stacktrace: hvis tilgjengelig.</string>
+
+    <string name="beta_sheet_bug_screenshot">Skjermbilde / video: hvis tilgjengelig.</string>
+
+    <string name="beta_sheet_bug_steps">Trinn for å spille av/reprodusere: 1. 2. 3.</string>
+
+    <string name="beta_sheet_bug_summary">Kort sammendrag:</string>
+
+    <string name="beta_sheet_bug_summary_text">Kopier disse feltene når noe fungerer feil eller krasjer.</string>
+
+    <string name="beta_sheet_bug_template_title">Feilrapport</string>
+
+    <string name="beta_sheet_bug_title">Feilrapport</string>
+
+    <string name="beta_sheet_env_android">Android-versjon:</string>
+
+    <string name="beta_sheet_env_device">Enhetsmodell:</string>
+
+    <string name="beta_sheet_env_extra">Ekstra kontekst: SD-kortbruk, spesielle innstillinger, tillatelser, osv.</string>
+
+    <string name="beta_sheet_env_source">Installasjonskilde: GitHub Release, debug-bygg, nightly-bygg, osv.</string>
+
+    <string name="beta_sheet_env_title">Miljø</string>
+
+    <string name="beta_sheet_env_version">Meloa-versjon:</string>
+
+    <string name="beta_sheet_expect_1">Feil, krasj eller uferdige funksjoner kan oppstå uventet.</string>
+
+    <string name="beta_sheet_expect_2">Noen funksjoner kan endres eller fjernes uten varsel.</string>
+
+    <string name="beta_sheet_expect_3">Betaversjoner kan være mer ustabile enn offisielle versjoner.</string>
+
+    <string name="beta_sheet_expect_4">Sjekk alltid for oppdateringer før du rapporterer et kjent problem.</string>
+
+    <string name="beta_sheet_expect_summary">Hva betaversjoner kan endre, bryte eller forbedre under testing.</string>
+
+    <string name="beta_sheet_expect_title">Hva du kan forvente</string>
+
+    <string name="beta_sheet_feature_alternatives">Alternativer vurdert: Andre tilnærminger?</string>
+
+    <string name="beta_sheet_feature_mockup">Mockup eller referansebilde hvis tilgjengelig.</string>
+
+    <string name="beta_sheet_feature_problem">Problemstilling: Hvilket problem prøver du å løse?</string>
+
+    <string name="beta_sheet_feature_scope">Omfang: Hvilke skjermer eller flyter er berørt?</string>
+
+    <string name="beta_sheet_feature_solution">Foreslått løsning: Hvordan skal det fungere?</string>
+
+    <string name="beta_sheet_feature_summary">Kopier disse feltene når du ønsker en ny funksjon eller forbedring.</string>
+
+    <string name="beta_sheet_feature_title">Funksjonsforespørsel</string>
+
+    <string name="beta_sheet_github_body">Søk først, deretter åpne en fokusert rapport for feil, krasj, forespørsler eller spørsmål.</string>
+
+    <string name="beta_sheet_github_title">GitHub issue-snarvei</string>
+
+    <string name="beta_sheet_issue_type_bug">Feilrapport: Noe fungerer feil.</string>
+
+    <string name="beta_sheet_issue_type_feature">Funksjonsforespørsel: Legg til en ny funksjon eller forbedring.</string>
+
+    <string name="beta_sheet_issue_type_question">Spørsmål: Bruk Diskusjoner hvis aktivert, eller åpne en issue med spørsmålsetikett.</string>
+
+    <string name="beta_sheet_issue_type_title">Hvilken type issue?</string>
+
+    <string name="beta_sheet_nightly_access">Få tilgang til dem fra repositoriets GitHub Actions workflow-artefakter hvis tilgjengelig.</string>
+
+    <string name="beta_sheet_nightly_body">Nightly-bygg genereres fra siste commit og kan inneholde uferdige endringer, midlertidige feil eller regresjoner. De er mer eksperimentelle enn offisielle utgivelser.</string>
+
+    <string name="beta_sheet_nightly_report_body">Når du rapporterer et problem fra en nightly-bygg, nevn alltid at det skjedde på en nightly-bygg, ikke på den offisielle utgivelsen. Inkluder byggdato, workflow-kjøringsnavn eller -nummer, eller commit-SHA hvis mulig. Sjekk også om samme problem oppstår på den siste offisielle utgivelsen.</string>
+
+    <string name="beta_sheet_nightly_report_title">Rapportering av nightly-problemer</string>
+
+    <string name="beta_sheet_nightly_summary">Hvordan nightlies skiller seg fra utgivelser, og hva du bør inkludere når de feiler.</string>
+
+    <string name="beta_sheet_nightly_title">Nightly-bygg</string>
+
+    <string name="beta_sheet_open_issues">Vis GitHub-issues</string>
+
+    <string name="beta_sheet_privacy_body">Fjern personlig eller privat informasjon før du legger ut logger, skjermbilder eller videoer.</string>
+
+    <string name="beta_sheet_privacy_title">Personvernmerknad</string>
+
+    <string name="beta_sheet_quality_summary">Gjør rapporten enkel å sortere og trygg å dele.</string>
+
+    <string name="beta_sheet_quality_title">Titler, personvern og omfang</string>
+
+    <string name="beta_sheet_report_bug">Rapporter problem eller krasj</string>
+
+    <string name="beta_sheet_report_summary">En rask sjekkliste før du åpner en ny issue.</string>
+
+    <string name="beta_sheet_report_title">Hvordan rapportere</string>
+
+    <string name="beta_sheet_title_example_1">Equalizer: Indikatoren forskyves ved bytte av forhåndsinnstillingsfaner</string>
+
+    <string name="beta_sheet_title_example_2">Søk: Historikklisten vises ikke ved tomt søk</string>
+
+    <string name="beta_sheet_title_example_3">Funksjon: Legg til \"Nylig lagt til\"-sortering for spillelister</string>
+
+    <string name="beta_sheet_title_examples_title">Gode issue-titler</string>
+
+    <string name="beta_sheet_welcome_body">Du bruker en betaversjon som kan inneholde feil, krasj eller eksperimentelle funksjoner. Hjelp oss å forbedre ved å rapportere problemer.</string>
+
+    <string name="beta_sheet_welcome_body_stable">Du bruker den stabile utgivelsen. Se endringsloggen for hva som er nytt, og rapporter alt som ikke oppfører seg som det skal.</string>
+
+    <string name="beta_sheet_welcome_title">Velkommen til Meloa %1$s</string>
+</resources>

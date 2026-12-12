@@ -1,6 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="library_tab_genres">Žánry</string>
-    <string name="lib_empty_genres_title">Žádné žánry nenalezeny</string>
+    <string name="add_custom_genre">Přidat vlastní</string>
+
+    <string name="add_custom_genre_title">Přidat vlastní žánr</string>
+
+    <string name="cd_genre_illustration">Ilustrace žánru</string>
+
+    <string name="genre_label_format">Žánr: %1$s</string>
+
+    <string name="genre_name_label">Název žánru</string>
+
+    <string name="genre_quick_fill">Rychle vyplnit žánr</string>
+
+    <string name="genre_shuffle_label">Náhodně – %1$s</string>
+
+    <string name="genre_sort_artist">Interpret</string>
+
+    <string name="genre_sort_by">Řadit podle</string>
+
+    <string name="genre_sort_shuffle">Náhodně</string>
+
+    <string name="genre_sort_title">Řadit a přehrát</string>
+
+    <string name="genre_sort_title_opt">Název</string>
+
     <string name="lib_empty_genres_subtitle">Tady se zobrazí žánry z metadat vašich skladeb.</string>
+
+    <string name="lib_empty_genres_title">Žádné žánry nenalezeny</string>
+
+    <string name="library_tab_genres">Žánry</string>
+
+    <string name="nav_error_genre_id_missing">Chyba: chybí ID žánru</string>
+
+    <string name="new_genre">Nový žánr</string>
+
+    <string name="quick_fill">Rychlé vyplnění</string>
+
+    <string name="quick_fill_choose_genre">Vybrat žánr</string>
+
+    <string name="quick_fill_select_songs">Vybrat skladby</string>
+
+    <string name="search_songs_label">Hledat skladby</string>
+
+    <string name="select_a_genre">Vyberte žánr</string>
+
+    <string name="select_icon">Vybrat ikonu</string>
 </resources>

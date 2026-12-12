@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_art_quality_high_line">Haute (800px) - Meilleure qualité</string>
+
+    <string name="album_art_quality_low_line">Basse (256px) - Meilleures performances</string>
+
+    <string name="album_art_quality_medium_line">Moyenne (512px) - Équilibrée</string>
+
+    <string name="album_art_quality_original_line">Originale - Qualité maximale</string>
+
+    <string name="exp_album_art_resolution">Résolution des pochettes d\'albums</string>
+
+    <string name="exp_album_carousel_subtitle">Retarder la pochette d\'album et le carrousel jusqu\'à ce que la feuille soit développée.</string>
+
+    <string name="exp_album_carousel_title">Carrousel d\'albums</string>
+
+    <string name="exp_animated_lyrics_subtitle">Utilise des animations à ressort et des effets visuels pour les paroles. Peut causer des chutes de FPS sur les appareils moins puissants.</string>
+
+    <string name="exp_animated_lyrics_title">Paroles animées (Appareils puissants)</string>
+
+    <string name="exp_apply_on_close_subtitle">Utiliser le seuil de fermeture pour revenir aux espaces réservés lors de la réduction.</string>
+
+    <string name="exp_apply_on_close_title">Appliquer aussi à la fermeture du lecteur</string>
+
+    <string name="exp_close_threshold_subtitle">Niveau de réduction requis avant que les espaces réservés ne reprennent le dessus.</string>
+
+    <string name="exp_close_threshold_title">Seuil de fermeture</string>
+
+    <string name="exp_content_appears_at">Le contenu apparaît à %1$d%% de développement</string>
+
+    <string name="exp_delay_all_active_hint">Tous les composants retardés sont actifs. Désactivez « Tout retarder » pour personnaliser chaque partie.</string>
+
+    <string name="exp_delay_everything_subtitle">Maintenir tout le contenu du lecteur jusqu\'à ce que l\'arrière-plan soit complètement développé.</string>
+
+    <string name="exp_delay_everything_title">Tout retarder</string>
+
+    <string name="exp_drag_release_bypass">Le mode Relâchement contourne les seuils et le comportement de fermeture. Le basculement se produit uniquement lorsque le geste de glissement prend fin.</string>
+
+    <string name="exp_drag_release_subtitle">Bascule uniquement après le relâchement du geste.</string>
+
+    <string name="exp_drag_release_title">Relâchement du glissement</string>
+
+    <string name="exp_expand_threshold_subtitle">Niveau de développement requis pour que les composants retardés deviennent visibles.</string>
+
+    <string name="exp_expand_threshold_title">Seuil de développement</string>
+
+    <string name="exp_placeholders_after_collapse">Les espaces réservés apparaissent après %1$d%% de réduction</string>
+
+    <string name="exp_playback_controls_subtitle">Retarder les commandes de lecture, de recherche et de favoris.</string>
+
+    <string name="exp_playback_controls_title">Commandes de lecture</string>
+
+    <string name="exp_player_ui_tweaks_section">Ajustements de chargement de PlayerUI</string>
+
+    <string name="exp_progress_bar_subtitle">Retarder la barre de progression et les indicateurs de temps jusqu\'à la fin du développement.</string>
+
+    <string name="exp_progress_bar_title">Barre de progression</string>
+
+    <string name="exp_screen_title">Expérimental</string>
+
+    <string name="exp_song_metadata_subtitle">Retarder le titre, l\'artiste et les actions de paroles/file d\'attente.</string>
+
+    <string name="exp_song_metadata_title">Métadonnées de la chanson</string>
+
+    <string name="exp_step1_delay_header">Étape 1 • Choisissez ce qui doit être retardé</string>
+
+    <string name="exp_step2_placeholders_header">Étape 2 • Configurer le comportement des espaces réservés</string>
+
+    <string name="exp_step3_trigger_header">Étape 3 • Choisir quand les espaces réservés cèdent la place au vrai contenu</string>
+
+    <string name="exp_threshold_subtitle">Utilise le pourcentage de développement.</string>
+
+    <string name="exp_threshold_title">Seuil</string>
+
+    <string name="exp_transparent_placeholders_subtitle">Les espaces réservés conservent leur espace de disposition mais deviennent invisibles.</string>
+
+    <string name="exp_transparent_placeholders_title">Rendre les espaces réservés transparents</string>
+
+    <string name="exp_trigger_mode_locked">Activez au moins un composant retardé pour déverrouiller le mode de déclenchement.</string>
+
+    <string name="exp_trigger_mode_unlocked">Sélectionnez un mode. Le mode Seuil utilise des curseurs ; le mode Relâchement attend que vous relâchiez le geste sur la feuille.</string>
+
+    <string name="exp_use_placeholders_subtitle">Maintenir la mise en page stable en affichant des espaces réservés légers en attendant le développement.</string>
+
+    <string name="exp_use_placeholders_title">Utiliser des espaces réservés pour les éléments retardés</string>
+
+    <string name="exp_visual_quality">Qualité visuelle</string>
+
+    <string name="experimental_cd_selected">Sélectionné</string>
+</resources>

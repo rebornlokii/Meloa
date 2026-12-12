@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_cd_configure">구성</string>
+
+    <string name="artist_ex_1_in">\"Artist1/Artist2\"</string>
+
+    <string name="artist_ex_1_out">Artist1, Artist2</string>
+
+    <string name="artist_ex_2_in">\"Drake feat. Rihanna\"</string>
+
+    <string name="artist_ex_2_out">Drake, Rihanna</string>
+
+    <string name="artist_ex_3_in">\"Marshmello x Bastille\"</string>
+
+    <string name="artist_ex_3_out">Marshmello, Bastille</string>
+
+    <string name="artist_ex_4_in">\"A가 부른 Song (ft. B)\"</string>
+
+    <string name="artist_ex_4_out">A, B</string>
+
+    <string name="artist_ex_5_in">\"AC\\DC\"</string>
+
+    <string name="artist_ex_5_out">AC/DC (이스케이프됨)</string>
+
+    <string name="artist_example_arrow"> → </string>
+
+    <string name="artist_example_bullet">♪</string>
+
+    <string name="artist_examples_title">예시</string>
+
+    <string name="artist_extract_from_title">제목에서 아티스트 추출</string>
+
+    <string name="artist_extract_from_title_sub">곡 제목에서 feat., ft., with 등을 감지</string>
+
+    <string name="artist_group_by_album_artist">앨범 아티스트별로 그룹화</string>
+
+    <string name="artist_group_by_album_artist_sub">아티스트 탭과 앨범을 앨범 아티스트 기준으로 그룹화하여 참여 아티스트와 컴필레이션 아티스트가 목록을 어지럽히지 않도록 합니다</string>
+
+    <string name="artist_info_body">Meloa는 문자 구분 기호(/, ;, &amp;)와 단어 구분 기호(feat., ft., vs., x)를 사용하여 아티스트 태그를 분리합니다. 단어 구분 기호는 대소문자를 구분하지 않고 일치시킵니다.
+
+"제목에서 아티스트 추출"은 곡 제목에서 (feat. Artist)와 같은 패턴을 감지합니다.
+
+백슬래시(\)를 사용하면 문자 구분 기호를 이스케이프할 수 있습니다.</string>
+
+    <string name="artist_info_title">멀티 아티스트 파싱 정보</string>
+
+    <string name="artist_item_char_delimiters">문자 구분 기호</string>
+
+    <string name="artist_item_char_delimiters_current">현재: %1$s</string>
+
+    <string name="artist_item_word_delimiters">단어 구분 기호</string>
+
+    <string name="artist_rescan">재스캔</string>
+
+    <string name="artist_rescan_banner_body">아티스트 설정이 변경되었습니다. 적용하려면 라이브러리를 재스캔하세요.</string>
+
+    <string name="artist_rescan_banner_title">재스캔 필요</string>
+
+    <string name="artist_rescan_scanning">스캔 중…</string>
+
+    <string name="artist_section_library_org">라이브러리 구성</string>
+
+    <string name="artist_section_multi_parsing">멀티 아티스트 파싱</string>
+
+    <string name="artist_word_current_prefix">현재: %1$s</string>
+
+    <string name="artist_word_none">없음</string>
+
+    <string name="cd_collapse_title">%1$s 접기</string>
+
+    <string name="cd_expand_title">%1$s 펼치기</string>
+
+    <string name="cd_open_album_title">%1$s 앨범 열기</string>
+
+    <string name="cd_play_title">%1$s 재생</string>
+
+    <string name="change_photo">사진 변경</string>
+
+    <string name="edit_artist_image_cd">아티스트 이미지 수정</string>
+
+    <string name="reset_to_default">기본값으로 초기화</string>
+</resources>

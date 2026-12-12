@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_capabilities_advanced_diagnostics_description">Av som standard. Logger en kort tidslinje over hakking for feilsøking i beta.</string>
+
+    <string name="device_capabilities_advanced_diagnostics_expires">Aktiv til %1$s</string>
+
+    <string name="device_capabilities_advanced_diagnostics_mark_lag">Marker hakking nå</string>
+
+    <string name="device_capabilities_advanced_diagnostics_marked">Hakkeøyeblikk markert</string>
+
+    <string name="device_capabilities_advanced_diagnostics_title">Avansert ytelsesdiagnostikk</string>
+
+    <string name="device_capabilities_buffer_frames">%1$d rammer per buffer</string>
+
+    <string name="device_capabilities_finding_clear_body">De indekserte sporene dine samsvarer med dekoderne Android rapporterer på denne enheten.</string>
+
+    <string name="device_capabilities_finding_clear_title">Ingen store inkompatibiliteter</string>
+
+    <string name="device_capabilities_finding_resample_body">Biblioteket når %1$d Hz, over gjeldende utgangssamplingsfrekvens.</string>
+
+    <string name="device_capabilities_finding_resample_title">%1$d lokale spor kan bli resamplert</string>
+
+    <string name="device_capabilities_finding_unknown_body">En fullstendig biblioteksskanning kan fylle inn manglende MIME-, bitrate- og samplingsfrekvensdata.</string>
+
+    <string name="device_capabilities_finding_unknown_title">%1$d spor har ukjent metadata</string>
+
+    <string name="device_capabilities_finding_unsupported_body">Formater som bør gjennomgås: %1$s.</string>
+
+    <string name="device_capabilities_finding_unsupported_title">%1$d spor kan ikke dekodes naturlig</string>
+
+    <string name="device_capabilities_findings_title">Kompatibilitetsfunn</string>
+
+    <string name="device_capabilities_format_hardware">Maskinvaredekoder</string>
+
+    <string name="device_capabilities_format_library_count">%1$d i bibliotek</string>
+
+    <string name="device_capabilities_format_offload">Offload</string>
+
+    <string name="device_capabilities_format_software">Programvaredekoder</string>
+
+    <string name="device_capabilities_format_unsupported">Ingen dekoder rapportert</string>
+
+    <string name="device_capabilities_formats_supported_count">%1$d støttede spor</string>
+
+    <string name="device_capabilities_formats_title">Formatkompatibilitet</string>
+
+    <string name="device_capabilities_formats_unknown_count">%1$d ukjent format</string>
+
+    <string name="device_capabilities_hifi_pcm_float">Hi-Fi PCM Float</string>
+
+    <string name="device_capabilities_hifi_pcm_float_supporting">32-bit float lydutgang</string>
+
+    <string name="device_capabilities_memory_available_of">tilgjengelig av %1$s</string>
+
+    <string name="device_capabilities_memory_title">Minne</string>
+
+    <string name="device_capabilities_metric_formats">Formater</string>
+
+    <string name="device_capabilities_metric_hw_decoders">HW-dekodere</string>
+
+    <string name="device_capabilities_metric_local_music">Lokale sanger</string>
+
+    <string name="device_capabilities_more_count">+%1$d flere</string>
+
+    <string name="device_capabilities_no">Nei</string>
+
+    <string name="device_capabilities_offload_empty">Ingen komprimert format rapporterte maskinvare-offload-støtte.</string>
+
+    <string name="device_capabilities_offload_title">Offload-klare formater</string>
+
+    <string name="device_capabilities_output_bluetooth">Bluetooth-lyd</string>
+
+    <string name="device_capabilities_output_builtin">Innebygd utgang</string>
+
+    <string name="device_capabilities_output_digital">Digital utgang</string>
+
+    <string name="device_capabilities_output_other">Annen utgang</string>
+
+    <string name="device_capabilities_output_usb">USB-lyd</string>
+
+    <string name="device_capabilities_output_wired">Kablet lyd</string>
+
+    <string name="device_capabilities_outputs_empty">Ingen utgangsruter ble rapportert av Android.</string>
+
+    <string name="device_capabilities_outputs_title">Oppdagede utganger</string>
+
+    <string name="device_capabilities_playback_path_title">Avspillingsbane</string>
+
+    <string name="device_capabilities_ready_title">Klar for avspilling</string>
+
+    <string name="device_capabilities_renderers_count">%1$s renderere</string>
+
+    <string name="device_capabilities_report_copied">Rapport kopiert til utklippstavle</string>
+
+    <string name="device_capabilities_report_copy">Kopier</string>
+
+    <string name="device_capabilities_report_description">Generer en delbar diagnose-rapport for å hjelpe oss å klassifisere avspillings- eller skannelag. Den inneholder kun enhets-, biblioteks- og tidsdata — ingen filbaner, titler eller artister.</string>
+
+    <string name="device_capabilities_report_generate">Generer rapport</string>
+
+    <string name="device_capabilities_report_regenerate">Regenerer</string>
+
+    <string name="device_capabilities_report_share">Del</string>
+
+    <string name="device_capabilities_report_share_title">Meloa ytelsesrapport</string>
+
+    <string name="device_capabilities_report_title">Ytelsesrapport</string>
+
+    <string name="device_capabilities_review_title">Avspilling krever gjennomgang</string>
+
+    <string name="device_capabilities_storage_available">Tilgjengelig</string>
+
+    <string name="device_capabilities_storage_cloud_count">%1$d skysanger</string>
+
+    <string name="device_capabilities_storage_device_used">Enhet brukt</string>
+
+    <string name="device_capabilities_storage_less_than_one_percent">&lt;1%</string>
+
+    <string name="device_capabilities_storage_music_count">%1$d lokale sanger</string>
+
+    <string name="device_capabilities_storage_music_footprint">Musikkfotavtrykk</string>
+
+    <string name="device_capabilities_storage_music_size">Musikk-størrelse</string>
+
+    <string name="device_capabilities_storage_percent">%1$d%%</string>
+
+    <string name="device_capabilities_storage_title">Lokal musikklagring</string>
+
+    <string name="device_capabilities_storage_total">%1$s totalt</string>
+
+    <string name="device_capabilities_storage_unavailable_count">%1$d filer ikke lesbare</string>
+
+    <string name="device_capabilities_unknown_short">--</string>
+
+    <string name="device_capabilities_yes">Ja</string>
+
+    <string name="device_info_title">Enhetsinformasjon</string>
+
+    <string name="device_key_android_version">Android-versjon</string>
+
+    <string name="device_key_brand">Merke</string>
+
+    <string name="device_key_device">Enhet</string>
+
+    <string name="device_key_hardware">Maskinvare</string>
+
+    <string name="device_key_manufacturer">Produsent</string>
+
+    <string name="device_key_model">Modell</string>
+
+    <string name="device_key_sdk_version">SDK-versjon</string>
+
+    <string name="device_label_low_latency">Støtte for lav latens</string>
+
+    <string name="device_label_pro_audio">Pro Audio-støtte</string>
+
+    <string name="device_label_sample_rate">Samplingsfrekvens</string>
+
+    <string name="device_section_exoplayer">ExoPlayer-motor</string>
+
+    <string name="device_value_hz">%1$d Hz</string>
+</resources>

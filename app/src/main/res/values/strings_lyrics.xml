@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_lyrics_align_center">Align lyrics center</string>
+
+    <string name="cd_lyrics_align_left">Align lyrics left</string>
+
+    <string name="cd_lyrics_align_right">Align lyrics right</string>
+
+    <string name="cd_refresh_lyrics">Refresh lyrics</string>
+
+    <string name="exp_blur_strength">Blur Strength</string>
+
+    <string name="exp_blur_strength_subtitle">Adjust the intensity of the blur effect.</string>
+
+    <string name="exp_blur_strength_value">%1$.1fx</string>
+
+    <string name="exp_lyric_blur_subtitle">Applies a depth-of-field blur to inactive lyrics.</string>
+
+    <string name="exp_lyric_blur_title">Lyric Blur Effect</string>
+
+    <string name="failed_to_fetch_lyrics_from_remote">Failed to fetch lyrics from remote</string>
+
+    <string name="failed_to_search_for_lyrics">Failed to search for lyrics</string>
+
+    <string name="fetch_lyrics_show_options_subtitle">Always open the picker instead of auto-applying the first match</string>
+
+    <string name="fetch_lyrics_show_options_title">Show lyric options</string>
+
+    <string name="found_n_matches_format">Found %d match(es)</string>
+
+    <string name="loading_lyrics">Loading lyrics…</string>
+
+    <string name="local_lrc_already_available">Local (.lrc) lyrics already found. Online fetch skipped.</string>
+
+    <string name="lrclib_uri" translatable="false">https://lrclib.net/</string>
+
+    <string name="lyrics">Lyrics</string>
+
+    <string name="lyrics_already_available">Lyrics already available. Online fetch skipped.</string>
+
+    <string name="lyrics_background_vocals_subtitle">Show backing vocals in smaller text under the main line</string>
+
+    <string name="lyrics_background_vocals_title">Background vocals</string>
+
+    <string name="lyrics_cd_options">Lyrics options</string>
+
+    <!-- Shown below Android 13, which confirms clipboard writes itself -->
+    <string name="lyrics_copied">Lyrics copied to clipboard</string>
+
+    <!-- Accessibility label of the long-press action on a lyric line -->
+    <string name="lyrics_copy_line_action">Copy line</string>
+
+    <string name="lyrics_custom_search_hint">We couldn\'t find lyrics automatically. You can edit the title or artist and try searching manually.</string>
+
+    <string name="lyrics_duet_layout_subtitle">Put each singer on their own side when the lyrics mark voices (v1:, v2:)</string>
+
+    <string name="lyrics_duet_layout_title">Duet layout</string>
+
+    <string name="lyrics_embedded_already_available">Embedded lyrics already found. Online fetch skipped.</string>
+
+    <string name="lyrics_fetch_timeout">Connection timed out. Please check your internet connection.</string>
+
+    <string name="lyrics_highlight_style_classic">Instant</string>
+
+    <string name="lyrics_highlight_style_classic_desc">Each syllable lights up the moment it starts</string>
+
+    <string name="lyrics_highlight_style_fade">Fade</string>
+
+    <string name="lyrics_highlight_style_fade_desc">Each syllable fades in while it is sung</string>
+
+    <string name="lyrics_highlight_style_subtitle">How word-synced lyrics light up as they are sung</string>
+
+    <string name="lyrics_highlight_style_title">Word highlight</string>
+
+    <string name="lyrics_highlight_style_wipe">Gradient sweep</string>
+
+    <string name="lyrics_highlight_style_wipe_desc">A soft edge glides across each word as it is sung</string>
+
+    <string name="lyrics_line_copied">Line copied to clipboard</string>
+
+    <string name="lyrics_mode_static">Static</string>
+
+    <string name="lyrics_mode_synced">Synced</string>
+
+    <string name="lyrics_more_adjust_sync">Adjust sync</string>
+
+    <string name="lyrics_more_alignment">Alignment</string>
+
+    <string name="lyrics_more_appearance">Appearance</string>
+
+    <string name="lyrics_more_controls">Controls</string>
+
+    <!-- Lyrics screen, More sheet: copies the whole song as plain text -->
+    <string name="lyrics_more_copy_lyrics">Copy lyrics</string>
+
+    <string name="lyrics_more_dialog_reset_message">Are you sure you want to reset the lyrics for this song?</string>
+
+    <string name="lyrics_more_dialog_reset_title">Reset lyrics?</string>
+
+    <string name="lyrics_more_disable_immersive_once">Disable immersive (once)</string>
+
+    <string name="lyrics_more_hide_sync_controls">Hide sync controls</string>
+
+    <string name="lyrics_more_keep_screen_on">Keep screen on</string>
+
+    <string name="lyrics_more_show_romanization">Show romanization</string>
+
+    <string name="lyrics_more_show_translations">Show translations</string>
+
+    <string name="lyrics_network_error">Network error. Please check your internet connection.</string>
+
+    <string name="lyrics_not_found">Lyrics not found</string>
+
+    <string name="lyrics_offset_minus_half">−.5</string>
+
+    <string name="lyrics_offset_minus_point_one">−.1</string>
+
+    <string name="lyrics_offset_plus_half">+.5</string>
+
+    <string name="lyrics_offset_plus_point_one">+.1</string>
+
+    <string name="lyrics_offset_seconds_fmt">%1$+.1fs</string>
+
+    <string name="lyrics_offset_zero">0s</string>
+
+    <string name="lyrics_provided_by">Lyrics provided by</string>
+
+    <string name="lyrics_remote_disabled">Online lyrics are disabled in settings.</string>
+
+    <string name="lyrics_save_failed">Failed to save lyrics</string>
+
+    <string name="lyrics_saved_successfully">Lyrics saved successfully</string>
+
+    <string name="lyrics_server_error">Server error (code %d). Please try again later.</string>
+
+    <string name="lyrics_synced_badge">SYNCED</string>
+
+    <string name="no_lyrics_to_save">No lyrics available to save</string>
+
+    <string name="refresh_lyrics_processing">Processing %1$d of %2$d songs</string>
+
+    <string name="refresh_lyrics_subtitle">Automatically fetch lyrics for all songs using lrclib.</string>
+
+    <string name="refresh_lyrics_title">Refresh Lyrics</string>
+
+    <string name="reset_imported_lyrics">Reset imported lyrics</string>
+
+    <string name="save_lyrics_dialog_message">Choose which version to save:</string>
+
+    <string name="save_lyrics_dialog_title">Save Lyrics</string>
+
+    <string name="save_plain_lyrics">Plain (text only)</string>
+
+    <string name="save_synced_lyrics">Synced (with timestamps)</string>
+
+    <string name="search_lyrics_online_prompt">Would you like to search for lyrics online?</string>
+
+    <string name="searched_for_x_format">Searched for \"%s\"</string>
+
+    <string name="searching_lyrics">Searching for lyrics…</string>
+
+    <string name="song_field_artist_optional">Artist (optional)</string>
+</resources>

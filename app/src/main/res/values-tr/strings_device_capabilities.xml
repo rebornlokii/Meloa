@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_capabilities_advanced_diagnostics_description">Varsayılan olarak kapalıdır. Beta sorun giderme için kısa bir takılma zaman çizelgesi kaydeder.</string>
+
+    <string name="device_capabilities_advanced_diagnostics_expires">%1$s tarihine kadar aktif</string>
+
+    <string name="device_capabilities_advanced_diagnostics_mark_lag">Takılmayı şimdi işaretle</string>
+
+    <string name="device_capabilities_advanced_diagnostics_marked">Takılma anı işaretlendi</string>
+
+    <string name="device_capabilities_advanced_diagnostics_title">Gelişmiş performans tanılama</string>
+
+    <string name="device_capabilities_buffer_frames">Tampon başına %1$d kare</string>
+
+    <string name="device_capabilities_finding_clear_body">Dizinlenmiş parçalarınız, Android\'in bu cihazda bildirdiği çözücülerle eşleşiyor.</string>
+
+    <string name="device_capabilities_finding_clear_title">Önemli bir uyumsuzluk yok</string>
+
+    <string name="device_capabilities_finding_resample_body">Kitaplık, mevcut çıkış örnekleme hızının üzerinde olan %1$d Hz değerine ulaşıyor.</string>
+
+    <string name="device_capabilities_finding_resample_title">%1$d yerel parça yeniden örneklenebilir</string>
+
+    <string name="device_capabilities_finding_unknown_body">Tam bir kitaplık yeniden taraması; eksik MIME, bit hızı (bitrate) ve örnekleme hızı verilerini doldurabilir.</string>
+
+    <string name="device_capabilities_finding_unknown_title">%1$d parçanın meta verisi bilinmiyor</string>
+
+    <string name="device_capabilities_finding_unsupported_body">Gözden geçirilecek formatlar: %1$s.</string>
+
+    <string name="device_capabilities_finding_unsupported_title">%1$d parça yerel olarak çözülemeyebilir</string>
+
+    <string name="device_capabilities_findings_title">Uyumluluk Bulguları</string>
+
+    <string name="device_capabilities_format_hardware">Donanım çözücü</string>
+
+    <string name="device_capabilities_format_library_count">Kitaplıkta %1$d</string>
+
+    <string name="device_capabilities_format_offload">Boşaltma (Offload)</string>
+
+    <string name="device_capabilities_format_software">Yazılım çözücü</string>
+
+    <string name="device_capabilities_format_unsupported">Çözücü bildirilmedi</string>
+
+    <string name="device_capabilities_formats_supported_count">%1$d desteklenen parça</string>
+
+    <string name="device_capabilities_formats_title">Format Uyumluluğu</string>
+
+    <string name="device_capabilities_formats_unknown_count">%1$d bilinmeyen format</string>
+
+    <string name="device_capabilities_hifi_pcm_float">Hi-Fi PCM Float</string>
+
+    <string name="device_capabilities_hifi_pcm_float_supporting">32-bit float çıkış yolu</string>
+
+    <string name="device_capabilities_memory_available_of">%1$s üzerinden kullanılabilir</string>
+
+    <string name="device_capabilities_memory_title">Bellek</string>
+
+    <string name="device_capabilities_metric_formats">Formatlar</string>
+
+    <string name="device_capabilities_metric_hw_decoders">Donanım çözücüler</string>
+
+    <string name="device_capabilities_metric_local_music">Yerel şarkılar</string>
+
+    <string name="device_capabilities_more_count">+%1$d daha</string>
+
+    <string name="device_capabilities_no">Hayır</string>
+
+    <string name="device_capabilities_offload_empty">Hiçbir sıkıştırılmış format donanım boşaltma (offload) desteği bildirmedi.</string>
+
+    <string name="device_capabilities_offload_title">Boşaltmaya (offload) hazır formatlar</string>
+
+    <string name="device_capabilities_output_bluetooth">Bluetooth ses</string>
+
+    <string name="device_capabilities_output_builtin">Yerleşik çıkış</string>
+
+    <string name="device_capabilities_output_digital">Dijital çıkış</string>
+
+    <string name="device_capabilities_output_other">Diğer çıkış</string>
+
+    <string name="device_capabilities_output_usb">USB ses</string>
+
+    <string name="device_capabilities_output_wired">Kablolu ses</string>
+
+    <string name="device_capabilities_outputs_empty">Android tarafından hiçbir çıkış rotası bildirilmedi.</string>
+
+    <string name="device_capabilities_outputs_title">Algılanan çıkışlar</string>
+
+    <string name="device_capabilities_playback_path_title">Oynatma Yolu</string>
+
+    <string name="device_capabilities_ready_title">Oynatmaya hazır</string>
+
+    <string name="device_capabilities_renderers_count">%1$s oluşturucu (renderer)</string>
+
+    <string name="device_capabilities_report_copied">Rapor panoya kopyalandı</string>
+
+    <string name="device_capabilities_report_copy">Kopyala</string>
+
+    <string name="device_capabilities_report_description">Oynatma veya tarama gecikmelerini sınıflandırmamıza yardımcı olacak paylaşılabilir bir tanılama raporu oluşturun. Rapor yalnızca cihaz, kitaplık ve zamanlama verilerini içerir; dosya yolları, başlıklar veya sanatçılar yer almaz.</string>
+
+    <string name="device_capabilities_report_generate">Rapor oluştur</string>
+
+    <string name="device_capabilities_report_regenerate">Yeniden Oluştur</string>
+
+    <string name="device_capabilities_report_share">Paylaş</string>
+
+    <string name="device_capabilities_report_share_title">Meloa performans raporu</string>
+
+    <string name="device_capabilities_report_title">Performans raporu</string>
+
+    <string name="device_capabilities_review_title">Oynatmanın gözden geçirilmesi gerekiyor</string>
+
+    <string name="device_capabilities_storage_available">Kullanılabilir</string>
+
+    <string name="device_capabilities_storage_cloud_count">%1$d bulut şarkısı</string>
+
+    <string name="device_capabilities_storage_device_used">Kullanılan cihaz</string>
+
+    <string name="device_capabilities_storage_less_than_one_percent">&lt;1%</string>
+
+    <string name="device_capabilities_storage_music_count">%1$d yerel şarkı</string>
+
+    <string name="device_capabilities_storage_music_footprint">Müzik ayak izi</string>
+
+    <string name="device_capabilities_storage_music_size">Müzik boyutu</string>
+
+    <string name="device_capabilities_storage_percent">%1$d%%</string>
+
+    <string name="device_capabilities_storage_title">Yerel Müzik Depolama Alanı</string>
+
+    <string name="device_capabilities_storage_total">Toplam %1$s</string>
+
+    <string name="device_capabilities_storage_unavailable_count">%1$d dosya okunamaz durumda</string>
+
+    <string name="device_capabilities_unknown_short">--</string>
+
+    <string name="device_capabilities_yes">Evet</string>
+
+    <string name="device_info_title">Cihaz Bilgisi</string>
+
+    <string name="device_key_android_version">Android Sürümü</string>
+
+    <string name="device_key_brand">Marka</string>
+
+    <string name="device_key_device">Cihaz</string>
+
+    <string name="device_key_hardware">Donanım</string>
+
+    <string name="device_key_manufacturer">Üretici</string>
+
+    <string name="device_key_model">Model</string>
+
+    <string name="device_key_sdk_version">SDK Sürümü</string>
+
+    <string name="device_label_low_latency">Düşük Gecikme Desteği</string>
+
+    <string name="device_label_pro_audio">Profesyonel Ses Desteği</string>
+
+    <string name="device_label_sample_rate">Örnekleme Hızı</string>
+
+    <string name="device_section_exoplayer">ExoPlayer Motoru</string>
+
+    <string name="device_value_hz">%1$d Hz</string>
+</resources>

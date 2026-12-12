@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_playlist_short">Playlist</string>
+
+    <string name="shortcut_shuffle_long">Reproduzir todas as músicas aleatoriamente</string>
+
+    <string name="shortcut_shuffle_short">Aleatório</string>
+
+    <string name="tile_last_playlist">Última playlist</string>
+
+    <string name="tile_last_playlist_unavailable">Não há nenhuma playlist disponível para abrir</string>
+
+    <string name="tile_shuffle_all">Reprodução aleatória</string>
+</resources>

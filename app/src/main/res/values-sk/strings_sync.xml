@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_rebuild_database_message">Databáza miestnych súborov sa znova vytvorí zo služby MediaStore. Ich importované texty, obľúbené položky a vlastné metadáta sa odstránia. Skladby z Navidrome a Jellyfinu sa zachovajú. Túto akciu nemožno vrátiť späť.</string>
+
+    <string name="dialog_rebuild_database_title">Vytvoriť databázu znova?</string>
+
+    <string name="library_background_sync_cache">Čistí sa vyrovnávacia pamäť obalov albumov…</string>
+
+    <string name="library_background_sync_cloud">Synchronizujú sa cloudové zdroje…</string>
+
+    <string name="library_background_sync_lyrics">Vyhľadávajú sa texty skladieb…</string>
+
+    <string name="rebuild">Vytvoriť znova</string>
+
+    <string name="sync_complete">Synchronizácia je hotová</string>
+
+    <string name="sync_failed_toast">Synchronizácia knižnice zlyhala. Potiahnutím nadol ju obnovte a skúste to znova.</string>
+
+    <string name="sync_files_progress">Súbory: %1$d z %2$d</string>
+
+    <string name="sync_in_progress">Knižnica sa synchronizuje…</string>
+
+    <string name="sync_indicator_rebuilding">Databáza sa vytvára znova</string>
+
+    <string name="sync_pending">Čaká sa…</string>
+
+    <string name="sync_percent">%1$d %%</string>
+
+    <string name="sync_phase_cleaning_cache">Čistí sa vyrovnávacia pamäť obalov albumov</string>
+
+    <string name="sync_phase_completing">Dokončuje sa synchronizácia</string>
+
+    <string name="sync_phase_preparing">Pripravuje sa synchronizácia</string>
+
+    <string name="sync_phase_processing_tracks">Spracúvajú sa skladby</string>
+
+    <string name="sync_phase_reading_mediastore">Načítavajú sa údaje z MediaStore</string>
+
+    <string name="sync_phase_saving_db">Ukladá sa do databázy</string>
+
+    <string name="sync_phase_scanning_lrc">Vyhľadávajú sa súbory s textami skladieb</string>
+
+    <string name="sync_phase_syncing_cloud">Synchronizujú sa cloudové zdroje</string>
+
+    <string name="sync_preparing_library">Pripravuje sa vaša knižnica…</string>
+
+    <string name="sync_processing">Súbory sa spracúvajú…</string>
+
+    <string name="sync_progress_detailed">%1$s • %2$d %% (%3$d/%4$d)</string>
+
+    <string name="sync_scanned_count">Skontrolované skladby: %1$d z %2$d</string>
+
+    <string name="sync_scanning">Vyhľadávajú sa hudobné súbory…</string>
+
+    <string name="syncing_library">Knižnica sa synchronizuje…</string>
+
+    <string name="toast_rebuilding_database">Databáza sa vytvára znova…</string>
+</resources>

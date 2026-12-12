@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beta_sheet_avoid_1">Generische Berichte wie \"Es funktioniert nicht\".</string>
+
+    <string name="beta_sheet_avoid_2">Mehrere nicht zusammenhängende Probleme in einem einzigen Issue.</string>
+
+    <string name="beta_sheet_avoid_3">Unzensierte Protokolle oder Screenshots mit privaten Daten.</string>
+
+    <string name="beta_sheet_avoid_title">Bitte vermeiden</string>
+
+    <string name="beta_sheet_before_1">Suche in bestehenden offenen und geschlossenen Issues, um Duplikate zu vermeiden.</string>
+
+    <string name="beta_sheet_before_2">Aktualisiere auf die neueste Meloa-Version und prüfe, ob das Problem weiterhin auftritt.</string>
+
+    <string name="beta_sheet_before_3">Starte die App neu und überprüfe, ob das Problem weiterhin besteht.</string>
+
+    <string name="beta_sheet_before_4">Versuche, es zu reproduzieren, und notiere die genauen Schritte.</string>
+
+    <string name="beta_sheet_before_title">Vor dem Erstellen eines Issues</string>
+
+    <string name="beta_sheet_bug_actual">Tatsächliches Verhalten:</string>
+
+    <string name="beta_sheet_bug_expected">Erwartetes Verhalten:</string>
+
+    <string name="beta_sheet_bug_frequency">Wie oft tritt es auf? Immer / Manchmal / Selten.</string>
+
+    <string name="beta_sheet_bug_logs">Protokolle / Stacktrace: falls verfügbar.</string>
+
+    <string name="beta_sheet_bug_screenshot">Screenshot / Video: falls verfügbar.</string>
+
+    <string name="beta_sheet_bug_steps">Schritte zum Abspielen/Reproduzieren: 1. 2. 3.</string>
+
+    <string name="beta_sheet_bug_summary">Kurze Zusammenfassung:</string>
+
+    <string name="beta_sheet_bug_summary_text">Kopiere diese Felder, wenn sich etwas falsch verhält oder abstürzt.</string>
+
+    <string name="beta_sheet_bug_template_title">Fehlerbericht</string>
+
+    <string name="beta_sheet_bug_title">Fehlerbericht</string>
+
+    <string name="beta_sheet_env_android">Android-Version:</string>
+
+    <string name="beta_sheet_env_device">Gerätemodell:</string>
+
+    <string name="beta_sheet_env_extra">Zusätzlicher Kontext: SD-Kartennutzung, spezielle Einstellungen, Berechtigungen usw.</string>
+
+    <string name="beta_sheet_env_source">Installationsquelle: GitHub-Release, Debug-Build, Nightly-Build usw.</string>
+
+    <string name="beta_sheet_env_title">Umgebung</string>
+
+    <string name="beta_sheet_env_version">Meloa-Version:</string>
+
+    <string name="beta_sheet_expect_1">Fehler, Abstürze oder unvollständige Funktionen können unerwartet auftreten.</string>
+
+    <string name="beta_sheet_expect_2">Einige Funktionen können sich ohne vorherige Ankündigung ändern oder entfernt werden.</string>
+
+    <string name="beta_sheet_expect_3">Beta-Builds können instabiler sein als Release-Versionen.</string>
+
+    <string name="beta_sheet_expect_4">Suche immer nach Updates, bevor du ein bekanntes Problem meldest.</string>
+
+    <string name="beta_sheet_expect_summary">Was Beta-Builds während des Testens ändern, beschädigen oder verbessern können.</string>
+
+    <string name="beta_sheet_expect_title">Was dich erwartet</string>
+
+    <string name="beta_sheet_feature_alternatives">Berücksichtigte Alternativen: Gibt es andere Ansätze?</string>
+
+    <string name="beta_sheet_feature_mockup">Mockup oder Referenzbild, falls verfügbar.</string>
+
+    <string name="beta_sheet_feature_problem">Problembeschreibung: Welches Problem möchtest du lösen?</string>
+
+    <string name="beta_sheet_feature_scope">Umfang: Welche Bildschirme oder Abläufe sind betroffen?</string>
+
+    <string name="beta_sheet_feature_solution">Vorgeschlagene Lösung: Wie soll es funktionieren?</string>
+
+    <string name="beta_sheet_feature_summary">Kopiere diese Felder, wenn du eine neue Funktion oder Verbesserung wünschst.</string>
+
+    <string name="beta_sheet_feature_title">Feature-Anfrage</string>
+
+    <string name="beta_sheet_github_body">Suche zuerst nach bestehenden Problemen und öffne dann einen gezielten Bericht für Fehler, Abstürze, Anfragen oder Fragen.</string>
+
+    <string name="beta_sheet_github_title">GitHub-Problem-Shortcut</string>
+
+    <string name="beta_sheet_issue_type_bug">Fehlerbericht (Bug report): Etwas verhält sich falsch.</string>
+
+    <string name="beta_sheet_issue_type_feature">Feature-Anfrage: Füge eine neue Funktion oder Verbesserung hinzu.</string>
+
+    <string name="beta_sheet_issue_type_question">Frage: Nutze Diskussionen (Discussions), falls aktiviert, oder öffne ein Issue mit einem Frage-Label.</string>
+
+    <string name="beta_sheet_issue_type_title">Welcher Issue-Typ?</string>
+
+    <string name="beta_sheet_nightly_access">Greife darauf über die GitHub Actions-Workflow-Artefakte des Repositories zu, falls verfügbar.</string>
+
+    <string name="beta_sheet_nightly_body">Nightly-Builds werden aus dem neuesten Commit generiert und können unfertige Änderungen, temporäre Fehler oder Regressionen enthalten. Sie sind experimenteller als offizielle Releases.</string>
+
+    <string name="beta_sheet_nightly_report_body">Wenn du ein Problem aus einem Nightly-Build meldest, erwähne immer, dass es in einem Nightly-Build und nicht im offiziellen Release aufgetreten ist. Gib nach Möglichkeit das Erstellungsdatum, den Namen oder die Nummer des Workflow-Runs oder den Commit-SHA an. Überprüfe auch, ob dasselbe Problem in der neuesten offiziellen Version auftritt.</string>
+
+    <string name="beta_sheet_nightly_report_title">Probleme in Nightlies melden</string>
+
+    <string name="beta_sheet_nightly_summary">Wie sich Nightlies von Releases unterscheiden und was anzugeben ist, wenn sie fehlerhaft sind.</string>
+
+    <string name="beta_sheet_nightly_title">Nightly-Builds</string>
+
+    <string name="beta_sheet_open_issues">GitHub Issues öffnen</string>
+
+    <string name="beta_sheet_privacy_body">Entferne persönliche oder private Informationen, bevor du Protokolle, Screenshots oder Videos veröffentlichst.</string>
+
+    <string name="beta_sheet_privacy_title">Datenschutzhinweis</string>
+
+    <string name="beta_sheet_quality_summary">Mach den Bericht einfach zu triage und sicher zu teilen.</string>
+
+    <string name="beta_sheet_quality_title">Titel, Datenschutz und Umfang</string>
+
+    <string name="beta_sheet_report_bug">Fehler oder Absturz melden</string>
+
+    <string name="beta_sheet_report_summary">Eine kurze Checkliste vor dem Erstellen eines neuen Issues.</string>
+
+    <string name="beta_sheet_report_title">Wie man Probleme meldet</string>
+
+    <string name="beta_sheet_title_example_1">Equalizer: Anzeige verschiebt sich beim Wechseln der Preset-Tabs</string>
+
+    <string name="beta_sheet_title_example_2">Suche: Verlaufsliste wird bei leerer Suchanfrage nicht angezeigt</string>
+
+    <string name="beta_sheet_title_example_3">Feature: Sortieroption \"Kürzlich hinzugefügt\" für Playlists hinzufügen</string>
+
+    <string name="beta_sheet_title_examples_title">Gute Issue-Titel</string>
+
+    <string name="beta_sheet_welcome_body">Du verwendest eine Beta-Version, die Fehler, Abstürze oder experimentelle Funktionen enthalten kann. Hilf uns bei der Verbesserung, indem du Probleme meldest.</string>
+
+    <string name="beta_sheet_welcome_body_stable">Du verwendest die stabile Release-Version. Wirf einen Blick ins Changelog, um zu sehen, was neu ist, und melde alles, was sich seltsam verhält.</string>
+
+    <string name="beta_sheet_welcome_title">Willkommen bei Meloa %1$s</string>
+</resources>

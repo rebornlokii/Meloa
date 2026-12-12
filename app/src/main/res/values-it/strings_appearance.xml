@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accuracy_current">Corrente</string>
+
+    <string name="accuracy_more_accurate">Più accurato</string>
+
+    <string name="accuracy_summary_balanced">%1$d • Bilanciato</string>
+
+    <string name="accuracy_summary_current">0 • Corrente</string>
+
+    <string name="accuracy_summary_precise">%1$d • Preciso</string>
+
+    <string name="accuracy_summary_subtle">%1$d • Sottile</string>
+
+    <string name="apply">Applica</string>
+
+    <string name="collage_pattern_arrow_fanfare">Fanfara di frecce</string>
+
+    <string name="collage_pattern_cosmic_swirl">Vortice cosmico</string>
+
+    <string name="collage_pattern_heart_garden">Giardino di cuori</string>
+
+    <string name="collage_pattern_honeycomb_groove">Groove a nido d\'ape</string>
+
+    <string name="collage_pattern_pixel_cookie">Biscotto pixelato</string>
+
+    <string name="collage_pattern_pixel_mosaic">Mosaico di pixel</string>
+
+    <string name="collage_pattern_soft_orbit">Orbita morbida</string>
+
+    <string name="collage_pattern_stardust_scatter">Pioggia di polvere di stelle</string>
+
+    <string name="collage_pattern_sunny_bloom">Fioritura solare</string>
+
+    <string name="collage_pattern_vinyl_stack">Pila di vinili</string>
+
+    <string name="color_accuracy_subtitle">0 mantiene la sintonizzazione corrente. Valori più alti rimangono più vicini alla tonalità dominante della copertina dell\'album.</string>
+
+    <string name="color_accuracy_title">Accuratezza del colore</string>
+
+    <string name="colors_title">Colori</string>
+
+    <string name="corner_dp_format">%1$d dp</string>
+
+    <string name="corner_radius_label">Raggio angoli</string>
+
+    <string name="dialog_palette_progress_format">%1$d di %2$d completati</string>
+
+    <string name="dialog_palette_regenerate_failed">Impossibile rigenerare la palette per %1$s</string>
+
+    <string name="dialog_palette_regenerated">Palette rigenerata per %1$s</string>
+
+    <string name="dialog_regenerate_palettes_confirm_body">Questo cancellerà i dati tema in cache e ricostruirà tutti gli stili palette per %1$d copertine album uniche.</string>
+
+    <string name="dialog_regenerate_palettes_progress_body">Ricostruzione varianti palette in cache per %1$d copertine album uniche. Questo può richiedere tempo su librerie grandi.</string>
+
+    <string name="dialog_regenerate_palettes_title">Rigenerare tutte le palette album?</string>
+
+    <string name="dialog_regenerating_palettes_title">Rigenerazione palette album…</string>
+
+    <string name="navbar_adjust_subtitle">Abbina gli angoli della barra di navigazione con quelli del tuo dispositivo per un aspetto senza soluzione di continuità.</string>
+
+    <string name="navbar_adjust_title">Regola raggio angoli</string>
+
+    <string name="navigation_rail_collapse">Comprimi navigazione</string>
+
+    <string name="navigation_rail_expand">Espandi navigazione</string>
+
+    <string name="palette_force_regenerate_subtitle">Seleziona un brano per cancellare i dati tema in cache e rigenerare tutti gli stili palette dalla copertina album.</string>
+
+    <string name="palette_force_regenerate_title">Forza rigenerazione palette album</string>
+
+    <string name="palette_label_expressive">Expressive</string>
+
+    <string name="palette_label_fruit_salad">Fruit Salad</string>
+
+    <string name="palette_label_tonal_spot">Tonal Spot</string>
+
+    <string name="palette_label_vibrant">Vibrant</string>
+
+    <string name="palette_regenerating_progress">Rigenerazione palette…</string>
+
+    <string name="palette_style_expressive_desc">Cambiamenti di tonalità audaci e contrasto.</string>
+
+    <string name="palette_style_fruit_salad_desc">Accenti ruotati giocosi.</string>
+
+    <string name="palette_style_heading">Stile palette</string>
+
+    <string name="palette_style_subtitle">Scegli i colori dell\'album per l\'interfaccia del lettore.</string>
+
+    <string name="palette_style_tonal_spot_desc">Bilanciato e calmo.</string>
+
+    <string name="palette_style_vibrant_desc">Accenti ad alta saturazione.</string>
+
+    <string name="toast_regenerated_palettes_all">Rigenerate %1$d palette copertine album</string>
+
+    <string name="toast_regenerated_palettes_partial">Rigenerate %1$d di %2$d palette copertine album</string>
+</resources>

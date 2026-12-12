@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_contributions_format">기여 %1$d회</string>
+
+    <string name="about_licenses_sheet_subtitle">이 앱에 포함된 서드파티 소프트웨어, 글꼴 및 데이터입니다.</string>
+
+    <string name="about_licenses_subtitle">오픈 소스 라이브러리, 글꼴 및 포함된 데이터</string>
+
+    <string name="about_licenses_title">라이선스 및 저작자 표시</string>
+
+    <string name="about_link_fdroid_subtitle">F-Droid 카탈로그에서 이용 가능</string>
+
+    <string name="about_link_fdroid_title">F-Droid</string>
+
+    <string name="about_link_source_title">소스 코드</string>
+
+    <string name="about_maintainer_subtitle">FOSS 버전과 원본/비FOSS 버전의 메인테이너입니다.</string>
+
+    <string name="about_maintainer_title">메인테이너</string>
+
+    <string name="about_project_subtitle">소스 코드, 릴리스, 커뮤니티로 이어지는 링크입니다.</string>
+
+    <string name="about_project_title">프로젝트</string>
+
+    <string name="about_signal_community_first">커뮤니티 중심</string>
+
+    <string name="about_signal_material3">Material 3 디자인</string>
+
+    <string name="about_signal_open_source">오픈 소스</string>
+
+    <string name="about_support_body">FOSS 버전이 계속 관리되고, 검토되고, 실제 Android 기기에서 테스트될 수 있도록 도와주세요.</string>
+
+    <string name="about_support_chip_ci">CI 및 릴리스</string>
+
+    <string name="about_support_chip_foss">FOSS 유지 관리</string>
+
+    <string name="about_support_chip_streaming">자체 호스팅 음악</string>
+
+    <string name="about_support_cta">GitHub에서 후원하기</string>
+
+    <string name="about_support_eyebrow">GitHub Sponsors</string>
+
+    <string name="about_support_title">Meloa 후원하기</string>
+
+    <string name="about_tagline">로컬 우선 음악, 자체 호스팅 스트리밍, Material 3 감성을 하나에 담은 FOSS 플레이어입니다.</string>
+
+    <string name="about_version_format">버전 v%1$s</string>
+
+    <string name="cd_about_open_link">%1$s 열기</string>
+
+    <string name="cd_contributor_avatar">%1$s 아바타</string>
+
+    <string name="cd_contributor_icon">%1$s 아이콘</string>
+
+    <string name="cd_open_github_profile">GitHub 프로필 열기</string>
+
+    <string name="cd_open_telegram_profile">Telegram 프로필 열기</string>
+
+    <string name="licenses_cd_clear_search">검색어 지우기</string>
+
+    <string name="licenses_cd_close">닫기</string>
+
+    <string name="licenses_cd_copy">라이선스 텍스트 복사</string>
+
+    <string name="licenses_detail_license">라이선스</string>
+
+    <string name="licenses_detail_section">섹션</string>
+
+    <string name="licenses_detail_source">소스</string>
+
+    <string name="licenses_empty_results">\"%1$s\"와(과) 일치하는 라이선스가 없습니다</string>
+
+    <string name="licenses_search_placeholder">라이브러리 또는 라이선스 검색…</string>
+
+    <string name="licenses_tab_all">전체</string>
+
+    <string name="licenses_tab_contributors">기여자</string>
+
+    <string name="licenses_tab_data">데이터</string>
+
+    <string name="licenses_tab_fonts">글꼴</string>
+
+    <string name="licenses_tab_libraries">라이브러리</string>
+
+    <string name="licenses_tab_raw_notice">원문 고지</string>
+
+    <string name="licenses_toast_copied">라이선스 텍스트가 클립보드에 복사되었습니다</string>
+
+    <string name="screen_about">정보</string>
+</resources>

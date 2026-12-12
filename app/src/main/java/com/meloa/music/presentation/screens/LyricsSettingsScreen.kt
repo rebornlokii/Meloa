@@ -246,9 +246,9 @@ fun LyricsSettingsScreen(
 
                     val blurAvailable = uiState.useAnimatedLyrics
                     SwitchSettingItem(
-                        title = stringResource(R.string.presentation_batch_f_exp_lyric_blur_title),
+                        title = stringResource(R.string.exp_lyric_blur_title),
                         subtitle = if (blurAvailable) {
-                            stringResource(R.string.presentation_batch_f_exp_lyric_blur_subtitle)
+                            stringResource(R.string.exp_lyric_blur_subtitle)
                         } else {
                             stringResource(R.string.setcat_lyrics_blur_requires_animated)
                         },
@@ -267,10 +267,10 @@ fun LyricsSettingsScreen(
                         exit = fadeOut() + shrinkVertically()
                     ) {
                         LyricsSliderItem(
-                            title = stringResource(R.string.presentation_batch_f_exp_blur_strength),
-                            subtitle = stringResource(R.string.presentation_batch_f_exp_blur_strength_subtitle),
+                            title = stringResource(R.string.exp_blur_strength),
+                            subtitle = stringResource(R.string.exp_blur_strength_subtitle),
                             valueText = stringResource(
-                                R.string.presentation_batch_f_exp_blur_strength_value,
+                                R.string.exp_blur_strength_value,
                                 blurStrengthDraft
                             ),
                             icon = Icons.Outlined.LinearScale,

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="daily_mix_based_on_history">Dựa trên lịch sử nghe</string>
+
+    <string name="daily_mix_heading">DAILY MIX</string>
+
+    <string name="daily_mix_queue_name">Daily Mix</string>
+
+    <string name="daily_mix_see_all">Xem tất cả Daily Mix</string>
+
+    <string name="daily_mix_title">Bản phối hàng ngày</string>
+
+    <string name="date_today">Hôm nay</string>
+
+    <string name="date_yesterday">Hôm qua</string>
+
+    <string name="home_empty_placeholder_refresh">Làm mới</string>
+
+    <string name="home_empty_placeholder_subtitle">Bắt đầu nghe nhạc để xem các đề xuất được cá nhân hóa.</string>
+
+    <string name="home_empty_placeholder_title">Chưa có nội dung ở đây</string>
+
+    <string name="home_option_dj_mashup">Bản phối DJ</string>
+
+    <string name="home_recently_added_play_cd">Phát các bài hát mới thêm gần đây</string>
+
+    <string name="home_recently_added_title">Mới thêm gần đây</string>
+
+    <string name="home_your_mix_queue_name">Your Mix</string>
+
+    <string name="home_your_mix_subtitle">Dành cho bạn hôm nay</string>
+
+    <string name="home_your_mix_title">Your\nMix</string>
+
+    <string name="play_latest">Phát gần đây nhất</string>
+
+    <string name="queue_recently_played">Đã phát gần đây</string>
+
+    <string name="recent_empty_subtitle">Thay đổi khoảng thời gian hoặc nghe thêm bài hát để làm đầy dòng thời gian này.</string>
+
+    <string name="recent_empty_title">Không có lượt phát gần đây nào trong %1$s</string>
+
+    <string name="recently_played_section_title">Đã phát gần đây</string>
+
+    <string name="recently_played_title">Đã phát gần đây</string>
+
+    <plurals name="songs_dot_duration">
+        <item quantity="other">%1$d bài hát • %2$s</item>
+    </plurals>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_rebuild_database_message">سيؤدي هذا إلى إعادة بناء مكتبة الموسيقى الخاصة بك بالكامل من الصفر. ستفقد جميع كلمات الأغاني المستوردة، والمفضلة، والبيانات الوصفية المخصصة. لا يمكن التراجع عن هذا الإجراء.</string>
+
+    <string name="dialog_rebuild_database_title">إعادة بناء قاعدة البيانات؟</string>
+
+    <string name="library_background_sync_cache">جاري تنظيف ذاكرة التخزين المؤقت لأغلفة الألبومات…</string>
+
+    <string name="library_background_sync_cloud">جاري المزامنة مع المصادر السحابية…</string>
+
+    <string name="library_background_sync_lyrics">جاري فحص كلمات الأغاني…</string>
+
+    <string name="rebuild">إعادة البناء</string>
+
+    <string name="sync_complete">اكتملت المزامنة</string>
+
+    <string name="sync_failed_toast">فشلت مزامنة المكتبة. اسحب للأسفل للتحديث ثم أعد المحاولة.</string>
+
+    <string name="sync_files_progress">%1$d من أصل %2$d ملفاً</string>
+
+    <string name="sync_in_progress">جاري مزامنة المكتبة…</string>
+
+    <string name="sync_indicator_rebuilding">جاري إعادة بناء قاعدة البيانات</string>
+
+    <string name="sync_pending">انتظار…</string>
+
+    <string name="sync_percent">%1$d%%</string>
+
+    <string name="sync_phase_cleaning_cache">جاري تنظيف ذاكرة التخزين المؤقت لأغلفة الألبومات</string>
+
+    <string name="sync_phase_completing">جاري إتمام المزامنة</string>
+
+    <string name="sync_phase_preparing">جاري تحضير المزامنة</string>
+
+    <string name="sync_phase_processing_tracks">جاري معالجة المسارات</string>
+
+    <string name="sync_phase_reading_mediastore">جاري قراءة مخزن الوسائط (MediaStore)</string>
+
+    <string name="sync_phase_saving_db">جاري الحفظ في قاعدة البيانات</string>
+
+    <string name="sync_phase_scanning_lrc">جاري فحص ملفات كلمات الأغاني (LRC)</string>
+
+    <string name="sync_phase_syncing_cloud">جاري مزامنة المصادر السحابية</string>
+
+    <string name="sync_preparing_library">جاري تحضير مكتبتك…</string>
+
+    <string name="sync_processing">جاري معالجة الملفات…</string>
+
+    <string name="sync_progress_detailed">%1$s • %2$d%% (%3$d/%4$d)</string>
+
+    <string name="sync_progress_indeterminate">%1$s…</string>
+
+    <string name="sync_scanned_count">تم فحص %1$d من أصل %2$d أغنية</string>
+
+    <string name="sync_scanning">جاري فحص ملفات الموسيقى…</string>
+
+    <string name="syncing_library">جاري مزامنة المكتبة…</string>
+
+    <string name="toast_rebuilding_database">جاري إعادة بناء قاعدة البيانات…</string>
+</resources>

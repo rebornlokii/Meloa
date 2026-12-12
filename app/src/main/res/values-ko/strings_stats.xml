@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="stats_active_days_count">
+        <item quantity="other">활동일 %d일</item>
+    </plurals>
+
+    <plurals name="stats_artists_count">
+        <item quantity="other">아티스트 %d명</item>
+    </plurals>
+
+    <string name="stats_avatar_placeholder">\?</string>
+
+    <string name="stats_avg_plays_per_track">트랙당 평균 재생 횟수</string>
+
+    <string name="stats_cd_refresh">통계 새로고침</string>
+
+    <plurals name="stats_days_count">
+        <item quantity="other">%d일</item>
+    </plurals>
+
+    <string name="stats_em_dash">—</string>
+
+    <string name="stats_empty_no_albums_subtitle">자주 다시 듣는 앨범이 여기에 나타납니다.</string>
+
+    <string name="stats_empty_no_albums_title">인기 앨범 없음</string>
+
+    <string name="stats_empty_no_artists_subtitle">음악을 계속 감상하면 좋아하는 아티스트가 여기에 나타납니다.</string>
+
+    <string name="stats_empty_no_artists_title">인기 아티스트 없음</string>
+
+    <string name="stats_empty_no_category_subtitle">음악을 재생하여 감상 하이라이트를 확인해 보세요</string>
+
+    <string name="stats_empty_no_category_title">카테고리 데이터 없음</string>
+
+    <string name="stats_empty_no_concentration_subtitle">더 많은 트랙을 재생하여 감상 집중도를 확인해 보세요.</string>
+
+    <string name="stats_empty_no_concentration_title">집중도 데이터 없음</string>
+
+    <string name="stats_empty_no_timeline_subtitle">음악을 재생하여 감상 타임라인을 만들어 보세요</string>
+
+    <string name="stats_empty_no_timeline_title">감상 데이터 없음</string>
+
+    <string name="stats_empty_no_tracks_subtitle">좋아하는 곡을 감상하면 여기에 강조되어 표시됩니다.</string>
+
+    <string name="stats_empty_no_tracks_title">인기 트랙 없음</string>
+
+    <string name="stats_grouped_4h">4시간 단위로 그룹화됨</string>
+
+    <string name="stats_grouped_by_month">월별로 그룹화됨</string>
+
+    <string name="stats_grouped_by_year">연별로 그룹화됨</string>
+
+    <string name="stats_grouped_dow">요일별로 그룹화됨</string>
+
+    <string name="stats_grouped_week_of_month">월별 주 단위로 그룹화됨</string>
+
+    <string name="stats_habit_avg_session">평균 세션</string>
+
+    <string name="stats_habit_longest_session">최장 세션</string>
+
+    <string name="stats_habit_longest_streak">최장 연속 기록</string>
+
+    <string name="stats_habit_most_active_day">가장 활발한 요일</string>
+
+    <string name="stats_habit_no_playback_yet">재생 기록 없음</string>
+
+    <string name="stats_habit_sessions_per_day">일일 평균 세션</string>
+
+    <string name="stats_heavy_rotation_subtitle">이 기간에 계속 다시 들은 음악이에요.</string>
+
+    <string name="stats_hero_listening">감상 시간</string>
+
+    <string name="stats_hero_per_day">하루 %1$s</string>
+
+    <string name="stats_hero_plays">재생 횟수</string>
+
+    <string name="stats_n_plays">%1$d회 재생</string>
+
+    <string name="stats_overview_avg_per_day">일평균</string>
+
+    <string name="stats_overview_title">감상 통계</string>
+
+    <string name="stats_overview_top_track">최고 인기 트랙</string>
+
+    <string name="stats_overview_top_track_line">%1$s • %2$d회 재생</string>
+
+    <string name="stats_overview_total_plays">총 재생 횟수</string>
+
+    <string name="stats_peak_segment">피크 세그먼트</string>
+
+    <string name="stats_percent">%1$d%%</string>
+
+    <plurals name="stats_plays_count">
+        <item quantity="other">%d회 재생</item>
+    </plurals>
+
+    <string name="stats_range_all_time">전체 기간</string>
+
+    <string name="stats_range_month_to_date">이번 달</string>
+
+    <string name="stats_range_today">오늘</string>
+
+    <string name="stats_range_week_to_date">이번 주</string>
+
+    <string name="stats_range_year_to_date">올해</string>
+
+    <string name="stats_rhythm_all_time">전체 진행 상황</string>
+
+    <string name="stats_rhythm_daily">일간 리듬</string>
+
+    <string name="stats_rhythm_monthly">월간 리듬</string>
+
+    <string name="stats_rhythm_weekly">주간 리듬</string>
+
+    <string name="stats_rhythm_year">연간 요약</string>
+
+    <string name="stats_section_heavy_rotation">자주 들은 음악</string>
+
+    <string name="stats_section_listening_habits">감상 습관</string>
+
+    <string name="stats_section_listening_timeline">감상 타임라인</string>
+
+    <string name="stats_section_listening_variety">감상 다양성</string>
+
+    <plurals name="stats_sessions_count">
+        <item quantity="other">세션 %d회</item>
+    </plurals>
+
+    <string name="stats_slice_others">기타</string>
+
+    <string name="stats_slice_top_1">상위 1위</string>
+
+    <string name="stats_slice_top_2_3">상위 2-3위</string>
+
+    <string name="stats_tab_albums">앨범</string>
+
+    <string name="stats_tab_artists">아티스트</string>
+
+    <string name="stats_tab_genres">장르</string>
+
+    <string name="stats_tab_tracks">트랙</string>
+
+    <string name="stats_timeline_metric_avg_session">평균 세션</string>
+
+    <string name="stats_timeline_metric_avg_session_desc">각 기간별 평균 감상 시간입니다.</string>
+
+    <string name="stats_timeline_metric_listening_time">감상 시간</string>
+
+    <string name="stats_timeline_metric_listening_time_desc">선택한 범위 내의 총 감상 시간입니다.</string>
+
+    <string name="stats_timeline_metric_play_count">재생 횟수</string>
+
+    <string name="stats_timeline_metric_play_count_desc">기간별로 완료한 세션 수입니다.</string>
+
+    <string name="stats_timeline_support_all">연도별 막대로 전체 기록을 요약합니다.</string>
+
+    <string name="stats_timeline_support_day">일일 리듬을 보여주기 위해 4시간 단위로 나눕니다.</string>
+
+    <string name="stats_timeline_support_month">주별 막대로 해당 달의 추세를 보여줍니다.</string>
+
+    <string name="stats_timeline_support_week">일별 막대로 주간 습관을 쉽게 비교할 수 있습니다.</string>
+
+    <string name="stats_timeline_support_year">월별 막대로 연중 계절성을 보여줍니다.</string>
+
+    <string name="stats_title">감상 통계</string>
+
+    <string name="stats_top_pick">최고의 선택</string>
+
+    <string name="stats_top_three_share_label">상위 3개 점유율</string>
+
+    <string name="stats_track_concentration_subtitle">감상 시간이 상위 트랙들에 어떻게 분포되어 있는지 보여줍니다.</string>
+
+    <plurals name="stats_tracks_count">
+        <item quantity="other">트랙 %d곡</item>
+    </plurals>
+
+    <string name="stats_week_label">%1$d주차</string>
+</resources>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beta_sheet_avoid_1">Informes genéricos como \"No funciona\".</string>
+
+    <string name="beta_sheet_avoid_2">Múltiples problemas no relacionados en un solo informe.</string>
+
+    <string name="beta_sheet_avoid_3">Registros sin editar o capturas de pantalla con datos privados.</string>
+
+    <string name="beta_sheet_avoid_title">Por favor evita</string>
+
+    <string name="beta_sheet_before_1">Busca en los problemas abiertos y cerrados existentes para evitar duplicados.</string>
+
+    <string name="beta_sheet_before_2">Actualiza a la última versión de Meloa y confirma que el problema sigue ocurriendo.</string>
+
+    <string name="beta_sheet_before_3">Reinicia la aplicación y confirma que el problema persiste.</string>
+
+    <string name="beta_sheet_before_4">Intenta reproducirlo y escribe los pasos exactos.</string>
+
+    <string name="beta_sheet_before_title">Antes de abrir un problema</string>
+
+    <string name="beta_sheet_bug_actual">Comportamiento actual:</string>
+
+    <string name="beta_sheet_bug_expected">Comportamiento esperado:</string>
+
+    <string name="beta_sheet_bug_frequency">¿Con qué frecuencia ocurre? Siempre / A veces / Raras veces.</string>
+
+    <string name="beta_sheet_bug_logs">Registros / pila de llamadas: si está disponible.</string>
+
+    <string name="beta_sheet_bug_screenshot">Captura de pantalla / vídeo: si está disponible.</string>
+
+    <string name="beta_sheet_bug_steps">Pasos para reproducir: 1. 2. 3.</string>
+
+    <string name="beta_sheet_bug_summary">Resumen breve:</string>
+
+    <string name="beta_sheet_bug_summary_text">Copia estos campos cuando algo se comporte incorrectamente o falle.</string>
+
+    <string name="beta_sheet_bug_template_title">Informe de error</string>
+
+    <string name="beta_sheet_bug_title">Informe de error</string>
+
+    <string name="beta_sheet_env_android">Versión de Android:</string>
+
+    <string name="beta_sheet_env_device">Modelo de dispositivo:</string>
+
+    <string name="beta_sheet_env_extra">Contexto adicional: Uso de tarjeta SD, ajustes especiales, permisos, etc.</string>
+
+    <string name="beta_sheet_env_source">Origen de la instalación: GitHub Release, compilación de depuración, compilación nocturna, etc.</string>
+
+    <string name="beta_sheet_env_title">Entorno</string>
+
+    <string name="beta_sheet_env_version">Versión de Meloa:</string>
+
+    <string name="beta_sheet_expect_1">Pueden ocurrir errores, fallos o funciones incompletas de forma inesperada.</string>
+
+    <string name="beta_sheet_expect_2">Algunas funciones pueden cambiar o eliminarse sin previo aviso.</string>
+
+    <string name="beta_sheet_expect_3">Las versiones beta pueden ser más inestables que las versiones de lanzamiento.</string>
+
+    <string name="beta_sheet_expect_4">Comprueba siempre si hay actualizaciones antes de informar de un problema conocido.</string>
+
+    <string name="beta_sheet_expect_summary">Qué pueden cambiar, romper o mejorar las versiones beta durante las pruebas.</string>
+
+    <string name="beta_sheet_expect_title">Qué esperar</string>
+
+    <string name="beta_sheet_feature_alternatives">Alternativas consideradas: ¿Algún otro enfoque?</string>
+
+    <string name="beta_sheet_feature_mockup">Maqueta o imagen de referencia si está disponible.</string>
+
+    <string name="beta_sheet_feature_problem">Probleman statement: ¿Qué problema estás intentando resolver?</string>
+
+    <string name="beta_sheet_feature_scope">Ámbito: ¿Qué pantallas o flujos se ven afectados?</string>
+
+    <string name="beta_sheet_feature_solution">Solución propuesta: ¿Cómo debería funcionar?</string>
+
+    <string name="beta_sheet_feature_summary">Copia estos campos cuando quieras una nueva función o mejora.</string>
+
+    <string name="beta_sheet_feature_title">Solicitud de función</string>
+
+    <string name="beta_sheet_github_body">Busca primero, luego abre un informe enfocado para errores, fallos, solicitudes o preguntas.</string>
+
+    <string name="beta_sheet_github_title">Acceso rápido a problemas de GitHub</string>
+
+    <string name="beta_sheet_issue_type_bug">Informe de error: Algo se comporta incorrectamente.</string>
+
+    <string name="beta_sheet_issue_type_feature">Solicitud de función: Añadir una nueva función o mejora.</string>
+
+    <string name="beta_sheet_issue_type_question">Pregunta: Usa Discusiones si está habilitado, o abre un problema con la etiqueta de pregunta.</string>
+
+    <string name="beta_sheet_issue_type_title">¿Qué tipo de problema?</string>
+
+    <string name="beta_sheet_nightly_access">Accede a ellas desde los artefactos del flujo de trabajo de GitHub Actions del repositorio si están disponibles.</string>
+
+    <string name="beta_sheet_nightly_body">Las compilaciones nocturnas se generan a partir del último commit y pueden contener cambios inacabados, errores temporales o regresiones. Son más experimentales que los lanzamientos oficiales.</string>
+
+    <string name="beta_sheet_nightly_report_body">Al informar de un problema desde una compilación nocturna, menciona siempre que ocurrió en una compilación nocturna, no en el lanzamiento oficial. Incluye la fecha de la compilación, el nombre o número de ejecución del flujo de trabajo o el SHA del commit si es posible. También comprueba si el mismo problema ocurre en el último lanzamiento oficial.</string>
+
+    <string name="beta_sheet_nightly_report_title">Informar de problemas de compilaciones nocturnas</string>
+
+    <string name="beta_sheet_nightly_summary">Cómo se diferencian las nocturnas de las versiones finales y qué incluir cuando fallan.</string>
+
+    <string name="beta_sheet_nightly_title">Compilaciones nocturnas (nightly)</string>
+
+    <string name="beta_sheet_open_issues">Ver problemas abiertos</string>
+
+    <string name="beta_sheet_privacy_body">Antes de publicar registros, capturas de pantalla o vídeos, elimina la información personal o privada.</string>
+
+    <string name="beta_sheet_privacy_title">Nota de privacidad</string>
+
+    <string name="beta_sheet_quality_summary">Haz que el informe sea fácil de clasificar y seguro de compartir.</string>
+
+    <string name="beta_sheet_quality_title">Títulos, privacidad y ámbito</string>
+
+    <string name="beta_sheet_report_bug">Informar de un error o fallo</string>
+
+    <string name="beta_sheet_report_summary">Una lista de comprobación rápida antes de abrir un nuevo problema.</string>
+
+    <string name="beta_sheet_report_title">Cómo informar</string>
+
+    <string name="beta_sheet_title_example_1">Ecualizador: El indicador se desplaza al cambiar de pestaña de preajustes</string>
+
+    <string name="beta_sheet_title_example_2">Búsqueda: La lista de historial no aparece con una consulta vacía</string>
+
+    <string name="beta_sheet_title_example_3">Función: Añadir opción de ordenación de lista \"Añadido recientemente\"</string>
+
+    <string name="beta_sheet_title_examples_title">Buenos títulos de problemas</string>
+
+    <string name="beta_sheet_welcome_body">Estás usando una versión beta que puede contener errores, fallos o funciones experimentales. Ayúdanos a mejorar informando de los problemas.</string>
+
+    <string name="beta_sheet_welcome_body_stable">Estás usando la versión estable. Consulta el registro de cambios para ver las novedades e informa de cualquier cosa que no funcione bien.</string>
+
+    <string name="beta_sheet_welcome_title">Bienvenido a Meloa %1$s</string>
+</resources>

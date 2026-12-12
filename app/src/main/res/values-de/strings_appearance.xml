@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accuracy_current">Aktuell</string>
+
+    <string name="accuracy_more_accurate">Genauer</string>
+
+    <string name="accuracy_summary_balanced">%1$d • Ausgewogen</string>
+
+    <string name="accuracy_summary_current">0 • Aktuell</string>
+
+    <string name="accuracy_summary_precise">%1$d • Präzise</string>
+
+    <string name="accuracy_summary_subtle">%1$d • Subtil</string>
+
+    <string name="apply">Anwenden</string>
+
+    <string name="collage_pattern_arrow_fanfare">Pfeil-Fanfare</string>
+
+    <string name="collage_pattern_cosmic_swirl">Kosmischer Wirbel</string>
+
+    <string name="collage_pattern_heart_garden">Herzgarten</string>
+
+    <string name="collage_pattern_honeycomb_groove">Waben-Groove</string>
+
+    <string name="collage_pattern_pixel_cookie">Pixelkeks</string>
+
+    <string name="collage_pattern_pixel_mosaic">Pixelmosaik</string>
+
+    <string name="collage_pattern_soft_orbit">Sanfter Orbit</string>
+
+    <string name="collage_pattern_stardust_scatter">Sternenstaubregen</string>
+
+    <string name="collage_pattern_sunny_bloom">Sonnenblüte</string>
+
+    <string name="collage_pattern_vinyl_stack">Vinylstapel</string>
+
+    <string name="color_accuracy_subtitle">0 = aktuelle Einstellung. Höhere Werte = näher am dominanten Cover-Farbton.</string>
+
+    <string name="color_accuracy_title">Farbtreue</string>
+
+    <string name="colors_title">Farben</string>
+
+    <string name="corner_dp_format">%1$d dp</string>
+
+    <string name="corner_radius_label">Eckenradius</string>
+
+    <string name="dialog_palette_progress_format">%1$d von %2$d fertig</string>
+
+    <string name="dialog_palette_regenerate_failed">Palette für %1$s konnte nicht neu generiert werden</string>
+
+    <string name="dialog_palette_regenerated">Palette für %1$s neu generiert</string>
+
+    <string name="dialog_regenerate_palettes_confirm_body">Gecachte Farbdaten werden gelöscht und für %1$d Cover neu erstellt.</string>
+
+    <string name="dialog_regenerate_palettes_progress_body">%1$d einzigartige Cover werden neu verarbeitet. Bei großen Bibliotheken kann das etwas dauern.</string>
+
+    <string name="dialog_regenerate_palettes_title">Alle Album-Paletten neu generieren?</string>
+
+    <string name="dialog_regenerating_palettes_title">Album-Paletten werden neu generiert…</string>
+
+    <string name="navbar_adjust_subtitle">NavBar-Ecken an die Geräteecken anpassen – für ein stimmiges Aussehen.</string>
+
+    <string name="navbar_adjust_title">Eckenradius anpassen</string>
+
+    <string name="navigation_rail_collapse">Navigation einklappen</string>
+
+    <string name="navigation_rail_expand">Navigation ausklappen</string>
+
+    <string name="palette_force_regenerate_subtitle">Wähle einen Song aus, um gecachte Theme-Daten zu löschen und alle Palettenstile aus dem Album-Cover neu zu generieren.</string>
+
+    <string name="palette_force_regenerate_title">Album-Palette neu generieren erzwingen</string>
+
+    <string name="palette_label_expressive">Expressive</string>
+
+    <string name="palette_label_fruit_salad">Fruit Salad</string>
+
+    <string name="palette_label_tonal_spot">Tonal Spot</string>
+
+    <string name="palette_label_vibrant">Vibrant</string>
+
+    <string name="palette_regenerating_progress">Palette wird neu generiert…</string>
+
+    <string name="palette_style_expressive_desc">Starke Farbwechsel und Kontraste.</string>
+
+    <string name="palette_style_fruit_salad_desc">Verspielte, gedrehte Akzente.</string>
+
+    <string name="palette_style_heading">Palette-Stil</string>
+
+    <string name="palette_style_subtitle">Farben aus dem Cover für den Player wählen.</string>
+
+    <string name="palette_style_tonal_spot_desc">Ausgewogen und ruhig.</string>
+
+    <string name="palette_style_vibrant_desc">Kräftige, satte Akzente.</string>
+
+    <string name="toast_regenerated_palettes_all">%1$d Cover-Paletten neu generiert</string>
+
+    <string name="toast_regenerated_palettes_partial">%1$d von %2$d Cover-Paletten neu generiert</string>
+</resources>

@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_picker_count_multiple">Počet interpretů: %1$d</string>
+
+    <string name="artist_picker_count_single">1 interpret</string>
+
+    <string name="artist_picker_primary_label">Hlavní interpret</string>
+
+    <string name="artist_picker_shortcut_label">Stránka interpreta</string>
+
+    <string name="artist_picker_title">Vyberte interpreta</string>
+
+    <string name="audio_bookmarks_actions">Akce záložky</string>
+
+    <string name="audio_bookmarks_back_to_top">Zpět nahoru</string>
+
+    <string name="audio_bookmarks_cd_add">Uložit záložku</string>
+
+    <string name="audio_bookmarks_cd_delete_selected">Smazat vybrané</string>
+
+    <string name="audio_bookmarks_cd_open">Záložky přehrávání</string>
+
+    <string name="audio_bookmarks_cd_selected">Vybráno</string>
+
+    <string name="audio_bookmarks_clear_filter">Zrušit filtr</string>
+
+    <plurals name="audio_bookmarks_delete_folders_message">
+        <item quantity="one">%1$d záložka bude trvale smazána. Tuto akci nelze vrátit zpět.</item>
+        <item quantity="few">%1$d záložky budou trvale smazány. Tuto akci nelze vrátit zpět.</item>
+        <item quantity="many">%1$d záložky bude trvale smazáno. Tuto akci nelze vrátit zpět.</item>
+        <item quantity="other">%1$d záložek bude trvale smazáno. Tuto akci nelze vrátit zpět.</item>
+    </plurals>
+
+    <plurals name="audio_bookmarks_delete_folders_title">
+        <item quantity="one">Smazat tuto složku?</item>
+        <item quantity="few">Smazat %1$d složky?</item>
+        <item quantity="many">Smazat %1$d složky?</item>
+        <item quantity="other">Smazat %1$d složek?</item>
+    </plurals>
+
+    <string name="audio_bookmarks_delete_moments_message">Vybrané uložené pozice budou trvale odstraněny. Tuto akci nelze vrátit zpět.</string>
+
+    <plurals name="audio_bookmarks_delete_moments_title">
+        <item quantity="one">Smazat tuto záložku?</item>
+        <item quantity="few">Smazat %1$d záložky?</item>
+        <item quantity="many">Smazat %1$d záložky?</item>
+        <item quantity="other">Smazat %1$d záložek?</item>
+    </plurals>
+
+    <string name="audio_bookmarks_name_label">Název záložky</string>
+
+    <string name="audio_bookmarks_selected_count">Vybráno: %1$d</string>
+
+    <string name="audio_bookmarks_title">Záložky</string>
+
+    <string name="batch_edit_cover_art_heading">Hromadná úprava obalu</string>
+
+    <string name="batch_edit_cover_art_hint">Obal se nahradí u všech vybraných skladeb (celkem %d)</string>
+
+    <string name="batch_edit_failed">Skladby se nepodařilo aktualizovat</string>
+
+    <string name="batch_edit_info_message">Uloží se jen změněná pole. Prázdná pole si ponechají původní hodnoty.</string>
+
+    <string name="batch_edit_mixed_values">(různé hodnoty)</string>
+
+    <string name="batch_edit_multiple_covers">(různé obaly)</string>
+
+    <string name="batch_edit_optional">(volitelné – nechte prázdné, pokud nechcete hodnotu měnit)</string>
+
+    <string name="batch_edit_partial_success">Aktualizováno skladeb: %1$d z %2$d. Některé soubory se nepodařilo upravit.</string>
+
+    <string name="batch_edit_remove_all_art">Odebrat obaly všech vybraných skladeb</string>
+
+    <string name="batch_edit_set_cover_art">Nastavit obal pro všechny skladby</string>
+
+    <string name="batch_edit_success">Aktualizováno skladeb: %d</string>
+
+    <string name="batch_edit_toolbar_title">Upravit skladby (%d)</string>
+
+    <string name="close_notification_player">Zavřít přehrávač</string>
+
+    <string name="duplicates_group_count">Počet kopií: %1$d</string>
+
+    <string name="duplicates_none">Nenašly se žádné duplicitní skladby.</string>
+
+    <string name="duplicates_summary">Skupin: %1$d · skladeb: %2$d</string>
+
+    <string name="duplicates_title">Duplicitní skladby</string>
+
+    <string name="external_playback_error">Tento zvukový soubor nelze otevřít.</string>
+
+    <string name="external_queue_label">Rychlé přehrání</string>
+
+    <string name="metadata_edit_write_interrupted">Ukládání bylo přerušeno. Úplná kopie zůstala zachována a skladba se obnoví později.</string>
+
+    <string name="metadata_edit_write_still_pending">Neuloženo: nejprve je nutné obnovit skladbu. Povolte přístup, uvolněte místo a zkuste to znovu.</string>
+
+    <string name="metadata_restore_done">Skladby po přerušeném ukládání byly obnoveny</string>
+
+    <string name="metadata_restore_incomplete">Některé skladby se zatím nepodařilo obnovit. Aplikace to zkusí později.</string>
+
+    <string name="metadata_restore_permission_denied">Skladby se neobnovily. Aplikace znovu požádá o přístup později nebo při úpravě skladby.</string>
+
+    <string name="metadata_restore_permission_prompt">Povolte přístup, aby se daly obnovit skladby po přerušeném ukládání.</string>
+
+    <string name="metadata_updated_successfully">Metadata byla aktualizována</string>
+
+    <string name="next_track">Další skladba</string>
+
+    <string name="open_full_player">Otevřít celý přehrávač</string>
+
+    <string name="play_playback">Přehrát</string>
+
+    <string name="playback_speed_custom_action">Zadat přesnou rychlost</string>
+
+    <string name="playback_speed_custom_error">Zadejte rychlost od %1$s× do %2$s×</string>
+
+    <string name="playback_speed_custom_field_label">Rychlost</string>
+
+    <string name="playback_speed_custom_supporting">Od %1$s× do %2$s×, nejvýše dvě desetinná místa</string>
+
+    <string name="playback_speed_custom_title">Přesná rychlost přehrávání</string>
+
+    <string name="playback_speed_decrease">Zpomalit přehrávání</string>
+
+    <string name="playback_speed_description">Výška tónu zůstane stejná. Platí pro vše, co přehráváte.</string>
+
+    <string name="playback_speed_increase">Zrychlit přehrávání</string>
+
+    <string name="playback_speed_presets">Předvolby</string>
+
+    <string name="playback_speed_state_description">Rychlost %1$s×</string>
+
+    <string name="player_albums_added_to_queue_format">Do fronty přidáno alb: %1$d</string>
+
+    <string name="player_albums_queued_format">Ve frontě: %1$d alb (skladeb: %2$d)</string>
+
+    <string name="player_albums_will_play_next_format">Jako další se přehrají alba v počtu %1$d</string>
+
+    <string name="player_all_songs_already_in_favorites">Všechny skladby už jsou v oblíbených</string>
+
+    <string name="player_audio_output_more_devices">Další zařízení</string>
+
+    <string name="player_audio_output_more_devices_subtitle">Připojte nebo přepněte zařízení v systémové nabídce zvukových výstupů</string>
+
+    <string name="player_audio_output_this_phone">Tento telefon</string>
+
+    <string name="player_audio_output_title">Přehrát na</string>
+
+    <string name="player_audio_output_unknown_device">Zvukové zařízení</string>
+
+    <string name="player_audio_output_wired">Kabelová sluchátka</string>
+
+    <string name="player_batch_delete_files_deleted_skipped_format">Smazáno souborů: %1$d (přeskočeno kvůli přehrávání: %2$d)</string>
+
+    <string name="player_batch_delete_partial_format">Smazáno souborů: %1$d z %2$d</string>
+
+    <string name="player_batch_genre_updated_all">Aktualizováno skladeb: %1$d</string>
+
+    <string name="player_batch_genre_updated_partial">Aktualizováno skladeb: %1$d. Nezdařilo se: %2$d</string>
+
+    <string name="player_cannot_delete_currently_playing">Právě přehrávanou skladbu nelze smazat</string>
+
+    <string name="player_could_not_add_albums_next">Vybraná alba se nepodařilo zařadit k přehrání jako další</string>
+
+    <string name="player_could_not_add_albums_queue">Vybraná alba se nepodařilo přidat do fronty</string>
+
+    <string name="player_could_not_locate_song">Skladbu se nepodařilo najít</string>
+
+    <string name="player_could_not_queue_albums">Vybraná alba se nepodařilo zařadit do fronty</string>
+
+    <string name="player_could_not_queue_genres">Skladby z vybraných žánrů se nepodařilo zařadit do fronty</string>
+
+    <string name="player_creating_zip">Vytváření souboru ZIP…</string>
+
+    <string name="player_default_track_title">Skladba</string>
+
+    <string name="player_delete_file_not_found">Soubor se nepodařilo najít nebo smazat</string>
+
+    <string name="player_delete_files_failed">Soubory se nepodařilo smazat</string>
+
+    <string name="player_deletion_cancelled">Mazání bylo zrušeno</string>
+
+    <string name="player_error_skipping">Skladbu nelze přehrát, přeskakuje se</string>
+
+    <string name="player_file_deleted">Soubor byl smazán</string>
+
+    <string name="player_no_playable_songs_in_albums">Ve vybraných albech nejsou žádné skladby k přehrání</string>
+
+    <string name="player_no_playable_songs_in_genres">Ve vybraných žánrech nejsou žádné skladby k přehrání</string>
+
+    <string name="player_no_songs_in_library_toast">V knihovně nejsou žádné skladby</string>
+
+    <string name="player_no_songs_to_shuffle">Žádné skladby k náhodnému přehrávání.</string>
+
+    <string name="player_no_songs_were_in_favorites">Žádná ze skladeb nebyla v oblíbených</string>
+
+    <string name="player_only_first_n_albums_added_queue">Do fronty byla přidána jen první alba, celkem %1$d</string>
+
+    <string name="player_only_first_n_albums_next">K přehrání jako další byla zařazena jen první alba, celkem %1$d</string>
+
+    <string name="player_only_first_n_albums_queued">Do fronty byla zařazena jen první alba, celkem %1$d</string>
+
+    <string name="player_permission_denied_edit_files">Soubory nelze upravit bez oprávnění</string>
+
+    <string name="player_permission_denied_edit_this_file">Tento soubor nelze upravit bez oprávnění</string>
+
+    <string name="player_permission_denied_save_lyrics">Text skladby nelze uložit bez oprávnění</string>
+
+    <string name="player_playback_stopped_eot">Přehrávání bylo zastaveno po skončení skladby %1$s.</string>
+
+    <string name="player_queue_name_selected_albums">Vybraná alba</string>
+
+    <string name="player_queue_name_selected_genres">Vybrané žánry</string>
+
+    <string name="player_share_zip_failed_format">Sdílení se nezdařilo: %1$s</string>
+
+    <string name="player_song_not_found_in_list">Skladba v aktuálním seznamu není</string>
+
+    <string name="player_unsupported_format">Skladbu %1$s nelze přehrát: zařízení nemá dekodér pro %2$s</string>
+
+    <string name="player_unsupported_format_unknown">tento formát</string>
+
+    <string name="player_updating_n_songs">Aktualizace skladeb: %1$d…</string>
+
+    <string name="previous_track">Předchozí skladba</string>
+
+    <string name="sleep_timer_cancelled_toast">Časovač byl zrušen.</string>
+
+    <string name="sleep_timer_display_eot">Konec skladby</string>
+
+    <string name="sleep_timer_eot_no_song_toast">Zastavení na konci skladby nelze zapnout, protože není vybraná žádná aktivní skladba.</string>
+
+    <string name="sleep_timer_eot_song_changed_toast">Časovač byl vypnut kvůli přechodu ze skladby %1$s na %2$s.</string>
+
+    <string name="sleep_timer_eot_stop_at_end_toast">Přehrávání se zastaví na konci skladby.</string>
+
+    <string name="sleep_timer_label_current_track">Aktuální skladba</string>
+
+    <string name="sleep_timer_label_previous_track">Předchozí skladba</string>
+
+    <string name="sleep_timer_n_minutes_format">%1$d min</string>
+
+    <plurals name="sleep_timer_play_count_times">
+        <item quantity="one">%d×</item>
+        <item quantity="few">%d×</item>
+        <item quantity="many">%d×</item>
+        <item quantity="other">%d×</item>
+    </plurals>
+
+    <string name="sleep_timer_set_for_minutes_toast">Časovač byl nastaven na %1$d min.</string>
+
+    <string name="sleep_timer_ui_cancel_timer">Zrušit časovač</string>
+
+    <string name="sleep_timer_ui_custom_time">Vlastní čas</string>
+
+    <string name="sleep_timer_ui_end_of_current_track">Konec aktuální skladby</string>
+
+    <string name="sleep_timer_ui_play_count_label">Počet přehrání: %1$s</string>
+
+    <string name="sleep_timer_ui_play_count_one_time">Jednou</string>
+
+    <string name="sleep_timer_ui_set_custom_duration">Nastavit vlastní dobu</string>
+
+    <string name="sleep_timer_ui_slider_label_timer">Časovač</string>
+
+    <string name="sleep_timer_ui_title">Časovač vypnutí</string>
+</resources>

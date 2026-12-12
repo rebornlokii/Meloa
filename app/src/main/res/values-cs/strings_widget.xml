@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_album_art_of">Obal alba: %1$s</string>
+
+    <string name="cd_album_art_placeholder">Zástupný obrázek: %1$s</string>
+
+    <string name="glance_widget_description">Widget, který se přizpůsobí zvolené velikosti</string>
+
+    <string name="widget_album_art">Obal alba</string>
+
+    <string name="widget_album_art_placeholder">Zástupný obrázek obalu alba</string>
+
+    <string name="widget_bar_4x1_desc">Kompaktní lišta přehrávače</string>
+
+    <string name="widget_control_4x2_desc">Úplné ovládání včetně náhodného přehrávání a opakování</string>
+
+    <string name="widget_grid_2x2_desc">Jednoduchý čtvercový přehrávač</string>
+
+    <string name="widget_preview_artist">Interpret</string>
+
+    <string name="widget_preview_song_title">Název skladby</string>
+
+    <string name="widget_tap_to_open">Klepnutím otevřete</string>
+
+    <string name="widget_tap_to_play">Klepnutím přehrajete</string>
+
+    <string name="widget_wavy_progress_bar_desc">Průběh přehrávání: %1$d procent</string>
+</resources>

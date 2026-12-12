@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_logout">Keluar</string>
+
+    <string name="cd_sync">Sinkronisasi</string>
+
+    <string name="dash_action_disconnect">Putuskan sambungan</string>
+
+    <string name="dash_action_sync">Sinkronisasi</string>
+
+    <string name="dash_action_sync_library">Sinkronkan pustaka</string>
+
+    <string name="dash_jellyfin_sync_favorites_failed">Gagal menyinkronkan favorit dengan Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_subtitle">Sinkronisasi dua arah lagu yang disukai dengan favorit Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_synced">Favorit disinkronkan dengan Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_title">Sinkronkan favorit</string>
+
+    <string name="dash_last_synced_format">Terakhir disinkronkan: %1$s</string>
+
+    <string name="dash_libraries_all">Semua pustaka</string>
+
+    <string name="dash_libraries_all_subtitle">Sertakan setiap pustaka yang tersedia di server ini</string>
+
+    <string name="dash_libraries_change">Ubah</string>
+
+    <string name="dash_libraries_folder_subtitle">Sertakan pustaka ini pada sinkronisasi pustaka berikutnya</string>
+
+    <string name="dash_libraries_load_failed">Tidak dapat memuat pustaka; sinkronisasi memakai semuanya</string>
+
+    <string name="dash_libraries_more_count">+%1$d lagi</string>
+
+    <string name="dash_libraries_not_music">Bukan pustaka musik</string>
+
+    <string name="dash_libraries_selected_count">%1$d dari %2$d terpilih</string>
+
+    <string name="dash_libraries_sheet_subtitle">Pilih pustaka server mana yang disertakan saat menyinkronkan pustaka utama.</string>
+
+    <string name="dash_libraries_sync_needed">Sinkronkan pustaka untuk menerapkan perubahan</string>
+
+    <string name="dash_libraries_title">Pustaka</string>
+
+    <string name="dash_library_playlist_title">Pustaka</string>
+
+    <string name="dash_playlists_empty_hint_jellyfin">Ketuk sinkronisasi untuk mengambil playlist Jellyfin Anda</string>
+
+    <string name="dash_playlists_empty_hint_subsonic">Ketuk sinkronisasi untuk mengambil playlist Anda</string>
+
+    <string name="dash_playlists_empty_title">Belum ada playlist yang disinkronkan</string>
+
+    <string name="dash_playlists_synced_count">%1$d playlist disinkronkan</string>
+
+    <string name="dash_quick_actions">Tindakan cepat</string>
+
+    <string name="dash_quick_actions_jellyfin_subtitle">Kelola koneksi server Jellyfin Anda.</string>
+
+    <string name="dash_quick_actions_subsonic_subtitle">Kelola Navidrome, Airsonic, dan server lain yang kompatibel dengan Subsonic.</string>
+
+    <string name="dash_song_count">%1$d lagu</string>
+
+    <string name="dash_status_fetching_albums">Mengambil daftar album...</string>
+
+    <string name="dash_status_fetching_playlists">Mengambil playlist...</string>
+
+    <string name="dash_status_fetching_songs_from_format">Mengambil lagu dari %1$s...</string>
+
+    <string name="dash_status_library_sync_complete">Sinkronisasi pustaka selesai</string>
+
+    <string name="dash_status_no_songs_found">Tidak ada lagu pustaka ditemukan</string>
+
+    <string name="dash_status_saving_songs_format">Menyimpan %1$d lagu ke database...</string>
+
+    <string name="dash_status_sync_complete">Sinkronisasi selesai</string>
+
+    <string name="dash_status_syncing">Menyinkronkan</string>
+
+    <string name="dash_status_syncing_library">Menyinkronkan pustaka...</string>
+
+    <string name="dash_status_syncing_playlist_format">Menyinkronkan playlist: %1$s</string>
+
+    <string name="dash_status_updating_local">Memperbarui pustaka lokal...</string>
+
+    <string name="dash_title_playlists">Playlist</string>
+
+    <string name="error_share_song_format">Tidak dapat membagikan lagu: %1$s</string>
+
+    <string name="screen_subsonic_dashboard_title">Subsonic</string>
+
+    <string name="streaming_subtitle">Alirkan musik dari akun cloud Anda</string>
+
+    <string name="streaming_title">Cloud Streaming</string>
+
+    <string name="toast_added_to_queue">Ditambahkan ke antrean</string>
+
+    <string name="toast_playing_next">Diputar berikutnya</string>
+
+    <string name="toast_playlist_created">Playlist berhasil dibuat</string>
+</resources>

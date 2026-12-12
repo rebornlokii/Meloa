@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accuracy_current">当前</string>
+
+    <string name="accuracy_more_accurate">更高准确度</string>
+
+    <string name="accuracy_summary_balanced">%1$d · 均衡</string>
+
+    <string name="accuracy_summary_current">0 · 当前</string>
+
+    <string name="accuracy_summary_precise">%1$d · 精准</string>
+
+    <string name="accuracy_summary_subtle">%1$d · 轻微</string>
+
+    <string name="apply">应用</string>
+
+    <string name="collage_pattern_arrow_fanfare">箭头礼赞</string>
+
+    <string name="collage_pattern_cosmic_swirl">宇宙漩涡</string>
+
+    <string name="collage_pattern_heart_garden">爱心花园</string>
+
+    <string name="collage_pattern_honeycomb_groove">蜂巢律动</string>
+
+    <string name="collage_pattern_pixel_cookie">像素饼干</string>
+
+    <string name="collage_pattern_pixel_mosaic">像素马赛克</string>
+
+    <string name="collage_pattern_soft_orbit">柔和轨道</string>
+
+    <string name="collage_pattern_stardust_scatter">星尘散落</string>
+
+    <string name="collage_pattern_sunny_bloom">阳光绽放</string>
+
+    <string name="collage_pattern_vinyl_stack">黑胶叠层</string>
+
+    <string name="color_accuracy_subtitle">0 保持当前调校；数值越高越贴近专辑封面主色调。</string>
+
+    <string name="color_accuracy_title">色彩准确度</string>
+
+    <string name="colors_title">颜色设置</string>
+
+    <string name="corner_dp_format">%1$d dp</string>
+
+    <string name="corner_radius_label">圆角半径</string>
+
+    <string name="dialog_palette_progress_format">已完成 %1$d / %2$d</string>
+
+    <string name="dialog_palette_regenerate_failed">%1$s 配色重建失败</string>
+
+    <string name="dialog_palette_regenerated">已为 %1$s 重新生成配色</string>
+
+    <string name="dialog_regenerate_palettes_confirm_body">该操作会清空缓存主题数据，为%1$d张专辑封面全部重新生成配色。</string>
+
+    <string name="dialog_regenerate_palettes_progress_body">为%1$d张不同专辑封面重建缓存配色。曲库很大时耗时较长。</string>
+
+    <string name="dialog_regenerate_palettes_title">重建全部专辑配色？</string>
+
+    <string name="dialog_regenerating_palettes_title">正在重建专辑配色…</string>
+
+    <string name="navbar_adjust_subtitle">让导航栏圆角匹配设备物理圆角，实现无缝视觉效果。</string>
+
+    <string name="navbar_adjust_title">调整圆角大小</string>
+
+    <string name="navigation_rail_collapse">收起导航栏</string>
+
+    <string name="navigation_rail_expand">展开导航栏</string>
+
+    <string name="palette_force_regenerate_subtitle">选中歌曲，清除缓存并从专辑封面重新生成配色</string>
+
+    <string name="palette_force_regenerate_title">强制重建专辑配色</string>
+
+    <string name="palette_label_expressive">表现力</string>
+
+    <string name="palette_label_fruit_salad">缤纷色彩</string>
+
+    <string name="palette_label_tonal_spot">柔和色调</string>
+
+    <string name="palette_label_vibrant">鲜亮</string>
+
+    <string name="palette_regenerating_progress">正在重建配色…</string>
+
+    <string name="palette_style_expressive_desc">大胆色相偏移，高对比度。</string>
+
+    <string name="palette_style_fruit_salad_desc">活泼的旋转强调色调。</string>
+
+    <string name="palette_style_heading">调色板风格</string>
+
+    <string name="palette_style_subtitle">选择用于播放器界面的专辑配色。</string>
+
+    <string name="palette_style_tonal_spot_desc">色调均衡柔和。</string>
+
+    <string name="palette_style_vibrant_desc">高饱和度强调色。</string>
+
+    <string name="toast_regenerated_palettes_all">已重建%1$d个专辑封面配色</string>
+
+    <string name="toast_regenerated_palettes_partial">已重建%1$d / %2$d个专辑封面配色</string>
+</resources>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transition_active_status">Active Status</string>
+
+    <string name="transition_curves_subtitle">Fine tune the audio slope</string>
+
+    <string name="transition_curves_title">Volume Curves</string>
+
+    <string name="transition_custom_override_body">Enable to set specific rules for this playlist.</string>
+
+    <string name="transition_custom_override_title">Custom Override</string>
+
+    <string name="transition_duration_subtitle_format">%1$ds total overlap</string>
+
+    <string name="transition_duration_title">Transition Duration</string>
+
+    <string name="transition_fade_in">Fade In</string>
+
+    <string name="transition_fade_out">Fade Out</string>
+
+    <string name="transition_intro_global">This configuration applies to all playback sources unless overridden.</string>
+
+    <string name="transition_intro_playlist">Configure default behavior for this specific playlist.</string>
+
+    <string name="transition_mode_crossfade">Crossfade</string>
+
+    <string name="transition_mode_none">None</string>
+
+    <string name="transition_overlap_explanation_format">Tracks will overlap for %1$ds</string>
+
+    <string name="transition_reset_cd">Reset</string>
+
+    <string name="transition_save_cd">Save</string>
+
+    <string name="transition_snackbar_saved">Changes saved successfully</string>
+
+    <string name="transition_snackbar_using_global">Using global defaults</string>
+
+    <string name="transition_status_custom_override">Custom Override</string>
+
+    <string name="transition_status_following_global">Following Global</string>
+
+    <string name="transition_status_global_default">Global Default</string>
+
+    <string name="transition_status_playlist_default">Playlist Default</string>
+
+    <string name="transition_style_subtitle">How tracks blend together</string>
+
+    <string name="transition_style_title">Transition Style</string>
+
+    <string name="transition_title_global">Global transitions</string>
+
+    <string name="transition_title_playlist_rules">Playlist rules</string>
+
+    <string name="transition_visualizer_current">Current Song</string>
+
+    <string name="transition_visualizer_next">Next Song</string>
+</resources>

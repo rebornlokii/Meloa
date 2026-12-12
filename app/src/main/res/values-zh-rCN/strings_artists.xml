@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_cd_configure">配置</string>
+
+    <string name="artist_ex_1_in">"Artist1/Artist2"</string>
+
+    <string name="artist_ex_1_out">Artist1，Artist2</string>
+
+    <string name="artist_ex_2_in">"Drake feat. Rihanna"</string>
+
+    <string name="artist_ex_2_out">Drake，Rihanna</string>
+
+    <string name="artist_ex_3_in">"Marshmello x Bastille"</string>
+
+    <string name="artist_ex_3_out">Marshmello，Bastille</string>
+
+    <string name="artist_ex_4_in">"Song (ft. B)" by A</string>
+
+    <string name="artist_ex_4_out">A，B</string>
+
+    <string name="artist_ex_5_in">"AC\\DC"</string>
+
+    <string name="artist_ex_5_out">AC/DC（已转义）</string>
+
+    <string name="artist_example_arrow"> → </string>
+
+    <string name="artist_example_bullet">♪</string>
+
+    <string name="artist_examples_title">示例</string>
+
+    <string name="artist_extract_from_title">从歌曲标题提取艺术家</string>
+
+    <string name="artist_extract_from_title_sub">识别标题内 feat.、ft.、with 等合作标识</string>
+
+    <string name="artist_group_by_album_artist">按专辑艺术家分组</string>
+
+    <string name="artist_group_by_album_artist_sub">艺术家列表与专辑将按照专辑艺术家分组，避免合作、合辑艺术家扰乱列表。</string>
+
+    <string name="artist_info_body">Meloa 使用字符分隔符（/、;、&amp;）以及关键词分隔符（feat.、ft.、vs.、x）拆分艺术家标签，关键词分隔符匹配不区分大小写。
+
+“从歌曲标题提取艺术家”可以识别歌名内类似 (feat. 艺人) 的格式。
+
+反斜杠(\)可用来转义字符分隔符。</string>
+
+    <string name="artist_info_title">关于多艺术家解析</string>
+
+    <string name="artist_item_char_delimiters">字符分隔符</string>
+
+    <string name="artist_item_char_delimiters_current">当前：%1$s</string>
+
+    <string name="artist_item_word_delimiters">关键词分隔符</string>
+
+    <string name="artist_rescan">重新扫描</string>
+
+    <string name="artist_rescan_banner_body">艺术家解析设置已变更，请重新扫描曲库以生效。</string>
+
+    <string name="artist_rescan_banner_title">需要重新扫描</string>
+
+    <string name="artist_rescan_scanning">扫描中…</string>
+
+    <string name="artist_section_library_org">曲库整理</string>
+
+    <string name="artist_section_multi_parsing">多艺术家解析</string>
+
+    <string name="artist_word_current_prefix">当前：%1$s</string>
+
+    <string name="artist_word_none">无</string>
+
+    <string name="cd_collapse_title">收起 %1$s</string>
+
+    <string name="cd_expand_title">展开 %1$s</string>
+
+    <string name="cd_open_album_title">打开专辑 %1$s</string>
+
+    <string name="cd_play_title">播放 %1$s</string>
+
+    <string name="change_photo">更换图片</string>
+
+    <string name="edit_artist_image_cd">编辑艺术家封面</string>
+
+    <string name="reset_to_default">恢复默认</string>
+</resources>

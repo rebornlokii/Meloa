@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_to_favorites">Favorilere ekle</string>
+
+    <string name="cd_album_icon">Albüm</string>
+
+    <string name="cd_artist_icon">Sanatçı</string>
+
+    <string name="cd_audio_format_icon">Ses biçimi</string>
+
+    <string name="cd_choose_song_tone">Bu şarkıyı sistem sesi olarak nasıl kullanacağınızı seçin</string>
+
+    <string name="cd_details_tab">Ayrıntılar</string>
+
+    <string name="cd_disc_number_icon">Disk numarası</string>
+
+    <string name="cd_duration_icon">Süre</string>
+
+    <string name="cd_edit_song_metadata">Şarkı meta verisini düzenle</string>
+
+    <string name="cd_file_icon">Dosya</string>
+
+    <string name="cd_genre_icon">Tür</string>
+
+    <string name="cd_info_icon">Bilgi</string>
+
+    <string name="cd_provider_icon">Sağlayıcı</string>
+
+    <string name="cd_remove_from_favorites">Favorilerden kaldır</string>
+
+    <string name="cd_replaygain_album">ReplayGain albüm</string>
+
+    <string name="cd_replaygain_track">ReplayGain parça</string>
+
+    <string name="cd_show_metadata_info">Bilgiyi göster</string>
+
+    <string name="cd_song_title_icon">Başlık</string>
+
+    <string name="cd_track_number_icon">Parça numarası</string>
+
+    <string name="edit_song_add_custom_field">Meta veri alanı ekle</string>
+
+    <string name="edit_song_apply_cover_art">Kapak resmini uygula</string>
+
+    <string name="edit_song_change_cover_art">Kapak resmini değiştir</string>
+
+    <string name="edit_song_cover_art_heading">Kapak resmi</string>
+
+    <string name="edit_song_cover_art_hint">Kare bir görsel seçin ve ince ayar yaparak kapak resminizin uygulamada harika görünmesini sağlayın.</string>
+
+    <string name="edit_song_crop_dialog_hint">Mükemmel çerçevelemeyi bulmak için sıkıştırma ve sürükleme hareketlerini kullanın.</string>
+
+    <string name="edit_song_crop_dialog_title">Kapak resminizi ayarlayın</string>
+
+    <string name="edit_song_custom_field_name">Alan adı</string>
+
+    <string name="edit_song_custom_field_value">Değer</string>
+
+    <string name="edit_song_custom_metadata_description">0–5 arasında puan verin veya MOOD, COMMENT, YEAR ya da BPM gibi metin alanları ekleyin.</string>
+
+    <string name="edit_song_custom_metadata_formats">Puan ve özel alanlar MP3, WAV, AIFF, FLAC, OGG, Opus, M4A, M4B ve MP4 dosyalarına yazılabilir.</string>
+
+    <string name="edit_song_custom_metadata_heading">İsteğe bağlı meta veri</string>
+
+    <string name="edit_song_custom_metadata_invalid">İsteğe bağlı meta veri alanlarını kontrol edin.</string>
+
+    <string name="edit_song_delete_cover_art">Kapak resmini sil</string>
+
+    <string name="edit_song_got_it">Anladım</string>
+
+    <string name="edit_song_info_dialog_body">Bir şarkının meta verisini düzenlemek, kitaplığınızda nasıl görüntülendiğini ve düzenlendiğini etkileyebilir. Değişiklikler kalıcıdır ve geri alınamayabilir.</string>
+
+    <string name="edit_song_info_dialog_title">Şarkı meta verisi düzenleniyor</string>
+
+    <string name="edit_song_rating">Puan (0–5)</string>
+
+    <string name="edit_song_rating_not_set">Ayarlanmadı</string>
+
+    <string name="edit_song_remove_custom_field">Alanı kaldır</string>
+
+    <string name="edit_song_toolbar_title">Şarkıyı düzenle</string>
+
+    <string name="edit_song_unable_to_load_image">Seçilen görsel yüklenemedi</string>
+
+    <string name="placeholder_replaygain_album_example">-8.20</string>
+
+    <string name="placeholder_replaygain_track_example">-6.50</string>
+
+    <string name="song_field_album">Albüm</string>
+
+    <string name="song_field_album_artist">Albüm sanatçısı</string>
+
+    <string name="song_field_artist">Sanatçı</string>
+
+    <string name="song_field_composer">Besteci</string>
+
+    <string name="song_field_disc_number">Disk numarası</string>
+
+    <string name="song_field_genre">Tür</string>
+
+    <string name="song_field_replaygain_album_db">ReplayGain albüm (dB)</string>
+
+    <string name="song_field_replaygain_track_db">ReplayGain parça (dB)</string>
+
+    <string name="song_field_title">Başlık</string>
+
+    <string name="song_field_track_number">Parça numarası</string>
+
+    <string name="song_info_choose_tone">Ses olarak ayarla</string>
+
+    <string name="song_info_label_duration">Süre</string>
+
+    <string name="song_info_label_path">Dosya yolu</string>
+
+    <string name="song_info_label_provider">Sağlayıcı</string>
+
+    <string name="song_info_label_song_metadata">Şarkı bilgisi</string>
+
+    <string name="song_info_ringtone_failed">Zil sesi ayarlanamadı: %1$s</string>
+
+    <string name="song_info_ringtone_local_only">Yalnızca yerel şarkılar zil sesi olarak kullanılabilir.</string>
+
+    <string name="song_info_ringtone_missing_file">Bu ses dosyası zil sesi için hazırlanamadı.</string>
+
+    <string name="song_info_ringtone_permission_missing">Sistem ayarlarını değiştirme etkinleştirilmedi.</string>
+
+    <string name="song_info_ringtone_permission_prompt">Sistem ayarlarını değiştirme iznini etkinleştirin, ardından işlemi otomatik olarak tamamlamak için Meloa\'e dönün.</string>
+
+    <string name="song_info_set_as_short">Şu şekilde ayarla:</string>
+
+    <string name="song_info_share_chooser_title">Şarkı dosyasını şununla paylaş:</string>
+
+    <string name="song_info_tab_details">Ayrıntılar</string>
+
+    <string name="song_info_tab_info_badge">BİLGİ</string>
+
+    <string name="song_info_tab_options">Seçenekler</string>
+
+    <string name="song_info_tab_options_badge">SEÇENEKLER</string>
+
+    <string name="song_info_tone_alarm_label">alarm sesi</string>
+
+    <string name="song_info_tone_alarm_subtitle">Saat alarmlari</string>
+
+    <string name="song_info_tone_alarm_title">Alarm sesi</string>
+
+    <string name="song_info_tone_confirm_action">Sesi ayarla</string>
+
+    <string name="song_info_tone_confirm_body">\"%1$s\" %2$s olarak ayarlansın mı?</string>
+
+    <string name="song_info_tone_confirm_title">Ses değişikliğini onayla</string>
+
+    <string name="song_info_tone_notification_label">bildirim sesi</string>
+
+    <string name="song_info_tone_notification_subtitle">Mesajlar ve uygulama bildirimleri</string>
+
+    <string name="song_info_tone_notification_title">Bildirim sesi</string>
+
+    <string name="song_info_tone_picker_body">Meloa\'in bu sesi nereye yüklemesi gerektiğini seçin.</string>
+
+    <string name="song_info_tone_picker_title">Bu şarkıyı şu amaçla kullan:</string>
+
+    <string name="song_info_tone_ringtone_label">zil sesi</string>
+
+    <string name="song_info_tone_ringtone_subtitle">Gelen aramalar</string>
+
+    <string name="song_info_tone_ringtone_title">Telefon zil sesi</string>
+
+    <string name="song_info_tone_success">\"%1$s\" %2$s olarak ayarlandı</string>
+</resources>

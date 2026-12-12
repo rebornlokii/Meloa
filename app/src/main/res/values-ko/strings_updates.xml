@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_action_allow_installs">설치 허용</string>
+
+    <string name="updates_action_cancel">취소</string>
+
+    <string name="updates_action_check">업데이트 확인</string>
+
+    <string name="updates_action_check_again">다시 확인</string>
+
+    <string name="updates_action_dismiss">닫기</string>
+
+    <string name="updates_action_install">다운로드 및 설치</string>
+
+    <string name="updates_action_open_prompt">설치 창 열기</string>
+
+    <string name="updates_action_release_notes">릴리스 노트</string>
+
+    <string name="updates_action_switch">전환 방법</string>
+
+    <string name="updates_auto_check_subtitle">하루에 한 번 업데이트를 확인하고, 사용 가능한 업데이트가 있으면 알려 드립니다.</string>
+
+    <string name="updates_auto_check_title">자동으로 확인</string>
+
+    <string name="updates_channel_alpha">알파</string>
+
+    <string name="updates_channel_alpha_description">병합되는 모든 변경 사항마다 빌드가 만들어져 GitHub에 게시됩니다. 다소 불안정할 수 있습니다.</string>
+
+    <string name="updates_channel_alpha_source">알파 · GitHub</string>
+
+    <string name="updates_channel_stable">안정</string>
+
+    <string name="updates_channel_stable_description">github에서 빌드하고 서명한 검증된 릴리스입니다.</string>
+
+    <string name="updates_channel_stable_source">안정 · github</string>
+
+    <string name="updates_channel_title">릴리스 채널</string>
+
+    <string name="updates_error_check">업데이트 서버에 연결할 수 없습니다. 연결 상태를 확인하고 다시 시도해 주세요.</string>
+
+    <string name="updates_error_download">다운로드에 실패했습니다. 다시 시도해 주세요.</string>
+
+    <string name="updates_error_install">Android에서 업데이트를 설치하지 못했습니다.</string>
+
+    <string name="updates_error_invalid_apk">다운로드한 파일은 이 앱의 업데이트가 아닙니다.</string>
+
+    <string name="updates_error_not_newer">다운로드한 빌드가 설치된 빌드보다 최신이 아닙니다.</string>
+
+    <string name="updates_error_nothing_published">이 채널에는 아직 이 기기용 빌드가 게시되지 않았습니다.</string>
+
+    <string name="updates_installed_version">설치된 버전: %1$s</string>
+
+    <string name="updates_notification_channel">앱 업데이트</string>
+
+    <string name="updates_notification_confirm_text">탭하여 설치를 확인하세요.</string>
+
+    <string name="updates_notification_confirm_title">Meloa 업데이트 마무리</string>
+
+    <string name="updates_notification_text">Meloa %1$s 버전을 설치할 준비가 되었습니다.</string>
+
+    <string name="updates_notification_title">업데이트 사용 가능</string>
+
+    <string name="updates_status_available">버전 %1$s 업데이트를 사용할 수 있습니다.</string>
+
+    <string name="updates_status_checking">업데이트 확인 중…</string>
+
+    <string name="updates_status_confirm">시스템 창에서 %1$s 설치를 확인하세요.</string>
+
+    <string name="updates_status_downloading">%1$s 다운로드 중…</string>
+
+    <string name="updates_status_downloading_progress">%1$s 다운로드 중… %2$d%%</string>
+
+    <string name="updates_status_idle">더 최신 빌드가 있는지 확인합니다.</string>
+
+    <string name="updates_status_installing">%1$s 설치 중…</string>
+
+    <string name="updates_status_permission">%1$s(으)로 업데이트를 마치려면 Meloa가 앱을 설치할 수 있도록 허용하세요.</string>
+
+    <string name="updates_status_reinstall">버전 %1$s 업데이트가 %2$s 채널에 있습니다. 채널을 전환하려면 앱을 다시 설치해야 합니다.</string>
+
+    <string name="updates_status_reinstall_signature">버전 %1$s 업데이트는 현재 빌드 위에 설치할 수 없습니다. 서명 키가 다르거나 패키지 이름이 다르기 때문입니다(예: 디버그 빌드).</string>
+
+    <string name="updates_status_up_to_date">최신 %1$s 빌드를 사용 중입니다.</string>
+
+    <string name="updates_switch_action_backup">백업</string>
+
+    <string name="updates_switch_action_close">닫기</string>
+
+    <string name="updates_switch_action_download">APK 다운로드</string>
+
+    <string name="updates_switch_action_open_github">github 페이지 열기</string>
+
+    <string name="updates_switch_action_uninstall">제거</string>
+
+    <string name="updates_switch_dialog_body">안정 빌드는 github에서, 알파 빌드는 GitHub에서 제공됩니다. 서명 키가 서로 달라 Android에서는 한쪽을 다른 쪽으로 업데이트할 수 없습니다. 제거하면 앱 데이터가 삭제되므로 먼저 백업하세요.</string>
+
+    <string name="updates_switch_dialog_title">다시 설치 필요</string>
+
+    <string name="updates_switch_step_backup">1. 백업을 생성하고 파일을 앱 밖에 저장하세요.</string>
+
+    <string name="updates_switch_step_download_alpha">2. %1$s APK를 다운로드하세요.</string>
+
+    <string name="updates_switch_step_download_stable">2. github가 없다면 설치한 뒤, 그곳에서 Meloa를 여세요.</string>
+
+    <string name="updates_switch_step_uninstall">3. 이 앱을 제거하고 새 빌드를 설치한 다음 백업을 복구하세요.</string>
+
+    <string name="updates_title">업데이트</string>
+</resources>

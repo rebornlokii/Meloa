@@ -29,7 +29,7 @@ class RecapStatsParityTest {
     private val repository = PlaybackStatsRepository(
         mockk(relaxed = true) {
             every { filesDir } returns createTempDirectory("recap-stats-parity-test-").toFile()
-            every { getString(R.string.presentation_batch_g_stats_week_label, *anyVararg()) } returns "Week"
+            every { getString(R.string.stats_week_label, *anyVararg()) } returns "Week"
         }
     )
 

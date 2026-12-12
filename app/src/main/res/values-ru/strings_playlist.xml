@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adjust_cover_hint">Используйте жесты масштабирования и перетаскивания для идеального кадрирования</string>
+
+    <string name="adjust_cover_title">Настройте обложку</string>
+
+    <string name="auto_generated_collage">Автоматический коллаж</string>
+
+    <string name="background_color">Цвет фона</string>
+
+    <string name="cd_add_photo">Добавить фото</string>
+
+    <string name="cd_back_or_cancel">Назад или отмена</string>
+
+    <string name="change">Изменить</string>
+
+    <string name="corner_radius">Радиус скругления</string>
+
+    <string name="create">Создать</string>
+
+    <string name="create_playlist_add_songs">Добавить песни</string>
+
+    <string name="create_playlist_creation_mode_manual">Вручную</string>
+
+    <string name="create_playlist_dialog_title">Новый плейлист</string>
+
+    <string name="create_playlist_edit_title">Редактировать плейлист</string>
+
+    <string name="create_playlist_name_label">Название плейлиста</string>
+
+    <string name="create_playlist_name_placeholder">Мой плейлист</string>
+
+    <string name="create_playlist_subtitle">Выберите способ создания.</string>
+
+    <string name="create_playlist_title">Создать плейлист</string>
+
+    <string name="creation_mode_manual_subtitle">Создайте обложку, значок, форму и выберите песни самостоятельно.</string>
+
+    <string name="creation_mode_smart">Умный</string>
+
+    <string name="curve">Кривая</string>
+
+    <string name="delete_playlist">Удалить плейлист</string>
+
+    <string name="delete_playlist_confirm_body">Вы уверены, что хотите удалить этот плейлист?</string>
+
+    <string name="delete_playlist_confirm_title">Удалить плейлист?</string>
+
+    <plurals name="delete_playlists_confirmation_body">
+        <item quantity="one">Вы уверены, что хотите удалить %d плейлист?</item>
+        <item quantity="few">Вы уверены, что хотите удалить %d плейлиста?</item>
+        <item quantity="many">Вы уверены, что хотите удалить %d плейлистов?</item>
+        <item quantity="other">Вы уверены, что хотите удалить %d плейлиста?</item>
+    </plurals>
+
+    <plurals name="delete_playlists_confirmation_title">
+        <item quantity="one">Удалить %d плейлист?</item>
+        <item quantity="few">Удалить %d плейлиста?</item>
+        <item quantity="many">Удалить %d плейлистов?</item>
+        <item quantity="other">Удалить %d плейлиста?</item>
+    </plurals>
+
+    <string name="done">Готово</string>
+
+    <string name="edit_cover_title">Изменить обложку</string>
+
+    <string name="export_playlist">Экспортировать плейлист</string>
+
+    <plurals name="exported_playlists_message">
+        <item quantity="one">Экспортирован %1$d плейлист в %2$s</item>
+        <item quantity="few">Экспортировано %1$d плейлиста в %2$s</item>
+        <item quantity="many">Экспортировано %1$d плейлистов в %2$s</item>
+        <item quantity="other">Экспортировано %1$d плейлистов в %2$s</item>
+    </plurals>
+
+    <string name="icon_symbol">Символ иконки</string>
+
+    <plurals name="n_songs_added_to_favorites">
+        <item quantity="one">%d трек добавлен в избранное</item>
+        <item quantity="few">%d трека добавлено в избранное</item>
+        <item quantity="many">%d треков добавлено в избранное</item>
+        <item quantity="other">%d треков добавлено в избранное</item>
+    </plurals>
+
+    <plurals name="n_songs_added_to_queue">
+        <item quantity="one">%d трек добавлен в очередь</item>
+        <item quantity="few">%d трека добавлено в очередь</item>
+        <item quantity="many">%d треков добавлено в очередь</item>
+        <item quantity="other">%d треков добавлено в очередь</item>
+    </plurals>
+
+    <plurals name="n_songs_removed_from_favorites">
+        <item quantity="one">%d трек удалён из избранного</item>
+        <item quantity="few">%d трека удалено из избранного</item>
+        <item quantity="many">%d треков удалено из избранного</item>
+        <item quantity="other">%d треков удалено из избранного</item>
+    </plurals>
+
+    <plurals name="n_songs_will_play_next">
+        <item quantity="one">%d трек будет воспроизведён следующим</item>
+        <item quantity="few">%d трека будут воспроизведены следующими</item>
+        <item quantity="many">%d треков будут воспроизведены следующими</item>
+        <item quantity="other">%d треков будут воспроизведены следующими</item>
+    </plurals>
+
+    <string name="new_name">Новое название</string>
+
+    <string name="new_playlist">Новый плейлист</string>
+
+    <string name="new_playlist_hint">Нажмите кнопку «Новый плейлист», чтобы начать.</string>
+
+    <string name="new_smart_playlist">Новый умный плейлист</string>
+
+    <string name="next">Далее</string>
+
+    <string name="no_playlist_created">Плейлисты не созданы.</string>
+
+    <string name="pick_image">Выбрать изображение</string>
+
+    <string name="play_it">Воспроизвести</string>
+
+    <string name="playlist_add_songs">Добавить треки</string>
+
+    <string name="playlist_created_songs_added_toast">Плейлист создан, треки добавлены</string>
+
+    <string name="playlist_creation_mode_manual">Вручную</string>
+
+    <string name="playlist_dismissed_message">Плейлист скрыт</string>
+
+    <string name="playlist_edit_action">Изменить плейлист</string>
+
+    <string name="playlist_empty_add_hint">Нажмите «Добавить треки», чтобы начать.</string>
+
+    <string name="playlist_empty_folder_body">В этой папке нет треков.</string>
+
+    <string name="playlist_empty_smart_body">Пока ни один трек не подходит под это умное правило.</string>
+
+    <string name="playlist_empty_title">Этот плейлист пуст.</string>
+
+    <string name="playlist_export_failed">Ошибка экспорта: %1$s</string>
+
+    <string name="playlist_name_label">Название плейлиста</string>
+
+    <string name="playlist_name_placeholder">Мой отличный микс</string>
+
+    <string name="playlist_none_to_export">Нет плейлистов для экспорта</string>
+
+    <string name="playlist_none_to_share">Нет плейлистов для отправки</string>
+
+    <string name="playlist_not_found">Плейлист не найден.</string>
+
+    <string name="playlist_options_title">Параметры плейлиста</string>
+
+    <string name="playlist_picker_add_songs_title">Добавить %1$d треков в…</string>
+
+    <string name="playlist_picker_select_playlists">Выберите плейлисты</string>
+
+    <string name="playlist_restored_toast">Плейлист восстановлен</string>
+
+    <string name="playlist_saved_toast">Сохранено</string>
+
+    <string name="playlist_share_chooser_title">Поделиться плейлистами</string>
+
+    <string name="playlist_share_failed">Ошибка отправки: %1$s</string>
+
+    <string name="playlist_songs_added_toast">Треки добавлены в плейлисты</string>
+
+    <string name="remove">Удалить</string>
+
+    <string name="remove_songs">Удалить треки</string>
+
+    <string name="rename_playlist_dialog_title">Переименовать плейлист</string>
+
+    <string name="reorder_song">Изменить порядок трека</string>
+
+    <string name="reorder_songs">Изменить порядок треков</string>
+
+    <string name="rotation">Поворот</string>
+
+    <string name="save">Сохранить</string>
+
+    <string name="save_as_format">Сохранить как: %1$s</string>
+
+    <string name="save_as_playlist_name_label">Название плейлиста</string>
+
+    <string name="save_as_playlist_sheet_title">Сохранить как плейлист</string>
+
+    <string name="scale">Масштаб</string>
+
+    <string name="search_playlists_hint">Поиск плейлистов…</string>
+
+    <string name="set_default_transition">Установить переход по умолчанию</string>
+
+    <string name="shape_parameters">Параметры формы</string>
+
+    <string name="shape_style">Стиль формы</string>
+
+    <plurals name="sharing_playlists_message">
+        <item quantity="one">Отправка %d плейлиста</item>
+        <item quantity="few">Отправка %d плейлистов</item>
+        <item quantity="many">Отправка %d плейлистов</item>
+        <item quantity="other">Отправка %d плейлистов</item>
+    </plurals>
+
+    <string name="sides">Стороны</string>
+
+    <string name="smart_rule">Умное правило</string>
+
+    <string name="smart_rule_forgotten_favorites_subtitle">Любимые треки, которые вы давно не включали.</string>
+
+    <string name="smart_rule_forgotten_favorites_title">Забытые любимые</string>
+
+    <string name="smart_rule_new_gems_subtitle">Недавно добавленные треки с небольшим числом прослушиваний.</string>
+
+    <string name="smart_rule_new_gems_title">Новые находки</string>
+
+    <string name="smart_rule_recently_played_subtitle">Треки, которые вы слушали недавно.</string>
+
+    <string name="smart_rule_recently_played_title">Недавно прослушанные</string>
+
+    <string name="smart_rule_top_played_subtitle">Ваши самые прослушиваемые треки.</string>
+
+    <string name="smart_rule_top_played_title">Часто прослушиваемые</string>
+
+    <string name="smoothness">Плавность</string>
+
+    <string name="song_picker_action_add">Добавить</string>
+
+    <string name="song_picker_error_load_failed">Не удалось загрузить треки</string>
+
+    <string name="song_picker_filter_favorites">Любимые</string>
+
+    <string name="song_picker_load_more">Загрузить ещё</string>
+
+    <string name="song_picker_search_label">Поиск или фильтрация треков…</string>
+
+    <string name="song_picker_title">Добавить треки</string>
+
+    <string name="sort_songs">Сортировать треки</string>
+
+    <string name="tab_default">По умолчанию</string>
+
+    <string name="tab_icon">Иконка</string>
+
+    <string name="tab_image">Изображение</string>
+</resources>

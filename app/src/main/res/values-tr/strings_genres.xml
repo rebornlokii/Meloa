@@ -1,6 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="library_tab_genres">Türler</string>
-    <string name="lib_empty_genres_title">Tür bulunamadı</string>
+    <string name="add_custom_genre">Özel Ekle</string>
+
+    <string name="add_custom_genre_title">Özel Tür Ekle</string>
+
+    <string name="cd_genre_illustration">Tür görseli</string>
+
+    <string name="genre_label_format">Tür: %1$s</string>
+
+    <string name="genre_name_label">Tür Adı</string>
+
+    <string name="genre_quick_fill">Türü Hızlı Doldur</string>
+
+    <string name="genre_shuffle_label">%1$s Karışık</string>
+
+    <string name="genre_sort_album">Albüm</string>
+
+    <string name="genre_sort_artist">Sanatçı</string>
+
+    <string name="genre_sort_by">Sıralama Kriteri</string>
+
+    <string name="genre_sort_shuffle">Karıştır</string>
+
+    <string name="genre_sort_title">Sırala &amp; Oynat</string>
+
+    <string name="genre_sort_title_opt">Başlık</string>
+
     <string name="lib_empty_genres_subtitle">Şarkılarınızın etiketlerindeki türler burada görünecek.</string>
+
+    <string name="lib_empty_genres_title">Tür bulunamadı</string>
+
+    <string name="library_tab_genres">Türler</string>
+
+    <string name="nav_error_genre_id_missing">Hata: Tür kimliği (Genre ID) eksik</string>
+
+    <string name="new_genre">Yeni Tür</string>
+
+    <string name="quick_fill">Hızlı Doldur</string>
+
+    <string name="quick_fill_choose_genre">Tür Seç</string>
+
+    <string name="quick_fill_select_songs">Şarkıları Seç</string>
+
+    <string name="search_songs_label">Şarkı ara</string>
+
+    <string name="select_a_genre">Bir tür seçin</string>
+
+    <string name="select_icon">Simge Seç</string>
 </resources>

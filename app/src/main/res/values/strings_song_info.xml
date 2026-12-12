@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_to_favorites">Add to favorites</string>
+
+    <string name="cd_album_icon">Album</string>
+
+    <string name="cd_artist_icon">Artist</string>
+
+    <string name="cd_audio_format_icon">Audio format</string>
+
+    <string name="cd_choose_song_tone">Choose how to use this song as a system sound</string>
+
+    <string name="cd_details_tab">Details</string>
+
+    <string name="cd_disc_number_icon">Disc number</string>
+
+    <string name="cd_duration_icon">Duration</string>
+
+    <string name="cd_edit_song_metadata">Edit song metadata</string>
+
+    <string name="cd_file_icon">File</string>
+
+    <string name="cd_genre_icon">Genre</string>
+
+    <string name="cd_info_icon">Information</string>
+
+    <string name="cd_provider_icon">Provider</string>
+
+    <string name="cd_remove_from_favorites">Remove from favorites</string>
+
+    <string name="cd_replaygain_album">ReplayGain album</string>
+
+    <string name="cd_replaygain_track">ReplayGain track</string>
+
+    <string name="cd_show_metadata_info">Show information</string>
+
+    <string name="cd_song_title_icon">Title</string>
+
+    <string name="cd_track_number_icon">Track number</string>
+
+    <string name="edit_song_add_custom_field">Add metadata field</string>
+
+    <string name="edit_song_apply_cover_art">Apply cover art</string>
+
+    <string name="edit_song_change_cover_art">Change cover art</string>
+
+    <string name="edit_song_cover_art_heading">Cover art</string>
+
+    <string name="edit_song_cover_art_hint">Select a square image and fine-tune it so your cover art looks great across the app.</string>
+
+    <string name="edit_song_crop_dialog_hint">Use pinch and drag gestures to find the perfect framing.</string>
+
+    <string name="edit_song_crop_dialog_title">Adjust your cover art</string>
+
+    <string name="edit_song_custom_field_name">Field name</string>
+
+    <string name="edit_song_custom_field_value">Value</string>
+
+    <string name="edit_song_custom_metadata_description">Set a 0–5 rating or add text fields such as MOOD, COMMENT, YEAR, or BPM.</string>
+
+    <string name="edit_song_custom_metadata_formats">Rating and custom fields can be written to MP3, WAV, AIFF, FLAC, OGG, Opus, M4A, M4B, and MP4 files.</string>
+
+    <string name="edit_song_custom_metadata_heading">Optional metadata</string>
+
+    <string name="edit_song_custom_metadata_invalid">Check the optional metadata fields.</string>
+
+    <string name="edit_song_delete_cover_art">Delete cover art</string>
+
+    <string name="edit_song_got_it">Got it</string>
+
+    <string name="edit_song_info_dialog_body">Editing a song\'s metadata can affect how it\'s displayed and organized in your library. Changes are permanent and may not be reversible.</string>
+
+    <string name="edit_song_info_dialog_title">Editing song metadata</string>
+
+    <string name="edit_song_rating">Rating (0–5)</string>
+
+    <string name="edit_song_rating_not_set">Not set</string>
+
+    <string name="edit_song_remove_custom_field">Remove field</string>
+
+    <string name="edit_song_toolbar_title">Edit song</string>
+
+    <string name="edit_song_unable_to_load_image">Unable to load the selected image</string>
+
+    <string name="placeholder_replaygain_album_example">-8.20</string>
+
+    <string name="placeholder_replaygain_track_example">-6.50</string>
+
+    <string name="song_field_album">Album</string>
+
+    <string name="song_field_album_artist">Album artist</string>
+
+    <string name="song_field_artist">Artist</string>
+
+    <string name="song_field_composer">Composer</string>
+
+    <string name="song_field_disc_number">Disc number</string>
+
+    <string name="song_field_genre">Genre</string>
+
+    <string name="song_field_replaygain_album_db">ReplayGain album (dB)</string>
+
+    <string name="song_field_replaygain_track_db">ReplayGain track (dB)</string>
+
+    <string name="song_field_title">Title</string>
+
+    <string name="song_field_track_number">Track number</string>
+
+    <string name="song_info_choose_tone">Set as sound</string>
+
+    <string name="song_info_label_duration">Duration</string>
+
+    <string name="song_info_label_path">Path</string>
+
+    <string name="song_info_label_provider">Provider</string>
+
+    <string name="song_info_label_song_metadata">Song info</string>
+
+    <string name="song_info_ringtone_failed">Couldn\'t set ringtone: %1$s</string>
+
+    <string name="song_info_ringtone_local_only">Only local songs can be used as ringtones.</string>
+
+    <string name="song_info_ringtone_missing_file">Couldn\'t prepare this audio file for ringtone.</string>
+
+    <string name="song_info_ringtone_permission_missing">Modify system settings was not enabled.</string>
+
+    <string name="song_info_ringtone_permission_prompt">Enable Modify system settings, then return to Meloa to finish automatically.</string>
+
+    <string name="song_info_set_as_short">Set as</string>
+
+    <string name="song_info_share_chooser_title">Share song file via</string>
+
+    <string name="song_info_tab_details">Details</string>
+
+    <string name="song_info_tab_info_badge">INFO</string>
+
+    <string name="song_info_tab_options">Options</string>
+
+    <string name="song_info_tab_options_badge">OPTIONS</string>
+
+    <string name="song_info_tone_alarm_label">alarm sound</string>
+
+    <string name="song_info_tone_alarm_subtitle">Clock alarms</string>
+
+    <string name="song_info_tone_alarm_title">Alarm sound</string>
+
+    <string name="song_info_tone_confirm_action">Set sound</string>
+
+    <string name="song_info_tone_confirm_body">Set \"%1$s\" as your %2$s?</string>
+
+    <string name="song_info_tone_confirm_title">Confirm sound change</string>
+
+    <string name="song_info_tone_notification_label">notification sound</string>
+
+    <string name="song_info_tone_notification_subtitle">Messages and app alerts</string>
+
+    <string name="song_info_tone_notification_title">Notification sound</string>
+
+    <string name="song_info_tone_picker_body">Choose where Meloa should install this sound.</string>
+
+    <string name="song_info_tone_picker_title">Use this song as</string>
+
+    <string name="song_info_tone_ringtone_label">ringtone</string>
+
+    <string name="song_info_tone_ringtone_subtitle">Incoming calls</string>
+
+    <string name="song_info_tone_ringtone_title">Phone ringtone</string>
+
+    <string name="song_info_tone_success">Set \"%1$s\" as your %2$s</string>
+</resources>

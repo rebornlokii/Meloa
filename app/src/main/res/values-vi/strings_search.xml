@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_by_genre">Khám phá theo thể loại</string>
+
+    <string name="cd_clear_search_query">Xóa từ khóa tìm kiếm</string>
+
+    <string name="cd_delete_search_history_item">Xóa mục tìm kiếm này</string>
+
+    <string name="cd_no_search_results">Không có kết quả tìm kiếm</string>
+
+    <string name="cd_search_history_icon">Lịch sử tìm kiếm</string>
+
+    <string name="cd_search_icon">Tìm kiếm</string>
+
+    <string name="cd_search_lyrics_lrclib">Tìm lời bài hát trên lrclib.net</string>
+
+    <string name="clear_all">Xóa tất cả</string>
+
+    <string name="no_genres_available">Không có thể loại nào</string>
+
+    <string name="recent_searches">Tìm kiếm gần đây</string>
+
+    <string name="search_filter_all">Tất cả</string>
+
+    <string name="search_no_results_for_query">Không tìm thấy kết quả nào cho "%1$s"</string>
+
+    <string name="search_no_results_found">Không tìm thấy kết quả</string>
+
+    <string name="search_no_songs_match">Không có bài hát nào khớp với tìm kiếm</string>
+
+    <string name="search_nothing_found">Không tìm thấy kết quả</string>
+
+    <string name="search_placeholder">Tìm kiếm bài hát, nghệ sĩ, album…</string>
+
+    <string name="search_songs_by_title_artist_album">Tìm theo tiêu đề, nghệ sĩ hoặc album</string>
+
+    <string name="search_try_different_or_filters">Thử tìm với từ khóa khác hoặc điều chỉnh bộ lọc.</string>
+</resources>

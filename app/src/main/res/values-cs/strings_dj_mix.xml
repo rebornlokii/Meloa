@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="loading">Načítání…</string>
+
+    <string name="mashup_cd_play_pause">Přehrát / pozastavit</string>
+
+    <string name="mashup_crossfader">Prolínač</string>
+
+    <string name="mashup_deck_1">Přehrávač 1</string>
+
+    <string name="mashup_deck_2">Přehrávač 2</string>
+
+    <string name="mashup_deck_n">Přehrávač %1$d</string>
+
+    <string name="mashup_load_song_cd">Načíst skladbu</string>
+
+    <string name="mashup_no_song_loaded">Žádná načtená skladba</string>
+
+    <string name="mashup_select_song_title">Vyberte skladbu</string>
+
+    <string name="mashup_speed">Rychlost</string>
+
+    <string name="mashup_speed_multiplier">%1$.2f×</string>
+
+    <string name="mashup_stem_separation_unavailable">Oddělení nástrojových a vokálních stop zatím není k dispozici.</string>
+
+    <string name="mashup_title">DJ mix</string>
+
+    <string name="mashup_volume">Hlasitost</string>
+</resources>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_logout">Odhlásit se</string>
+
+    <string name="cd_sync">Synchronizovat</string>
+
+    <string name="dash_action_disconnect">Odpojit</string>
+
+    <string name="dash_action_sync">Synchronizovat</string>
+
+    <string name="dash_action_sync_library">Synchronizovat knihovnu</string>
+
+    <string name="dash_jellyfin_sync_favorites_failed">Nepodařilo se synchronizovat oblíbené s Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_subtitle">Obousměrná synchronizace oblíbených skladeb s Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_synced">Oblíbené synchronizovány s Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_title">Synchronizovat oblíbené</string>
+
+    <string name="dash_last_synced_format">Poslední synchronizace: %1$s</string>
+
+    <string name="dash_libraries_all">Všechny knihovny</string>
+
+    <string name="dash_libraries_all_subtitle">Zahrnout všechny dostupné knihovny na tomto serveru</string>
+
+    <string name="dash_libraries_change">Změnit</string>
+
+    <string name="dash_libraries_folder_subtitle">Zahrnout tuto knihovnu při příští synchronizaci</string>
+
+    <string name="dash_libraries_load_failed">Knihovny se nepodařilo načíst. Synchronizují se všechny.</string>
+
+    <string name="dash_libraries_more_count">A dalších %1$d</string>
+
+    <string name="dash_libraries_not_music">Nejde o hudební knihovnu</string>
+
+    <string name="dash_libraries_selected_count">Vybráno: %1$d z %2$d</string>
+
+    <string name="dash_libraries_sheet_subtitle">Vyberte knihovny serveru, které se mají zahrnout do synchronizace hlavní knihovny.</string>
+
+    <string name="dash_libraries_sync_needed">Změny se projeví po synchronizaci knihovny</string>
+
+    <string name="dash_libraries_title">Knihovny</string>
+
+    <string name="dash_library_playlist_title">Knihovna</string>
+
+    <string name="dash_playlists_empty_hint_jellyfin">Klepnutím na Synchronizovat načtete své playlisty z Jellyfinu</string>
+
+    <string name="dash_playlists_empty_hint_subsonic">Klepnutím na Synchronizovat načtete své playlisty</string>
+
+    <string name="dash_playlists_empty_title">Zatím nejsou synchronizované žádné playlisty</string>
+
+    <string name="dash_playlists_synced_count">Synchronizováno playlistů: %1$d</string>
+
+    <string name="dash_quick_actions">Rychlé akce</string>
+
+    <string name="dash_quick_actions_jellyfin_subtitle">Spravujte připojení k serveru Jellyfin.</string>
+
+    <string name="dash_quick_actions_subsonic_subtitle">Spravujte servery Navidrome, Airsonic a další servery kompatibilní se Subsonic.</string>
+
+    <string name="dash_song_count">Počet skladeb: %1$d</string>
+
+    <string name="dash_status_fetching_albums">Načítání seznamu alb…</string>
+
+    <string name="dash_status_fetching_playlists">Načítání playlistů…</string>
+
+    <string name="dash_status_fetching_songs_from_format">Načítání skladeb ze zdroje %1$s…</string>
+
+    <string name="dash_status_library_sync_complete">Synchronizace knihovny dokončena</string>
+
+    <string name="dash_status_no_songs_found">V knihovně nejsou žádné skladby</string>
+
+    <string name="dash_status_saving_songs_format">Ukládání skladeb do databáze: %1$d…</string>
+
+    <string name="dash_status_sync_complete">Synchronizace dokončena</string>
+
+    <string name="dash_status_syncing">Synchronizace</string>
+
+    <string name="dash_status_syncing_library">Synchronizace knihovny…</string>
+
+    <string name="dash_status_syncing_playlist_format">Synchronizace playlistu: %1$s</string>
+
+    <string name="dash_status_updating_local">Aktualizace místní knihovny…</string>
+
+    <string name="dash_title_playlists">Playlisty</string>
+
+    <string name="error_share_song_format">Skladbu se nepodařilo sdílet: %1$s</string>
+
+    <string name="streaming_subtitle">Streamujte hudbu ze svých cloudových účtů</string>
+
+    <string name="streaming_title">Streamování z cloudu</string>
+
+    <string name="toast_added_to_queue">Přidáno do fronty</string>
+
+    <string name="toast_playing_next">Přehraje se jako další</string>
+
+    <string name="toast_playlist_created">Playlist byl vytvořen</string>
+</resources>

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="stats_active_days_count">
+        <item quantity="one">%d активный день</item>
+        <item quantity="few">%d активных дня</item>
+        <item quantity="many">%d активных дней</item>
+        <item quantity="other">%d активного дня</item>
+    </plurals>
+
+    <plurals name="stats_artists_count">
+        <item quantity="one">%d исполнитель</item>
+        <item quantity="few">%d исполнителя</item>
+        <item quantity="many">%d исполнителей</item>
+        <item quantity="other">%d исполнителя</item>
+    </plurals>
+
+    <string name="stats_avatar_placeholder">\?</string>
+
+    <string name="stats_avg_plays_per_track">Среднее воспроизведений на трек</string>
+
+    <string name="stats_cd_refresh">Обновить статистику прослушивания</string>
+
+    <plurals name="stats_days_count">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дня</item>
+        <item quantity="many">%d дней</item>
+        <item quantity="other">%d дня</item>
+    </plurals>
+
+    <string name="stats_em_dash">—</string>
+
+    <string name="stats_empty_no_albums_subtitle">Альбомы, к которым вы часто возвращаетесь, появятся здесь.</string>
+
+    <string name="stats_empty_no_albums_title">Нет популярных альбомов</string>
+
+    <string name="stats_empty_no_artists_subtitle">Продолжайте слушать музыку, и ваши любимые исполнители появятся здесь.</string>
+
+    <string name="stats_empty_no_artists_title">Нет популярных исполнителей</string>
+
+    <string name="stats_empty_no_category_subtitle">Начните слушать музыку, чтобы увидеть свои музыкальные предпочтения</string>
+
+    <string name="stats_empty_no_category_title">Пока нет данных по категориям</string>
+
+    <string name="stats_empty_no_concentration_subtitle">Слушайте больше музыки, чтобы увидеть уровень концентрации.</string>
+
+    <string name="stats_empty_no_concentration_title">Пока нет данных о концентрации</string>
+
+    <string name="stats_empty_no_timeline_subtitle">Нажмите «Воспроизвести», чтобы начать формировать историю прослушивания</string>
+
+    <string name="stats_empty_no_timeline_title">Пока нет данных о прослушивании</string>
+
+    <string name="stats_empty_no_tracks_subtitle">Слушайте любимые треки, чтобы они появились здесь.</string>
+
+    <string name="stats_empty_no_tracks_title">Нет популярных треков</string>
+
+    <string name="stats_grouped_4h">Сгруппировано по 4-часовым интервалам</string>
+
+    <string name="stats_grouped_by_month">Сгруппировано по месяцам</string>
+
+    <string name="stats_grouped_by_year">Сгруппировано по годам</string>
+
+    <string name="stats_grouped_dow">Сгруппировано по дням недели</string>
+
+    <string name="stats_grouped_week_of_month">Сгруппировано по неделям месяца</string>
+
+    <string name="stats_habit_avg_session">Средняя сессия</string>
+
+    <string name="stats_habit_longest_session">Самая длинная сессия</string>
+
+    <string name="stats_habit_longest_streak">Самая длинная серия</string>
+
+    <string name="stats_habit_most_active_day">Самый активный день</string>
+
+    <string name="stats_habit_no_playback_yet">Пока нет прослушиваний</string>
+
+    <string name="stats_habit_sessions_per_day">Сессий в день</string>
+
+    <string name="stats_heavy_rotation_subtitle">То, к чему вы возвращались чаще всего за этот период.</string>
+
+    <string name="stats_hero_listening">Прослушивание</string>
+
+    <string name="stats_hero_per_day">%1$s / день</string>
+
+    <string name="stats_hero_plays">Воспроизведения</string>
+
+    <string name="stats_n_plays">%1$d воспроизведений</string>
+
+    <string name="stats_overview_avg_per_day">Среднее в день</string>
+
+    <string name="stats_overview_title">Статистика прослушивания</string>
+
+    <string name="stats_overview_top_track">Топ-трек</string>
+
+    <string name="stats_overview_top_track_line">%1$s • %2$d прослушиваний</string>
+
+    <string name="stats_overview_total_plays">Всего воспроизведений</string>
+
+    <string name="stats_peak_segment">Пиковый период</string>
+
+    <string name="stats_percent">%1$d%%</string>
+
+    <plurals name="stats_plays_count">
+        <item quantity="one">%d прослушивание</item>
+        <item quantity="few">%d прослушивания</item>
+        <item quantity="many">%d прослушиваний</item>
+        <item quantity="other">%d прослушивания</item>
+    </plurals>
+
+    <string name="stats_range_all_time">За всё время</string>
+
+    <string name="stats_range_month_to_date">Текущий месяц</string>
+
+    <string name="stats_range_today">Сегодня</string>
+
+    <string name="stats_range_week_to_date">Текущая неделя</string>
+
+    <string name="stats_range_year_to_date">Текущий год</string>
+
+    <string name="stats_rhythm_all_time">Прогресс за всё время</string>
+
+    <string name="stats_rhythm_daily">Ежедневный ритм</string>
+
+    <string name="stats_rhythm_monthly">Месячный ритм</string>
+
+    <string name="stats_rhythm_weekly">Недельный ритм</string>
+
+    <string name="stats_rhythm_year">Год одним взглядом</string>
+
+    <string name="stats_section_heavy_rotation">На повторе</string>
+
+    <string name="stats_section_listening_habits">Привычки прослушивания</string>
+
+    <string name="stats_section_listening_timeline">Хронология прослушивания</string>
+
+    <string name="stats_section_listening_variety">Разнообразие</string>
+
+    <plurals name="stats_sessions_count">
+        <item quantity="one">%d сеанс</item>
+        <item quantity="few">%d сеанса</item>
+        <item quantity="many">%d сеансов</item>
+        <item quantity="other">%d сеанса</item>
+    </plurals>
+
+    <string name="stats_slice_others">Остальные</string>
+
+    <string name="stats_slice_top_1">Топ 1</string>
+
+    <string name="stats_slice_top_2_3">Топ 2–3</string>
+
+    <string name="stats_tab_albums">Альбомы</string>
+
+    <string name="stats_tab_artists">Исполнители</string>
+
+    <string name="stats_tab_genres">Жанры</string>
+
+    <string name="stats_tab_tracks">Треки</string>
+
+    <string name="stats_timeline_metric_avg_session">Средняя сессия</string>
+
+    <string name="stats_timeline_metric_avg_session_desc">Средняя длительность прослушивания для каждого периода.</string>
+
+    <string name="stats_timeline_metric_listening_time">Время прослушивания</string>
+
+    <string name="stats_timeline_metric_listening_time_desc">Общее время прослушивания за выбранный период.</string>
+
+    <string name="stats_timeline_metric_play_count">Количество воспроизведений</string>
+
+    <string name="stats_timeline_metric_play_count_desc">Сколько сессий прослушивания было завершено за каждый период.</string>
+
+    <string name="stats_timeline_support_all">Годовые столбцы суммируют всю историю прослушивания.</string>
+
+    <string name="stats_timeline_support_day">Разделено на 4-часовые интервалы, чтобы показать ваш ежедневный ритм.</string>
+
+    <string name="stats_timeline_support_month">Еженедельные столбцы показывают тенденции месяца.</string>
+
+    <string name="stats_timeline_support_week">Ежедневные столбцы позволяют легко сравнивать привычки по неделям.</string>
+
+    <string name="stats_timeline_support_year">Ежемесячные столбцы показывают сезонность в течение года.</string>
+
+    <string name="stats_title">Статистика прослушивания</string>
+
+    <string name="stats_top_pick">Фаворит</string>
+
+    <string name="stats_top_three_share_label">Доля топ-3</string>
+
+    <string name="stats_track_concentration_subtitle">Как распределяется время прослушивания между вашими самыми популярными треками.</string>
+
+    <plurals name="stats_tracks_count">
+        <item quantity="one">%d трек</item>
+        <item quantity="few">%d трека</item>
+        <item quantity="many">%d треков</item>
+        <item quantity="other">%d трека</item>
+    </plurals>
+
+    <string name="stats_week_label">Неделя %1$d</string>
+</resources>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_delete_all">모두 삭제</string>
+
+    <string name="action_play_all">모두 재생</string>
+
+    <string name="album_sel_count">앨범 %1$d개</string>
+
+    <string name="album_sel_limit">제한: 선택당 앨범 최대 %1$d개.</string>
+
+    <string name="album_sel_queue_hint">대기열 추가 및 재생은 선택한 순서를 존중합니다.</string>
+
+    <string name="album_sel_selected">선택됨</string>
+
+    <string name="cd_add_all_to_queue">모두 대기열에 추가</string>
+
+    <string name="cd_add_selected_albums_to_queue">선택한 앨범 대기열에 추가</string>
+
+    <string name="cd_delete_all_songs">모두 삭제</string>
+
+    <string name="cd_export_all">모두 내보내기</string>
+
+    <string name="cd_like_all">모두 좋아요</string>
+
+    <string name="cd_merge_all">모두 병합</string>
+
+    <string name="cd_play_all">모두 재생</string>
+
+    <string name="cd_play_selected_albums">선택한 앨범 재생</string>
+
+    <string name="cd_play_selected_albums_next">선택한 앨범 다음에 재생</string>
+
+    <string name="cd_share_all">모두 공유</string>
+
+    <string name="cd_share_all_as_zip">모두 ZIP으로 공유</string>
+
+    <string name="cd_unlike_all">모두 좋아요 취소</string>
+
+    <string name="list_cd_album_art_for">%1$s의 앨범 아트</string>
+
+    <string name="list_cd_more_for_title">%1$s의 더 많은 옵션</string>
+
+    <string name="list_cd_playing">재생 중</string>
+
+    <string name="list_cd_selected">선택됨</string>
+
+    <string name="list_song_artist_album">%1$s • %2$s</string>
+
+    <string name="max_albums_selection">최대 %1$d개의 앨범을 선택할 수 있습니다</string>
+
+    <string name="multi_selection_genres_count_upper">장르 %1$d개</string>
+
+    <string name="multi_selection_genres_queue_hint">이 장르에 속한 모든 곡에 대해 일괄 작업을 수행합니다.</string>
+
+    <string name="multi_selection_playlists_count_upper">플레이리스트 %1$d개</string>
+
+    <string name="multi_selection_selected">선택됨</string>
+
+    <string name="multi_selection_songs_count_upper">곡 %1$d개</string>
+
+    <string name="selection_all">전체</string>
+
+    <string name="selection_cd_like">선택 항목 좋아요</string>
+
+    <string name="selection_cd_more">추가 옵션</string>
+
+    <string name="selection_cd_share">선택 항목 공유</string>
+
+    <string name="selection_deselect">선택 해제</string>
+
+    <string name="selection_n_songs">곡 선택됨</string>
+
+    <string name="selection_one_song">곡 선택됨</string>
+
+    <string name="selection_overflow_count">+%1$d</string>
+
+    <string name="selection_play">재생</string>
+</resources>

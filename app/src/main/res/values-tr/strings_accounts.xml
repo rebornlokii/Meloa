@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts_available_services">Kullanılabilir hizmetler</string>
+
+    <string name="accounts_connect_service">%1$s Bağla</string>
+
+    <string name="accounts_linked_services">Bağlantılı Hizmetler</string>
+
+    <string name="accounts_listenbrainz_connect">Bağlan</string>
+
+    <string name="accounts_listenbrainz_connect_failed">Bağlanılamadı. Jetonunuzu ve sunucu URL\'sini kontrol edip tekrar deneyin.</string>
+
+    <string name="accounts_listenbrainz_custom_server">%1$s adresine gönderiliyor</string>
+
+    <string name="accounts_listenbrainz_get_token">listenbrainz.org\'u aç</string>
+
+    <string name="accounts_listenbrainz_invalid_url">Geçerli bir sunucu URL\'si girin; örneğin https://maloja.example.com/apis/listenbrainz</string>
+
+    <string name="accounts_listenbrainz_needs_reauth">Jetonunuz artık geçerli değil; göndermeye devam etmek için yeniden bağlanın. Kuyruktaki dinlemeler korunur.</string>
+
+    <string name="accounts_listenbrainz_now_playing_format">%1$s — %2$s</string>
+
+    <string name="accounts_listenbrainz_now_playing_idle">Şu anda hiçbir şey çalmıyor</string>
+
+    <string name="accounts_listenbrainz_now_playing_label">Şu an gönderilen</string>
+
+    <string name="accounts_listenbrainz_reconnect">Yeniden bağlan</string>
+
+    <string name="accounts_listenbrainz_scrobble_jellyfin">Jellyfin akışını gönder</string>
+
+    <string name="accounts_listenbrainz_scrobble_local">Yerel dosyaları gönder</string>
+
+    <string name="accounts_listenbrainz_scrobble_navidrome">Subsonic akışını gönder</string>
+
+    <string name="accounts_listenbrainz_server_hint">Sunucu URL\'si (isteğe bağlı)</string>
+
+    <string name="accounts_listenbrainz_server_supporting">listenbrainz.org için boş bırakın. Maloja gibi ListenBrainz API\'sini destekleyen, kendi barındırdığınız sunucularla da çalışır.</string>
+
+    <string name="accounts_listenbrainz_stat_listens">Toplam dinleme</string>
+
+    <string name="accounts_listenbrainz_stat_queued">Kuyrukta</string>
+
+    <string name="accounts_listenbrainz_title">ListenBrainz</string>
+
+    <string name="accounts_listenbrainz_toggle_hint">Sunucunuz zaten ListenBrainz\'e gönderim yapıyorsa, dinlemelerin iki kez sayılmaması için o kaynağı buradan kapatın.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_body">Dinlemelerinizi ListenBrainz\'e göndermek için kullanıcı jetonunuzu yapıştırın. Jetonu listenbrainz.org üzerindeki ayarlarınızda bulabilirsiniz.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_title">ListenBrainz\'e Bağlan</string>
+
+    <string name="accounts_listenbrainz_token_hint">Kullanıcı jetonu</string>
+
+    <string name="accounts_logging_out">Oturum kapatılıyor…</string>
+
+    <string name="accounts_no_linked_body">Bu ekrandan yönetmek için bir sağlayıcı bağlayın.</string>
+
+    <string name="accounts_no_linked_title">Henüz bağlantılı hesap yok</string>
+
+    <string name="accounts_open_service">Hizmeti Aç</string>
+
+    <string name="accounts_status_connected">Bağlandı</string>
+
+    <string name="accounts_unable_open_screen">Bu ekran şu anda açılamıyor.</string>
+</resources>

@@ -1,18 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sort_ascending">Croissant</string>
+
+    <string name="sort_by">Trier par</string>
+
+    <string name="sort_descending">Décroissant</string>
+
+    <string name="sort_method_album">Album</string>
+
+    <!-- Sort method labels for the songs inside a folder -->
+    <string name="sort_method_album_artist">Artiste de l\'album</string>
+
+    <string name="sort_method_artist">Artiste</string>
+
+    <string name="sort_method_date_added">Date d\'ajout</string>
+
+    <string name="sort_method_date_created">Date de création</string>
+
+    <string name="sort_method_date_liked">Date d\'ajout aux favoris</string>
+
+    <string name="sort_method_date_modified">Date de modification</string>
+
     <!-- Library sort method labels -->
     <string name="sort_method_default_order">Ordre par défaut</string>
-    <string name="sort_method_title">Titre</string>
-    <string name="sort_method_artist">Artiste</string>
-    <string name="sort_method_album">Album</string>
-    <string name="sort_method_date_added">Date d\'ajout</string>
-    <string name="sort_method_date_modified">Date de modification</string>
+
     <string name="sort_method_duration">Durée</string>
-    <string name="sort_method_release_year">Année de sortie</string>
-    <string name="sort_method_song_count">Nombre de chansons</string>
+
     <string name="sort_method_name">Nom</string>
+
     <string name="sort_method_num_songs">Nombre de chansons</string>
-    <string name="sort_method_date_created">Date de création</string>
-    <string name="sort_method_date_liked">Date d\'ajout aux favoris</string>
+
+    <string name="sort_method_release_year">Année de sortie</string>
+
+    <string name="sort_method_song_count">Nombre de chansons</string>
+
     <string name="sort_method_subfolder_count">Nombre de sous-dossiers</string>
+
+    <string name="sort_method_title">Titre</string>
+
+    <string name="sort_order">Ordre</string>
+
+    <string name="sort_original_order">Ordre d\'origine</string>
+
+    <string name="sort_source">Source</string>
 </resources>

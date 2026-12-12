@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beta_sheet_avoid_1">Obecným hlášením jako „Nefunguje to“.</string>
+
+    <string name="beta_sheet_avoid_2">Několika nesouvisejícím problémům v jednom hlášení.</string>
+
+    <string name="beta_sheet_avoid_3">Protokolům nebo snímkům obrazovky s viditelnými soukromými údaji.</string>
+
+    <string name="beta_sheet_avoid_title">Čemu se vyhnout</string>
+
+    <string name="beta_sheet_before_1">Projděte otevřená i uzavřená hlášení, abyste nezakládali duplicitu.</string>
+
+    <string name="beta_sheet_before_2">Aktualizujte Meloa na nejnovější verzi a ověřte, že problém trvá.</string>
+
+    <string name="beta_sheet_before_3">Restartujte aplikaci a ověřte, že problém trvá.</string>
+
+    <string name="beta_sheet_before_4">Zkuste problém zopakovat a zapište si přesný postup.</string>
+
+    <string name="beta_sheet_before_title">Než nahlásíte problém</string>
+
+    <string name="beta_sheet_bug_actual">Skutečné chování:</string>
+
+    <string name="beta_sheet_bug_expected">Očekávané chování:</string>
+
+    <string name="beta_sheet_bug_frequency">Jak často se to děje? Vždy / Občas / Zřídka.</string>
+
+    <string name="beta_sheet_bug_logs">Protokol nebo trasování zásobníku, pokud je k dispozici.</string>
+
+    <string name="beta_sheet_bug_screenshot">Snímek obrazovky nebo video, pokud je k dispozici.</string>
+
+    <string name="beta_sheet_bug_steps">Postup k zopakování problému: 1. 2. 3.</string>
+
+    <string name="beta_sheet_bug_summary">Stručné shrnutí:</string>
+
+    <string name="beta_sheet_bug_summary_text">Pokud aplikace nefunguje správně nebo padá, zkopírujte tato pole.</string>
+
+    <string name="beta_sheet_bug_template_title">Hlášení chyby</string>
+
+    <string name="beta_sheet_bug_title">Hlášení chyby</string>
+
+    <string name="beta_sheet_env_android">Verze Androidu:</string>
+
+    <string name="beta_sheet_env_device">Model zařízení:</string>
+
+    <string name="beta_sheet_env_extra">Další okolnosti: použití karty SD, zvláštní nastavení, oprávnění apod.</string>
+
+    <string name="beta_sheet_env_source">Zdroj instalace: vydání z GitHubu, ladicí sestavení, noční sestavení apod.</string>
+
+    <string name="beta_sheet_env_title">Prostředí</string>
+
+    <string name="beta_sheet_env_version">Verze Meloa:</string>
+
+    <string name="beta_sheet_expect_1">Můžou se objevit nečekané chyby, pády nebo nedokončené funkce.</string>
+
+    <string name="beta_sheet_expect_2">Některé funkce se můžou bez upozornění změnit nebo zmizet.</string>
+
+    <string name="beta_sheet_expect_3">Beta verze můžou být méně stabilní než oficiální vydání.</string>
+
+    <string name="beta_sheet_expect_4">Než nahlásíte známý problém, vždy zkontrolujte aktualizace.</string>
+
+    <string name="beta_sheet_expect_summary">Co se může v beta verzi změnit, přestat fungovat nebo zlepšit.</string>
+
+    <string name="beta_sheet_expect_title">Co můžete čekat</string>
+
+    <string name="beta_sheet_feature_alternatives">Zvažované alternativy: Napadají vás jiné možnosti?</string>
+
+    <string name="beta_sheet_feature_mockup">Návrh nebo ukázkový obrázek, pokud je k dispozici.</string>
+
+    <string name="beta_sheet_feature_problem">Popis problému: Jaký problém chcete vyřešit?</string>
+
+    <string name="beta_sheet_feature_scope">Rozsah: Kterých obrazovek nebo postupů se to týká?</string>
+
+    <string name="beta_sheet_feature_solution">Navrhované řešení: Jak by mělo fungovat?</string>
+
+    <string name="beta_sheet_feature_summary">Pokud chcete novou funkci nebo vylepšení, zkopírujte tato pole.</string>
+
+    <string name="beta_sheet_feature_title">Požadavek na funkci</string>
+
+    <string name="beta_sheet_github_body">Nejprve hledejte mezi existujícími hlášeními. Pokud nic nenajdete, popište chybu, pád, požadavek nebo dotaz v samostatném hlášení.</string>
+
+    <string name="beta_sheet_github_title">Hlášení problémů na GitHubu</string>
+
+    <string name="beta_sheet_issue_type_bug">Hlášení chyby: něco nefunguje správně.</string>
+
+    <string name="beta_sheet_issue_type_feature">Požadavek na funkci: chcete novou funkci nebo vylepšení.</string>
+
+    <string name="beta_sheet_issue_type_question">Dotaz: použijte sekci Discussions, pokud je dostupná, nebo založte hlášení se štítkem pro dotazy.</string>
+
+    <string name="beta_sheet_issue_type_title">Jaký typ hlášení vybrat?</string>
+
+    <string name="beta_sheet_nightly_access">Pokud jsou k dispozici, najdete je mezi soubory vytvořenými v GitHub Actions tohoto repozitáře.</string>
+
+    <string name="beta_sheet_nightly_body">Noční sestavení vznikají z poslední změny v repozitáři a můžou obsahovat nedokončené změny, dočasné chyby nebo nové problémy. Jsou experimentálnější než oficiální vydání.</string>
+
+    <string name="beta_sheet_nightly_report_body">V hlášení vždy uveďte, že problém nastal v nočním sestavení, ne v oficiálním vydání. Pokud můžete, přidejte datum sestavení, název nebo číslo běhu v GitHub Actions nebo otisk změny (SHA). Ověřte také, jestli se problém projevuje v nejnovějším oficiálním vydání.</string>
+
+    <string name="beta_sheet_nightly_report_title">Hlášení problémů v nočních sestaveních</string>
+
+    <string name="beta_sheet_nightly_summary">V čem se liší od vydání a co uvést, když nefungují.</string>
+
+    <string name="beta_sheet_nightly_title">Noční sestavení</string>
+
+    <string name="beta_sheet_open_issues">Otevřít existující hlášení</string>
+
+    <string name="beta_sheet_privacy_body">Před zveřejněním protokolů, snímků obrazovky nebo videí odeberte osobní a soukromé údaje.</string>
+
+    <string name="beta_sheet_privacy_title">Ochrana soukromí</string>
+
+    <string name="beta_sheet_quality_summary">Napište hlášení tak, aby se dalo snadno posoudit a bezpečně sdílet.</string>
+
+    <string name="beta_sheet_quality_title">Názvy, soukromí a rozsah</string>
+
+    <string name="beta_sheet_report_bug">Nahlásit problém nebo pád</string>
+
+    <string name="beta_sheet_report_summary">Krátký seznam bodů před založením nového hlášení.</string>
+
+    <string name="beta_sheet_report_title">Jak problém nahlásit</string>
+
+    <string name="beta_sheet_title_example_1">Ekvalizér: Při přepínání karet předvoleb se posouvá ukazatel</string>
+
+    <string name="beta_sheet_title_example_2">Vyhledávání: Při prázdném dotazu se nezobrazuje historie</string>
+
+    <string name="beta_sheet_title_example_3">Funkce: Přidat řazení playlistu podle data přidání</string>
+
+    <string name="beta_sheet_title_examples_title">Příklady dobrých názvů</string>
+
+    <string name="beta_sheet_welcome_body">Používáte beta verzi, která může obsahovat chyby nebo experimentální funkce a může padat. Hlášením problémů nám pomůžete ji vylepšit.</string>
+
+    <string name="beta_sheet_welcome_body_stable">Používáte stabilní verzi. Novinky najdete v přehledu změn. Pokud něco nefunguje, dejte nám vědět.</string>
+
+    <string name="beta_sheet_welcome_title">Vítejte v Meloa %1$s</string>
+</resources>

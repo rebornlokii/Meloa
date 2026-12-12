@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_action_allow_installs">السماح بالتثبيت</string>
+
+    <string name="updates_action_cancel">إلغاء</string>
+
+    <string name="updates_action_check">التحقق من وجود تحديثات</string>
+
+    <string name="updates_action_check_again">التحقق مجدداً</string>
+
+    <string name="updates_action_dismiss">تجاهل</string>
+
+    <string name="updates_action_install">تنزيل وتثبيت</string>
+
+    <string name="updates_action_open_prompt">فتح نافذة التثبيت</string>
+
+    <string name="updates_action_release_notes">ملاحظات الإصدار</string>
+
+    <string name="updates_action_switch">كيفية التبديل</string>
+
+    <string name="updates_auto_check_subtitle">البحث عن تحديثات مرة يومياً وإشعارك عند توفر تحديث.</string>
+
+    <string name="updates_auto_check_title">التحقق تلقائياً</string>
+
+    <string name="updates_channel_alpha">ألفا</string>
+
+    <string name="updates_channel_alpha_description">نسخة لكل تغيير يتم دمجه، تُنشر على GitHub. توقّع بعض العيوب.</string>
+
+    <string name="updates_channel_alpha_source">ألفا · GitHub</string>
+
+    <string name="updates_channel_stable">مستقر</string>
+
+    <string name="updates_channel_stable_description">إصدارات مختبرة تُبنى وتُوقَّع بواسطة github.</string>
+
+    <string name="updates_channel_stable_source">مستقر · github</string>
+
+    <string name="updates_channel_title">قناة الإصدار</string>
+
+    <string name="updates_error_check">تعذر الوصول إلى خادم التحديثات. تحقق من اتصالك وحاول مرة أخرى.</string>
+
+    <string name="updates_error_download">فشل التنزيل. حاول مرة أخرى.</string>
+
+    <string name="updates_error_install">تعذر على أندرويد تثبيت التحديث.</string>
+
+    <string name="updates_error_invalid_apk">الملف الذي تم تنزيله ليس تحديثاً لهذا التطبيق.</string>
+
+    <string name="updates_error_not_newer">النسخة التي تم تنزيلها ليست أحدث من النسخة المثبّتة.</string>
+
+    <string name="updates_error_nothing_published">لم يتم نشر أي نسخة لهذا الجهاز على هذه القناة بعد.</string>
+
+    <string name="updates_installed_version">المثبّت: %1$s</string>
+
+    <string name="updates_notification_channel">تحديثات التطبيق</string>
+
+    <string name="updates_notification_confirm_text">انقر لتأكيد التثبيت.</string>
+
+    <string name="updates_notification_confirm_title">إكمال تحديث Meloa</string>
+
+    <string name="updates_notification_text">Meloa %1$s جاهز للتثبيت.</string>
+
+    <string name="updates_notification_title">يتوفر تحديث</string>
+
+    <string name="updates_status_available">الإصدار %1$s متاح.</string>
+
+    <string name="updates_status_checking">جاري التحقق من وجود تحديثات…</string>
+
+    <string name="updates_status_confirm">أكّد تثبيت %1$s في نافذة النظام.</string>
+
+    <string name="updates_status_downloading">جاري تنزيل %1$s…</string>
+
+    <string name="updates_status_downloading_progress">جاري تنزيل %1$s… %2$d%%</string>
+
+    <string name="updates_status_idle">تحقق مما إذا كانت هناك نسخة أحدث متاحة.</string>
+
+    <string name="updates_status_installing">جاري تثبيت %1$s…</string>
+
+    <string name="updates_status_permission">اسمح لـ Meloa بتثبيت التطبيقات لإكمال التحديث إلى %1$s.</string>
+
+    <string name="updates_status_reinstall">الإصدار %1$s متوفر على قناة %2$s. يتطلب تبديل القنوات إعادة تثبيت التطبيق.</string>
+
+    <string name="updates_status_reinstall_signature">لا يمكن تثبيت الإصدار %1$s فوق هذه النسخة: فهو موقّع بمفتاح مختلف أو يستخدم اسم حزمة مختلفاً (مثل نسخة تصحيح الأخطاء).</string>
+
+    <string name="updates_status_up_to_date">أنت تستخدم أحدث نسخة (%1$s).</string>
+
+    <string name="updates_switch_action_backup">نسخ احتياطي</string>
+
+    <string name="updates_switch_action_close">إغلاق</string>
+
+    <string name="updates_switch_action_download">تنزيل APK</string>
+
+    <string name="updates_switch_action_open_github">فتح صفحة github</string>
+
+    <string name="updates_switch_action_uninstall">إلغاء التثبيت</string>
+
+    <string name="updates_switch_dialog_body">تأتي النسخ المستقرة من github ونسخ ألفا من GitHub. وهي موقّعة بمفاتيح مختلفة، لذا لا يستطيع أندرويد تحديث إحداهما بالأخرى. إلغاء التثبيت يحذف بيانات التطبيق، فأنشئ نسخة احتياطية أولاً.</string>
+
+    <string name="updates_switch_dialog_title">إعادة التثبيت مطلوبة</string>
+
+    <string name="updates_switch_step_backup">1. أنشئ نسخة احتياطية واحفظ الملف خارج التطبيق.</string>
+
+    <string name="updates_switch_step_download_alpha">2. نزّل ملف APK الخاص بالإصدار %1$s.</string>
+
+    <string name="updates_switch_step_download_stable">2. ثبّت github إن لم يكن لديك، وافتح Meloa من هناك.</string>
+
+    <string name="updates_switch_step_uninstall">3. ألغِ تثبيت هذا التطبيق، وثبّت النسخة الجديدة، ثم استعد نسختك الاحتياطية.</string>
+
+    <string name="updates_title">التحديثات</string>
+</resources>

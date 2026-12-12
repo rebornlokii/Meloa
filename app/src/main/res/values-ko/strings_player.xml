@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_picker_count_multiple">아티스트 %1$d명</string>
+
+    <string name="artist_picker_count_single">아티스트 1명</string>
+
+    <string name="artist_picker_primary_label">주요 아티스트</string>
+
+    <string name="artist_picker_shortcut_label">아티스트 페이지</string>
+
+    <string name="artist_picker_title">아티스트 선택</string>
+
+    <string name="audio_bookmarks_actions">북마크 작업</string>
+
+    <string name="audio_bookmarks_back_to_top">맨 위로</string>
+
+    <string name="audio_bookmarks_cd_add">북마크 저장</string>
+
+    <string name="audio_bookmarks_cd_delete_selected">선택 항목 삭제</string>
+
+    <string name="audio_bookmarks_cd_open">오디오 북마크</string>
+
+    <string name="audio_bookmarks_cd_selected">선택됨</string>
+
+    <string name="audio_bookmarks_clear_filter">필터 지우기</string>
+
+    <plurals name="audio_bookmarks_delete_folders_message">
+        <item quantity="other">저장된 북마크 %1$d개가 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다.</item>
+    </plurals>
+
+    <plurals name="audio_bookmarks_delete_folders_title">
+        <item quantity="other">폴더 %1$d개를 삭제하시겠습니까?</item>
+    </plurals>
+
+    <string name="audio_bookmarks_delete_moments_message">선택한 북마크가 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다.</string>
+
+    <plurals name="audio_bookmarks_delete_moments_title">
+        <item quantity="other">북마크 %1$d개를 삭제하시겠습니까?</item>
+    </plurals>
+
+    <string name="audio_bookmarks_name_label">북마크 이름</string>
+
+    <string name="audio_bookmarks_selected_count">%1$d개 선택됨</string>
+
+    <string name="audio_bookmarks_title">북마크</string>
+
+    <string name="batch_edit_cover_art_heading">일괄 커버 아트</string>
+
+    <string name="batch_edit_cover_art_hint">선택한 %d곡 모두의 커버 아트를 대체합니다</string>
+
+    <string name="batch_edit_failed">곡 업데이트 실패</string>
+
+    <string name="batch_edit_info_message">수정된 필드만 업데이트됩니다. 기존 값을 유지하려면 필드를 비워 두세요.</string>
+
+    <string name="batch_edit_mixed_values">(혼합된 값)</string>
+
+    <string name="batch_edit_multiple_covers">(여러 개의 다른 커버)</string>
+
+    <string name="batch_edit_optional">(선택 사항 - 건너뛰려면 비워 둠)</string>
+
+    <string name="batch_edit_partial_success">%2$d곡 중 %1$d곡이 업데이트되었습니다. 일부 파일은 편집할 수 없습니다.</string>
+
+    <string name="batch_edit_remove_all_art">모든 커버 아트 제거</string>
+
+    <string name="batch_edit_set_cover_art">모든 곡에 커버 아트 설정</string>
+
+    <string name="batch_edit_success">%d곡이 성공적으로 업데이트되었습니다</string>
+
+    <string name="batch_edit_toolbar_title">%d곡 편집</string>
+
+    <string name="close_notification_player">플레이어 닫기</string>
+
+    <string name="duplicates_group_count">사본 %1$d개</string>
+
+    <string name="duplicates_group_title_format">%1$s — %2$s</string>
+
+    <string name="duplicates_none">중복 트랙을 찾을 수 없습니다.</string>
+
+    <string name="duplicates_summary">그룹 %1$d개 · 트랙 %2$d개</string>
+
+    <string name="duplicates_title">중복 트랙</string>
+
+    <string name="external_playback_error">오디오 파일을 열 수 없습니다.</string>
+
+    <string name="external_queue_label">빠른 재생</string>
+
+    <string name="metadata_edit_write_interrupted">저장이 중단되었습니다. 전체 사본을 보관했으며 나중에 노래를 복원합니다.</string>
+
+    <string name="metadata_edit_write_still_pending">저장하지 못함: 먼저 노래를 복원해야 합니다. 접근 허용과 공간 확보 후 다시 시도하세요.</string>
+
+    <string name="metadata_restore_done">불완전하게 저장된 노래를 복원했습니다</string>
+
+    <string name="metadata_restore_incomplete">일부 노래를 아직 복원하지 못했습니다. 나중에 다시 시도합니다.</string>
+
+    <string name="metadata_restore_permission_denied">노래를 복원하지 않았습니다. 나중에 또는 노래를 편집할 때 다시 요청합니다.</string>
+
+    <string name="metadata_restore_permission_prompt">불완전하게 저장된 노래를 복원하려면 접근을 허용하세요.</string>
+
+    <string name="metadata_updated_successfully">메타데이터가 성공적으로 업데이트되었습니다</string>
+
+    <string name="next_track">다음 트랙</string>
+
+    <string name="open_full_player">전체 플레이어 열기</string>
+
+    <string name="play_playback">재생</string>
+
+    <string name="playback_speed_custom_action">정확한 속도 입력</string>
+
+    <string name="playback_speed_custom_error">%1$s×에서 %2$s× 사이의 속도를 입력하세요</string>
+
+    <string name="playback_speed_custom_field_label">속도</string>
+
+    <string name="playback_speed_custom_supporting">%1$s×부터 %2$s×까지, 소수점 둘째 자리까지</string>
+
+    <string name="playback_speed_custom_title">정확한 재생 속도</string>
+
+    <string name="playback_speed_decrease">재생 속도 낮추기</string>
+
+    <string name="playback_speed_description">음높이는 그대로 유지됩니다. 재생하는 모든 항목에 적용됩니다.</string>
+
+    <string name="playback_speed_increase">재생 속도 높이기</string>
+
+    <string name="playback_speed_multiplier_suffix">×</string>
+
+    <string name="playback_speed_presets">프리셋</string>
+
+    <string name="playback_speed_state_description">%1$s배</string>
+
+    <string name="playback_speed_value">%1$s×</string>
+
+    <string name="player_albums_added_to_queue_format">앨범 %1$d개가 대기열에 추가되었습니다</string>
+
+    <string name="player_albums_queued_format">%1$d개의 앨범 대기열 추가 (%2$d곡)</string>
+
+    <string name="player_albums_will_play_next_format">앨범 %1$d개가 다음에 재생됩니다</string>
+
+    <string name="player_all_songs_already_in_favorites">모든 곡이 이미 즐겨찾기에 있습니다</string>
+
+    <string name="player_audio_output_more_devices">기기 더보기</string>
+
+    <string name="player_audio_output_more_devices_subtitle">시스템 출력 선택기로 연결하거나 전환합니다</string>
+
+    <string name="player_audio_output_this_phone">이 휴대전화</string>
+
+    <string name="player_audio_output_title">재생 기기</string>
+
+    <string name="player_audio_output_unknown_device">오디오 기기</string>
+
+    <string name="player_audio_output_wired">유선 헤드폰</string>
+
+    <string name="player_batch_delete_files_deleted_skipped_format">%1$d개 파일 삭제됨 (%2$d개 건너뜀 - 재생 중)</string>
+
+    <string name="player_batch_delete_partial_format">%2$d개 중 %1$d개 파일 삭제됨</string>
+
+    <string name="player_batch_genre_updated_all">%1$d곡이 성공적으로 업데이트되었습니다!</string>
+
+    <string name="player_batch_genre_updated_partial">%1$d곡 업데이트됨. 실패: %2$d</string>
+
+    <string name="player_cannot_delete_currently_playing">현재 재생 중인 곡은 삭제할 수 없습니다</string>
+
+    <string name="player_could_not_add_albums_next">선택된 앨범을 다음에 재생으로 추가할 수 없습니다</string>
+
+    <string name="player_could_not_add_albums_queue">선택된 앨범을 대기열에 추가할 수 없습니다</string>
+
+    <string name="player_could_not_locate_song">곡 위치를 찾을 수 없습니다</string>
+
+    <string name="player_could_not_queue_albums">선택된 앨범을 대기열에 추가할 수 없습니다</string>
+
+    <string name="player_could_not_queue_genres">선택한 장르를 대기열에 추가할 수 없습니다</string>
+
+    <string name="player_creating_zip">ZIP 파일 생성 중…</string>
+
+    <string name="player_default_track_title">트랙</string>
+
+    <string name="player_delete_file_not_found">파일을 삭제할 수 없거나 파일을 찾을 수 없습니다</string>
+
+    <string name="player_delete_files_failed">파일 삭제 실패</string>
+
+    <string name="player_deletion_cancelled">삭제 취소됨</string>
+
+    <string name="player_error_skipping">이 트랙을 재생할 수 없습니다 — 건너뜁니다</string>
+
+    <string name="player_file_deleted">파일 삭제됨</string>
+
+    <string name="player_no_playable_songs_in_albums">선택된 앨범에 재생할 수 있는 곡이 없습니다</string>
+
+    <string name="player_no_playable_songs_in_genres">선택된 장르에 재생할 수 있는 곡이 없습니다</string>
+
+    <string name="player_no_songs_in_library_toast">라이브러리에 곡이 없습니다</string>
+
+    <string name="player_no_songs_to_shuffle">셔플할 곡이 없습니다.</string>
+
+    <string name="player_no_songs_were_in_favorites">즐겨찾기에 곡이 없습니다</string>
+
+    <string name="player_only_first_n_albums_added_queue">처음 %1$d개의 앨범만 대기열에 추가되었습니다</string>
+
+    <string name="player_only_first_n_albums_next">처음 %1$d개의 앨범만 다음에 재생으로 추가되었습니다</string>
+
+    <string name="player_only_first_n_albums_queued">처음 %1$d개의 앨범만 대기열에 추가되었습니다</string>
+
+    <string name="player_permission_denied_edit_files">권한 거부됨 - 파일을 편집할 수 없습니다</string>
+
+    <string name="player_permission_denied_edit_this_file">권한 거부됨 - 이 파일을 편집할 수 없습니다</string>
+
+    <string name="player_permission_denied_save_lyrics">권한 거부됨 - 가사를 저장할 수 없습니다</string>
+
+    <string name="player_playback_stopped_eot">재생 중지됨: %1$s 완료(트랙 끝).</string>
+
+    <string name="player_queue_name_selected_albums">선택된 앨범</string>
+
+    <string name="player_queue_name_selected_genres">선택한 장르</string>
+
+    <string name="player_share_zip_failed_format">공유 실패: %1$s</string>
+
+    <string name="player_song_not_found_in_list">현재 목록에서 곡을 찾을 수 없습니다</string>
+
+    <string name="player_unsupported_format">%1$s을(를) 재생할 수 없습니다: 이 기기에 %2$s 디코더가 없습니다</string>
+
+    <string name="player_unsupported_format_unknown">이 형식</string>
+
+    <string name="player_updating_n_songs">%1$d곡 업데이트 중…</string>
+
+    <string name="previous_track">이전 트랙</string>
+
+    <string name="sleep_timer_cancelled_toast">타이머가 취소되었습니다.</string>
+
+    <string name="sleep_timer_display_eot">트랙 끝</string>
+
+    <string name="sleep_timer_eot_no_song_toast">트랙 끝 설정을 활성화할 수 없음: 활성 노래 없음.</string>
+
+    <string name="sleep_timer_eot_song_changed_toast">트랙 끝 타이머 비활성화됨: 노래가 %1$s에서 %2$s로 변경되었습니다.</string>
+
+    <string name="sleep_timer_eot_stop_at_end_toast">트랙 끝에서 재생이 중지됩니다.</string>
+
+    <string name="sleep_timer_label_current_track">현재 트랙</string>
+
+    <string name="sleep_timer_label_previous_track">이전 트랙</string>
+
+    <string name="sleep_timer_n_minutes_format">%1$d분</string>
+
+    <plurals name="sleep_timer_play_count_times">
+        <item quantity="other">%d회</item>
+    </plurals>
+
+    <string name="sleep_timer_set_for_minutes_toast">타이머가 %1$d분으로 설정되었습니다.</string>
+
+    <string name="sleep_timer_ui_cancel_timer">타이머 취소</string>
+
+    <string name="sleep_timer_ui_custom_time">사용자 지정 시간</string>
+
+    <string name="sleep_timer_ui_end_of_current_track">현재 트랙 끝</string>
+
+    <string name="sleep_timer_ui_play_count_label">재생 횟수: %1$s</string>
+
+    <string name="sleep_timer_ui_play_count_one_time">1회</string>
+
+    <string name="sleep_timer_ui_set_custom_duration">사용자 지정 기간 설정</string>
+
+    <string name="sleep_timer_ui_slider_label_timer">타이머</string>
+
+    <string name="sleep_timer_ui_title">취침 타이머</string>
+</resources>

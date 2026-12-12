@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_to_favorites">Tambahkan ke favorit</string>
+
+    <string name="cd_album_icon">Album</string>
+
+    <string name="cd_artist_icon">Artis</string>
+
+    <string name="cd_audio_format_icon">Format audio</string>
+
+    <string name="cd_choose_song_tone">Pilih cara memakai lagu ini sebagai suara sistem</string>
+
+    <string name="cd_details_tab">Detail</string>
+
+    <string name="cd_disc_number_icon">Nomor disc</string>
+
+    <string name="cd_duration_icon">Durasi</string>
+
+    <string name="cd_edit_song_metadata">Edit metadata lagu</string>
+
+    <string name="cd_file_icon">File</string>
+
+    <string name="cd_genre_icon">Genre</string>
+
+    <string name="cd_info_icon">Informasi</string>
+
+    <string name="cd_provider_icon">Penyedia</string>
+
+    <string name="cd_remove_from_favorites">Hapus dari favorit</string>
+
+    <string name="cd_replaygain_album">ReplayGain album</string>
+
+    <string name="cd_replaygain_track">ReplayGain track</string>
+
+    <string name="cd_show_metadata_info">Tampilkan informasi</string>
+
+    <string name="cd_song_title_icon">Judul</string>
+
+    <string name="cd_track_number_icon">Nomor track</string>
+
+    <string name="edit_song_add_custom_field">Tambah kolom metadata</string>
+
+    <string name="edit_song_apply_cover_art">Terapkan</string>
+
+    <string name="edit_song_change_cover_art">Ubah sampul album</string>
+
+    <string name="edit_song_cover_art_heading">Sampul album</string>
+
+    <string name="edit_song_cover_art_hint">Pilih gambar persegi dan sesuaikan agar sampul album Anda terlihat bagus di seluruh aplikasi.</string>
+
+    <string name="edit_song_crop_dialog_hint">Cubit dan geser untuk menyesuaikan framing.</string>
+
+    <string name="edit_song_crop_dialog_title">Sesuaikan sampul album Anda</string>
+
+    <string name="edit_song_custom_field_name">Nama kolom</string>
+
+    <string name="edit_song_custom_field_value">Nilai</string>
+
+    <string name="edit_song_custom_metadata_description">Atur rating 0–5 atau tambahkan kolom teks seperti MOOD, COMMENT, YEAR, atau BPM.</string>
+
+    <string name="edit_song_custom_metadata_formats">Rating dan kolom kustom dapat ditulis ke file MP3, WAV, AIFF, FLAC, OGG, Opus, M4A, M4B, dan MP4.</string>
+
+    <string name="edit_song_custom_metadata_heading">Metadata opsional</string>
+
+    <string name="edit_song_custom_metadata_invalid">Periksa kolom metadata opsional.</string>
+
+    <string name="edit_song_delete_cover_art">Hapus sampul album</string>
+
+    <string name="edit_song_got_it">Mengerti</string>
+
+    <string name="edit_song_info_dialog_body">Mengedit metadata lagu dapat memengaruhi cara lagu ditampilkan dan diatur dalam pustaka Anda. Perubahan bersifat permanen dan mungkin tidak dapat dibatalkan.</string>
+
+    <string name="edit_song_info_dialog_title">Mengedit metadata lagu</string>
+
+    <string name="edit_song_rating">Rating (0–5)</string>
+
+    <string name="edit_song_rating_not_set">Belum diatur</string>
+
+    <string name="edit_song_remove_custom_field">Hapus kolom</string>
+
+    <string name="edit_song_toolbar_title">Edit lagu</string>
+
+    <string name="edit_song_unable_to_load_image">Tidak dapat memuat gambar yang dipilih</string>
+
+    <string name="placeholder_replaygain_album_example">-8.20</string>
+
+    <string name="placeholder_replaygain_track_example">-6.50</string>
+
+    <string name="song_field_album">Album</string>
+
+    <string name="song_field_album_artist">Artis album</string>
+
+    <string name="song_field_artist">Artis</string>
+
+    <string name="song_field_composer">Komposer</string>
+
+    <string name="song_field_disc_number">Nomor disc</string>
+
+    <string name="song_field_genre">Genre</string>
+
+    <string name="song_field_replaygain_album_db">ReplayGain album (dB)</string>
+
+    <string name="song_field_replaygain_track_db">ReplayGain track (dB)</string>
+
+    <string name="song_field_title">Judul</string>
+
+    <string name="song_field_track_number">Nomor track</string>
+
+    <string name="song_info_choose_tone">Jadikan suara</string>
+
+    <string name="song_info_label_duration">Durasi</string>
+
+    <string name="song_info_label_path">Jalur</string>
+
+    <string name="song_info_label_provider">Penyedia</string>
+
+    <string name="song_info_label_song_metadata">Info lagu</string>
+
+    <string name="song_info_ringtone_failed">Tidak dapat mengubah suara: %1$s</string>
+
+    <string name="song_info_ringtone_local_only">Hanya lagu lokal yang dapat digunakan sebagai suara sistem.</string>
+
+    <string name="song_info_ringtone_missing_file">Tidak dapat menyiapkan file audio ini.</string>
+
+    <string name="song_info_ringtone_permission_missing">Ubah setelan sistem belum diaktifkan.</string>
+
+    <string name="song_info_ringtone_permission_prompt">Aktifkan Ubah setelan sistem, lalu kembali ke Meloa untuk menyelesaikannya secara otomatis.</string>
+
+    <string name="song_info_set_as_short">Jadikan</string>
+
+    <string name="song_info_share_chooser_title">Bagikan file lagu melalui</string>
+
+    <string name="song_info_tab_details">Detail</string>
+
+    <string name="song_info_tab_info_badge">INFO</string>
+
+    <string name="song_info_tab_options">Opsi</string>
+
+    <string name="song_info_tab_options_badge">OPSI</string>
+
+    <string name="song_info_tone_alarm_label">suara alarm</string>
+
+    <string name="song_info_tone_alarm_subtitle">Alarm jam</string>
+
+    <string name="song_info_tone_alarm_title">Suara alarm</string>
+
+    <string name="song_info_tone_confirm_action">Atur suara</string>
+
+    <string name="song_info_tone_confirm_body">Jadikan "%1$s" sebagai %2$s?</string>
+
+    <string name="song_info_tone_confirm_title">Konfirmasi perubahan suara</string>
+
+    <string name="song_info_tone_notification_label">suara notifikasi</string>
+
+    <string name="song_info_tone_notification_subtitle">Pesan dan peringatan aplikasi</string>
+
+    <string name="song_info_tone_notification_title">Suara notifikasi</string>
+
+    <string name="song_info_tone_picker_body">Pilih tempat Meloa harus memasang suara ini.</string>
+
+    <string name="song_info_tone_picker_title">Gunakan lagu ini sebagai</string>
+
+    <string name="song_info_tone_ringtone_label">nada dering</string>
+
+    <string name="song_info_tone_ringtone_subtitle">Panggilan masuk</string>
+
+    <string name="song_info_tone_ringtone_title">Nada dering telepon</string>
+
+    <string name="song_info_tone_success">"%1$s" ditetapkan sebagai %2$s</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="musicbrainz_applied">已保存 MusicBrainz 标识符，并补全了缺失的年份和占位名称。</string>
+
+    <string name="musicbrainz_choose_match">选择 MusicBrainz 匹配项</string>
+
+    <string name="musicbrainz_lookup">在 MusicBrainz 上查找</string>
+
+    <string name="musicbrainz_lookup_failed">MusicBrainz 查询失败</string>
+
+    <string name="musicbrainz_match_score">匹配度：%1$d%%</string>
+
+    <string name="musicbrainz_no_results">未找到合适的录音。</string>
+
+    <string name="musicbrainz_save_failed_fallback">无法保存 MusicBrainz 元数据</string>
+
+    <string name="musicbrainz_search_failed_fallback">MusicBrainz 搜索失败</string>
+
+    <string name="musicbrainz_searching">正在搜索匹配的录音…</string>
+</resources>

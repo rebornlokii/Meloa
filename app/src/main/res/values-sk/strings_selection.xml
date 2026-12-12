@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_delete_all">Odstrániť všetko</string>
+
+    <string name="action_play_all">Prehrať všetko</string>
+
+    <string name="album_sel_count">ALBUMY: %1$d</string>
+
+    <string name="album_sel_limit">Maximálny počet albumov na výber: %1$d.</string>
+
+    <string name="album_sel_queue_hint">Pri pridaní do frontu a prehrávaní sa zachová poradie výberu.</string>
+
+    <string name="album_sel_selected">vybrané</string>
+
+    <string name="cd_add_all_to_queue">Pridať všetko do frontu</string>
+
+    <string name="cd_add_selected_albums_to_queue">Pridať vybrané albumy do frontu</string>
+
+    <string name="cd_delete_all_songs">Odstrániť všetko</string>
+
+    <string name="cd_export_all">Exportovať všetko</string>
+
+    <string name="cd_like_all">Pridať všetky do obľúbených</string>
+
+    <string name="cd_merge_all">Zlúčiť všetko</string>
+
+    <string name="cd_play_all">Prehrať všetko</string>
+
+    <string name="cd_play_selected_albums">Prehrať vybrané albumy</string>
+
+    <string name="cd_play_selected_albums_next">Prehrať vybrané albumy ako nasledujúce</string>
+
+    <string name="cd_share_all">Zdieľať všetko</string>
+
+    <string name="cd_share_all_as_zip">Zdieľať všetko ako ZIP</string>
+
+    <string name="cd_unlike_all">Odstrániť všetky z obľúbených</string>
+
+    <string name="list_cd_album_art_for">Obal albumu %1$s</string>
+
+    <string name="list_cd_more_for_title">Ďalšie možnosti pre %1$s</string>
+
+    <string name="list_cd_playing">Prehráva sa</string>
+
+    <string name="list_cd_selected">Vybrané</string>
+
+    <string name="max_albums_selection">Maximálny počet albumov na výber: %1$d</string>
+
+    <string name="multi_selection_genres_count_upper">ŽÁNRE: %1$d</string>
+
+    <string name="multi_selection_genres_queue_hint">Vykonať hromadné akcie pre všetky skladby v týchto žánroch.</string>
+
+    <string name="multi_selection_playlists_count_upper">ZOZNAMY SKLADIEB: %1$d</string>
+
+    <string name="multi_selection_selected">vybrané</string>
+
+    <string name="multi_selection_songs_count_upper">SKLADBY: %1$d</string>
+
+    <string name="selection_all">Všetko</string>
+
+    <string name="selection_cd_like">Pridať vybrané do obľúbených</string>
+
+    <string name="selection_cd_more">Ďalšie možnosti</string>
+
+    <string name="selection_cd_share">Zdieľať vybrané</string>
+
+    <string name="selection_deselect">Zrušiť výber</string>
+
+    <string name="selection_n_songs">Vybrané skladby</string>
+
+    <string name="selection_one_song">Vybraná skladba</string>
+
+    <string name="selection_play">Prehrať</string>
+
+    <string name="selection_select_between">Vybrať všetky skladby medzi vybranými</string>
+</resources>

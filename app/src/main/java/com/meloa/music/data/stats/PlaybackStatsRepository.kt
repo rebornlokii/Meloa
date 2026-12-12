@@ -1152,7 +1152,7 @@ class PlaybackStatsRepository @Inject constructor(
                 val end = yearMonth.atDay(endDay).plusDays(1).atStartOfDay(zoneId).toInstant()
                 add(
                     TimelineBucket(
-                        label = context.getString(R.string.presentation_batch_g_stats_week_label, index + 1),
+                        label = context.getString(R.string.stats_week_label, index + 1),
                         startMillis = start.toEpochMilli(),
                         endMillis = end.toEpochMilli(),
                         inclusiveEnd = false

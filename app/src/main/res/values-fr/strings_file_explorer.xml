@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_path_delimiter">Ajouter le délimiteur</string>
+
+    <string name="cd_add_word_delimiter">Ajouter le délimiteur de mot</string>
+
+    <string name="cd_reset_defaults">Rétablir les valeurs par défaut</string>
+
+    <string name="delimiter_add_title">Ajouter un nouveau délimiteur</string>
+
+    <string name="delimiter_defaults_title">Délimiteurs par défaut</string>
+
+    <string name="delimiter_hint">ex. : / ou ;</string>
+
+    <string name="delimiter_label_space">Espace</string>
+
+    <string name="delimiter_reset_message">Cela effacera tous vos délimiteurs personnalisés et restaurera ceux par défaut. Cette action ne peut pas être annulée.</string>
+
+    <string name="delimiter_reset_title">Réinitialiser les délimiteurs ?</string>
+
+    <string name="delimiter_section_subtitle">Appuyez sur un délimiteur pour le supprimer. Au moins un délimiteur est requis.</string>
+
+    <string name="delimiter_section_title">Délimiteurs actuels</string>
+
+    <string name="delimiter_toast_added">Délimiteur ajouté</string>
+
+    <string name="delimiter_toast_at_least_one">Au moins un délimiteur est requis</string>
+
+    <string name="delimiter_toast_invalid">Le délimiteur existe déjà ou est invalide</string>
+
+    <string name="delimiter_toast_reset">Délimiteurs réinitialisés aux valeurs par défaut</string>
+
+    <string name="file_explorer_cd_close">Fermer</string>
+
+    <string name="file_explorer_cd_done">Terminé</string>
+
+    <string name="file_explorer_cd_go_root">Aller à la racine</string>
+
+    <string name="file_explorer_cd_navigate_up">Remonter d\'un niveau</string>
+
+    <string name="file_explorer_cd_refresh">Actualiser</string>
+
+    <string name="file_explorer_done">Terminé</string>
+
+    <string name="file_explorer_empty_folders">Aucun sous-dossier ici</string>
+
+    <string name="file_explorer_hint">Tout est autorisé par défaut. Appuyez sur un dossier pour l\'exclure des analyses.</string>
+
+    <string name="file_explorer_loading_all_subfolders">Collecte de tous les dossiers de musique…</string>
+
+    <string name="file_explorer_mode_all_subfolders">Tous les sous-dossiers</string>
+
+    <string name="file_explorer_mode_folders">Dossiers</string>
+
+    <string name="folder_state_excluded">Exclu</string>
+
+    <string name="folder_state_included">Inclus</string>
+
+    <string name="path_delimiters_toolbar_title">Délimiteurs</string>
+
+    <string name="word_delimiter_add_title">Ajouter un nouveau délimiteur de mot</string>
+
+    <string name="word_delimiter_empty">Aucun délimiteur de mot configuré</string>
+
+    <string name="word_delimiter_help_body">Les délimiteurs de mots sont mis en correspondance sans tenir compte de la casse, avec des espaces autour d\'eux.\n\nLes délimiteurs à caractère unique (comme « x ») nécessitent des espaces des deux côtés pour éviter les fausses correspondances.\n\nExemples :\n  « Drake feat. Rihanna » -&gt; Drake, Rihanna\n  « Marshmello x Bastille » -&gt; Marshmello, Bastille\n  « A vs. B » -&gt; A, B</string>
+
+    <string name="word_delimiter_help_title">Fonctionnement des délimiteurs de mots</string>
+
+    <string name="word_delimiter_hint">ex. : feat. ou ft.</string>
+
+    <string name="word_delimiter_reset_message">Cela effacera tous vos délimiteurs de mots personnalisés et restaurera les mots-clés par défaut. Cette action ne peut pas être annulée.</string>
+
+    <string name="word_delimiter_reset_title">Réinitialiser les délimiteurs de mots ?</string>
+
+    <string name="word_delimiter_section_subtitle">Ces mots-clés séparent les noms d\'artistes lorsqu\'ils sont entourés d\'espaces. Correspondance insensible à la casse. Appuyez pour supprimer.</string>
+
+    <string name="word_delimiter_section_title">Délimiteurs de mots actuels</string>
+
+    <string name="word_delimiter_toast_added">Délimiteur de mot ajouté</string>
+
+    <string name="word_delimiter_toast_invalid">Existe déjà ou est invalide</string>
+
+    <string name="word_delimiter_toast_reset">Délimiteurs de mots réinitialisés aux valeurs par défaut</string>
+
+    <string name="word_delimiters_screen_title">Délimiteurs de mots</string>
+</resources>

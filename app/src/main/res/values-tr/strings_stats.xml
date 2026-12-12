@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="stats_active_days_count">
+        <item quantity="one">%d aktif gün</item>
+        <item quantity="other">%d aktif gün</item>
+    </plurals>
+
+    <plurals name="stats_artists_count">
+        <item quantity="one">%d sanatçı</item>
+        <item quantity="other">%d sanatçı</item>
+    </plurals>
+
+    <string name="stats_avatar_placeholder">\?</string>
+
+    <string name="stats_avg_plays_per_track">Ort. çalma/parça</string>
+
+    <string name="stats_cd_refresh">Dinleme istatistiklerini yenile</string>
+
+    <plurals name="stats_days_count">
+        <item quantity="one">%d gün</item>
+        <item quantity="other">%d gün</item>
+    </plurals>
+
+    <string name="stats_em_dash">—</string>
+
+    <string name="stats_empty_no_albums_subtitle">Sık tekrar dinlediğiniz albümler burada görünecek.</string>
+
+    <string name="stats_empty_no_albums_title">En iyi albüm yok</string>
+
+    <string name="stats_empty_no_artists_subtitle">Dinlemeye devam edin; en sevdiğiniz sanatçılar burada görünecek.</string>
+
+    <string name="stats_empty_no_artists_title">En iyi sanatçı yok</string>
+
+    <string name="stats_empty_no_category_subtitle">Dinleme öne çıkanlarınızı görmek için oynat\'a basın</string>
+
+    <string name="stats_empty_no_category_title">Henüz kategori verisi yok</string>
+
+    <string name="stats_empty_no_concentration_subtitle">Dinlemenizin ne kadar odaklı olduğunu görmek için daha fazla parça çalın.</string>
+
+    <string name="stats_empty_no_concentration_title">Henüz konsantrasyon verisi yok</string>
+
+    <string name="stats_empty_no_timeline_subtitle">Dinleme zaman çizelgenizi oluşturmaya başlamak için oynat\'a basın</string>
+
+    <string name="stats_empty_no_timeline_title">Henüz dinleme verisi yok</string>
+
+    <string name="stats_empty_no_tracks_subtitle">Favorilerinizi dinleyin, burada öne çıksınlar.</string>
+
+    <string name="stats_empty_no_tracks_title">En iyi parça yok</string>
+
+    <string name="stats_grouped_4h">4 saatlik segmentlere göre gruplandırıldı</string>
+
+    <string name="stats_grouped_by_month">Aya göre gruplandırıldı</string>
+
+    <string name="stats_grouped_by_year">Yıla göre gruplandırıldı</string>
+
+    <string name="stats_grouped_dow">Haftanın gününe göre gruplandırıldı</string>
+
+    <string name="stats_grouped_week_of_month">Ayın haftasına göre gruplandırıldı</string>
+
+    <string name="stats_habit_avg_session">Ort. oturum</string>
+
+    <string name="stats_habit_longest_session">En uzun oturum</string>
+
+    <string name="stats_habit_longest_streak">En uzun seri</string>
+
+    <string name="stats_habit_most_active_day">En aktif gün</string>
+
+    <string name="stats_habit_no_playback_yet">Henüz oynatma yok</string>
+
+    <string name="stats_habit_sessions_per_day">Oturum/gün</string>
+
+    <string name="stats_heavy_rotation_subtitle">Bu dönemde tekrar tekrar döndüğün müzikler.</string>
+
+    <string name="stats_hero_listening">Dinleme</string>
+
+    <string name="stats_hero_per_day">%1$s / gün</string>
+
+    <string name="stats_hero_plays">Çalma</string>
+
+    <string name="stats_n_plays">%1$d çalma</string>
+
+    <string name="stats_overview_avg_per_day">Günlük ort.</string>
+
+    <string name="stats_overview_title">Dinleme istatistikleri</string>
+
+    <string name="stats_overview_top_track">En iyi parça</string>
+
+    <string name="stats_overview_top_track_line">%1$s • %2$d çalma</string>
+
+    <string name="stats_overview_total_plays">Toplam çalma</string>
+
+    <string name="stats_peak_segment">Zirve segment</string>
+
+    <string name="stats_percent">%1$d%%</string>
+
+    <plurals name="stats_plays_count">
+        <item quantity="one">%d dinlenme</item>
+        <item quantity="other">%d dinlenme</item>
+    </plurals>
+
+    <string name="stats_range_all_time">Tüm Zamanlar</string>
+
+    <string name="stats_range_month_to_date">Bu Ay</string>
+
+    <string name="stats_range_today">Bugün</string>
+
+    <string name="stats_range_week_to_date">Bu Hafta</string>
+
+    <string name="stats_range_year_to_date">Bu Yıl</string>
+
+    <string name="stats_rhythm_all_time">Tüm zamanlar ilerleme</string>
+
+    <string name="stats_rhythm_daily">Günlük ritim</string>
+
+    <string name="stats_rhythm_monthly">Aylık ritim</string>
+
+    <string name="stats_rhythm_weekly">Haftalık ritim</string>
+
+    <string name="stats_rhythm_year">Yıla genel bakış</string>
+
+    <string name="stats_section_heavy_rotation">Sürekli çalınanlar</string>
+
+    <string name="stats_section_listening_habits">Dinleme alışkanlıkları</string>
+
+    <string name="stats_section_listening_timeline">Dinleme zaman çizelgesi</string>
+
+    <string name="stats_section_listening_variety">Dinleme çeşitliliği</string>
+
+    <plurals name="stats_sessions_count">
+        <item quantity="one">%d oturum</item>
+        <item quantity="other">%d oturum</item>
+    </plurals>
+
+    <string name="stats_slice_others">Diğerleri</string>
+
+    <string name="stats_slice_top_1">İlk 1</string>
+
+    <string name="stats_slice_top_2_3">İlk 2-3</string>
+
+    <string name="stats_tab_albums">Albümler</string>
+
+    <string name="stats_tab_artists">Sanatçılar</string>
+
+    <string name="stats_tab_genres">Türler</string>
+
+    <string name="stats_tab_tracks">Parçalar</string>
+
+    <string name="stats_timeline_metric_avg_session">Ort. oturum</string>
+
+    <string name="stats_timeline_metric_avg_session_desc">Her segment için ortalama dinleme süresi.</string>
+
+    <string name="stats_timeline_metric_listening_time">Dinleme süresi</string>
+
+    <string name="stats_timeline_metric_listening_time_desc">Seçilen aralıkta toplam dinleme süresi.</string>
+
+    <string name="stats_timeline_metric_play_count">Çalma sayısı</string>
+
+    <string name="stats_timeline_metric_play_count_desc">Her segmentte tamamladığınız oturum sayısı.</string>
+
+    <string name="stats_timeline_support_all">Yıllık çubuklar tüm geçmişinizi özetler.</string>
+
+    <string name="stats_timeline_support_day">Günlük ritminizi ortaya çıkarmak için 4 saatlik pencerelere bölündü.</string>
+
+    <string name="stats_timeline_support_month">Haftalık çubuklar ayın eğilimini gösterir.</string>
+
+    <string name="stats_timeline_support_week">Günlük çubuklar haftalık alışkanlıkları karşılaştırmayı kolaylaştırır.</string>
+
+    <string name="stats_timeline_support_year">Aylık çubuklar yıl boyunca mevsimselliği gösterir.</string>
+
+    <string name="stats_title">Dinleme İstatistikleri</string>
+
+    <string name="stats_top_pick">Bir numara</string>
+
+    <string name="stats_top_three_share_label">İlk 3 payı</string>
+
+    <string name="stats_track_concentration_subtitle">Dinleme sürenizin en iyi parçalarınıza nasıl dağıldığı.</string>
+
+    <plurals name="stats_tracks_count">
+        <item quantity="one">%d parça</item>
+        <item quantity="other">%d parça</item>
+    </plurals>
+
+    <string name="stats_week_label">%1$d. Hafta</string>
+</resources>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_to_favorites">Thêm vào yêu thích</string>
+
+    <string name="cd_album_icon">Album</string>
+
+    <string name="cd_artist_icon">Nghệ sĩ</string>
+
+    <string name="cd_audio_format_icon">Định dạng âm thanh</string>
+
+    <string name="cd_choose_song_tone">Chọn cách dùng bài hát này làm âm thanh hệ thống</string>
+
+    <string name="cd_details_tab">Chi tiết</string>
+
+    <string name="cd_disc_number_icon">Số đĩa</string>
+
+    <string name="cd_duration_icon">Thời lượng</string>
+
+    <string name="cd_edit_song_metadata">Chỉnh sửa siêu dữ liệu bài hát</string>
+
+    <string name="cd_file_icon">Tệp</string>
+
+    <string name="cd_genre_icon">Thể loại</string>
+
+    <string name="cd_info_icon">Thông tin</string>
+
+    <string name="cd_provider_icon">Nguồn cung cấp</string>
+
+    <string name="cd_remove_from_favorites">Xóa khỏi yêu thích</string>
+
+    <string name="cd_replaygain_album">ReplayGain album</string>
+
+    <string name="cd_replaygain_track">ReplayGain bài hát</string>
+
+    <string name="cd_show_metadata_info">Hiện thông tin</string>
+
+    <string name="cd_song_title_icon">Tiêu đề</string>
+
+    <string name="cd_track_number_icon">Số thứ tự bài</string>
+
+    <string name="edit_song_add_custom_field">Thêm trường siêu dữ liệu</string>
+
+    <string name="edit_song_apply_cover_art">Áp dụng ảnh bìa</string>
+
+    <string name="edit_song_change_cover_art">Đổi ảnh bìa</string>
+
+    <string name="edit_song_cover_art_heading">Ảnh bìa</string>
+
+    <string name="edit_song_cover_art_hint">Chọn ảnh hình vuông và căn chỉnh để ảnh bìa hiển thị đẹp mắt trong toàn bộ ứng dụng.</string>
+
+    <string name="edit_song_crop_dialog_hint">Dùng cử chỉ chụm và kéo để chọn góc chụp đẹp nhất.</string>
+
+    <string name="edit_song_crop_dialog_title">Điều chỉnh ảnh bìa</string>
+
+    <string name="edit_song_custom_field_name">Tên trường</string>
+
+    <string name="edit_song_custom_field_value">Giá trị</string>
+
+    <string name="edit_song_custom_metadata_description">Đặt đánh giá từ 0–5 sao hoặc thêm các trường văn bản như MOOD, COMMENT, YEAR hoặc BPM.</string>
+
+    <string name="edit_song_custom_metadata_formats">Đánh giá và các trường tùy chỉnh có thể ghi vào tệp MP3, WAV, AIFF, FLAC, OGG, Opus, M4A, M4B và MP4.</string>
+
+    <string name="edit_song_custom_metadata_heading">Siêu dữ liệu tùy chọn</string>
+
+    <string name="edit_song_custom_metadata_invalid">Vui lòng kiểm tra lại các trường siêu dữ liệu tùy chọn.</string>
+
+    <string name="edit_song_delete_cover_art">Xóa ảnh bìa</string>
+
+    <string name="edit_song_got_it">Đã hiểu</string>
+
+    <string name="edit_song_info_dialog_body">Việc chỉnh sửa siêu dữ liệu có thể ảnh hưởng đến cách bài hát hiển thị và sắp xếp trong thư viện. Các thay đổi sẽ được lưu vĩnh viễn và có thể không hoàn tác được.</string>
+
+    <string name="edit_song_info_dialog_title">Chỉnh sửa siêu dữ liệu bài hát</string>
+
+    <string name="edit_song_rating">Đánh giá (0–5)</string>
+
+    <string name="edit_song_rating_not_set">Chưa đặt</string>
+
+    <string name="edit_song_remove_custom_field">Xóa trường</string>
+
+    <string name="edit_song_toolbar_title">Chỉnh sửa bài hát</string>
+
+    <string name="edit_song_unable_to_load_image">Không thể tải hình ảnh đã chọn</string>
+
+    <string name="placeholder_replaygain_album_example">-8.20</string>
+
+    <string name="placeholder_replaygain_track_example">-6.50</string>
+
+    <string name="song_field_album">Album</string>
+
+    <string name="song_field_album_artist">Nghệ sĩ album</string>
+
+    <string name="song_field_artist">Nghệ sĩ</string>
+
+    <string name="song_field_composer">Nhạc sĩ / Sáng tác</string>
+
+    <string name="song_field_disc_number">Số đĩa</string>
+
+    <string name="song_field_genre">Thể loại</string>
+
+    <string name="song_field_replaygain_album_db">ReplayGain album (dB)</string>
+
+    <string name="song_field_replaygain_track_db">ReplayGain bài hát (dB)</string>
+
+    <string name="song_field_title">Tiêu đề</string>
+
+    <string name="song_field_track_number">Số thứ tự bài</string>
+
+    <string name="song_info_choose_tone">Đặt làm âm thanh</string>
+
+    <string name="song_info_label_duration">Thời lượng</string>
+
+    <string name="song_info_label_path">Đường dẫn</string>
+
+    <string name="song_info_label_provider">Nguồn cung cấp</string>
+
+    <string name="song_info_label_song_metadata">Thông tin bài hát</string>
+
+    <string name="song_info_ringtone_failed">Không thể đặt nhạc chuông: %1$s</string>
+
+    <string name="song_info_ringtone_local_only">Chỉ các bài hát cục bộ mới có thể dùng làm nhạc chuông.</string>
+
+    <string name="song_info_ringtone_missing_file">Không thể chuẩn bị tệp âm thanh này để làm nhạc chuông.</string>
+
+    <string name="song_info_ringtone_permission_missing">Quyền Thay đổi cài đặt hệ thống chưa được bật.</string>
+
+    <string name="song_info_ringtone_permission_prompt">Bật quyền Thay đổi cài đặt hệ thống, sau đó quay lại Meloa để tự động hoàn tất.</string>
+
+    <string name="song_info_set_as_short">Đặt làm</string>
+
+    <string name="song_info_share_chooser_title">Chia sẻ tệp bài hát qua</string>
+
+    <string name="song_info_tab_details">Chi tiết</string>
+
+    <string name="song_info_tab_info_badge">THÔNG TIN</string>
+
+    <string name="song_info_tab_options">Tùy chọn</string>
+
+    <string name="song_info_tab_options_badge">TÙY CHỌN</string>
+
+    <string name="song_info_tone_alarm_label">âm báo thức</string>
+
+    <string name="song_info_tone_alarm_subtitle">Đồng hồ báo thức</string>
+
+    <string name="song_info_tone_alarm_title">Âm báo thức</string>
+
+    <string name="song_info_tone_confirm_action">Đặt âm thanh</string>
+
+    <string name="song_info_tone_confirm_body">Đặt \"%1$s\" làm %2$s của bạn?</string>
+
+    <string name="song_info_tone_confirm_title">Xác nhận thay đổi âm thanh</string>
+
+    <string name="song_info_tone_notification_label">âm thanh thông báo</string>
+
+    <string name="song_info_tone_notification_subtitle">Tin nhắn và cảnh báo ứng dụng</string>
+
+    <string name="song_info_tone_notification_title">Âm thanh thông báo</string>
+
+    <string name="song_info_tone_picker_body">Chọn nơi Meloa sẽ cài đặt âm thanh này.</string>
+
+    <string name="song_info_tone_picker_title">Dùng bài hát này làm</string>
+
+    <string name="song_info_tone_ringtone_label">nhạc chuông</string>
+
+    <string name="song_info_tone_ringtone_subtitle">Cuộc gọi đến</string>
+
+    <string name="song_info_tone_ringtone_title">Nhạc chuông điện thoại</string>
+
+    <string name="song_info_tone_success">Đã đặt \"%1$s\" làm %2$s</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_album_download">Album herunterladen</string>
+
+    <string name="cloud_album_remove_downloads">Downloads entfernen</string>
+
+    <string name="cloud_download_action">Herunterladen</string>
+
+    <string name="cloud_download_progress">%1$d %%</string>
+
+    <string name="cloud_download_queued">In Warteschlange</string>
+
+    <string name="cloud_download_retry">Wiederholen</string>
+
+    <string name="cloud_download_selected">Ausgewählte Cloud-Titel herunterladen</string>
+
+    <string name="cloud_download_selected_count">%1$d Cloud-Titel herunterladen</string>
+
+    <plurals name="cloud_download_selected_started">
+        <item quantity="one">%1$d Cloud-Song wird für die Offline-Wiedergabe vorbereitet</item>
+        <item quantity="other">%1$d Cloud-Songs werden für die Offline-Wiedergabe vorbereitet</item>
+    </plurals>
+
+    <string name="cloud_downloading">Wird heruntergeladen…</string>
+
+    <string name="cloud_downloads_active_section">In Warteschlange und aktiv</string>
+
+    <string name="cloud_downloads_completed_section">Abgeschlossen</string>
+
+    <string name="cloud_downloads_downloaded_size">Heruntergeladen · %1$s</string>
+
+    <string name="cloud_downloads_empty_subtitle">Cloud-Titel, die du herunterlädst, erscheinen hier.</string>
+
+    <string name="cloud_downloads_empty_title">Keine Offline-Downloads</string>
+
+    <string name="cloud_downloads_failed_fallback">Download fehlgeschlagen</string>
+
+    <string name="cloud_downloads_failed_section">Fehlgeschlagen</string>
+
+    <string name="cloud_downloads_section_count">%1$s · %2$d</string>
+
+    <string name="cloud_downloads_settings_subtitle">Offline verfügbare Cloud-Titel und Speicher verwalten</string>
+
+    <string name="cloud_downloads_storage_summary">%1$d abgeschlossen · %2$d insgesamt</string>
+
+    <string name="cloud_downloads_storage_used">Belegter Offline-Speicher</string>
+
+    <string name="cloud_downloads_title">Downloads</string>
+
+    <string name="cloud_downloads_unknown_track">Unbekannter Titel</string>
+
+    <string name="cloud_playlist_download">Playlist herunterladen</string>
+
+    <string name="cloud_remove_download">Download entfernen</string>
+</resources>

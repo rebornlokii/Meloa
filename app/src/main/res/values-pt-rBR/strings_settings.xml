@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_test_crash_message">Falha de teste iniciada em Opções do desenvolvedor. Isso é intencional e serve para testar o sistema de relatório de falhas.</string>
+
+    <string name="setcat_find_duplicates_subtitle">Verificar se há faixas repetidas na sua biblioteca.</string>
+
+    <string name="setcat_find_duplicates_title">Encontrar faixas duplicadas</string>
+
+    <string name="setcat_playback_speed">Velocidade de reprodução</string>
+</resources>

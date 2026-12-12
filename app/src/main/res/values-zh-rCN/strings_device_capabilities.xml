@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_capabilities_advanced_diagnostics_description">默认关闭。记录简短的卡顿时间线，用于测试版故障排查。</string>
+
+    <string name="device_capabilities_advanced_diagnostics_expires">有效期至 %1$s</string>
+
+    <string name="device_capabilities_advanced_diagnostics_mark_lag">标记当前卡顿</string>
+
+    <string name="device_capabilities_advanced_diagnostics_marked">已标记卡顿时刻</string>
+
+    <string name="device_capabilities_advanced_diagnostics_title">高级性能诊断</string>
+
+    <string name="device_capabilities_buffer_frames">每个缓冲区 %1$d 帧</string>
+
+    <string name="device_capabilities_finding_clear_body">索引的曲目均可匹配本设备Android提供的解码器。</string>
+
+    <string name="device_capabilities_finding_clear_title">无重大兼容问题</string>
+
+    <string name="device_capabilities_finding_resample_body">曲库最高采样率达到 %1$d 赫兹，高于当前输出采样率。</string>
+
+    <string name="device_capabilities_finding_resample_title">%1$d 首本地曲目可能会被重采样</string>
+
+    <string name="device_capabilities_finding_unknown_body">完整重新扫描曲库，可以补全缺失的MIME类型、码率与采样率信息。</string>
+
+    <string name="device_capabilities_finding_unknown_title">%1$d 首曲目元数据未知</string>
+
+    <string name="device_capabilities_finding_unsupported_body">需要检查格式：%1$s。</string>
+
+    <string name="device_capabilities_finding_unsupported_title">%1$d 首曲目可能无法原生解码</string>
+
+    <string name="device_capabilities_findings_title">兼容性检测结果</string>
+
+    <string name="device_capabilities_format_hardware">硬件解码器</string>
+
+    <string name="device_capabilities_format_library_count">曲库内 %1$d 首</string>
+
+    <string name="device_capabilities_format_offload">硬件卸载</string>
+
+    <string name="device_capabilities_format_software">软件解码器</string>
+
+    <string name="device_capabilities_format_unsupported">无可用解码器</string>
+
+    <string name="device_capabilities_formats_supported_count">%1$d 个支持的音轨</string>
+
+    <string name="device_capabilities_formats_title">格式兼容性</string>
+
+    <string name="device_capabilities_formats_unknown_count">%1$d 个未知格式</string>
+
+    <string name="device_capabilities_hifi_pcm_float">高保真浮点PCM</string>
+
+    <string name="device_capabilities_hifi_pcm_float_supporting">32位浮点输出链路</string>
+
+    <string name="device_capabilities_memory_available_of">可用 / %1$s</string>
+
+    <string name="device_capabilities_memory_title">内存</string>
+
+    <string name="device_capabilities_metric_formats">格式</string>
+
+    <string name="device_capabilities_metric_hw_decoders">硬件解码器</string>
+
+    <string name="device_capabilities_metric_local_music">本地歌曲</string>
+
+    <string name="device_capabilities_more_count">另外 %1$d 项</string>
+
+    <string name="device_capabilities_no">否</string>
+
+    <string name="device_capabilities_offload_empty">没有报告支持硬件卸载的压缩音频格式。</string>
+
+    <string name="device_capabilities_offload_title">支持硬件卸载的格式</string>
+
+    <string name="device_capabilities_output_bluetooth">蓝牙音频</string>
+
+    <string name="device_capabilities_output_builtin">设备内置输出</string>
+
+    <string name="device_capabilities_output_digital">数字输出</string>
+
+    <string name="device_capabilities_output_other">其他输出设备</string>
+
+    <string name="device_capabilities_output_usb">USB音频</string>
+
+    <string name="device_capabilities_output_wired">有线音频</string>
+
+    <string name="device_capabilities_outputs_empty">Android未上报任何音频输出设备。</string>
+
+    <string name="device_capabilities_outputs_title">检测到音频输出</string>
+
+    <string name="device_capabilities_playback_path_title">播放链路</string>
+
+    <string name="device_capabilities_ready_title">播放状态正常</string>
+
+    <string name="device_capabilities_renderers_count">%1$s 个渲染器</string>
+
+    <string name="device_capabilities_report_copied">报告已复制到剪贴板</string>
+
+    <string name="device_capabilities_report_copy">复制</string>
+
+    <string name="device_capabilities_report_description">生成可分享的诊断报告，帮助我们分析播放或扫描卡顿问题。报告仅包含设备、曲库和计时数据，不包含文件路径、歌曲名称或艺术家。</string>
+
+    <string name="device_capabilities_report_generate">生成报告</string>
+
+    <string name="device_capabilities_report_regenerate">重新生成</string>
+
+    <string name="device_capabilities_report_share">分享</string>
+
+    <string name="device_capabilities_report_share_title">Meloa 性能报告</string>
+
+    <string name="device_capabilities_report_title">性能报告</string>
+
+    <string name="device_capabilities_review_title">播放能力需要检查</string>
+
+    <string name="device_capabilities_storage_available">可用空间</string>
+
+    <string name="device_capabilities_storage_cloud_count">%1$d 首云端歌曲</string>
+
+    <string name="device_capabilities_storage_device_used">设备已用空间</string>
+
+    <string name="device_capabilities_storage_less_than_one_percent">&lt;1%</string>
+
+    <string name="device_capabilities_storage_music_count">%1$d 首本地歌曲</string>
+
+    <string name="device_capabilities_storage_music_footprint">音乐所占空间</string>
+
+    <string name="device_capabilities_storage_music_size">音乐占用大小</string>
+
+    <string name="device_capabilities_storage_percent">%1$d%%</string>
+
+    <string name="device_capabilities_storage_title">本地音乐存储</string>
+
+    <string name="device_capabilities_storage_total">总容量：%1$s</string>
+
+    <string name="device_capabilities_storage_unavailable_count">%1$d 个文件无法读取</string>
+
+    <string name="device_capabilities_unknown_short">--</string>
+
+    <string name="device_capabilities_yes">是</string>
+
+    <string name="device_info_title">设备信息</string>
+
+    <string name="device_key_android_version">Android版本</string>
+
+    <string name="device_key_brand">品牌</string>
+
+    <string name="device_key_device">设备</string>
+
+    <string name="device_key_hardware">硬件</string>
+
+    <string name="device_key_manufacturer">制造商</string>
+
+    <string name="device_key_model">型号</string>
+
+    <string name="device_key_sdk_version">SDK版本</string>
+
+    <string name="device_label_low_latency">低延迟支持</string>
+
+    <string name="device_label_pro_audio">专业音频支持</string>
+
+    <string name="device_label_sample_rate">采样率</string>
+
+    <string name="device_section_exoplayer">ExoPlayer 音频引擎</string>
+
+    <string name="device_value_hz">%1$d 赫兹</string>
+</resources>

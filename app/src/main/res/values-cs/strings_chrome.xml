@@ -1,28 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_gate_preparing">Příprava nastavení…</string>
-    <string name="song_info_label_provider">Poskytovatel</string>
-    <string name="song_info_label_path">Cesta</string>
-    <string name="song_info_open_source">Otevřít zdroj</string>
-    <string name="song_info_open_source_failed">Tento odkaz se nepodařilo otevřít v žádné aplikaci</string>
-    <string name="cd_playlist_artwork">Obal playlistu</string>
-    <string name="home_your_mix_subtitle">Dnešní mix pro vás</string>
-    <string name="home_your_mix_queue_name">Váš mix</string>
-    <string name="queue_name_liked_songs">Oblíbené skladby</string>
-    <string name="queue_name_all_songs_shuffled">Všechny skladby (náhodně)</string>
-    <string name="queue_name_liked_songs_shuffled">Oblíbené skladby (náhodně)</string>
-    <string name="queue_name_selected_songs">Vybrané skladby</string>
-    <string name="cd_player_sheet_collapsed">Panel přehrávače Meloa je sbalený, %1$s</string>
-    <string name="cd_player_sheet_expanded">Panel přehrávače Meloa je rozbalený, %1$s</string>
-    <string name="cd_player_sheet_collapsed_no_track">Panel přehrávače Meloa je sbalený</string>
-    <string name="cd_player_sheet_expanded_no_track">Panel přehrávače Meloa je rozbalený</string>
-    <string name="mini_player_connecting_device">Připojování k zařízení…</string>
-    <string name="mini_player_preparing_playback">Příprava přehrávání…</string>
-    <string name="mini_player_loading_audio">Načítání zvuku…</string>
-    <string name="cd_shuffle">Náhodné přehrávání</string>
-    <string name="cd_playback_position">Pozice přehrávání</string>
-    <string name="add_bookmark_title">Uložit záložku</string>
-    <string name="add_bookmark_saved_point">Uložená pozice přehrávání</string>
-    <string name="add_bookmark_use_lyric_line">Použít řádek textu skladby</string>
     <string name="add_bookmark_default_name">Záložka v čase %1$s</string>
+
+    <string name="add_bookmark_saved_point">Uložená pozice přehrávání</string>
+
+    <string name="add_bookmark_title">Uložit záložku</string>
+
+    <string name="add_bookmark_use_lyric_line">Použít řádek textu skladby</string>
+
+    <string name="cd_playback_position">Pozice přehrávání</string>
+
+    <string name="cd_player_sheet_collapsed">Panel přehrávače Meloa je sbalený, %1$s</string>
+
+    <string name="cd_player_sheet_collapsed_no_track">Panel přehrávače Meloa je sbalený</string>
+
+    <string name="cd_player_sheet_expanded">Panel přehrávače Meloa je rozbalený, %1$s</string>
+
+    <string name="cd_player_sheet_expanded_no_track">Panel přehrávače Meloa je rozbalený</string>
+
+    <string name="cd_playlist_artwork">Obal playlistu</string>
+
+    <string name="cd_shuffle">Náhodné přehrávání</string>
+
+    <string name="mini_player_connecting_device">Připojování k zařízení…</string>
+
+    <string name="mini_player_loading_audio">Načítání zvuku…</string>
+
+    <string name="mini_player_preparing_playback">Příprava přehrávání…</string>
+
+    <string name="player_cd_cloud_stream">Stream z cloudu</string>
+
+    <string name="player_cd_collapse">Sbalit přehrávač</string>
+
+    <string name="player_cd_lyrics">Text skladby</string>
+
+    <string name="player_cd_queue">Fronta</string>
+
+    <string name="queue_name_all_songs_shuffled">Všechny skladby (náhodně)</string>
+
+    <string name="queue_name_liked_songs">Oblíbené skladby</string>
+
+    <string name="queue_name_liked_songs_shuffled">Oblíbené skladby (náhodně)</string>
+
+    <string name="queue_name_selected_songs">Vybrané skladby</string>
+
+    <string name="shortcut_shuffle_long">Přehrát všechny skladby náhodně</string>
+
+    <string name="shortcut_shuffle_short">Náhodně</string>
+
+    <string name="sidebar_edit_shortcuts">Upravit zkratky</string>
+
+    <string name="sidebar_open">Otevřít nabídku</string>
+
+    <string name="sidebar_shortcuts_dialog_title">Zkratky v postranní liště</string>
+
+    <string name="song_info_open_source">Otevřít zdroj</string>
+
+    <string name="song_info_open_source_failed">Tento odkaz se nepodařilo otevřít v žádné aplikaci</string>
+
+    <string name="tile_last_playlist">Poslední playlist</string>
+
+    <string name="tile_last_playlist_unavailable">Žádný playlist k otevření</string>
+
+    <string name="tile_shuffle_all">Přehrát vše náhodně</string>
 </resources>

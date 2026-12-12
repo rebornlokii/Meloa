@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beta_sheet_avoid_1">Laporan umum seperti "Tidak berfungsi".</string>
+
+    <string name="beta_sheet_avoid_2">Beberapa masalah yang tidak berkaitan dalam satu issue.</string>
+
+    <string name="beta_sheet_avoid_3">Log atau screenshot tanpa sensor yang berisi data pribadi.</string>
+
+    <string name="beta_sheet_avoid_title">Harap hindari</string>
+
+    <string name="beta_sheet_before_1">Cari issue terbuka dan tertutup yang sudah ada untuk menghindari duplikat.</string>
+
+    <string name="beta_sheet_before_2">Perbarui ke versi Meloa terbaru dan pastikan masalah tetap terjadi.</string>
+
+    <string name="beta_sheet_before_3">Mulai ulang aplikasi dan pastikan masalah tetap terjadi.</string>
+
+    <string name="beta_sheet_before_4">Coba reproduksi masalah dan catat langkah-langkahnya secara jelas.</string>
+
+    <string name="beta_sheet_before_title">Sebelum membuat issue</string>
+
+    <string name="beta_sheet_bug_actual">Perilaku saat ini:</string>
+
+    <string name="beta_sheet_bug_expected">Perilaku yang diharapkan:</string>
+
+    <string name="beta_sheet_bug_frequency">Seberapa sering terjadi? Selalu / Kadang / Jarang.</string>
+
+    <string name="beta_sheet_bug_logs">Log / stack trace: jika tersedia.</string>
+
+    <string name="beta_sheet_bug_screenshot">Screenshot / video: jika tersedia.</string>
+
+    <string name="beta_sheet_bug_steps">Langkah memutar/reproduksi: 1. 2. 3.</string>
+
+    <string name="beta_sheet_bug_summary">Ringkasan singkat:</string>
+
+    <string name="beta_sheet_bug_summary_text">Salin bagian ini saat ada fitur yang bermasalah atau crash.</string>
+
+    <string name="beta_sheet_bug_template_title">Laporan Bug</string>
+
+    <string name="beta_sheet_bug_title">Laporan bug</string>
+
+    <string name="beta_sheet_env_android">Versi Android:</string>
+
+    <string name="beta_sheet_env_device">Model perangkat:</string>
+
+    <string name="beta_sheet_env_extra">Konteks tambahan: penggunaan kartu SD, pengaturan khusus, izin, dll.</string>
+
+    <string name="beta_sheet_env_source">Sumber instalasi: GitHub Release, debug build, nightly build, dll.</string>
+
+    <string name="beta_sheet_env_title">Lingkungan</string>
+
+    <string name="beta_sheet_env_version">Versi Meloa:</string>
+
+    <string name="beta_sheet_expect_1">Bug, crash, atau fitur yang belum selesai dapat terjadi sewaktu-waktu.</string>
+
+    <string name="beta_sheet_expect_2">Beberapa fitur dapat berubah atau dihapus tanpa pemberitahuan.</string>
+
+    <string name="beta_sheet_expect_3">Versi beta mungkin lebih tidak stabil dibanding versi rilis.</string>
+
+    <string name="beta_sheet_expect_4">Selalu periksa pembaruan sebelum melaporkan masalah yang sudah diketahui.</string>
+
+    <string name="beta_sheet_expect_summary">Hal yang dapat berubah, rusak, atau ditingkatkan selama pengujian beta.</string>
+
+    <string name="beta_sheet_expect_title">Yang perlu diharapkan</string>
+
+    <string name="beta_sheet_feature_alternatives">Alternatif yang dipertimbangkan: Apakah ada pendekatan lain?</string>
+
+    <string name="beta_sheet_feature_mockup">Mockup atau gambar referensi jika tersedia.</string>
+
+    <string name="beta_sheet_feature_problem">Deskripsi masalah: Masalah apa yang ingin diselesaikan?</string>
+
+    <string name="beta_sheet_feature_scope">Cakupan: Layar atau alur mana yang terpengaruh?</string>
+
+    <string name="beta_sheet_feature_solution">Solusi yang diusulkan: Bagaimana fitur ini seharusnya bekerja?</string>
+
+    <string name="beta_sheet_feature_summary">Salin bagian ini jika ingin fitur atau peningkatan baru.</string>
+
+    <string name="beta_sheet_feature_title">Permintaan fitur</string>
+
+    <string name="beta_sheet_github_body">Cari terlebih dahulu, lalu buat laporan yang jelas untuk bug, crash, permintaan fitur, atau pertanyaan.</string>
+
+    <string name="beta_sheet_github_title">Shortcut issue GitHub</string>
+
+    <string name="beta_sheet_issue_type_bug">Laporan bug: Ada sesuatu yang tidak berjalan semestinya.</string>
+
+    <string name="beta_sheet_issue_type_feature">Permintaan fitur: Tambahkan fitur atau peningkatan baru.</string>
+
+    <string name="beta_sheet_issue_type_question">Pertanyaan: Gunakan Discussions jika tersedia, atau buat issue dengan label pertanyaan.</string>
+
+    <string name="beta_sheet_issue_type_title">Jenis issue apa?</string>
+
+    <string name="beta_sheet_nightly_access">Akses build tersebut melalui artifact workflow GitHub Actions repositori jika tersedia.</string>
+
+    <string name="beta_sheet_nightly_body">Build nightly dibuat dari commit terbaru dan mungkin berisi perubahan yang belum selesai, bug sementara, atau regresi. Build ini lebih eksperimental dibanding rilis resmi.</string>
+
+    <string name="beta_sheet_nightly_report_body">Saat melaporkan masalah dari build nightly, selalu sebutkan bahwa masalah terjadi pada build nightly, bukan rilis resmi. Sertakan tanggal build, nama atau nomor workflow run, atau commit SHA jika memungkinkan. Periksa juga apakah masalah yang sama terjadi pada rilis resmi terbaru.</string>
+
+    <string name="beta_sheet_nightly_report_title">Melaporkan masalah nightly</string>
+
+    <string name="beta_sheet_nightly_summary">Perbedaan nightly dengan rilis resmi, serta apa yang perlu disertakan saat terjadi masalah.</string>
+
+    <string name="beta_sheet_nightly_title">Build nightly</string>
+
+    <string name="beta_sheet_open_issues">Buka issue yang ada</string>
+
+    <string name="beta_sheet_privacy_body">Sebelum mengunggah log, screenshot, atau video, hapus informasi pribadi atau sensitif.</string>
+
+    <string name="beta_sheet_privacy_title">Catatan privasi</string>
+
+    <string name="beta_sheet_quality_summary">Buat laporan mudah ditinjau dan aman untuk dibagikan.</string>
+
+    <string name="beta_sheet_quality_title">Judul, privasi, dan cakupan</string>
+
+    <string name="beta_sheet_report_bug">Laporkan masalah atau crash</string>
+
+    <string name="beta_sheet_report_summary">Checklist singkat sebelum membuat issue baru.</string>
+
+    <string name="beta_sheet_report_title">Cara melapor</string>
+
+    <string name="beta_sheet_title_example_1">Equalizer: Indikator bergeser saat berpindah tab preset</string>
+
+    <string name="beta_sheet_title_example_2">Pencarian: Riwayat tidak muncul saat query kosong</string>
+
+    <string name="beta_sheet_title_example_3">Fitur: Tambahkan opsi urut playlist "Baru Ditambahkan"</string>
+
+    <string name="beta_sheet_title_examples_title">Contoh judul issue yang baik</string>
+
+    <string name="beta_sheet_welcome_body">Anda menggunakan versi beta yang mungkin berisi bug, crash, atau fitur eksperimental. Bantu kami meningkatkannya dengan melaporkan masalah.</string>
+
+    <string name="beta_sheet_welcome_body_stable">Anda menggunakan versi rilis stabil. Lihat log perubahan untuk mengetahui apa yang baru, dan laporkan apa pun yang tidak berjalan semestinya.</string>
+
+    <string name="beta_sheet_welcome_title">Selamat datang di Meloa %1$s</string>
+</resources>

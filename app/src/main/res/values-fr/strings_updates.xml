@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_action_allow_installs">Autoriser les installations</string>
+
+    <string name="updates_action_cancel">Annuler</string>
+
+    <string name="updates_action_check">Rechercher des mises à jour</string>
+
+    <string name="updates_action_check_again">Vérifier à nouveau</string>
+
+    <string name="updates_action_dismiss">Ignorer</string>
+
+    <string name="updates_action_install">Télécharger et installer</string>
+
+    <string name="updates_action_open_prompt">Ouvrir la fenêtre d\'installation</string>
+
+    <string name="updates_action_release_notes">Notes de version</string>
+
+    <string name="updates_action_switch">Comment changer</string>
+
+    <string name="updates_auto_check_subtitle">Recherche des mises à jour une fois par jour et vous avertit lorsqu\'une est disponible.</string>
+
+    <string name="updates_auto_check_title">Vérifier automatiquement</string>
+
+    <string name="updates_channel_alpha">Alpha</string>
+
+    <string name="updates_channel_alpha_description">Une version pour chaque modification fusionnée, publiée sur GitHub. Attendez-vous à des imperfections.</string>
+
+    <string name="updates_channel_alpha_source">Alpha · GitHub</string>
+
+    <string name="updates_channel_stable">Stable</string>
+
+    <string name="updates_channel_stable_description">Versions testées, compilées et signées par github.</string>
+
+    <string name="updates_channel_stable_source">Stable · github</string>
+
+    <string name="updates_channel_title">Canal de publication</string>
+
+    <string name="updates_error_check">Impossible de joindre le serveur de mises à jour. Vérifiez votre connexion et réessayez.</string>
+
+    <string name="updates_error_download">Le téléchargement a échoué. Réessayez.</string>
+
+    <string name="updates_error_install">Android n\'a pas pu installer la mise à jour.</string>
+
+    <string name="updates_error_invalid_apk">Le fichier téléchargé n\'est pas une mise à jour de cette application.</string>
+
+    <string name="updates_error_not_newer">La version téléchargée n\'est pas plus récente que celle installée.</string>
+
+    <string name="updates_error_nothing_published">Aucune version pour cet appareil n\'est encore publiée sur ce canal.</string>
+
+    <string name="updates_installed_version">Installée : %1$s</string>
+
+    <string name="updates_notification_channel">Mises à jour de l\'application</string>
+
+    <string name="updates_notification_confirm_text">Appuyez pour confirmer l\'installation.</string>
+
+    <string name="updates_notification_confirm_title">Terminer la mise à jour de Meloa</string>
+
+    <string name="updates_notification_text">Meloa %1$s est prêt à être installé.</string>
+
+    <string name="updates_notification_title">Mise à jour disponible</string>
+
+    <string name="updates_status_available">La version %1$s est disponible.</string>
+
+    <string name="updates_status_checking">Recherche de mises à jour…</string>
+
+    <string name="updates_status_confirm">Confirmez l\'installation de %1$s dans la boîte de dialogue du système.</string>
+
+    <string name="updates_status_downloading">Téléchargement de %1$s…</string>
+
+    <string name="updates_status_downloading_progress">Téléchargement de %1$s… %2$d %%</string>
+
+    <string name="updates_status_idle">Vérifiez si une version plus récente est disponible.</string>
+
+    <string name="updates_status_installing">Installation de %1$s…</string>
+
+    <string name="updates_status_permission">Autorisez Meloa à installer des applications pour terminer la mise à jour vers %1$s.</string>
+
+    <string name="updates_status_reinstall">La version %1$s se trouve sur le canal %2$s. Changer de canal nécessite de réinstaller l\'application.</string>
+
+    <string name="updates_status_reinstall_signature">La version %1$s ne peut pas être installée par-dessus cette version : elle est signée avec une clé différente ou utilise un nom de paquet différent (par exemple, une version de débogage).</string>
+
+    <string name="updates_status_up_to_date">Vous utilisez la dernière version %1$s.</string>
+
+    <string name="updates_switch_action_backup">Sauvegarder</string>
+
+    <string name="updates_switch_action_close">Fermer</string>
+
+    <string name="updates_switch_action_download">Télécharger l\'APK</string>
+
+    <string name="updates_switch_action_open_github">Ouvrir la page github</string>
+
+    <string name="updates_switch_action_uninstall">Désinstaller</string>
+
+    <string name="updates_switch_dialog_body">Les versions stables proviennent de github et les versions alpha de GitHub. Elles sont signées avec des clés différentes, donc Android ne peut pas mettre à jour l\'une avec l\'autre. La désinstallation supprime les données de l\'application, pensez donc à faire une sauvegarde au préalable.</string>
+
+    <string name="updates_switch_dialog_title">Réinstallation requise</string>
+
+    <string name="updates_switch_step_backup">1. Créez une sauvegarde et enregistrez le fichier en dehors de l\'application.</string>
+
+    <string name="updates_switch_step_download_alpha">2. Téléchargez l\'APK %1$s.</string>
+
+    <string name="updates_switch_step_download_stable">2. Installez github si vous ne l\'avez pas, et ouvrez-y Meloa.</string>
+
+    <string name="updates_switch_step_uninstall">3. Désinstallez cette application, installez la nouvelle version, puis restaurez votre sauvegarde.</string>
+
+    <string name="updates_title">Mises à jour</string>
+</resources>

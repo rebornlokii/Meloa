@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transition_active_status">生效状态</string>
+
+    <string name="transition_curves_subtitle">精细调节音频渐变斜率</string>
+
+    <string name="transition_curves_title">音量曲线</string>
+
+    <string name="transition_custom_override_body">开启后可为该歌单设置独立规则。</string>
+
+    <string name="transition_custom_override_title">自定义覆盖</string>
+
+    <string name="transition_duration_subtitle_format">总重叠时长 %1$d 秒</string>
+
+    <string name="transition_duration_title">过渡时长</string>
+
+    <string name="transition_fade_in">淡入</string>
+
+    <string name="transition_fade_out">淡出</string>
+
+    <string name="transition_intro_global">该配置对全部播放源生效，除非被单独覆盖。</string>
+
+    <string name="transition_intro_playlist">为此歌单配置专属播放过渡规则。</string>
+
+    <string name="transition_mode_crossfade">淡入淡出</string>
+
+    <string name="transition_mode_none">无过渡</string>
+
+    <string name="transition_overlap_explanation_format">曲目将会重叠播放 %1$d 秒</string>
+
+    <string name="transition_reset_cd">重置</string>
+
+    <string name="transition_save_cd">保存</string>
+
+    <string name="transition_snackbar_saved">修改已成功保存</string>
+
+    <string name="transition_snackbar_using_global">正在使用全局默认设置</string>
+
+    <string name="transition_status_custom_override">自定义覆盖</string>
+
+    <string name="transition_status_following_global">跟随全局设置</string>
+
+    <string name="transition_status_global_default">全局默认</string>
+
+    <string name="transition_status_playlist_default">歌单默认</string>
+
+    <string name="transition_style_subtitle">曲目之间的混合方式</string>
+
+    <string name="transition_style_title">过渡样式</string>
+
+    <string name="transition_title_global">全局过渡效果</string>
+
+    <string name="transition_title_playlist_rules">歌单过渡规则</string>
+
+    <string name="transition_visualizer_current">当前歌曲</string>
+
+    <string name="transition_visualizer_next">下一首歌曲</string>
+</resources>

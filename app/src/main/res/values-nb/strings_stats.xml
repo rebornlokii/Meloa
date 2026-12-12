@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="stats_active_days_count">
+        <item quantity="one">%d aktiv dag</item>
+        <item quantity="other">%d aktive dager</item>
+    </plurals>
+
+    <plurals name="stats_artists_count">
+        <item quantity="one">%d artist</item>
+        <item quantity="other">%d artister</item>
+    </plurals>
+
+    <string name="stats_avatar_placeholder">\?</string>
+
+    <string name="stats_avg_plays_per_track">Snittspillinger/spor</string>
+
+    <string name="stats_cd_refresh">Oppdater statistikk</string>
+
+    <plurals name="stats_days_count">
+        <item quantity="one">%d dag</item>
+        <item quantity="other">%d dager</item>
+    </plurals>
+
+    <string name="stats_em_dash">—</string>
+
+    <string name="stats_empty_no_albums_subtitle">Album du ofte hører på vil vises her.</string>
+
+    <string name="stats_empty_no_albums_title">Ingen toppalbum</string>
+
+    <string name="stats_empty_no_artists_subtitle">Fortsett å lytte, så vil favorittartistene dine vises her.</string>
+
+    <string name="stats_empty_no_artists_title">Ingen toppartister</string>
+
+    <string name="stats_empty_no_category_subtitle">Trykk på spill for å vise lyttedataene dine</string>
+
+    <string name="stats_empty_no_category_title">Ingen kategoridata ennå</string>
+
+    <string name="stats_empty_no_concentration_subtitle">Spill flere spor for å se lyttedataene dine.</string>
+
+    <string name="stats_empty_no_concentration_title">Ingen data om konsentrasjon</string>
+
+    <string name="stats_empty_no_timeline_subtitle">Trykk på spill for å begynne å bygge lyttetidslinjen din</string>
+
+    <string name="stats_empty_no_timeline_title">Ingen lyttedata ennå</string>
+
+    <string name="stats_empty_no_tracks_subtitle">Lytt til favorittene dine for å se dem her.</string>
+
+    <string name="stats_empty_no_tracks_title">Ingen toppspor</string>
+
+    <string name="stats_grouped_4h">Gruppert i 4-timers segmenter</string>
+
+    <string name="stats_grouped_by_month">Gruppert etter måned</string>
+
+    <string name="stats_grouped_by_year">Gruppert etter år</string>
+
+    <string name="stats_grouped_dow">Gruppert etter ukedag</string>
+
+    <string name="stats_grouped_week_of_month">Gruppert etter uke i måneden</string>
+
+    <string name="stats_habit_avg_session">Gjennomsnittlig sesjon</string>
+
+    <string name="stats_habit_longest_session">Lengste sesjon</string>
+
+    <string name="stats_habit_longest_streak">Lengste rekke</string>
+
+    <string name="stats_habit_most_active_day">Mest aktive dag</string>
+
+    <string name="stats_habit_no_playback_yet">Ingen avspilling ennå</string>
+
+    <string name="stats_habit_sessions_per_day">Sesjoner/dag</string>
+
+    <string name="stats_heavy_rotation_subtitle">Det du stadig vendte tilbake til i denne perioden.</string>
+
+    <string name="stats_hero_listening">Lytting</string>
+
+    <string name="stats_hero_per_day">%1$s / dag</string>
+
+    <string name="stats_hero_plays">Avspillinger</string>
+
+    <string name="stats_n_plays">%1$d avspillinger</string>
+
+    <string name="stats_overview_avg_per_day">Snitt per dag</string>
+
+    <string name="stats_overview_title">Lyttestatistikk</string>
+
+    <string name="stats_overview_top_track">Mest spilt</string>
+
+    <string name="stats_overview_top_track_line">%1$s • %2$d avspillinger</string>
+
+    <string name="stats_overview_total_plays">Totalt antall avspillinger</string>
+
+    <string name="stats_peak_segment">Toppsegment</string>
+
+    <string name="stats_percent">%1$d%%</string>
+
+    <plurals name="stats_plays_count">
+        <item quantity="one">%d avspilling</item>
+        <item quantity="other">%d avspillinger</item>
+    </plurals>
+
+    <string name="stats_range_all_time">All tid</string>
+
+    <string name="stats_range_month_to_date">Denne måneden</string>
+
+    <string name="stats_range_today">I dag</string>
+
+    <string name="stats_range_week_to_date">Denne uken</string>
+
+    <string name="stats_range_year_to_date">I år</string>
+
+    <string name="stats_rhythm_all_time">Progresjon over tid</string>
+
+    <string name="stats_rhythm_daily">Dagsrytme</string>
+
+    <string name="stats_rhythm_monthly">Månedsrytme</string>
+
+    <string name="stats_rhythm_weekly">Ukerytme</string>
+
+    <string name="stats_rhythm_year">Året i et øyekast</string>
+
+    <string name="stats_section_heavy_rotation">På repeat</string>
+
+    <string name="stats_section_listening_habits">Lyttevaner</string>
+
+    <string name="stats_section_listening_timeline">Lyttetidslinje</string>
+
+    <string name="stats_section_listening_variety">Lyttevariasjon</string>
+
+    <plurals name="stats_sessions_count">
+        <item quantity="one">%d økt</item>
+        <item quantity="other">%d økter</item>
+    </plurals>
+
+    <string name="stats_slice_others">Andre</string>
+
+    <string name="stats_slice_top_1">Topp 1</string>
+
+    <string name="stats_slice_top_2_3">Topp 2-3</string>
+
+    <string name="stats_tab_albums">Album</string>
+
+    <string name="stats_tab_artists">Artister</string>
+
+    <string name="stats_tab_genres">Sjangre</string>
+
+    <string name="stats_tab_tracks">Spor</string>
+
+    <string name="stats_timeline_metric_avg_session">Snittsesjon</string>
+
+    <string name="stats_timeline_metric_avg_session_desc">Gjennomsnittlig lyttelengde for hvert segment.</string>
+
+    <string name="stats_timeline_metric_listening_time">Lyttetid</string>
+
+    <string name="stats_timeline_metric_listening_time_desc">Total lyttetid i det valgte tidsrommet.</string>
+
+    <string name="stats_timeline_metric_play_count">Antall avspillinger</string>
+
+    <string name="stats_timeline_metric_play_count_desc">Hvor mange sesjoner du har fullført per segment.</string>
+
+    <string name="stats_timeline_support_all">Årlige søyler oppsummerer hele historikken din.</string>
+
+    <string name="stats_timeline_support_day">Delt inn i 4-timers vinduer for å vise dagsrytmen din.</string>
+
+    <string name="stats_timeline_support_month">Ukentlige søyler viser månedens trend.</string>
+
+    <string name="stats_timeline_support_week">Daglige søyler gjør det enkelt å sammenligne uker.</string>
+
+    <string name="stats_timeline_support_year">Månedlige søyler viser sesongvariasjoner gjennom året.</string>
+
+    <string name="stats_title">Lyttestatistikk</string>
+
+    <string name="stats_top_pick">Toppvalg</string>
+
+    <string name="stats_top_three_share_label">Andel topp 3</string>
+
+    <string name="stats_track_concentration_subtitle">Hvordan lyttetiden din er fordelt på toppsporene dine.</string>
+
+    <plurals name="stats_tracks_count">
+        <item quantity="one">%d spor</item>
+        <item quantity="other">%d spor</item>
+    </plurals>
+
+    <string name="stats_week_label">Uke %1$d</string>
+</resources>

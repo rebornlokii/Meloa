@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_hidden">Oculto</string>
+
+    <string name="cd_reset_presets_default">Restablecer valores por defecto</string>
+
+    <string name="cd_visible">Visible</string>
+
+    <string name="eq_band_bass">Graves</string>
+
+    <string name="eq_band_bass_low">Graves / bajos</string>
+
+    <string name="eq_band_high_mids">Medios agudos</string>
+
+    <string name="eq_band_low_mids">Medios graves</string>
+
+    <string name="eq_band_mid_high">Medios / agudos</string>
+
+    <string name="eq_band_treble">Agudos</string>
+
+    <string name="eq_bass_boost">Refuerzo de graves</string>
+
+    <string name="eq_change_view_mode_cd">Cambiar modo de vista</string>
+
+    <string name="eq_custom_preset_cd">Preajuste personalizado</string>
+
+    <string name="eq_disable_cd">Desactivar ecualizador</string>
+
+    <string name="eq_edit_presets_cd">Editar preajustes</string>
+
+    <string name="eq_edit_tab_title">Editar</string>
+
+    <string name="eq_effect_not_supported">No compatible</string>
+
+    <string name="eq_effect_not_supported_device">No compatible con este dispositivo</string>
+
+    <string name="eq_enable_cd">Activar ecualizador</string>
+
+    <string name="eq_frequency_response">Respuesta en frecuencia</string>
+
+    <string name="eq_loudness">Sonoridad</string>
+
+    <string name="eq_page_n">Página %1$d</string>
+
+    <string name="eq_presets_cd">Preajustes</string>
+
+    <string name="eq_unit_hz">Hz</string>
+
+    <string name="eq_virtualizer">Virtualizador</string>
+
+    <string name="eq_volume">Volumen</string>
+
+    <string name="equalizer_action_save_new">Guardar nuevo</string>
+
+    <string name="equalizer_preset_name_label">Nombre del preset</string>
+
+    <string name="equalizer_rename_preset_title">Renombrar preset</string>
+
+    <string name="equalizer_save_custom_preset_body">Escribe un nombre para tu preset del ecualizador.</string>
+
+    <string name="equalizer_save_custom_preset_title">Guardar preset personalizado</string>
+
+    <string name="error_name_empty">El nombre no puede estar vacío</string>
+
+    <string name="manage_presets_title">Gestionar preajustes</string>
+
+    <string name="presets_cd_delete">Eliminar</string>
+
+    <string name="presets_cd_pin">Fijar</string>
+
+    <string name="presets_cd_rename">Renombrar</string>
+
+    <string name="presets_cd_unpin">Desfijar</string>
+
+    <string name="presets_drag_hint">Arrastra para reordenar • Toca el ojo para mostrar u ocultar</string>
+
+    <string name="presets_empty">Aún no hay preajustes personalizados guardados.</string>
+
+    <string name="presets_saved_title">Preajustes guardados</string>
+
+    <string name="reset_presets_message">Se restaurará el orden y la visibilidad predeterminados de los preajustes. ¿Continuar?</string>
+
+    <string name="reset_presets_title">Restablecer preajustes</string>
+</resources>

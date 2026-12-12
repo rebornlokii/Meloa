@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="musicbrainz_applied">Đã lưu mã định danh MusicBrainz. Đã bổ sung năm còn thiếu và tên bài hát.</string>
+
+    <string name="musicbrainz_choose_match">Chọn kết quả khớp MusicBrainz</string>
+
+    <string name="musicbrainz_lookup">Tìm trên MusicBrainz</string>
+
+    <string name="musicbrainz_lookup_failed">Tra cứu MusicBrainz thất bại</string>
+
+    <string name="musicbrainz_match_score">Độ khớp: %1$d%%</string>
+
+    <string name="musicbrainz_no_results">Không tìm thấy bản ghi phù hợp nào.</string>
+
+    <string name="musicbrainz_save_failed_fallback">Không thể lưu siêu dữ liệu MusicBrainz</string>
+
+    <string name="musicbrainz_search_failed_fallback">Tìm kiếm MusicBrainz thất bại</string>
+
+    <string name="musicbrainz_searching">Đang tìm bản ghi phù hợp…</string>
+</resources>

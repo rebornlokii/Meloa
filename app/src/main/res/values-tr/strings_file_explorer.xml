@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_path_delimiter">Sınırlayıcı ekle</string>
+
+    <string name="cd_add_word_delimiter">Kelime sınırlayıcı ekle</string>
+
+    <string name="cd_reset_defaults">Varsayılanları sıfırla</string>
+
+    <string name="delimiter_add_title">Yeni Sınırlayıcı Ekle</string>
+
+    <string name="delimiter_defaults_title">Varsayılan Sınırlayıcılar</string>
+
+    <string name="delimiter_hint">örn: / veya ;</string>
+
+    <string name="delimiter_label_space">Boşluk</string>
+
+    <string name="delimiter_reset_message">Bu işlem tüm özel sınırlayıcılarınızı temizleyecek ve varsayılanları geri yükleyecektir. Bu işlem geri alınamaz.</string>
+
+    <string name="delimiter_reset_title">Sınırlayıcıları Sıfırla?</string>
+
+    <string name="delimiter_section_subtitle">Kaldırmak için bir sınırlayıcıya dokunun. En az bir sınırlayıcı gereklidir.</string>
+
+    <string name="delimiter_section_title">Mevcut Sınırlayıcılar</string>
+
+    <string name="delimiter_toast_added">Sınırlayıcı eklendi</string>
+
+    <string name="delimiter_toast_at_least_one">En az bir sınırlayıcı gereklidir</string>
+
+    <string name="delimiter_toast_invalid">Sınırlayıcı zaten var veya geçersiz</string>
+
+    <string name="delimiter_toast_reset">Sınırlayıcılar varsayılana sıfırlandı</string>
+
+    <string name="file_explorer_cd_close">Kapat</string>
+
+    <string name="file_explorer_cd_done">Bitti</string>
+
+    <string name="file_explorer_cd_go_root">Kök dizine git</string>
+
+    <string name="file_explorer_cd_navigate_up">Yukarı git</string>
+
+    <string name="file_explorer_cd_refresh">Yenile</string>
+
+    <string name="file_explorer_done">Bitti</string>
+
+    <string name="file_explorer_empty_folders">Burada alt klasör yok</string>
+
+    <string name="file_explorer_hint">Varsayılan olarak her şey dahildir. Bir klasörü atlamak için hariç tutun ya da hariç tutulan bir klasörü açıp alt klasörünü geçersiz kılma olarak dahil edin.</string>
+
+    <string name="file_explorer_loading_all_subfolders">Tüm müzik klasörleri toplanıyor…</string>
+
+    <string name="file_explorer_mode_all_subfolders">Tüm alt klasörler</string>
+
+    <string name="file_explorer_mode_folders">Klasörler</string>
+
+    <string name="folder_state_excluded">Hariç tutuldu</string>
+
+    <string name="folder_state_included">Dahil edildi</string>
+
+    <string name="path_delimiters_toolbar_title">Sınırlayıcılar</string>
+
+    <string name="word_delimiter_add_title">Yeni Kelime Sınırlayıcı Ekle</string>
+
+    <string name="word_delimiter_empty">Yapılandırılmış kelime sınırlayıcı yok</string>
+
+    <string name="word_delimiter_help_body">Kelime sınırlayıcıları, etrafında boşluklar olacak şekilde büyük/küçük harf duyarsız olarak eşleştirilir.\n\nTek karakterli sınırlayıcılar (örneğin \"x\"), yanlış eşleşmeleri önlemek için her iki tarafta da boşluk gerektirir.\n\nÖrnekler:\n  \"Drake feat. Rihanna\" -&gt; Drake, Rihanna\n  \"Marshmello x Bastille\" -&gt; Marshmello, Bastille\n  \"A vs. B\" -&gt; A, B</string>
+
+    <string name="word_delimiter_help_title">Kelime Sınırlayıcıları Nasıl Çalışır?</string>
+
+    <string name="word_delimiter_hint">örn: feat. veya ft.</string>
+
+    <string name="word_delimiter_reset_message">Bu işlem tüm özel kelime sınırlayıcılarınızı temizleyecek ve varsayılan anahtar kelimeleri geri yükleyecektir. Bu işlem geri alınamaz.</string>
+
+    <string name="word_delimiter_reset_title">Kelime Sınırlayıcılarını Sıfırla?</string>
+
+    <string name="word_delimiter_section_subtitle">Bu anahtar kelimeler, boşluklarla çevrelendiğinde sanatçı adlarını böler. Büyük/küçük harf duyarsız olarak eşleştirilir. Kaldırmak için dokunun.</string>
+
+    <string name="word_delimiter_section_title">Mevcut Kelime Sınırlayıcıları</string>
+
+    <string name="word_delimiter_toast_added">Kelime sınırlayıcı eklendi</string>
+
+    <string name="word_delimiter_toast_invalid">Zaten var veya geçersiz</string>
+
+    <string name="word_delimiter_toast_reset">Kelime sınırlayıcıları varsayılana sıfırlandı</string>
+
+    <string name="word_delimiters_screen_title">Kelime Sınırlayıcıları</string>
+</resources>

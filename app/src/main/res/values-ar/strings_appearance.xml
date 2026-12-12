@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accuracy_current">الحالي</string>
+
+    <string name="accuracy_more_accurate">أكثر دقة</string>
+
+    <string name="accuracy_summary_balanced">%1$d • متوازن</string>
+
+    <string name="accuracy_summary_current">0 • الحالي</string>
+
+    <string name="accuracy_summary_precise">%1$d • دقيق</string>
+
+    <string name="accuracy_summary_subtle">%1$d • طفيف</string>
+
+    <string name="apply">تطبيق</string>
+
+    <string name="collage_pattern_arrow_fanfare">مهرجان الأسهم</string>
+
+    <string name="collage_pattern_cosmic_swirl">دوامة كونية</string>
+
+    <string name="collage_pattern_heart_garden">حديقة القلوب</string>
+
+    <string name="collage_pattern_honeycomb_groove">إيقاع خلية النحل</string>
+
+    <string name="collage_pattern_pixel_cookie">بسكويت البكسل</string>
+
+    <string name="collage_pattern_pixel_mosaic">فسيفساء البكسلات</string>
+
+    <string name="collage_pattern_soft_orbit">مدار ناعم</string>
+
+    <string name="collage_pattern_stardust_scatter">نثار غبار النجوم</string>
+
+    <string name="collage_pattern_sunny_bloom">تفتّح مشمس</string>
+
+    <string name="collage_pattern_vinyl_stack">كومة أسطوانات</string>
+
+    <string name="color_accuracy_subtitle">القيمة 0 تحافظ على الضبط الحالي. القيم الأعلى تلتزم بشكل أقرب بالدرجة المهيمنة لغلاف الألبوم.</string>
+
+    <string name="color_accuracy_title">دقة الألوان</string>
+
+    <string name="colors_title">الألوان</string>
+
+    <string name="corner_dp_format">%1$d dp</string>
+
+    <string name="corner_radius_label">نصف قطر الزوايا</string>
+
+    <string name="dialog_palette_progress_format">اكتمل %1$d من أصل %2$d</string>
+
+    <string name="dialog_palette_regenerate_failed">تعذر إعادة توليد لوحة الألوان لـ %1$s</string>
+
+    <string name="dialog_palette_regenerated">تم إعادة توليد لوحة الألوان لـ %1$s</string>
+
+    <string name="dialog_regenerate_palettes_confirm_body">سيؤدي هذا إلى مسح بيانات السمات المخزنة مؤقتاً وإعادة بناء جميع أنماط لوحات الألوان لـ %1$d من أغلفة الألبومات الفريدة.</string>
+
+    <string name="dialog_regenerate_palettes_progress_body">إعادة بناء متغيرات الألوان المخزنة مؤقتاً لـ %1$d من أغلفة الألبومات الفريدة. قد يستغرق هذا الإجراء بعض الوقت في المكتبات الكبيرة.</string>
+
+    <string name="dialog_regenerate_palettes_title">إعادة توليد جميع لوحات ألوان الألبومات؟</string>
+
+    <string name="dialog_regenerating_palettes_title">جاري إعادة توليد لوحات ألوان الألبومات…</string>
+
+    <string name="navbar_adjust_subtitle">قم بمطابقة زوايا شريط التنقل مع الزوايا الفيزيائية لجهازك للحصول على مظهر متناسق وانسيابي.</string>
+
+    <string name="navbar_adjust_title">ضبط نصف قطر الزوايا</string>
+
+    <string name="navigation_rail_collapse">طي التنقل</string>
+
+    <string name="navigation_rail_expand">توسيع التنقل</string>
+
+    <string name="palette_force_regenerate_subtitle">اختر أغنية لمسح بيانات المظهر المخزنة مؤقتاً وإعادة توليد جميع أنماط الألوان من غلاف الألبوم.</string>
+
+    <string name="palette_force_regenerate_title">فرض إعادة توليد لوحة ألوان الألبوم</string>
+
+    <string name="palette_label_expressive">تعبيري (Expressive)</string>
+
+    <string name="palette_label_fruit_salad">سلطة فواكه (Fruit Salad)</string>
+
+    <string name="palette_label_tonal_spot">بقعة نغمية (Tonal Spot)</string>
+
+    <string name="palette_label_vibrant">حيوي (Vibrant)</string>
+
+    <string name="palette_regenerating_progress">جاري إعادة توليد لوحة الألوان…</string>
+
+    <string name="palette_style_expressive_desc">تحولات جريئة في الدرجات والتباين.</string>
+
+    <string name="palette_style_fruit_salad_desc">لمسات حيوية مبهجة ومائلة.</string>
+
+    <string name="palette_style_heading">نمط لوحة الألوان (Palette)</string>
+
+    <string name="palette_style_subtitle">اختر ألوان الألبوم لواجهة مستخدم المشغل.</string>
+
+    <string name="palette_style_tonal_spot_desc">متوازن وهادئ.</string>
+
+    <string name="palette_style_vibrant_desc">لمسات حيوية عالية التشبع.</string>
+
+    <string name="toast_regenerated_palettes_all">تم إعادة توليد %1$d من لوحات ألوان الألبومات</string>
+
+    <string name="toast_regenerated_palettes_partial">تم إعادة توليد %1$d من أصل %2$d من لوحات ألوان الألبومات</string>
+</resources>

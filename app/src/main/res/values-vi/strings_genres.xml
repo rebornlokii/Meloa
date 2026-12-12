@@ -1,6 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="library_tab_genres">Thể loại</string>
-    <string name="lib_empty_genres_title">Không tìm thấy thể loại nào</string>
+    <string name="add_custom_genre">Thêm tùy chỉnh</string>
+
+    <string name="add_custom_genre_title">Thêm thể loại tùy chỉnh</string>
+
+    <string name="cd_genre_illustration">Hình minh họa thể loại</string>
+
+    <string name="genre_label_format">Thể loại: %1$s</string>
+
+    <string name="genre_name_label">Tên thể loại</string>
+
+    <string name="genre_quick_fill">Điền nhanh thể loại</string>
+
+    <string name="genre_shuffle_label">Xáo trộn %1$s</string>
+
+    <string name="genre_sort_album">Album</string>
+
+    <string name="genre_sort_artist">Nghệ sĩ</string>
+
+    <string name="genre_sort_by">Sắp xếp theo</string>
+
+    <string name="genre_sort_shuffle">Xáo trộn</string>
+
+    <string name="genre_sort_title">Sắp xếp &amp; Phát</string>
+
+    <string name="genre_sort_title_opt">Tiêu đề</string>
+
     <string name="lib_empty_genres_subtitle">Thể loại từ thẻ của các bài hát sẽ xuất hiện ở đây.</string>
+
+    <string name="lib_empty_genres_title">Không tìm thấy thể loại nào</string>
+
+    <string name="library_tab_genres">Thể loại</string>
+
+    <string name="nav_error_genre_id_missing">Thiếu mã thể loại</string>
+
+    <string name="new_genre">Thể loại mới</string>
+
+    <string name="quick_fill">Điền nhanh</string>
+
+    <string name="quick_fill_choose_genre">Chọn thể loại</string>
+
+    <string name="quick_fill_select_songs">Chọn bài hát</string>
+
+    <string name="search_songs_label">Tìm bài hát</string>
+
+    <string name="select_a_genre">Chọn một thể loại</string>
+
+    <string name="select_icon">Chọn biểu tượng</string>
 </resources>

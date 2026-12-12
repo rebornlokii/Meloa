@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="daily_mix_based_on_history">Podľa histórie počúvania</string>
+
+    <string name="daily_mix_heading">DENNÝ MIX</string>
+
+    <string name="daily_mix_queue_name">Denný mix</string>
+
+    <string name="daily_mix_see_all">Zobraziť celý denný mix</string>
+
+    <string name="daily_mix_title">Denný mix</string>
+
+    <string name="date_today">Dnes</string>
+
+    <string name="date_yesterday">Včera</string>
+
+    <string name="home_empty_placeholder_refresh">Obnoviť</string>
+
+    <string name="home_empty_placeholder_subtitle">Váš mix sa zobrazí, keď Meloa nájde skladby alebo synchronizuje zdroj.</string>
+
+    <string name="home_empty_placeholder_title">Zatiaľ tu nie je čo zobraziť</string>
+
+    <string name="home_option_dj_mashup">Zmes od DJ-a</string>
+
+    <string name="home_recently_added_play_cd">Prehrať nedávno pridané skladby</string>
+
+    <string name="home_recently_added_title">Nedávno pridané</string>
+
+    <string name="home_your_mix_queue_name">Váš mix</string>
+
+    <string name="home_your_mix_subtitle">Dnešný mix pre vás</string>
+
+    <string name="home_your_mix_title">Váš\nmix</string>
+
+    <string name="play_latest">Prehrať najnovšie</string>
+
+    <string name="queue_recently_played">Nedávno prehrané</string>
+
+    <string name="recent_empty_subtitle">Zmeňte časové obdobie alebo prehrajte ďalšie skladby, aby sa tu zobrazili.</string>
+
+    <string name="recent_empty_title">Žiadne nedávne prehratia: %1$s</string>
+
+    <string name="recently_played_section_title">Nedávno prehrané</string>
+
+    <string name="recently_played_title">Nedávno prehrané</string>
+
+    <plurals name="songs_dot_duration">
+        <item quantity="one">%1$d skladba • %2$s</item>
+        <item quantity="few">%1$d skladby • %2$s</item>
+        <item quantity="many">%1$d skladby • %2$s</item>
+        <item quantity="other">%1$d skladieb • %2$s</item>
+    </plurals>
+</resources>

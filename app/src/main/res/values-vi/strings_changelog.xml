@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="changelog_section_improvements">Cải tiến &amp; Tối ưu</string>
+
+    <string name="changelog_section_initial_release">Bản phát hành đầu tiên</string>
+
+    <string name="changelog_section_release_readiness">Chuẩn bị phát hành</string>
+
+    <string name="changelog_section_removed_for_foss">Loại bỏ để đáp ứng tiêu chuẩn FOSS</string>
+
+    <string name="changelog_section_security_privacy">Bảo mật &amp; Quyền riêng tư</string>
+
+    <string name="changelog_section_under_the_hood">Nâng cấp hệ thống bên dưới</string>
+
+    <string name="changelog_section_whats_new">Có gì mới</string>
+
+    <string name="changelog_title">Nhật ký thay đổi</string>
+
+    <string name="changelog_view_github">Xem trên GitHub</string>
+
+    <string name="topbar_build_debug">Bản gỡ lỗi (Debug)</string>
+
+    <string name="topbar_build_stable">Bản ổn định</string>
+
+    <string name="topbar_cd_changelog">Nhật ký thay đổi</string>
+</resources>

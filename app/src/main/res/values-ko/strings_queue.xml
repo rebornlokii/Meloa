@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_clear_queue">대기열 비우기</string>
+
+    <string name="action_locate_current_song">현재 곡 위치 찾기</string>
+
+    <string name="action_save_as_playlist">플레이리스트로 저장</string>
+
+    <string name="cd_dismiss_song">곡 닫기</string>
+
+    <string name="cd_queue_actions">대기열 작업</string>
+
+    <string name="cd_remove_from_playlist">플레이리스트에서 제거</string>
+
+    <string name="cd_sleep_timer">취침 타이머</string>
+
+    <string name="cd_toggle_repeat">반복 토글</string>
+
+    <string name="cd_toggle_shuffle">셔플 토글</string>
+
+    <string name="clear_queue_dialog_message">현재 곡을 제외한 대기열의 모든 곡을 지우시겠습니까?</string>
+
+    <string name="clear_queue_dialog_title">대기열 비우기</string>
+
+    <string name="enter_playlist_name">플레이리스트 이름을 입력하세요</string>
+
+    <string name="more_options_for_song">%1$s 추가 옵션</string>
+
+    <plurals name="n_songs_selected">
+        <item quantity="other">곡 %d개 선택됨</item>
+    </plurals>
+
+    <string name="no_songs_match_query">\"%1$s\"와(과) 일치하는 곡이 없습니다</string>
+
+    <string name="queue_current">현재 대기열</string>
+
+    <string name="queue_empty">대기열이 비어 있습니다.</string>
+
+    <string name="queue_named_suffix">%1$s 대기열</string>
+
+    <string name="queue_next_up">다음 트랙</string>
+
+    <string name="queue_removed">제거됨</string>
+
+    <string name="queue_source_fallback">대기열</string>
+
+    <string name="queue_subtitle_empty">현재 대기열이 비어 있습니다.</string>
+
+    <plurals name="queue_tracks_lined_up">
+        <item quantity="other">트랙 %d개가 대기 중입니다.</item>
+    </plurals>
+
+    <string name="search_songs_to_include_placeholder">포함할 곡 검색…</string>
+</resources>

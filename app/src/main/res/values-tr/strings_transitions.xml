@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transition_active_status">Aktif Durum</string>
+
+    <string name="transition_curves_subtitle">Ses eğimini ince ayarla</string>
+
+    <string name="transition_curves_title">Ses Eğrileri</string>
+
+    <string name="transition_custom_override_body">Bu çalma listesi için özel kurallar belirlemek üzere etkinleştirin.</string>
+
+    <string name="transition_custom_override_title">Özel Geçersiz Kılma</string>
+
+    <string name="transition_duration_subtitle_format">Toplam %1$d sn örtüşme</string>
+
+    <string name="transition_duration_title">Geçiş Süresi</string>
+
+    <string name="transition_fade_in">Yavaşça Aç</string>
+
+    <string name="transition_fade_out">Yavaşça Kıs</string>
+
+    <string name="transition_intro_global">Bu yapılandırma, geçersiz kılınmadığı sürece tüm oynatma kaynakları için geçerlidir.</string>
+
+    <string name="transition_intro_playlist">Bu özel çalma listesi için varsayılan davranışı yapılandırın.</string>
+
+    <string name="transition_mode_crossfade">Çapraz Geçiş</string>
+
+    <string name="transition_mode_none">Hiçbiri</string>
+
+    <string name="transition_overlap_explanation_format">Parçalar %1$d sn boyunca örtüşecek</string>
+
+    <string name="transition_reset_cd">Sıfırla</string>
+
+    <string name="transition_save_cd">Kaydet</string>
+
+    <string name="transition_snackbar_saved">Değişiklikler başarıyla kaydedildi</string>
+
+    <string name="transition_snackbar_using_global">Genel varsayılanlar kullanılıyor</string>
+
+    <string name="transition_status_custom_override">Özel Geçersiz Kılma</string>
+
+    <string name="transition_status_following_global">Genele Uyuluyor</string>
+
+    <string name="transition_status_global_default">Genel Varsayılan</string>
+
+    <string name="transition_status_playlist_default">Çalma Listesi Varsayılanı</string>
+
+    <string name="transition_style_subtitle">Parçaların birbirine nasıl karışacağı</string>
+
+    <string name="transition_style_title">Geçiş Stili</string>
+
+    <string name="transition_title_global">Genel geçişler</string>
+
+    <string name="transition_title_playlist_rules">Çalma listesi kuralları</string>
+
+    <string name="transition_visualizer_current">Mevcut Şarkı</string>
+
+    <string name="transition_visualizer_next">Sıradaki Şarkı</string>
+</resources>

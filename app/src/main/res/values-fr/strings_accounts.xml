@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts_available_services">Services disponibles</string>
+
+    <string name="accounts_connect_service">Connecter %1$s</string>
+
+    <string name="accounts_linked_services">Services associés</string>
+
+    <string name="accounts_listenbrainz_connect">Se connecter</string>
+
+    <string name="accounts_listenbrainz_connect_failed">Connexion impossible. Vérifiez votre jeton et l\'URL du serveur, puis réessayez.</string>
+
+    <string name="accounts_listenbrainz_custom_server">Scrobbling vers %1$s</string>
+
+    <string name="accounts_listenbrainz_get_token">Ouvrir listenbrainz.org</string>
+
+    <string name="accounts_listenbrainz_invalid_url">Saisissez une URL de serveur valide, comme https://maloja.example.com/apis/listenbrainz</string>
+
+    <string name="accounts_listenbrainz_needs_reauth">Votre jeton n\'est plus valide — reconnectez-vous pour reprendre le scrobbling. Les écoutes en attente sont conservées.</string>
+
+    <string name="accounts_listenbrainz_now_playing_format">%1$s — %2$s</string>
+
+    <string name="accounts_listenbrainz_now_playing_idle">Rien ne joue pour le moment</string>
+
+    <string name="accounts_listenbrainz_now_playing_label">Scrobbling en cours</string>
+
+    <string name="accounts_listenbrainz_reconnect">Se reconnecter</string>
+
+    <string name="accounts_listenbrainz_scrobble_jellyfin">Scrobbler le streaming Jellyfin</string>
+
+    <string name="accounts_listenbrainz_scrobble_local">Scrobbler les fichiers locaux</string>
+
+    <string name="accounts_listenbrainz_scrobble_navidrome">Scrobbler le streaming Subsonic</string>
+
+    <string name="accounts_listenbrainz_server_hint">URL du serveur (facultatif)</string>
+
+    <string name="accounts_listenbrainz_server_supporting">Laissez vide pour listenbrainz.org. Fonctionne avec les serveurs auto-hébergés qui parlent l\'API ListenBrainz, comme Maloja.</string>
+
+    <string name="accounts_listenbrainz_stat_listens">Écoutes totales</string>
+
+    <string name="accounts_listenbrainz_stat_queued">En attente</string>
+
+    <string name="accounts_listenbrainz_title">ListenBrainz</string>
+
+    <string name="accounts_listenbrainz_toggle_hint">Si votre serveur envoie déjà ses scrobbles à ListenBrainz, désactivez cette source ici pour éviter les écoutes en double.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_body">Collez votre jeton utilisateur pour envoyer vos écoutes à ListenBrainz. Vous le trouverez dans vos paramètres sur listenbrainz.org.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_title">Connecter ListenBrainz</string>
+
+    <string name="accounts_listenbrainz_token_hint">Jeton utilisateur</string>
+
+    <string name="accounts_logging_out">Déconnexion…</string>
+
+    <string name="accounts_no_linked_body">Connectez un fournisseur pour le gérer depuis cet écran.</string>
+
+    <string name="accounts_no_linked_title">Aucun compte associé pour le moment</string>
+
+    <string name="accounts_open_service">Ouvrir le service</string>
+
+    <string name="accounts_status_connected">Connecté</string>
+
+    <string name="accounts_unable_open_screen">Impossible d\'ouvrir cet écran pour le moment.</string>
+</resources>

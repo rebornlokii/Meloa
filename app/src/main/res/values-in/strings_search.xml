@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_by_genre">Telusuri berdasarkan genre</string>
+
+    <string name="cd_clear_search_query">Bersihkan pencarian</string>
+
+    <string name="cd_delete_search_history_item">Hapus item riwayat pencarian</string>
+
+    <string name="cd_no_search_results">Tidak ada hasil</string>
+
+    <string name="cd_search_history_icon">Riwayat</string>
+
+    <string name="cd_search_icon">Cari</string>
+
+    <string name="cd_search_lyrics_lrclib">Cari lirik di lrclib.net</string>
+
+    <string name="clear_all">Hapus semua</string>
+
+    <string name="no_genres_available">Tidak ada genre yang tersedia.</string>
+
+    <string name="recent_searches">Pencarian terbaru</string>
+
+    <string name="search_filter_all">Semua</string>
+
+    <string name="search_no_results_for_query">Tidak ada hasil untuk \"%1$s\"</string>
+
+    <string name="search_no_results_found">Tidak ditemukan hasil.</string>
+
+    <string name="search_no_songs_match">Tidak ada lagu yang cocok dengan pencarian Anda.</string>
+
+    <string name="search_nothing_found">Tidak ditemukan apa pun</string>
+
+    <string name="search_placeholder">Cari…</string>
+
+    <string name="search_songs_by_title_artist_album">Cari berdasarkan judul, artis, atau album</string>
+
+    <string name="search_try_different_or_filters">Coba istilah pencarian yang berbeda atau periksa filter Anda.</string>
+</resources>

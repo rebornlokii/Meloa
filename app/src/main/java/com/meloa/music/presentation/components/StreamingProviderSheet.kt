@@ -65,7 +65,7 @@ fun StreamingProviderSheet(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = stringResource(R.string.presentation_batch_g_streaming_title),
+                text = stringResource(R.string.streaming_title),
                 style = MaterialTheme.typography.headlineSmall,
                 fontFamily = RoundedSans,
                 fontWeight = FontWeight.Bold,
@@ -75,7 +75,7 @@ fun StreamingProviderSheet(
             Spacer(Modifier.height(6.dp))
 
             Text(
-                text = stringResource(R.string.presentation_batch_g_streaming_subtitle),
+                text = stringResource(R.string.streaming_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 fontFamily = RoundedSans,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_clear_queue">清空队列</string>
+
+    <string name="action_locate_current_song">定位当前歌曲</string>
+
+    <string name="action_save_as_playlist">保存为歌单</string>
+
+    <string name="cd_dismiss_song">跳过此歌曲</string>
+
+    <string name="cd_queue_actions">队列操作</string>
+
+    <string name="cd_remove_from_playlist">从歌单移除</string>
+
+    <string name="cd_sleep_timer">睡眠定时</string>
+
+    <string name="cd_toggle_repeat">切换循环模式</string>
+
+    <string name="cd_toggle_shuffle">切换随机播放</string>
+
+    <string name="clear_queue_dialog_message">确定要清空队列内除正在播放以外的全部歌曲吗？</string>
+
+    <string name="clear_queue_dialog_title">清空队列</string>
+
+    <string name="enter_playlist_name">输入歌单名称</string>
+
+    <string name="more_options_for_song">%1$s 的更多选项</string>
+
+    <plurals name="n_songs_selected">
+        <item quantity="other">已选中 %d 首歌曲</item>
+    </plurals>
+
+    <string name="no_songs_match_query">没有匹配“%1$s”的歌曲</string>
+
+    <string name="queue_current">当前队列</string>
+
+    <string name="queue_empty">播放队列为空。</string>
+
+    <string name="queue_named_suffix">%1$s 队列</string>
+
+    <string name="queue_next_up">即将播放</string>
+
+    <string name="queue_removed">已移除</string>
+
+    <string name="queue_source_fallback">队列</string>
+
+    <string name="queue_subtitle_empty">播放队列目前为空。</string>
+
+    <plurals name="queue_tracks_lined_up">
+        <item quantity="other">已排好 %d 首曲目。</item>
+    </plurals>
+
+    <string name="search_songs_to_include_placeholder">搜索要加入的歌曲…</string>
+</resources>

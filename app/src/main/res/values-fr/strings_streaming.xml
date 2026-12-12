@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_logout">Se déconnecter</string>
+
+    <string name="cd_sync">Synchroniser</string>
+
+    <string name="dash_action_disconnect">Se déconnecter</string>
+
+    <string name="dash_action_sync">Synchro</string>
+
+    <string name="dash_action_sync_library">Synchroniser la bibliothèque</string>
+
+    <string name="dash_jellyfin_sync_favorites_failed">Impossible de synchroniser les favoris avec Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_subtitle">Synchronisation bidirectionnelle des titres aimés avec les favoris Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_synced">Favoris synchronisés avec Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_title">Synchroniser les favoris</string>
+
+    <string name="dash_last_synced_format">Dernière synchro : %1$s</string>
+
+    <string name="dash_libraries_all">Toutes les bibliothèques</string>
+
+    <string name="dash_libraries_all_subtitle">Inclure toutes les bibliothèques proposées par ce serveur</string>
+
+    <string name="dash_libraries_change">Modifier</string>
+
+    <string name="dash_libraries_folder_subtitle">Inclure cette bibliothèque lors de la prochaine synchronisation</string>
+
+    <string name="dash_libraries_load_failed">Impossible de charger les bibliothèques ; toutes seront synchronisées</string>
+
+    <string name="dash_libraries_more_count">+%1$d de plus</string>
+
+    <string name="dash_libraries_not_music">Ce n\'est pas une bibliothèque musicale</string>
+
+    <string name="dash_libraries_selected_count">%1$d sur %2$d sélectionnées</string>
+
+    <string name="dash_libraries_sheet_subtitle">Choisissez les bibliothèques du serveur à inclure lors de la synchronisation de la bibliothèque principale.</string>
+
+    <string name="dash_libraries_sync_needed">Synchronisez la bibliothèque pour appliquer les changements</string>
+
+    <string name="dash_libraries_title">Bibliothèques</string>
+
+    <string name="dash_library_playlist_title">Bibliothèque</string>
+
+    <string name="dash_playlists_empty_hint_jellyfin">Appuyez sur synchro pour récupérer vos listes Jellyfin</string>
+
+    <string name="dash_playlists_empty_hint_subsonic">Appuyez sur synchro pour récupérer vos listes</string>
+
+    <string name="dash_playlists_empty_title">Aucune liste de lecture synchronisée</string>
+
+    <string name="dash_playlists_synced_count">%1$d listes de lecture synchronisées</string>
+
+    <string name="dash_quick_actions">Actions rapides</string>
+
+    <string name="dash_quick_actions_jellyfin_subtitle">Gérer votre connexion au serveur Jellyfin.</string>
+
+    <string name="dash_quick_actions_subsonic_subtitle">Gérer Navidrome, Airsonic et autres serveurs Subsonic.</string>
+
+    <string name="dash_song_count">%1$d chansons</string>
+
+    <string name="dash_status_fetching_albums">Récupération de la liste des albums…</string>
+
+    <string name="dash_status_fetching_playlists">Récupération des listes de lecture…</string>
+
+    <string name="dash_status_fetching_songs_from_format">Récupération des chansons de %1$s…</string>
+
+    <string name="dash_status_library_sync_complete">Synchronisation de la bibliothèque terminée</string>
+
+    <string name="dash_status_no_songs_found">Aucune chanson trouvée dans la bibliothèque</string>
+
+    <string name="dash_status_saving_songs_format">Enregistrement de %1$d chansons dans la base de données…</string>
+
+    <string name="dash_status_sync_complete">Synchronisation terminée</string>
+
+    <string name="dash_status_syncing">Synchronisation</string>
+
+    <string name="dash_status_syncing_library">Synchronisation de la bibliothèque…</string>
+
+    <string name="dash_status_syncing_playlist_format">Synchronisation de la liste de lecture : %1$s</string>
+
+    <string name="dash_status_updating_local">Mise à jour de la bibliothèque locale…</string>
+
+    <string name="dash_title_playlists">Listes de lecture</string>
+
+    <string name="error_share_song_format">Impossible de partager la chanson : %1$s</string>
+
+    <string name="screen_subsonic_dashboard_title">Subsonic</string>
+
+    <string name="streaming_subtitle">Diffusez de la musique depuis vos comptes cloud</string>
+
+    <string name="streaming_title">Streaming Cloud</string>
+
+    <string name="toast_added_to_queue">Ajouté à la file d\'attente</string>
+
+    <string name="toast_playing_next">Passera ensuite</string>
+
+    <string name="toast_playlist_created">Playlist créée avec succès</string>
+</resources>

@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_picker_count_multiple">%1$d sanatçı</string>
+
+    <string name="artist_picker_count_single">1 sanatçı</string>
+
+    <string name="artist_picker_primary_label">Ana sanatçı</string>
+
+    <string name="artist_picker_shortcut_label">Sanatçı sayfası</string>
+
+    <string name="artist_picker_title">Bir Sanatçı Seçin</string>
+
+    <string name="audio_bookmarks_actions">Yer imi işlemleri</string>
+
+    <string name="audio_bookmarks_back_to_top">Başa dön</string>
+
+    <string name="audio_bookmarks_cd_add">Yer imi kaydet</string>
+
+    <string name="audio_bookmarks_cd_delete_selected">Seçilenleri sil</string>
+
+    <string name="audio_bookmarks_cd_open">Ses yer imleri</string>
+
+    <string name="audio_bookmarks_cd_selected">Seçildi</string>
+
+    <string name="audio_bookmarks_clear_filter">Filtreyi temizle</string>
+
+    <plurals name="audio_bookmarks_delete_folders_message">
+        <item quantity="one">%1$d kayıtlı an kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.</item>
+        <item quantity="other">%1$d kayıtlı an kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.</item>
+    </plurals>
+
+    <plurals name="audio_bookmarks_delete_folders_title">
+        <item quantity="one">%1$d klasör silinsin mi?</item>
+        <item quantity="other">%1$d klasör silinsin mi?</item>
+    </plurals>
+
+    <string name="audio_bookmarks_delete_moments_message">Seçilen kayıtlı anlar kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.</string>
+
+    <plurals name="audio_bookmarks_delete_moments_title">
+        <item quantity="one">%1$d an silinsin mi?</item>
+        <item quantity="other">%1$d an silinsin mi?</item>
+    </plurals>
+
+    <string name="audio_bookmarks_name_label">Yer imi adı</string>
+
+    <string name="audio_bookmarks_selected_count">%1$d seçildi</string>
+
+    <string name="audio_bookmarks_title">Yer İmleri</string>
+
+    <string name="batch_edit_cover_art_heading">Toplu Kapak Resmi</string>
+
+    <string name="batch_edit_cover_art_hint">Bu işlem seçilen tüm %d şarkının kapak resmini değiştirecektir</string>
+
+    <string name="batch_edit_failed">Şarkılar güncellenemedi</string>
+
+    <string name="batch_edit_info_message">Yalnızca değiştirilen alanlar güncellenecektir. Mevcut değerleri korumak için alanları boş bırakın.</string>
+
+    <string name="batch_edit_mixed_values">(Karma değerler)</string>
+
+    <string name="batch_edit_multiple_covers">(Birden çok farklı kapak)</string>
+
+    <string name="batch_edit_optional">(İsteğe bağlı - atlamak için boş bırakın)</string>
+
+    <string name="batch_edit_partial_success">%2$d şarkıdan %1$d tanesi güncellendi. Bazı dosyalar düzenlenemedi.</string>
+
+    <string name="batch_edit_remove_all_art">Tüm Kapak Resimlerini Kaldır</string>
+
+    <string name="batch_edit_set_cover_art">Tümü için Kapak Resmi Ayarla</string>
+
+    <string name="batch_edit_success">%d şarkı başarıyla güncellendi</string>
+
+    <string name="batch_edit_toolbar_title">%d Şarkıyı Düzenle</string>
+
+    <string name="close_notification_player">Oynatıcıyı kapat</string>
+
+    <string name="duplicates_group_count">%1$d kopya</string>
+
+    <string name="duplicates_group_title_format">%1$s — %2$s</string>
+
+    <string name="duplicates_none">Yinelenen parça bulunamadı.</string>
+
+    <string name="duplicates_summary">%1$d grup · %2$d parça</string>
+
+    <string name="duplicates_title">Yinelenen parçalar</string>
+
+    <string name="external_playback_error">Bu ses dosyası açılamadı.</string>
+
+    <string name="external_queue_label">Hızlı oynat</string>
+
+    <string name="metadata_edit_write_interrupted">Kaydetme yarıda kesildi. Tam bir kopya saklandı, şarkı daha sonra geri yüklenecek.</string>
+
+    <string name="metadata_edit_write_still_pending">Kaydedilmedi: önce şarkı geri yüklenmeli. İzin verin, yer açın ve tekrar deneyin.</string>
+
+    <string name="metadata_restore_done">Eksik kaydedilen şarkılar geri yüklendi</string>
+
+    <string name="metadata_restore_incomplete">Bazı şarkılar henüz geri yüklenemedi. Uygulama daha sonra tekrar deneyecek.</string>
+
+    <string name="metadata_restore_permission_denied">Şarkılar geri yüklenmedi. Daha sonra veya birini düzenlediğinizde tekrar sorulacak.</string>
+
+    <string name="metadata_restore_permission_prompt">Eksik kaydedilen şarkıları geri yüklemek için izin verin.</string>
+
+    <string name="metadata_updated_successfully">Meta veriler başarıyla güncellendi</string>
+
+    <string name="next_track">Sonraki parça</string>
+
+    <string name="open_full_player">Tam oynatıcıyı aç</string>
+
+    <string name="play_playback">Oynat</string>
+
+    <string name="playback_speed_custom_action">Tam hız girin</string>
+
+    <string name="playback_speed_custom_error">%1$s× ile %2$s× arasında bir hız girin</string>
+
+    <string name="playback_speed_custom_field_label">Hız</string>
+
+    <string name="playback_speed_custom_supporting">%1$s× ile %2$s× arası, en fazla iki ondalık basamak</string>
+
+    <string name="playback_speed_custom_title">Tam oynatma hızı</string>
+
+    <string name="playback_speed_decrease">Oynatma hızını azalt</string>
+
+    <string name="playback_speed_description">Ses perdesi aynı kalır. Çaldığınız her şeye uygulanır.</string>
+
+    <string name="playback_speed_increase">Oynatma hızını artır</string>
+
+    <string name="playback_speed_multiplier_suffix">×</string>
+
+    <string name="playback_speed_presets">Ön ayarlar</string>
+
+    <string name="playback_speed_state_description">%1$s kat</string>
+
+    <string name="playback_speed_value">%1$s×</string>
+
+    <string name="player_albums_added_to_queue_format">%1$d albüm kuyruğa eklendi</string>
+
+    <string name="player_albums_queued_format">%1$d albüm kuyruğa alındı (%2$d şarkı)</string>
+
+    <string name="player_albums_will_play_next_format">%1$d albüm sıradaki olarak çalınacak</string>
+
+    <string name="player_all_songs_already_in_favorites">Tüm şarkılar zaten favorilerde</string>
+
+    <string name="player_audio_output_more_devices">Diğer cihazlar</string>
+
+    <string name="player_audio_output_more_devices_subtitle">Sistem çıkış seçicisini kullanarak bağlanın veya geçiş yapın</string>
+
+    <string name="player_audio_output_this_phone">Bu telefon</string>
+
+    <string name="player_audio_output_title">Şurada oynat</string>
+
+    <string name="player_audio_output_unknown_device">Ses cihazı</string>
+
+    <string name="player_audio_output_wired">Kablolu kulaklık</string>
+
+    <string name="player_batch_delete_files_deleted_skipped_format">%1$d dosya silindi (%2$d atlandı - çalınıyor)</string>
+
+    <string name="player_batch_delete_partial_format">%1$d / %2$d dosya silindi</string>
+
+    <string name="player_batch_genre_updated_all">%1$d şarkı başarıyla güncellendi!</string>
+
+    <string name="player_batch_genre_updated_partial">%1$d şarkı güncellendi. Başarısız: %2$d</string>
+
+    <string name="player_cannot_delete_currently_playing">Şu anda çalınan şarkı silinemez</string>
+
+    <string name="player_could_not_add_albums_next">Seçilen albümler sıradaki olarak eklenemedi</string>
+
+    <string name="player_could_not_add_albums_queue">Seçilen albümler kuyruğa eklenemedi</string>
+
+    <string name="player_could_not_locate_song">Şarkı konumu bulunamadı</string>
+
+    <string name="player_could_not_queue_albums">Seçilen albümler kuyruğa alınamadı</string>
+
+    <string name="player_could_not_queue_genres">Seçilen türler kuyruğa alınamadı</string>
+
+    <string name="player_creating_zip">ZIP dosyası oluşturuluyor…</string>
+
+    <string name="player_default_track_title">Parça</string>
+
+    <string name="player_delete_file_not_found">Dosya silinemiyor veya dosya bulunamadı</string>
+
+    <string name="player_delete_files_failed">Dosyalar silinemedi</string>
+
+    <string name="player_deletion_cancelled">Silme işlemi iptal edildi</string>
+
+    <string name="player_error_skipping">Bu parça çalınamadı, atlanıyor</string>
+
+    <string name="player_file_deleted">Dosya silindi</string>
+
+    <string name="player_no_playable_songs_in_albums">Seçilen albümlerde oynatılabilir şarkı bulunamadı</string>
+
+    <string name="player_no_playable_songs_in_genres">Seçilen türlerde oynatılabilir şarkı bulunamadı</string>
+
+    <string name="player_no_songs_in_library_toast">Kitaplıkta şarkı bulunamadı</string>
+
+    <string name="player_no_songs_to_shuffle">Karıştırılacak şarkı yok.</string>
+
+    <string name="player_no_songs_were_in_favorites">Favorilerde hiç şarkı yoktu</string>
+
+    <string name="player_only_first_n_albums_added_queue">Yalnızca ilk %1$d albüm kuyruğa eklendi</string>
+
+    <string name="player_only_first_n_albums_next">Yalnızca ilk %1$d albüm sıradaki olarak eklendi</string>
+
+    <string name="player_only_first_n_albums_queued">Yalnızca ilk %1$d albüm kuyruğa alındı</string>
+
+    <string name="player_permission_denied_edit_files">İzin reddedildi – dosyalar düzenlenemiyor</string>
+
+    <string name="player_permission_denied_edit_this_file">İzin reddedildi – bu dosya düzenlenemiyor</string>
+
+    <string name="player_permission_denied_save_lyrics">İzin reddedildi – şarkı sözleri kaydedilemiyor</string>
+
+    <string name="player_playback_stopped_eot">Oynatma durduruldu: %1$s bitti (Parça Sonu).</string>
+
+    <string name="player_queue_name_selected_albums">Seçilen Albümler</string>
+
+    <string name="player_queue_name_selected_genres">Seçilen Türler</string>
+
+    <string name="player_share_zip_failed_format">Paylaşılamadı: %1$s</string>
+
+    <string name="player_song_not_found_in_list">Şarkı mevcut listede bulunamadı</string>
+
+    <string name="player_unsupported_format">%1$s çalınamıyor: bu cihazda %2$s için kod çözücü yok</string>
+
+    <string name="player_unsupported_format_unknown">bu biçim</string>
+
+    <string name="player_updating_n_songs">%1$d şarkı güncelleniyor…</string>
+
+    <string name="previous_track">Önceki parça</string>
+
+    <string name="sleep_timer_cancelled_toast">Zamanlayıcı iptal edildi.</string>
+
+    <string name="sleep_timer_display_eot">Parçanın sonu</string>
+
+    <string name="sleep_timer_eot_no_song_toast">Parça sonu etkinleştirilemedi: aktif şarkı yok.</string>
+
+    <string name="sleep_timer_eot_song_changed_toast">Parça sonu zamanlayıcısı devre dışı bırakıldı: şarkı %1$s iken %2$s olarak değişti.</string>
+
+    <string name="sleep_timer_eot_stop_at_end_toast">Oynatma parçanın sonunda duracak.</string>
+
+    <string name="sleep_timer_label_current_track">Mevcut parça</string>
+
+    <string name="sleep_timer_label_previous_track">Önceki parça</string>
+
+    <string name="sleep_timer_n_minutes_format">%1$d dakika</string>
+
+    <plurals name="sleep_timer_play_count_times">
+        <item quantity="one">%d kez</item>
+        <item quantity="other">%d kez</item>
+    </plurals>
+
+    <string name="sleep_timer_set_for_minutes_toast">Zamanlayıcı %1$d dakikaya ayarlandı.</string>
+
+    <string name="sleep_timer_ui_cancel_timer">Zamanlayıcıyı iptal et</string>
+
+    <string name="sleep_timer_ui_custom_time">Özel süre</string>
+
+    <string name="sleep_timer_ui_end_of_current_track">Mevcut parçanın sonunda</string>
+
+    <string name="sleep_timer_ui_play_count_label">Çalma sayısı: %1$s</string>
+
+    <string name="sleep_timer_ui_play_count_one_time">1 kez</string>
+
+    <string name="sleep_timer_ui_set_custom_duration">Özel süre ayarla</string>
+
+    <string name="sleep_timer_ui_slider_label_timer">Zamanlayıcı</string>
+
+    <string name="sleep_timer_ui_title">Uyku zamanlayıcısı</string>
+</resources>

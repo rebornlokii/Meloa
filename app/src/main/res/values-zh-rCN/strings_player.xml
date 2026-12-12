@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_picker_count_multiple">%1$d位歌手</string>
+
+    <string name="artist_picker_count_single">1位歌手</string>
+
+    <string name="artist_picker_primary_label">主歌手</string>
+
+    <string name="artist_picker_shortcut_label">歌手页面</string>
+
+    <string name="artist_picker_title">选择歌手</string>
+
+    <string name="audio_bookmarks_actions">书签操作</string>
+
+    <string name="audio_bookmarks_back_to_top">返回顶部</string>
+
+    <string name="audio_bookmarks_cd_add">保存书签</string>
+
+    <string name="audio_bookmarks_cd_delete_selected">删除所选</string>
+
+    <string name="audio_bookmarks_cd_open">音频书签</string>
+
+    <string name="audio_bookmarks_cd_selected">已选择</string>
+
+    <string name="audio_bookmarks_clear_filter">清除筛选</string>
+
+    <plurals name="audio_bookmarks_delete_folders_message">
+        <item quantity="other">%1$d 个书签将被永久删除，此操作无法撤销。</item>
+    </plurals>
+
+    <plurals name="audio_bookmarks_delete_folders_title">
+        <item quantity="other">确定删除 %1$d 个文件夹？</item>
+    </plurals>
+
+    <string name="audio_bookmarks_delete_moments_message">所选书签将被永久删除，此操作无法撤销。</string>
+
+    <plurals name="audio_bookmarks_delete_moments_title">
+        <item quantity="other">确定删除 %1$d 个书签？</item>
+    </plurals>
+
+    <string name="audio_bookmarks_name_label">书签名称</string>
+
+    <string name="audio_bookmarks_selected_count">已选择 %1$d 项</string>
+
+    <string name="audio_bookmarks_title">书签</string>
+
+    <string name="batch_edit_cover_art_heading">批量专辑封面</string>
+
+    <string name="batch_edit_cover_art_hint">将会替换选中的 %d 首歌曲的封面</string>
+
+    <string name="batch_edit_failed">更新歌曲失败</string>
+
+    <string name="batch_edit_info_message">仅更新修改过的字段，留空则保留原有内容。</string>
+
+    <string name="batch_edit_mixed_values">（存在多种取值）</string>
+
+    <string name="batch_edit_multiple_covers">（多张不同封面）</string>
+
+    <string name="batch_edit_optional">（选填，留空则不修改）</string>
+
+    <string name="batch_edit_partial_success">更新%1$d/%2$d首，部分文件编辑失败。</string>
+
+    <string name="batch_edit_remove_all_art">移除全部封面</string>
+
+    <string name="batch_edit_set_cover_art">全部设置为该封面</string>
+
+    <string name="batch_edit_success">成功更新 %d 首歌曲</string>
+
+    <string name="batch_edit_toolbar_title">编辑 %d 首歌曲</string>
+
+    <string name="close_notification_player">关闭播放器</string>
+
+    <string name="duplicates_group_count">共%1$d份副本</string>
+
+    <string name="duplicates_group_title_format">%1$s — %2$s</string>
+
+    <string name="duplicates_none">未发现重复曲目。</string>
+
+    <string name="duplicates_summary">%1$d 组 · %2$d 首曲目</string>
+
+    <string name="duplicates_title">重复曲目</string>
+
+    <string name="external_playback_error">无法打开该音频文件。</string>
+
+    <string name="external_queue_label">快速播放</string>
+
+    <string name="metadata_edit_write_interrupted">保存被中断。已保留完整副本，稍后将恢复这首歌曲。</string>
+
+    <string name="metadata_edit_write_still_pending">未保存：需先恢复这首歌曲。请允许访问并释放存储空间，然后重试。</string>
+
+    <string name="metadata_restore_done">已恢复未完整保存的歌曲</string>
+
+    <string name="metadata_restore_incomplete">部分歌曲暂时无法恢复，应用稍后会重试。</string>
+
+    <string name="metadata_restore_permission_denied">歌曲未恢复。应用会在稍后或你编辑其中一首时再次请求。</string>
+
+    <string name="metadata_restore_permission_prompt">请允许访问，以恢复未完整保存的歌曲。</string>
+
+    <string name="metadata_updated_successfully">元数据更新成功</string>
+
+    <string name="next_track">下一曲</string>
+
+    <string name="open_full_player">打开完整播放器</string>
+
+    <string name="play_playback">播放</string>
+
+    <string name="playback_speed_custom_action">输入精确速度</string>
+
+    <string name="playback_speed_custom_error">请输入 %1$s× 至 %2$s× 之间的速度</string>
+
+    <string name="playback_speed_custom_field_label">速度</string>
+
+    <string name="playback_speed_custom_supporting">%1$s× 至 %2$s×，最多两位小数</string>
+
+    <string name="playback_speed_custom_title">精确播放速度</string>
+
+    <string name="playback_speed_decrease">降低播放速度</string>
+
+    <string name="playback_speed_description">音调保持不变。适用于播放的所有内容。</string>
+
+    <string name="playback_speed_increase">提高播放速度</string>
+
+    <string name="playback_speed_multiplier_suffix">×</string>
+
+    <string name="playback_speed_presets">预设</string>
+
+    <string name="playback_speed_state_description">%1$s 倍</string>
+
+    <string name="playback_speed_value">%1$s×</string>
+
+    <string name="player_albums_added_to_queue_format">%1$d 个专辑已加入队列</string>
+
+    <string name="player_albums_queued_format">已加入 %1$d 个专辑（共%2$d首歌曲）</string>
+
+    <string name="player_albums_will_play_next_format">接下来播放 %1$d 个专辑</string>
+
+    <string name="player_all_songs_already_in_favorites">所有歌曲已在收藏列表</string>
+
+    <string name="player_audio_output_more_devices">更多设备</string>
+
+    <string name="player_audio_output_more_devices_subtitle">使用系统输出选择器连接或切换设备</string>
+
+    <string name="player_audio_output_this_phone">本机</string>
+
+    <string name="player_audio_output_title">播放设备</string>
+
+    <string name="player_audio_output_unknown_device">音频设备</string>
+
+    <string name="player_audio_output_wired">有线耳机</string>
+
+    <string name="player_batch_delete_files_deleted_skipped_format">删除%1$d个文件（%2$d个正在播放，已跳过）</string>
+
+    <string name="player_batch_delete_partial_format">成功删除 %1$d / %2$d 个文件</string>
+
+    <string name="player_batch_genre_updated_all">成功更新 %1$d 首歌曲！</string>
+
+    <string name="player_batch_genre_updated_partial">更新%1$d首，%2$d首更新失败</string>
+
+    <string name="player_cannot_delete_currently_playing">无法删除正在播放的歌曲</string>
+
+    <string name="player_could_not_add_albums_next">无法将选中专辑设为下一个播放</string>
+
+    <string name="player_could_not_add_albums_queue">无法将选中专辑加入队列</string>
+
+    <string name="player_could_not_locate_song">无法定位歌曲</string>
+
+    <string name="player_could_not_queue_albums">无法将选中专辑加入队列</string>
+
+    <string name="player_could_not_queue_genres">无法将选中流派加入队列</string>
+
+    <string name="player_creating_zip">正在生成压缩包…</string>
+
+    <string name="player_default_track_title">曲目</string>
+
+    <string name="player_delete_file_not_found">无法删除，文件不存在</string>
+
+    <string name="player_delete_files_failed">删除文件失败</string>
+
+    <string name="player_deletion_cancelled">已取消删除</string>
+
+    <string name="player_error_skipping">无法播放该曲目，自动跳过</string>
+
+    <string name="player_file_deleted">文件已删除</string>
+
+    <string name="player_no_playable_songs_in_albums">选中专辑中没有可播放歌曲</string>
+
+    <string name="player_no_playable_songs_in_genres">在选定的流派中未找到可播放的歌曲</string>
+
+    <string name="player_no_songs_in_library_toast">曲库内暂无歌曲</string>
+
+    <string name="player_no_songs_to_shuffle">没有歌曲可供随机播放。</string>
+
+    <string name="player_no_songs_were_in_favorites">收藏列表为空</string>
+
+    <string name="player_only_first_n_albums_added_queue">仅将前 %1$d 个专辑加入播放队列</string>
+
+    <string name="player_only_first_n_albums_next">仅将前 %1$d 个专辑设置为下一个播放</string>
+
+    <string name="player_only_first_n_albums_queued">仅加入前 %1$d 个专辑</string>
+
+    <string name="player_permission_denied_edit_files">权限被拒绝，无法修改文件</string>
+
+    <string name="player_permission_denied_edit_this_file">权限被拒绝，无法修改此文件</string>
+
+    <string name="player_permission_denied_save_lyrics">权限被拒绝，无法保存歌词</string>
+
+    <string name="player_playback_stopped_eot">播放停止：%1$s 播放完毕。</string>
+
+    <string name="player_queue_name_selected_albums">选中专辑</string>
+
+    <string name="player_queue_name_selected_genres">选中流派</string>
+
+    <string name="player_share_zip_failed_format">分享失败：%1$s</string>
+
+    <string name="player_song_not_found_in_list">当前列表中找不到该歌曲</string>
+
+    <string name="player_unsupported_format">无法播放 %1$s：此设备没有 %2$s 的解码器</string>
+
+    <string name="player_unsupported_format_unknown">此格式</string>
+
+    <string name="player_updating_n_songs">正在更新 %1$d 首歌曲…</string>
+
+    <string name="previous_track">上一曲</string>
+
+    <string name="sleep_timer_cancelled_toast">定时已取消。</string>
+
+    <string name="sleep_timer_display_eot">歌曲播放结束</string>
+
+    <string name="sleep_timer_eot_no_song_toast">无法开启“播放结束停止”：当前无播放曲目。</string>
+
+    <string name="sleep_timer_eot_song_changed_toast">“播放结束停止”已关闭：曲目由%1$s切换至%2$s。</string>
+
+    <string name="sleep_timer_eot_stop_at_end_toast">将在当前歌曲播放完毕后停止。</string>
+
+    <string name="sleep_timer_label_current_track">当前曲目</string>
+
+    <string name="sleep_timer_label_previous_track">上一曲</string>
+
+    <string name="sleep_timer_n_minutes_format">%1$d 分钟</string>
+
+    <plurals name="sleep_timer_play_count_times">
+        <item quantity="other">%d 次</item>
+    </plurals>
+
+    <string name="sleep_timer_set_for_minutes_toast">定时：%1$d 分钟</string>
+
+    <string name="sleep_timer_ui_cancel_timer">取消定时</string>
+
+    <string name="sleep_timer_ui_custom_time">自定义时长</string>
+
+    <string name="sleep_timer_ui_end_of_current_track">当前歌曲播放完毕</string>
+
+    <string name="sleep_timer_ui_play_count_label">播放次数：%1$s</string>
+
+    <string name="sleep_timer_ui_play_count_one_time">1次</string>
+
+    <string name="sleep_timer_ui_set_custom_duration">设置自定义时长</string>
+
+    <string name="sleep_timer_ui_slider_label_timer">定时时长</string>
+
+    <string name="sleep_timer_ui_title">睡眠定时</string>
+</resources>

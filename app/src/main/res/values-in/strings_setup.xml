@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_expand_menu">Perluas menu</string>
+
+    <string name="cd_finish">Selesai</string>
+
+    <string name="cd_next_step">Berikutnya</string>
+
+    <string name="customize_corner_radius">Sesuaikan Radius Sudut</string>
+
+    <string name="restore_selected">Pulihkan yang terpilih</string>
+
+    <string name="restoring">Memulihkan</string>
+
+    <string name="setup_all_set_body">Anda siap untuk menikmati musik Anda.</string>
+
+    <string name="setup_all_set_title">Semua Sudah Siap!</string>
+
+    <string name="setup_app_navigation_subtitle">Pilih gaya bilah navigasi bawah.</string>
+
+    <string name="setup_app_navigation_title">Navigasi Aplikasi</string>
+
+    <string name="setup_backup_created_format">Dibuat %1$s</string>
+
+    <string name="setup_backup_from_version">Cadangan dari %1$s</string>
+
+    <string name="setup_backup_have_description">Jika Anda sudah memiliki cadangan Meloa, pulihkan sekarang dan lewati sebagian besar penyiapan lainnya di perangkat ini.</string>
+
+    <string name="setup_backup_have_title">Apakah Anda memiliki cadangan?</string>
+
+    <string name="setup_battery_optimization_description">Beberapa perangkat Android secara agresif mematikan aplikasi latar belakang. Nonaktifkan optimalisasi baterai untuk Meloa untuk mencegah gangguan pemutaran yang tidak terduga.</string>
+
+    <string name="setup_battery_optimization_title">Optimalisasi Baterai</string>
+
+    <string name="setup_beta_label">Beta</string>
+
+    <string name="setup_beta_symbol">β</string>
+
+    <string name="setup_checking_backup">Memeriksa paket cadangan…</string>
+
+    <string name="setup_choose_folders_ignore">Pilih folder untuk diabaikan</string>
+
+    <string name="setup_compact_mode">Mode Ringkas</string>
+
+    <string name="setup_compact_mode_pill_hint">Menggunakan navigasi pil minimal</string>
+
+    <string name="setup_compact_mode_tab_hint">Menggunakan baris tab standar</string>
+
+    <string name="setup_disable_battery_optimization">Nonaktifkan Optimalisasi</string>
+
+    <string name="setup_enable_notifications">Aktifkan Notifikasi</string>
+
+    <string name="setup_excluded_folders_description">Semua folder dipindai secara default. Pilih lokasi mana pun yang ingin Anda abaikan saat membangun pustaka.</string>
+
+    <string name="setup_excluded_folders_title">Folder yang dikecualikan</string>
+
+    <string name="setup_external_artist_images_description">Ambil foto artis yang belum tersedia dari Deezer dan simpan di cache lokal.</string>
+
+    <string name="setup_external_artist_images_title">Gambar artis dari Deezer</string>
+
+    <string name="setup_external_lyrics_description">Cari di lrclib.net saat lirik lokal atau tertanam tidak tersedia.</string>
+
+    <string name="setup_external_lyrics_title">Lirik online dari LRCLIB</string>
+
+    <string name="setup_external_services_footer">Anda dapat mengubah ini nanti di Pengaturan &gt; Manajemen Musik &gt; Layanan online opsional.</string>
+
+    <string name="setup_external_services_subtitle">Meloa bekerja secara offline secara default. Aktifkan hanya pencarian yang Anda inginkan.</string>
+
+    <string name="setup_external_services_title">Layanan Online Opsional</string>
+
+    <string name="setup_gate_preparing">Menyiapkan pengaturan awal…</string>
+
+    <string name="setup_grant_media_permission">Berikan Izin Media</string>
+
+    <string name="setup_grant_permission_generic">Berikan Izin</string>
+
+    <string name="setup_import_backup">Impor cadangan</string>
+
+    <string name="setup_inspecting_backup">Memeriksa cadangan</string>
+
+    <string name="setup_intro_body">Mari kita siapkan segalanya untuk Anda.</string>
+
+    <string name="setup_lets_go">Mari Mulai!</string>
+
+    <string name="setup_library_layout_footer">Anda dapat mengubah ini nanti di Pengaturan &gt; Tampilan &gt; Navigasi Pustaka.</string>
+
+    <string name="setup_library_layout_subtitle">Pilih cara yang Anda sukai untuk menavigasi pustaka Anda.</string>
+
+    <string name="setup_library_layout_title">Tata Letak Pustaka</string>
+
+    <string name="setup_modules_selected_format">%1$d dari %2$d modul terpilih</string>
+
+    <string name="setup_nav_floating_pill_description">Pil melayang dengan sudut membulat</string>
+
+    <string name="setup_nav_full_width_description">Bilah lebar penuh standar</string>
+
+    <string name="setup_navbar_default_style">Gaya Default</string>
+
+    <string name="setup_navbar_footer">Anda dapat mengubah ini nanti di Pengaturan &gt; Tampilan &gt; Gaya Navbar.</string>
+
+    <string name="setup_permission_alarms_description">Opsional, tetapi disarankan jika Anda menggunakan Timer Tidur dan ingin Meloa menghentikan pemutaran tepat waktu.</string>
+
+    <string name="setup_permission_alarms_title">Alarm &amp; Pengingat</string>
+
+    <string name="setup_permission_granted">Izin Diberikan</string>
+
+    <string name="setup_permission_media_description">Meloa memerlukan akses ke file audio Anda untuk membangun pustaka musik Anda.</string>
+
+    <string name="setup_permission_media_title">Izin Media</string>
+
+    <string name="setup_permission_notifications_description">Aktifkan notifikasi untuk mengontrol musik Anda dari layar kunci dan panel notifikasi.</string>
+
+    <string name="setup_permission_notifications_title">Notifikasi</string>
+
+    <string name="setup_preview_songs_label">Lagu</string>
+
+    <string name="setup_recommended">Direkomendasikan</string>
+
+    <string name="setup_restore_backup_subtitle">Tinjau apa yang ingin Anda impor sebelum menyelesaikan penyiapan.</string>
+
+    <string name="setup_restore_backup_title">Pulihkan Cadangan</string>
+
+    <string name="setup_restoring_backup">Memulihkan cadangan</string>
+
+    <string name="setup_step_format">Langkah %1$d dari %2$d</string>
+
+    <string name="setup_theme_dark_description">Tampilan gelap Material 3 bawaan untuk Meloa.</string>
+
+    <string name="setup_theme_dark_title">Gelap</string>
+
+    <string name="setup_theme_follow_description">Cocokkan dengan pengaturan tampilan ponsel Anda saat ini.</string>
+
+    <string name="setup_theme_follow_title">Ikuti sistem</string>
+
+    <string name="setup_theme_footer">Anda dapat mengubah ini nanti di Pengaturan &gt; Tampilan &gt; Tema Aplikasi.</string>
+
+    <string name="setup_theme_light_description">Tampilan Material 3 yang lebih cerah di seluruh aplikasi.</string>
+
+    <string name="setup_theme_light_title">Terang</string>
+
+    <string name="setup_theme_subtitle">Pilih tampilan yang Anda inginkan sebelum mulai menjelajahi pustaka Anda.</string>
+
+    <string name="setup_theme_title">Tema Aplikasi</string>
+
+    <string name="setup_welcome_prefix">Selamat datang di </string>
+
+    <string name="skip_for_now">Lewati untuk sekarang</string>
+
+    <string name="skip_not_now">Lewati / Tidak sekarang</string>
+
+    <string name="tab_albums">ALBUM</string>
+
+    <string name="tab_artists">ARTIS</string>
+
+    <string name="tab_songs">LAGU</string>
+
+    <string name="toast_grant_all_permissions">Mohon berikan semua izin yang diperlukan.</string>
+
+    <string name="toast_grant_permission_first">Mohon berikan izin yang diperlukan terlebih dahulu.</string>
+
+    <string name="toast_grant_storage_first">Berikan izin penyimpanan terlebih dahulu</string>
+
+    <string name="unknown_version">Versi tidak dikenal</string>
+</resources>

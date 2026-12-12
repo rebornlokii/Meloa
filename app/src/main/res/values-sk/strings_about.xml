@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_contributions_format">Počet príspevkov: %1$d</string>
+
+    <string name="about_licenses_sheet_subtitle">Softvér, písma a údaje od tretích strán, ktoré sú súčasťou aplikácie.</string>
+
+    <string name="about_licenses_subtitle">Otvorené knižnice, písma a priložené údaje</string>
+
+    <string name="about_licenses_title">Licencie a autorstvo</string>
+
+    <string name="about_link_fdroid_subtitle">Dostupné v katalógu F-Droid</string>
+
+    <string name="about_link_source_title">Zdrojový kód</string>
+
+    <string name="about_maintainer_subtitle">Správcovia otvorenej aj pôvodnej verzie.</string>
+
+    <string name="about_maintainer_title">Správcovia</string>
+
+    <string name="about_project_subtitle">Zdrojový kód, vydania a odkazy na komunitu.</string>
+
+    <string name="about_project_title">Projekt</string>
+
+    <string name="about_signal_community_first">Zamerané na komunitu</string>
+
+    <string name="about_signal_material3">Výrazný dizajn Material 3</string>
+
+    <string name="about_signal_open_source">Otvorený zdrojový kód</string>
+
+    <string name="about_support_body">Pomôžte nám udržiavať, kontrolovať a testovať otvorenú verziu na skutočných zariadeniach s Androidom.</string>
+
+    <string name="about_support_chip_ci">Automatické kontroly a vydania</string>
+
+    <string name="about_support_chip_foss">Údržba otvorenej verzie</string>
+
+    <string name="about_support_chip_streaming">Hudba z vlastného servera</string>
+
+    <string name="about_support_cta">Podporiť na GitHube</string>
+
+    <string name="about_support_title">Podporte Meloa</string>
+
+    <string name="about_tagline">Slobodný prehrávač s otvoreným kódom, ktorý spája počúvanie miestnej hudby, streamovanie z vlastného servera a vzhľad Material 3.</string>
+
+    <string name="about_version_format">Verzia v%1$s</string>
+
+    <string name="cd_about_open_link">Otvoriť %1$s</string>
+
+    <string name="cd_contributor_avatar">Profilový obrázok používateľa %1$s</string>
+
+    <string name="cd_contributor_icon">Ikona používateľa %1$s</string>
+
+    <string name="cd_open_github_profile">Otvoriť profil na GitHube</string>
+
+    <string name="cd_open_telegram_profile">Otvoriť profil na Telegrame</string>
+
+    <string name="licenses_cd_clear_search">Vymazať hľadaný výraz</string>
+
+    <string name="licenses_cd_close">Zavrieť</string>
+
+    <string name="licenses_cd_copy">Kopírovať text licencie</string>
+
+    <string name="licenses_detail_license">Licencia</string>
+
+    <string name="licenses_detail_section">Sekcia</string>
+
+    <string name="licenses_detail_source">Zdroj</string>
+
+    <string name="licenses_empty_results">Výrazu „%1$s“ nezodpovedá žiadna licencia</string>
+
+    <string name="licenses_search_placeholder">Hľadať knižnice alebo licencie…</string>
+
+    <string name="licenses_tab_all">Všetko</string>
+
+    <string name="licenses_tab_contributors">Prispievatelia</string>
+
+    <string name="licenses_tab_data">Údaje</string>
+
+    <string name="licenses_tab_fonts">Písma</string>
+
+    <string name="licenses_tab_libraries">Knižnice</string>
+
+    <string name="licenses_tab_raw_notice">Pôvodné oznámenie</string>
+
+    <string name="licenses_toast_copied">Text licencie je skopírovaný do schránky</string>
+
+    <string name="screen_about">O aplikácii</string>
+</resources>

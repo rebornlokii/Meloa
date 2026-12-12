@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transition_active_status">Aktuální stav</string>
+
+    <string name="transition_curves_subtitle">Upravte průběh změny hlasitosti</string>
+
+    <string name="transition_curves_title">Křivky hlasitosti</string>
+
+    <string name="transition_custom_override_body">Zapněte, pokud chcete tomuto playlistu nastavit vlastní pravidla.</string>
+
+    <string name="transition_custom_override_title">Vlastní nastavení</string>
+
+    <string name="transition_duration_subtitle_format">Celkový překryv: %1$d s</string>
+
+    <string name="transition_duration_title">Délka přechodu</string>
+
+    <string name="transition_fade_in">Zesílení</string>
+
+    <string name="transition_fade_out">Zeslabení</string>
+
+    <string name="transition_intro_global">Toto nastavení platí pro všechny zdroje přehrávání, pokud ho nepřepíšete.</string>
+
+    <string name="transition_intro_playlist">Nastavte výchozí chování pro tento playlist.</string>
+
+    <string name="transition_mode_crossfade">Plynulý přechod</string>
+
+    <string name="transition_mode_none">Žádný</string>
+
+    <string name="transition_overlap_explanation_format">Skladby se budou překrývat po dobu %1$d s</string>
+
+    <string name="transition_reset_cd">Obnovit</string>
+
+    <string name="transition_save_cd">Uložit</string>
+
+    <string name="transition_snackbar_saved">Změny byly uloženy</string>
+
+    <string name="transition_snackbar_using_global">Používá se nastavení pro celou aplikaci</string>
+
+    <string name="transition_status_custom_override">Vlastní nastavení</string>
+
+    <string name="transition_status_following_global">Podle nastavení aplikace</string>
+
+    <string name="transition_status_global_default">Výchozí nastavení aplikace</string>
+
+    <string name="transition_status_playlist_default">Výchozí nastavení playlistu</string>
+
+    <string name="transition_style_subtitle">Jak se skladby prolínají</string>
+
+    <string name="transition_style_title">Styl přechodu</string>
+
+    <string name="transition_title_global">Přechody v celé aplikaci</string>
+
+    <string name="transition_title_playlist_rules">Pravidla playlistu</string>
+
+    <string name="transition_visualizer_current">Aktuální skladba</string>
+
+    <string name="transition_visualizer_next">Další skladba</string>
+</resources>

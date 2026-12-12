@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts_available_services">Dostupné služby</string>
+
+    <string name="accounts_connect_service">Pripojiť %1$s</string>
+
+    <string name="accounts_linked_services">Prepojené služby</string>
+
+    <string name="accounts_listenbrainz_connect">Pripojiť</string>
+
+    <string name="accounts_listenbrainz_connect_failed">Pripojenie zlyhalo. Skontrolujte token a adresu servera a skúste to znova.</string>
+
+    <string name="accounts_listenbrainz_custom_server">Záznam počúvania sa odosiela na %1$s</string>
+
+    <string name="accounts_listenbrainz_get_token">Otvoriť listenbrainz.org</string>
+
+    <string name="accounts_listenbrainz_invalid_url">Zadajte platnú adresu URL servera, napríklad https://maloja.example.com/apis/listenbrainz</string>
+
+    <string name="accounts_listenbrainz_needs_reauth">Platnosť tokenu vypršala. Ak chcete pokračovať v zaznamenávaní počúvania, pripojte sa znova. Čakajúce záznamy sa zachovajú.</string>
+
+    <string name="accounts_listenbrainz_now_playing_idle">Práve sa nič neprehráva</string>
+
+    <string name="accounts_listenbrainz_now_playing_label">Práve sa zaznamenáva</string>
+
+    <string name="accounts_listenbrainz_reconnect">Pripojiť znova</string>
+
+    <string name="accounts_listenbrainz_scrobble_jellyfin">Zaznamenávať počúvanie z Jellyfinu</string>
+
+    <string name="accounts_listenbrainz_scrobble_local">Zaznamenávať počúvanie miestnych súborov</string>
+
+    <string name="accounts_listenbrainz_scrobble_navidrome">Zaznamenávať počúvanie zo Subsonicu</string>
+
+    <string name="accounts_listenbrainz_server_hint">Adresa URL servera (nepovinná)</string>
+
+    <string name="accounts_listenbrainz_server_supporting">Ak používate listenbrainz.org, nechajte pole prázdne. Podporované sú aj vlastné servery s rozhraním API ListenBrainz, napríklad Maloja.</string>
+
+    <string name="accounts_listenbrainz_stat_listens">Celkový počet prehratí</string>
+
+    <string name="accounts_listenbrainz_stat_queued">Čakajúce záznamy</string>
+
+    <string name="accounts_listenbrainz_toggle_hint">Ak server už odosiela záznamy do služby ListenBrainz, vypnite tu príslušný zdroj, aby sa počúvanie nezapočítavalo dvakrát.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_body">Vložte používateľský token, aby sa prehraté skladby zaznamenávali v službe ListenBrainz. Token nájdete v nastaveniach na listenbrainz.org.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_title">Pripojiť ListenBrainz</string>
+
+    <string name="accounts_listenbrainz_token_hint">Používateľský token</string>
+
+    <string name="accounts_logging_out">Prebieha odhlasovanie…</string>
+
+    <string name="accounts_no_linked_body">Pripojte poskytovateľa a spravujte ho z tejto obrazovky.</string>
+
+    <string name="accounts_no_linked_title">Zatiaľ nie sú prepojené žiadne účty</string>
+
+    <string name="accounts_open_service">Otvoriť službu</string>
+
+    <string name="accounts_status_connected">Pripojené</string>
+
+    <string name="accounts_unable_open_screen">Túto obrazovku sa momentálne nedá otvoriť.</string>
+</resources>

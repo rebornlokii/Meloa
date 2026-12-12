@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adjust_cover_hint">Pincez et glissez pour trouver le cadrage parfait</string>
+
+    <string name="adjust_cover_title">Ajuster votre couverture</string>
+
+    <string name="auto_generated_collage">Collage généré automatiquement</string>
+
+    <string name="background_color">Couleur d\'arrière-plan</string>
+
+    <string name="cd_add_photo">Ajouter une photo</string>
+
+    <string name="cd_back_or_cancel">Retour ou Annuler</string>
+
+    <string name="change">Modifier</string>
+
+    <string name="corner_radius">Rayon des angles</string>
+
+    <string name="create">Créer</string>
+
+    <string name="create_playlist_add_songs">Ajouter des chansons</string>
+
+    <string name="create_playlist_creation_mode_manual">Manuel</string>
+
+    <string name="create_playlist_dialog_title">Nouvelle playlist</string>
+
+    <string name="create_playlist_edit_title">Modifier la liste de lecture</string>
+
+    <string name="create_playlist_name_label">Nom de la playlist</string>
+
+    <string name="create_playlist_name_placeholder">Ma playlist</string>
+
+    <string name="create_playlist_subtitle">Choisissez le mode de création.</string>
+
+    <string name="create_playlist_title">Créer une liste de lecture</string>
+
+    <string name="creation_mode_manual_subtitle">Concevez l\'illustration, l\'icône, la forme et choisissez les chansons vous-même.</string>
+
+    <string name="creation_mode_smart">Intelligent</string>
+
+    <string name="curve">Courbe</string>
+
+    <string name="delete_playlist">Supprimer la liste de lecture</string>
+
+    <string name="delete_playlist_confirm_body">Êtes-vous sûr de vouloir supprimer cette liste de lecture ?</string>
+
+    <string name="delete_playlist_confirm_title">Supprimer la liste de lecture ?</string>
+
+    <plurals name="delete_playlists_confirmation_body">
+        <item quantity="one">Êtes-vous sûr de vouloir supprimer %d liste de lecture ?</item>
+        <item quantity="many">Êtes-vous sûr de vouloir supprimer %d listes de lecture ?</item>
+        <item quantity="other">Êtes-vous sûr de vouloir supprimer %d listes de lecture ?</item>
+    </plurals>
+
+    <plurals name="delete_playlists_confirmation_title">
+        <item quantity="one">Supprimer %d liste de lecture ?</item>
+        <item quantity="many">Supprimer %d listes de lecture ?</item>
+        <item quantity="other">Supprimer %d listes de lecture ?</item>
+    </plurals>
+
+    <string name="done">Terminé</string>
+
+    <string name="edit_cover_title">Modifier la couverture</string>
+
+    <string name="export_playlist">Exporter la liste de lecture</string>
+
+    <plurals name="exported_playlists_message">
+        <item quantity="one">Exporté %1$d playlist vers %2$s</item>
+        <item quantity="other">Exporté %1$d playlists vers %2$s</item>
+    </plurals>
+
+    <string name="icon_symbol">Symbole de l\'icône</string>
+
+    <plurals name="n_songs_added_to_favorites">
+        <item quantity="one">%d chanson ajoutée aux favoris</item>
+        <item quantity="other">%d chansons ajoutées aux favoris</item>
+    </plurals>
+
+    <plurals name="n_songs_added_to_queue">
+        <item quantity="one">%d chanson ajoutée à la file d\'attente</item>
+        <item quantity="other">%d chansons ajoutées à la file d\'attente</item>
+    </plurals>
+
+    <plurals name="n_songs_removed_from_favorites">
+        <item quantity="one">%d chanson retirée des favoris</item>
+        <item quantity="other">%d chansons retirées des favoris</item>
+    </plurals>
+
+    <plurals name="n_songs_will_play_next">
+        <item quantity="one">%d chanson sera lue ensuite</item>
+        <item quantity="other">%d chansons seront lues ensuite</item>
+    </plurals>
+
+    <string name="new_name">Nouveau nom</string>
+
+    <string name="new_playlist">Nouvelle liste de lecture</string>
+
+    <string name="new_playlist_hint">Appuyez sur le bouton « Nouvelle playlist » pour commencer.</string>
+
+    <string name="new_smart_playlist">Nouvelle liste de lecture intelligente</string>
+
+    <string name="next">Suivant</string>
+
+    <string name="no_playlist_created">Aucune liste de lecture n\'a été créée.</string>
+
+    <string name="pick_image">Choisir une image</string>
+
+    <string name="play_it">Lancer</string>
+
+    <string name="playlist_add_songs">Ajouter des chansons</string>
+
+    <string name="playlist_created_songs_added_toast">Playlist créée et chansons ajoutées</string>
+
+    <string name="playlist_creation_mode_manual">Manuel</string>
+
+    <string name="playlist_dismissed_message">Playlist ignorée</string>
+
+    <string name="playlist_edit_action">Modifier la liste de lecture</string>
+
+    <string name="playlist_empty_add_hint">Appuyez sur « Ajouter des chansons » pour commencer.</string>
+
+    <string name="playlist_empty_folder_body">Ce dossier ne contient pas de chansons.</string>
+
+    <string name="playlist_empty_smart_body">Aucune chanson ne correspond encore à cette règle intelligente.</string>
+
+    <string name="playlist_empty_title">Cette liste de lecture est vide.</string>
+
+    <string name="playlist_export_failed">Export failed: %1$s</string>
+
+    <string name="playlist_name_label">Nom de la liste de lecture</string>
+
+    <string name="playlist_name_placeholder">Mon super mix</string>
+
+    <string name="playlist_none_to_export">Aucune playlist à exporter</string>
+
+    <string name="playlist_none_to_share">Aucune playlist à partager</string>
+
+    <string name="playlist_not_found">Liste de lecture non trouvée.</string>
+
+    <string name="playlist_options_title">Options de la liste de lecture</string>
+
+    <string name="playlist_picker_add_songs_title">Ajouter %1$d chansons à…</string>
+
+    <string name="playlist_picker_select_playlists">Sélectionner des playlists</string>
+
+    <string name="playlist_restored_toast">Playlist restaurée</string>
+
+    <string name="playlist_saved_toast">Enregistrée</string>
+
+    <string name="playlist_share_chooser_title">Partager les playlists</string>
+
+    <string name="playlist_share_failed">Échec du partage : %1$s</string>
+
+    <string name="playlist_songs_added_toast">Chansons ajoutées aux playlists</string>
+
+    <string name="remove">Retirer</string>
+
+    <string name="remove_songs">Retirer des chansons</string>
+
+    <string name="rename_playlist_dialog_title">Renommer la liste de lecture</string>
+
+    <string name="reorder_song">Réorganiser la chanson</string>
+
+    <string name="reorder_songs">Réorganiser les chansons</string>
+
+    <string name="rotation">Rotation</string>
+
+    <string name="save">Enregistrer</string>
+
+    <string name="save_as_format">Enregistrer sous : %1$s</string>
+
+    <string name="save_as_playlist_name_label">Nom de la liste de lecture</string>
+
+    <string name="save_as_playlist_sheet_title">Enregistrer comme liste de lecture</string>
+
+    <string name="scale">Échelle</string>
+
+    <string name="search_playlists_hint">Rechercher des playlists…</string>
+
+    <string name="set_default_transition">Définir la transition par défaut</string>
+
+    <string name="shape_parameters">Paramètres de forme</string>
+
+    <string name="shape_style">Style de forme</string>
+
+    <plurals name="sharing_playlists_message">
+        <item quantity="one">Partage de %d playlist</item>
+        <item quantity="other">Partage de %d playlists</item>
+    </plurals>
+
+    <string name="sides">Côtés</string>
+
+    <string name="smart_rule">Règle intelligente</string>
+
+    <string name="smart_rule_forgotten_favorites_subtitle">Pistes favorites que vous n\'avez pas écoutées depuis un moment.</string>
+
+    <string name="smart_rule_forgotten_favorites_title">Favoris oubliés</string>
+
+    <string name="smart_rule_new_gems_subtitle">Pistes récemment ajoutées avec peu d\'écoutes.</string>
+
+    <string name="smart_rule_new_gems_title">Nouvelles pépites</string>
+
+    <string name="smart_rule_recently_played_subtitle">Chansons que vous avez écoutées le plus récemment.</string>
+
+    <string name="smart_rule_recently_played_title">Écouté récemment</string>
+
+    <string name="smart_rule_top_played_subtitle">Vos pistes les plus écoutées.</string>
+
+    <string name="smart_rule_top_played_title">Le plus écouté</string>
+
+    <string name="smoothness">Lissage</string>
+
+    <string name="song_picker_action_add">Ajouter</string>
+
+    <string name="song_picker_error_load_failed">Échec du chargement des titres</string>
+
+    <string name="song_picker_filter_favorites">Aidé</string>
+
+    <string name="song_picker_load_more">Charger plus</string>
+
+    <string name="song_picker_search_label">Rechercher ou filtrer des titres…</string>
+
+    <string name="song_picker_title">Ajouter des titres</string>
+
+    <string name="sort_songs">Trier les chansons</string>
+
+    <string name="tab_default">Par défaut</string>
+
+    <string name="tab_icon">Icône</string>
+
+    <string name="tab_image">Image</string>
+</resources>

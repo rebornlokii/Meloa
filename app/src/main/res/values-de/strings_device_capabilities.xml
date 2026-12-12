@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_capabilities_advanced_diagnostics_description">Standardmäßig deaktiviert. Zeichnet eine kurze Ruckel-Zeitleiste zur Fehleranalyse in Beta-Versionen auf.</string>
+
+    <string name="device_capabilities_advanced_diagnostics_expires">Aktiv bis %1$s</string>
+
+    <string name="device_capabilities_advanced_diagnostics_mark_lag">Ruckler jetzt markieren</string>
+
+    <string name="device_capabilities_advanced_diagnostics_marked">Ruckelmoment markiert</string>
+
+    <string name="device_capabilities_advanced_diagnostics_title">Erweiterte Leistungsdiagnose</string>
+
+    <string name="device_capabilities_buffer_frames">%1$d Frames pro Puffer</string>
+
+    <string name="device_capabilities_finding_clear_body">Deine indizierten Titel stimmen mit den von Android gemeldeten Decodern auf diesem Gerät überein.</string>
+
+    <string name="device_capabilities_finding_clear_title">Keine größeren Inkompatibilitäten</string>
+
+    <string name="device_capabilities_finding_resample_body">Die Bibliothek erreicht %1$d Hz, was über der aktuellen Ausgangs-Sample-Rate liegt.</string>
+
+    <string name="device_capabilities_finding_resample_title">%1$d lokale Titel können resampelt werden</string>
+
+    <string name="device_capabilities_finding_unknown_body">Ein vollständiger Rescan der Bibliothek kann fehlende MIME-, Bitraten- und Sample-Rate-Daten ergänzen.</string>
+
+    <string name="device_capabilities_finding_unknown_title">%1$d Titel haben unbekannte Metadaten</string>
+
+    <string name="device_capabilities_finding_unsupported_body">Zu überprüfende Formate: %1$s.</string>
+
+    <string name="device_capabilities_finding_unsupported_title">%1$d Titel können möglicherweise nicht nativ decodiert werden</string>
+
+    <string name="device_capabilities_findings_title">Kompatibilitätsergebnisse</string>
+
+    <string name="device_capabilities_format_hardware">Hardware-Decoder</string>
+
+    <string name="device_capabilities_format_library_count">%1$d in Bibliothek</string>
+
+    <string name="device_capabilities_format_offload">Offload</string>
+
+    <string name="device_capabilities_format_software">Software-Decoder</string>
+
+    <string name="device_capabilities_format_unsupported">Kein Decoder gemeldet</string>
+
+    <string name="device_capabilities_formats_supported_count">%1$d unterstützte Titel</string>
+
+    <string name="device_capabilities_formats_title">Formatkompatibilität</string>
+
+    <string name="device_capabilities_formats_unknown_count">%1$d unbekanntes Format</string>
+
+    <string name="device_capabilities_hifi_pcm_float">Hi-Fi PCM Float</string>
+
+    <string name="device_capabilities_hifi_pcm_float_supporting">32-Bit-Float-Ausgabepfad</string>
+
+    <string name="device_capabilities_memory_available_of">verfügbar von %1$s</string>
+
+    <string name="device_capabilities_memory_title">Arbeitsspeicher</string>
+
+    <string name="device_capabilities_metric_formats">Formate</string>
+
+    <string name="device_capabilities_metric_hw_decoders">HW-Decoder</string>
+
+    <string name="device_capabilities_metric_local_music">Lokale Songs</string>
+
+    <string name="device_capabilities_more_count">+%1$d weitere</string>
+
+    <string name="device_capabilities_no">Nein</string>
+
+    <string name="device_capabilities_offload_empty">Kein komprimiertes Format meldete Hardware-Offload-Unterstützung.</string>
+
+    <string name="device_capabilities_offload_title">Offload-bereite Formate</string>
+
+    <string name="device_capabilities_output_bluetooth">Bluetooth-Audio</string>
+
+    <string name="device_capabilities_output_builtin">Integrierter Ausgang</string>
+
+    <string name="device_capabilities_output_digital">Digitaler Ausgang</string>
+
+    <string name="device_capabilities_output_other">Anderer Ausgang</string>
+
+    <string name="device_capabilities_output_usb">USB-Audio</string>
+
+    <string name="device_capabilities_output_wired">Kabelgebundenes Audio</string>
+
+    <string name="device_capabilities_outputs_empty">Es wurden keine Ausgabepfade von Android gemeldet.</string>
+
+    <string name="device_capabilities_outputs_title">Erkannte Ausgänge</string>
+
+    <string name="device_capabilities_playback_path_title">Wiedergabepfad</string>
+
+    <string name="device_capabilities_ready_title">Bereit für Wiedergabe</string>
+
+    <string name="device_capabilities_renderers_count">%1$s Renderer</string>
+
+    <string name="device_capabilities_report_copied">Bericht in Zwischenablage kopiert</string>
+
+    <string name="device_capabilities_report_copy">Kopieren</string>
+
+    <string name="device_capabilities_report_description">Generiere einen teilbaren Diagnosebericht, um uns bei der Klassifizierung von Wiedergabe- oder Scanverzögerungen zu helfen. Er enthält nur Geräte-, Bibliotheks- und Timing-Daten – keine Dateipfade, Titel oder Künstler.</string>
+
+    <string name="device_capabilities_report_generate">Bericht generieren</string>
+
+    <string name="device_capabilities_report_regenerate">Neu generieren</string>
+
+    <string name="device_capabilities_report_share">Teilen</string>
+
+    <string name="device_capabilities_report_share_title">Meloa Leistungsbericht</string>
+
+    <string name="device_capabilities_report_title">Leistungsbericht</string>
+
+    <string name="device_capabilities_review_title">Wiedergabe überprüfen</string>
+
+    <string name="device_capabilities_storage_available">Verfügbar</string>
+
+    <string name="device_capabilities_storage_cloud_count">%1$d Cloud-Songs</string>
+
+    <string name="device_capabilities_storage_device_used">Gerät belegt</string>
+
+    <string name="device_capabilities_storage_less_than_one_percent">&lt;1%</string>
+
+    <string name="device_capabilities_storage_music_count">%1$d lokale Songs</string>
+
+    <string name="device_capabilities_storage_music_footprint">Speicherbedarf Musik</string>
+
+    <string name="device_capabilities_storage_music_size">Musikgröße</string>
+
+    <string name="device_capabilities_storage_percent">%1$d%%</string>
+
+    <string name="device_capabilities_storage_title">Lokaler Musikspeicher</string>
+
+    <string name="device_capabilities_storage_total">%1$s gesamt</string>
+
+    <string name="device_capabilities_storage_unavailable_count">%1$d Dateien nicht lesbar</string>
+
+    <string name="device_capabilities_unknown_short">--</string>
+
+    <string name="device_capabilities_yes">Ja</string>
+
+    <string name="device_info_title">Geräteinfo</string>
+
+    <string name="device_key_android_version">Android-Version</string>
+
+    <string name="device_key_brand">Marke</string>
+
+    <string name="device_key_device">Gerät</string>
+
+    <string name="device_key_hardware">Hardware</string>
+
+    <string name="device_key_manufacturer">Hersteller</string>
+
+    <string name="device_key_model">Modell</string>
+
+    <string name="device_key_sdk_version">SDK-Version</string>
+
+    <string name="device_label_low_latency">Unterstützung für niedrige Latenz</string>
+
+    <string name="device_label_pro_audio">Pro-Audio-Unterstützung</string>
+
+    <string name="device_label_sample_rate">Sample-Rate</string>
+
+    <string name="device_section_exoplayer">ExoPlayer Engine</string>
+
+    <string name="device_value_hz">%1$d Hz</string>
+</resources>

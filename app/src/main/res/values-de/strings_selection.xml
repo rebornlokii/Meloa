@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_delete_all">Alle löschen</string>
+
+    <string name="action_play_all">Alle abspielen</string>
+
+    <string name="album_sel_count">%1$d ALBEN</string>
+
+    <string name="album_sel_limit">Limit: %1$d Alben pro Auswahl.</string>
+
+    <string name="album_sel_queue_hint">Queue + Abspielen beachtet die Auswahlreihenfolge.</string>
+
+    <string name="album_sel_selected">ausgewählt</string>
+
+    <string name="cd_add_all_to_queue">Alle zur Queue</string>
+
+    <string name="cd_add_selected_albums_to_queue">Ausgewählte Alben zur Queue hinzufügen</string>
+
+    <string name="cd_delete_all_songs">Alle löschen</string>
+
+    <string name="cd_export_all">Alle exportieren</string>
+
+    <string name="cd_like_all">Alle liken</string>
+
+    <string name="cd_merge_all">Alle zusammenführen</string>
+
+    <string name="cd_play_all">Alle abspielen</string>
+
+    <string name="cd_play_selected_albums">Ausgewählte Alben abspielen</string>
+
+    <string name="cd_play_selected_albums_next">Ausgewählte Alben als nächstes abspielen</string>
+
+    <string name="cd_share_all">Alle teilen</string>
+
+    <string name="cd_share_all_as_zip">Alle als ZIP teilen</string>
+
+    <string name="cd_unlike_all">Alle unliken</string>
+
+    <string name="list_cd_album_art_for">Cover für %1$s</string>
+
+    <string name="list_cd_more_for_title">Weitere Optionen für %1$s</string>
+
+    <string name="list_cd_playing">Spielt</string>
+
+    <string name="list_cd_selected">Ausgewählt</string>
+
+    <string name="list_song_artist_album">%1$s • %2$s</string>
+
+    <string name="max_albums_selection">Bis zu %1$d Alben auswählbar</string>
+
+    <string name="multi_selection_genres_count_upper">%1$d GENRES</string>
+
+    <string name="multi_selection_genres_queue_hint">Führe Stapelaktionen für alle Songs in diesen Genres aus.</string>
+
+    <string name="multi_selection_playlists_count_upper">%1$d PLAYLISTS</string>
+
+    <string name="multi_selection_selected">ausgewählt</string>
+
+    <string name="multi_selection_songs_count_upper">%1$d SONGS</string>
+
+    <string name="selection_all">Alle</string>
+
+    <string name="selection_cd_like">Ausgewählte liken</string>
+
+    <string name="selection_cd_more">Weitere Optionen</string>
+
+    <string name="selection_cd_share">Ausgewählte teilen</string>
+
+    <string name="selection_deselect">Abwählen</string>
+
+    <string name="selection_n_songs">Songs ausgewählt</string>
+
+    <string name="selection_one_song">Song ausgewählt</string>
+
+    <string name="selection_overflow_count">+%1$d</string>
+
+    <string name="selection_play">Abspielen</string>
+</resources>

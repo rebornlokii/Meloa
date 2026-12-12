@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_album_art_of">Ảnh bìa album của %1$s</string>
+
+    <string name="cd_album_art_placeholder">Khung giữ chỗ %1$s</string>
+
+    <string name="glance_widget_description">Tiện ích màn hình chính của Meloa</string>
+
+    <string name="widget_album_art">Ảnh bìa album</string>
+
+    <string name="widget_album_art_placeholder">Khung giữ chỗ ảnh bìa album</string>
+
+    <string name="widget_bar_4x1_desc">Thanh điều khiển thu gọn</string>
+
+    <string name="widget_control_4x2_desc">Trình điều khiển kích thước lớn kèm ảnh bìa</string>
+
+    <string name="widget_grid_2x2_desc">Bố cục lưới tiện ích</string>
+
+    <string name="widget_preview_artist">Nghệ sĩ</string>
+
+    <string name="widget_preview_song_title">Tên bài hát</string>
+
+    <string name="widget_tap_to_open">Nhấn để mở</string>
+
+    <string name="widget_tap_to_play">Nhấn để phát</string>
+
+    <string name="widget_wavy_progress_bar_desc">Thanh tiến trình, %1$d phần trăm</string>
+</resources>

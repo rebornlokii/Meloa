@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts_available_services">Dostupné služby</string>
+
+    <string name="accounts_connect_service">Připojit %1$s</string>
+
+    <string name="accounts_linked_services">Propojené služby</string>
+
+    <string name="accounts_listenbrainz_connect">Připojit</string>
+
+    <string name="accounts_listenbrainz_connect_failed">Připojení se nezdařilo. Zkontrolujte token a adresu serveru a zkuste to znovu.</string>
+
+    <string name="accounts_listenbrainz_custom_server">Poslech se zaznamenává na %1$s</string>
+
+    <string name="accounts_listenbrainz_get_token">Otevřít listenbrainz.org</string>
+
+    <string name="accounts_listenbrainz_invalid_url">Zadejte platnou adresu serveru, například https://maloja.example.com/apis/listenbrainz</string>
+
+    <string name="accounts_listenbrainz_needs_reauth">Platnost tokenu vypršela. Znovu připojte účet, aby se poslech dál zaznamenával. Dosud neodeslané záznamy zůstanou zachovány.</string>
+
+    <string name="accounts_listenbrainz_now_playing_idle">Právě se nic nepřehrává</string>
+
+    <string name="accounts_listenbrainz_now_playing_label">Právě se zaznamenává</string>
+
+    <string name="accounts_listenbrainz_reconnect">Znovu připojit</string>
+
+    <string name="accounts_listenbrainz_scrobble_jellyfin">Zaznamenávat poslech z Jellyfinu</string>
+
+    <string name="accounts_listenbrainz_scrobble_local">Zaznamenávat poslech místních souborů</string>
+
+    <string name="accounts_listenbrainz_scrobble_navidrome">Zaznamenávat poslech ze Subsonicu</string>
+
+    <string name="accounts_listenbrainz_server_hint">Adresa serveru (volitelná)</string>
+
+    <string name="accounts_listenbrainz_server_supporting">Pro listenbrainz.org nechte pole prázdné. Fungují i vlastní servery s rozhraním ListenBrainz API, například Maloja.</string>
+
+    <string name="accounts_listenbrainz_stat_listens">Celkový počet přehrání</string>
+
+    <string name="accounts_listenbrainz_stat_queued">Čeká na odeslání</string>
+
+    <string name="accounts_listenbrainz_toggle_hint">Pokud váš server už poslech na ListenBrainz zaznamenává, vypněte zde příslušný zdroj, aby se záznamy neduplikovaly.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_body">Vložte uživatelský token, aby se přehrané skladby zaznamenávaly na ListenBrainz. Token najdete v nastavení na listenbrainz.org.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_title">Připojit ListenBrainz</string>
+
+    <string name="accounts_listenbrainz_token_hint">Uživatelský token</string>
+
+    <string name="accounts_logging_out">Odhlašování…</string>
+
+    <string name="accounts_no_linked_body">Připojte poskytovatele a spravujte ho odsud.</string>
+
+    <string name="accounts_no_linked_title">Zatím nejsou propojené žádné účty</string>
+
+    <string name="accounts_open_service">Otevřít službu</string>
+
+    <string name="accounts_status_connected">Připojeno</string>
+
+    <string name="accounts_unable_open_screen">Tuto obrazovku teď nelze otevřít.</string>
+</resources>

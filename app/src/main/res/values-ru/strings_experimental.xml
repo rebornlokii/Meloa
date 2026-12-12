@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_art_quality_high_line">Высокое (800 px) — лучшее качество</string>
+
+    <string name="album_art_quality_low_line">Низкое (256 px) — выше производительность</string>
+
+    <string name="album_art_quality_medium_line">Среднее (512 px) — баланс</string>
+
+    <string name="album_art_quality_original_line">Оригинал — максимальное качество</string>
+
+    <string name="exp_album_art_resolution">Разрешение обложек</string>
+
+    <string name="exp_album_carousel_subtitle">Задерживать обложку и карусель до полного раскрытия панели.</string>
+
+    <string name="exp_album_carousel_title">Карусель альбомов</string>
+
+    <string name="exp_animated_lyrics_subtitle">Использует пружинную анимацию и визуальные эффекты. Может тормозить на слабых устройствах.</string>
+
+    <string name="exp_animated_lyrics_title">Анимированный текст (для мощных устройств)</string>
+
+    <string name="exp_apply_on_close_subtitle">Использовать порог закрытия для возврата к заполнителям во время сворачивания.</string>
+
+    <string name="exp_apply_on_close_title">Также применять при закрытии плеера</string>
+
+    <string name="exp_close_threshold_subtitle">Насколько должна свернуться панель, прежде чем снова появятся заполнители.</string>
+
+    <string name="exp_close_threshold_title">Порог закрытия</string>
+
+    <string name="exp_content_appears_at">Содержимое появляется при раскрытии на %1$d%%</string>
+
+    <string name="exp_delay_all_active_hint">Все компоненты с задержкой активны. Отключите «Задерживать всё», чтобы настроить отдельные элементы.</string>
+
+    <string name="exp_delay_everything_subtitle">Удерживать всё содержимое плеера, пока панель полностью не раскроется.</string>
+
+    <string name="exp_delay_everything_title">Задерживать всё</string>
+
+    <string name="exp_drag_release_bypass">Режим отпускания жеста игнорирует пороги и поведение закрытия. Переключение происходит только после завершения жеста перетаскивания панели.</string>
+
+    <string name="exp_drag_release_subtitle">Переключение происходит только после завершения жеста.</string>
+
+    <string name="exp_drag_release_title">Отпускание жеста</string>
+
+    <string name="exp_expand_threshold_subtitle">Насколько должна раскрыться панель, прежде чем появятся задержанные компоненты.</string>
+
+    <string name="exp_expand_threshold_title">Порог раскрытия</string>
+
+    <string name="exp_placeholders_after_collapse">Заполнители появляются после сворачивания на %1$d%%</string>
+
+    <string name="exp_playback_controls_subtitle">Задерживать кнопки воспроизведения, перемотки и избранного.</string>
+
+    <string name="exp_playback_controls_title">Элементы управления воспроизведением</string>
+
+    <string name="exp_player_ui_tweaks_section">Эксперименты с загрузкой интерфейса плеера</string>
+
+    <string name="exp_progress_bar_subtitle">Задерживать шкалу времени и метки времени до завершения раскрытия.</string>
+
+    <string name="exp_progress_bar_title">Индикатор прогресса</string>
+
+    <string name="exp_screen_title">Экспериментальные функции</string>
+
+    <string name="exp_song_metadata_subtitle">Задерживать название, исполнителя и кнопки текстов/очереди.</string>
+
+    <string name="exp_song_metadata_title">Метаданные трека</string>
+
+    <string name="exp_step1_delay_header">Шаг 1 · Выберите элементы для задержки</string>
+
+    <string name="exp_step2_placeholders_header">Шаг 2 · Настройте поведение заполнителей</string>
+
+    <string name="exp_step3_trigger_header">Шаг 3 · Выберите момент замены заполнителей реальным содержимым</string>
+
+    <string name="exp_threshold_subtitle">Использует процент раскрытия панели.</string>
+
+    <string name="exp_threshold_title">Порог</string>
+
+    <string name="exp_transparent_placeholders_subtitle">Заполнители сохраняют своё место в интерфейсе, но становятся невидимыми.</string>
+
+    <string name="exp_transparent_placeholders_title">Сделать заполнители прозрачными</string>
+
+    <string name="exp_trigger_mode_locked">Включите хотя бы один элемент с задержкой, чтобы разблокировать режим срабатывания.</string>
+
+    <string name="exp_trigger_mode_unlocked">Выберите один режим. Режим порога использует ползунки, а режим отпускания жеста ждёт завершения перетаскивания панели.</string>
+
+    <string name="exp_use_placeholders_subtitle">Сохраняет стабильную разметку, отображая лёгкие заполнители, пока компоненты ожидают раскрытия.</string>
+
+    <string name="exp_use_placeholders_title">Использовать заполнители для задержанных элементов</string>
+
+    <string name="exp_visual_quality">Качество изображения</string>
+
+    <string name="experimental_cd_selected">Выбрано</string>
+</resources>

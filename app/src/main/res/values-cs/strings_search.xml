@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_by_genre">Procházet podle žánru</string>
+
+    <string name="cd_clear_search_query">Vymazat hledání</string>
+
+    <string name="cd_delete_search_history_item">Smazat položku z historie hledání</string>
+
+    <string name="cd_no_search_results">Žádné výsledky</string>
+
+    <string name="cd_search_history_icon">Historie</string>
+
+    <string name="cd_search_icon">Hledat</string>
+
+    <string name="cd_search_lyrics_lrclib">Vyhledat text na lrclib.net</string>
+
+    <string name="clear_all">Vymazat vše</string>
+
+    <string name="no_genres_available">Nejsou k dispozici žádné žánry.</string>
+
+    <string name="recent_searches">Nedávná hledání</string>
+
+    <string name="search_filter_all">Vše</string>
+
+    <string name="search_no_results_for_query">Pro „%1$s“ se nenašly žádné výsledky</string>
+
+    <string name="search_no_results_found">Žádné výsledky.</string>
+
+    <string name="search_no_songs_match">Hledání neodpovídají žádné skladby.</string>
+
+    <string name="search_nothing_found">Nic se nenašlo</string>
+
+    <string name="search_placeholder">Hledat…</string>
+
+    <string name="search_songs_by_title_artist_album">Hledat podle názvu, interpreta nebo alba</string>
+
+    <string name="search_try_different_or_filters">Zkuste jiný hledaný výraz nebo zkontrolujte filtry.</string>
+</resources>

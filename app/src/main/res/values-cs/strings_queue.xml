@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_clear_queue">Vyprázdnit frontu</string>
+
+    <string name="action_locate_current_song">Najít aktuální skladbu</string>
+
+    <string name="action_save_as_playlist">Uložit jako playlist</string>
+
+    <string name="cd_dismiss_song">Odebrat skladbu</string>
+
+    <string name="cd_queue_actions">Akce fronty</string>
+
+    <string name="cd_remove_from_playlist">Odebrat z playlistu</string>
+
+    <string name="cd_sleep_timer">Časovač vypnutí</string>
+
+    <string name="cd_toggle_repeat">Přepnout opakování</string>
+
+    <string name="cd_toggle_shuffle">Přepnout náhodné přehrávání</string>
+
+    <string name="clear_queue_dialog_message">Opravdu chcete z fronty odebrat všechny skladby kromě aktuální?</string>
+
+    <string name="clear_queue_dialog_title">Vyprázdnit frontu</string>
+
+    <string name="enter_playlist_name">Zadejte název playlistu</string>
+
+    <string name="more_options_for_song">Další možnosti pro %1$s</string>
+
+    <plurals name="n_songs_selected">
+        <item quantity="one">Vybrána %d skladba</item>
+        <item quantity="few">Vybrány %d skladby</item>
+        <item quantity="many">Vybráno %d skladby</item>
+        <item quantity="other">Vybráno %d skladeb</item>
+    </plurals>
+
+    <string name="no_songs_match_query">Výrazu „%1$s“ neodpovídá žádná skladba</string>
+
+    <string name="queue_current">Aktuální fronta</string>
+
+    <string name="queue_empty">Fronta je prázdná.</string>
+
+    <string name="queue_named_suffix">Fronta: %1$s</string>
+
+    <string name="queue_next_up">Přehraje se jako další</string>
+
+    <string name="queue_removed">odebráno</string>
+
+    <string name="queue_source_fallback">Fronta</string>
+
+    <string name="queue_subtitle_empty">Fronta je zatím prázdná.</string>
+
+    <plurals name="queue_tracks_lined_up">
+        <item quantity="one">Ve frontě je jedna skladba.</item>
+        <item quantity="few">Ve frontě jsou %d skladby.</item>
+        <item quantity="many">Ve frontě je %d skladby.</item>
+        <item quantity="other">Ve frontě je %d skladeb.</item>
+    </plurals>
+
+    <string name="search_songs_to_include_placeholder">Hledat skladby k přidání…</string>
+</resources>

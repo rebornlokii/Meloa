@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playlist_export_failed">Falha ao exportar: %1$s</string>
+
+    <string name="playlist_export_folder_display" translatable="false">Music/Meloa Exports</string>
+
+    <string name="playlist_none_to_export">Não há playlists para exportar</string>
+
+    <string name="playlist_none_to_share">Não há playlists para compartilhar</string>
+
+    <string name="playlist_not_found">Playlist não encontrada.</string>
+
+    <string name="playlist_restored_toast">Playlist restaurada</string>
+
+    <string name="playlist_share_chooser_title">Compartilhar playlists</string>
+
+    <string name="playlist_share_failed">Não foi possível compartilhar: %1$s</string>
+</resources>

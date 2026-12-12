@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_contributions_format">%1$d đóng góp</string>
+
+    <string name="about_licenses_sheet_subtitle">Cảm ơn các dự án mã nguồn mở tuyệt vời.</string>
+
+    <string name="about_licenses_subtitle">Các thư viện và thành phần bên thứ ba.</string>
+
+    <string name="about_licenses_title">Giấy phép mã nguồn mở</string>
+
+    <string name="about_link_fdroid_subtitle">Tải bản phát hành trên F-Droid.</string>
+
+    <string name="about_link_fdroid_title">F-Droid</string>
+
+    <string name="about_link_source_title">Mã nguồn GitHub</string>
+
+    <string name="about_maintainer_subtitle">Duy trì bản FOSS và bản gốc.</string>
+
+    <string name="about_maintainer_title">Người duy trì dự án</string>
+
+    <string name="about_project_subtitle">Mã nguồn mở hoàn toàn theo giấy phép GPL.</string>
+
+    <string name="about_project_title">Dự án Meloa</string>
+
+    <string name="about_signal_community_first">Ưu tiên cộng đồng</string>
+
+    <string name="about_signal_material3">Thiết kế Material You</string>
+
+    <string name="about_signal_open_source">Mã nguồn mở</string>
+
+    <string name="about_support_body">Giúp duy trì, đánh giá và kiểm thử phiên bản FOSS trên các thiết bị Android thực tế.</string>
+
+    <string name="about_support_chip_ci">Máy chủ CI/CD</string>
+
+    <string name="about_support_chip_foss">FOSS</string>
+
+    <string name="about_support_chip_streaming">Truyền phát</string>
+
+    <string name="about_support_cta">Ủng hộ dự án</string>
+
+    <string name="about_support_eyebrow">Hỗ trợ dự án</string>
+
+    <string name="about_support_title">Ủng hộ Meloa</string>
+
+    <string name="about_tagline">Trình phát nhạc tinh tế, tự do và mạnh mẽ.</string>
+
+    <string name="about_version_format">Phiên bản %1$s</string>
+
+    <string name="cd_about_open_link">Mở %1$s</string>
+
+    <string name="cd_contributor_avatar">Ảnh đại diện của %1$s</string>
+
+    <string name="cd_contributor_icon">Biểu tượng của %1$s</string>
+
+    <string name="cd_open_github_profile">Mở trang GitHub</string>
+
+    <string name="cd_open_telegram_profile">Mở trang Telegram</string>
+
+    <string name="licenses_cd_clear_search">Xóa tìm kiếm</string>
+
+    <string name="licenses_cd_close">Đóng</string>
+
+    <string name="licenses_cd_copy">Sao chép</string>
+
+    <string name="licenses_detail_license">Giấy phép</string>
+
+    <string name="licenses_detail_section">Chi tiết giấy phép</string>
+
+    <string name="licenses_detail_source">Nguồn</string>
+
+    <string name="licenses_empty_results">Không có giấy phép nào khớp với "%1$s"</string>
+
+    <string name="licenses_search_placeholder">Tìm kiếm giấy phép…</string>
+
+    <string name="licenses_tab_all">Tất cả</string>
+
+    <string name="licenses_tab_contributors">Người đóng góp</string>
+
+    <string name="licenses_tab_data">Dữ liệu</string>
+
+    <string name="licenses_tab_fonts">Phông chữ</string>
+
+    <string name="licenses_tab_libraries">Thư viện</string>
+
+    <string name="licenses_tab_raw_notice">Thông báo bản quyền gốc</string>
+
+    <string name="licenses_toast_copied">Đã sao chép vào bộ nhớ tạm</string>
+
+    <string name="screen_about">Thông tin ứng dụng</string>
+</resources>

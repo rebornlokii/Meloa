@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="daily_mix_based_on_history">Geçmişe Dayalı</string>
+
+    <string name="daily_mix_heading">GÜNLÜK MİKS</string>
+
+    <string name="daily_mix_queue_name">Günlük Miks</string>
+
+    <string name="daily_mix_see_all">Tüm Günlük Mix\'i Gör</string>
+
+    <string name="daily_mix_title">Günlük Miks</string>
+
+    <string name="date_today">Bugün</string>
+
+    <string name="date_yesterday">Dün</string>
+
+    <string name="home_empty_placeholder_refresh">Yenile</string>
+
+    <string name="home_empty_placeholder_subtitle">Meloa şarkı bulduğunda veya bir kaynağı senkronize ettiğinde miksiniz burada görünecek.</string>
+
+    <string name="home_empty_placeholder_title">Henüz gösterilecek veri yok</string>
+
+    <string name="home_option_dj_mashup">DJ Karışımı</string>
+
+    <string name="home_recently_added_play_cd">Son eklenen şarkıları çal</string>
+
+    <string name="home_recently_added_title">Son eklenenler</string>
+
+    <string name="home_your_mix_queue_name">Size Özel Miks</string>
+
+    <string name="home_your_mix_subtitle">Bugün sizin için hazırlanan miks</string>
+
+    <string name="home_your_mix_title">Sizin\nMix</string>
+
+    <string name="play_latest">En sonuncuyu oynat</string>
+
+    <string name="queue_recently_played">Son Oynatılanlar</string>
+
+    <string name="recent_empty_subtitle">Zaman çizelgesini doldurmak için aralığı değiştirin veya daha fazla şarkı çalın.</string>
+
+    <string name="recent_empty_title">%1$s içinde son oynatılan yok</string>
+
+    <string name="recently_played_section_title">Son Çalınanlar</string>
+
+    <string name="recently_played_title">Son Oynatılanlar</string>
+
+    <plurals name="songs_dot_duration">
+        <item quantity="one">%1$d şarkı • %2$s</item>
+        <item quantity="other">%1$d şarkı • %2$s</item>
+    </plurals>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brick_cd_close">Zavřít</string>
+
+    <string name="brick_drag_paddle">Pálkou pohybujte tažením</string>
+
+    <string name="brick_game_over">KONEC HRY</string>
+
+    <string name="brick_high">REKORD %1$d</string>
+
+    <string name="brick_high_score">NEJVYŠŠÍ SKÓRE %1$d</string>
+
+    <string name="brick_level_complete">ÚROVEŇ DOKONČENA!</string>
+
+    <string name="brick_next_level">Další úroveň</string>
+
+    <string name="brick_play">Hrát</string>
+
+    <string name="brick_play_random">Přehrát náhodnou hudbu</string>
+
+    <string name="brick_restart">Spustit hru znovu</string>
+
+    <string name="brick_score_line">Skóre: %1$d</string>
+
+    <string name="brick_stat_lives">ŽIVOTY</string>
+
+    <string name="brick_stat_lvl">ÚROVEŇ %1$d</string>
+
+    <string name="brick_stat_score">SKÓRE</string>
+
+    <string name="brick_tap_relaunch">KLEPNUTÍM SPUSTÍTE HRU ZNOVU</string>
+
+    <string name="brick_title">Rozbíjení cihel</string>
+
+    <string name="brick_try_again">Zkusit znovu?</string>
+</resources>

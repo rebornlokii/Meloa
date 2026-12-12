@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_id_not_found">ID do álbum não encontrado</string>
+
+    <string name="album_not_found">Álbum não encontrado</string>
+
+    <string name="artist_id_not_found">ID do artista não encontrado</string>
+
+    <string name="could_not_find_artist">Não foi possível encontrar o artista</string>
+
+    <string name="delete_songs_permanent_message">Essas músicas serão excluídas permanentemente do seu dispositivo e não poderão ser recuperadas.</string>
+
+    <string name="disc_number_header">Disco %d</string>
+
+    <string name="error_loading_album">Erro ao carregar os dados do álbum: %s</string>
+
+    <string name="error_loading_artist">Erro ao carregar os dados do artista: %s</string>
+
+    <string name="invalid_album_id">ID de álbum inválido</string>
+
+    <string name="invalid_artist_id">ID de artista inválido</string>
+
+    <string name="no_valid_songs">Nenhuma música válida encontrada para reproduzir</string>
+
+    <string name="unknown_album">Álbum desconhecido</string>
+
+    <string name="unknown_artist">Artista desconhecido</string>
+
+    <string name="unknown_song_title">Faixa desconhecida</string>
+</resources>

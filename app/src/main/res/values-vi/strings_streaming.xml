@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_logout">Đăng xuất</string>
+
+    <string name="cd_sync">Đồng bộ</string>
+
+    <string name="dash_action_disconnect">Ngắt kết nối</string>
+
+    <string name="dash_action_sync">Đồng bộ</string>
+
+    <string name="dash_action_sync_library">Đồng bộ thư viện</string>
+
+    <string name="dash_jellyfin_sync_favorites_failed">Không thể đồng bộ mục yêu thích với Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_subtitle">Đồng bộ hai chiều bài hát đã thích với mục yêu thích trên Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_synced">Đã đồng bộ mục yêu thích với Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_title">Đồng bộ mục yêu thích</string>
+
+    <string name="dash_last_synced_format">Đồng bộ lần cuối: %1$s</string>
+
+    <string name="dash_libraries_all">Tất cả thư viện</string>
+
+    <string name="dash_libraries_all_subtitle">Đồng bộ tất cả các thư viện âm nhạc có sẵn.</string>
+
+    <string name="dash_libraries_change">Thay đổi</string>
+
+    <string name="dash_libraries_folder_subtitle">Đồng bộ theo thư mục cụ thể.</string>
+
+    <string name="dash_libraries_load_failed">Không thể tải danh sách thư viện</string>
+
+    <string name="dash_libraries_more_count">+%1$d thư viện khác</string>
+
+    <string name="dash_libraries_not_music">Thư mục này không phải nhạc</string>
+
+    <string name="dash_libraries_selected_count">Đã chọn %1$d trên %2$d</string>
+
+    <string name="dash_libraries_sheet_subtitle">Chọn các thư viện bạn muốn đồng bộ vào Meloa.</string>
+
+    <string name="dash_libraries_sync_needed">Cần đồng bộ để cập nhật</string>
+
+    <string name="dash_libraries_title">Các thư viện nhạc</string>
+
+    <string name="dash_library_playlist_title">Danh sách phát thư viện</string>
+
+    <string name="dash_playlists_empty_hint_jellyfin">Tạo danh sách phát trên máy chủ Jellyfin của bạn.</string>
+
+    <string name="dash_playlists_empty_hint_subsonic">Tạo danh sách phát trên máy chủ Subsonic của bạn.</string>
+
+    <string name="dash_playlists_empty_title">Chưa có danh sách phát nào</string>
+
+    <string name="dash_playlists_synced_count">%1$d danh sách phát đã đồng bộ</string>
+
+    <string name="dash_quick_actions">Tác vụ nhanh</string>
+
+    <string name="dash_quick_actions_jellyfin_subtitle">Quản lý kết nối máy chủ Jellyfin</string>
+
+    <string name="dash_quick_actions_subsonic_subtitle">Quản lý kết nối máy chủ Subsonic</string>
+
+    <string name="dash_song_count">%1$d bài hát</string>
+
+    <string name="dash_status_fetching_albums">Đang lấy album…</string>
+
+    <string name="dash_status_fetching_playlists">Đang lấy danh sách phát…</string>
+
+    <string name="dash_status_fetching_songs_from_format">Đang lấy bài hát từ %1$s…</string>
+
+    <string name="dash_status_library_sync_complete">Đồng bộ thư viện hoàn tất</string>
+
+    <string name="dash_status_no_songs_found">Không tìm thấy bài hát nào trên máy chủ</string>
+
+    <string name="dash_status_saving_songs_format">Đang lưu %1$d bài hát…</string>
+
+    <string name="dash_status_sync_complete">Đồng bộ hoàn tất!</string>
+
+    <string name="dash_status_syncing">Đang đồng bộ…</string>
+
+    <string name="dash_status_syncing_library">Đang đồng bộ thư viện…</string>
+
+    <string name="dash_status_syncing_playlist_format">Đang đồng bộ "%1$s"…</string>
+
+    <string name="dash_status_updating_local">Đang cập nhật cơ sở dữ liệu cục bộ…</string>
+
+    <string name="dash_title_playlists">Danh sách phát</string>
+
+    <string name="error_share_song_format">Lỗi khi chia sẻ bài hát: %1$s</string>
+
+    <string name="screen_subsonic_dashboard_title">Bảng điều khiển Subsonic</string>
+
+    <string name="streaming_subtitle">Phát nhạc từ tài khoản đám mây của bạn</string>
+
+    <string name="streaming_title">Phát trực tuyến đám mây</string>
+
+    <string name="toast_added_to_queue">Đã thêm vào hàng đợi</string>
+
+    <string name="toast_playing_next">Sẽ phát tiếp theo</string>
+
+    <string name="toast_playlist_created">Đã tạo danh sách phát</string>
+</resources>

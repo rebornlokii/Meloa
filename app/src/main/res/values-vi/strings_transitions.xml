@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transition_active_status">Trạng thái hoạt động</string>
+
+    <string name="transition_curves_subtitle">Tinh chỉnh độ dốc tăng/giảm âm thanh</string>
+
+    <string name="transition_curves_title">Đường cong âm lượng</string>
+
+    <string name="transition_custom_override_body">Bật để thiết lập quy tắc cụ thể cho danh sách phát này.</string>
+
+    <string name="transition_custom_override_title">Ghi đè tùy chỉnh</string>
+
+    <string name="transition_duration_subtitle_format">%1$d giây hòa âm tổng cộng</string>
+
+    <string name="transition_duration_title">Thời lượng chuyển bài</string>
+
+    <string name="transition_fade_in">Âm lượng tăng dần (Fade In)</string>
+
+    <string name="transition_fade_out">Âm lượng giảm dần (Fade Out)</string>
+
+    <string name="transition_intro_global">Cấu hình này áp dụng cho mọi nguồn phát trừ khi được ghi đè riêng.</string>
+
+    <string name="transition_intro_playlist">Cấu hình hành vi mặc định cho riêng danh sách phát này.</string>
+
+    <string name="transition_mode_crossfade">Hòa âm chuyển tiếp (Crossfade)</string>
+
+    <string name="transition_mode_none">Không có</string>
+
+    <string name="transition_overlap_explanation_format">Các bài hát sẽ hòa vào nhau trong %1$d giây</string>
+
+    <string name="transition_reset_cd">Đặt lại</string>
+
+    <string name="transition_save_cd">Lưu</string>
+
+    <string name="transition_snackbar_saved">Đã lưu thay đổi thành công</string>
+
+    <string name="transition_snackbar_using_global">Đang dùng mặc định toàn cầu</string>
+
+    <string name="transition_status_custom_override">Ghi đè tùy chỉnh</string>
+
+    <string name="transition_status_following_global">Theo toàn cầu</string>
+
+    <string name="transition_status_global_default">Mặc định toàn cầu</string>
+
+    <string name="transition_status_playlist_default">Mặc định của danh sách phát</string>
+
+    <string name="transition_style_subtitle">Cách các bài hát hòa trộn vào nhau</string>
+
+    <string name="transition_style_title">Kiểu chuyển bài</string>
+
+    <string name="transition_title_global">Hiệu ứng chuyển bài toàn cầu</string>
+
+    <string name="transition_title_playlist_rules">Quy tắc danh sách phát</string>
+
+    <string name="transition_visualizer_current">Bài hiện tại</string>
+
+    <string name="transition_visualizer_next">Bài tiếp theo</string>
+</resources>

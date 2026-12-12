@@ -109,7 +109,7 @@ class GenreSongItemWrapperSelectionTest {
         var selecting by mutableStateOf(false)
         setItem { selecting }
         val moreOptions = InstrumentationRegistry.getInstrumentation().targetContext
-            .getString(R.string.presentation_batch_g_list_cd_more_for_title, TITLE)
+            .getString(R.string.list_cd_more_for_title, TITLE)
 
         composeRule.onNodeWithContentDescription(moreOptions).assertExists()
 

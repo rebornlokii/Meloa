@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="musicbrainz_applied">MusicBrainz 식별자가 저장되었습니다. 누락된 연도와 임시 이름이 보완되었습니다.</string>
+
+    <string name="musicbrainz_choose_match">MusicBrainz 일치 항목 선택</string>
+
+    <string name="musicbrainz_lookup">MusicBrainz에서 찾기</string>
+
+    <string name="musicbrainz_lookup_failed">MusicBrainz 조회 실패</string>
+
+    <string name="musicbrainz_match_score">일치도: %1$d%%</string>
+
+    <string name="musicbrainz_no_results">적합한 녹음을 찾지 못했습니다.</string>
+
+    <string name="musicbrainz_save_failed_fallback">MusicBrainz 메타데이터를 저장하지 못했습니다</string>
+
+    <string name="musicbrainz_search_failed_fallback">MusicBrainz 검색 실패</string>
+
+    <string name="musicbrainz_searching">일치하는 녹음 검색 중…</string>
+</resources>

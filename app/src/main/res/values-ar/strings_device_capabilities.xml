@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_capabilities_advanced_diagnostics_description">معطلة افتراضياً. تسجل مخططاً زمنياً قصيراً لحالات التقطيع لاستكشاف مشكلات النسخة التجريبية.</string>
+
+    <string name="device_capabilities_advanced_diagnostics_expires">نشطة حتى %1$s</string>
+
+    <string name="device_capabilities_advanced_diagnostics_mark_lag">تحديد التقطيع الآن</string>
+
+    <string name="device_capabilities_advanced_diagnostics_marked">تم تحديد لحظة التقطيع</string>
+
+    <string name="device_capabilities_advanced_diagnostics_title">تشخيصات الأداء المتقدمة</string>
+
+    <string name="device_capabilities_buffer_frames">%1$d إطار لكل مخزن مؤقت</string>
+
+    <string name="device_capabilities_finding_clear_body">تتطابق مساراتك المفهرسة مع برامج فك الترميز التي يبلغ عنها نظام أندرويد في هذا الجهاز.</string>
+
+    <string name="device_capabilities_finding_clear_title">لا توجد حالات عدم توافق رئيسية</string>
+
+    <string name="device_capabilities_finding_resample_body">تصل المكتبة إلى %1$d هرتز، وهو أعلى من معدل عينة المخرج الحالي.</string>
+
+    <string name="device_capabilities_finding_resample_title">قد يتم إعادة عينة %1$d مسار محلي</string>
+
+    <string name="device_capabilities_finding_unknown_body">يمكن لإعادة فحص المكتبة بالكامل ملء بيانات MIME ومعدل البت ومعدل العينة المفقودة.</string>
+
+    <string name="device_capabilities_finding_unknown_title">تمتلك %1$d مسارات بيانات وصفية غير معروفة</string>
+
+    <string name="device_capabilities_finding_unsupported_body">التنسيقات التي تحتاج لمراجعة: %1$s.</string>
+
+    <string name="device_capabilities_finding_unsupported_title">قد لا يتم فك ترميز %1$d مسار بشكل أصلي</string>
+
+    <string name="device_capabilities_findings_title">نتائج التوافق</string>
+
+    <string name="device_capabilities_format_hardware">فك ترميز مادي (Hardware)</string>
+
+    <string name="device_capabilities_format_library_count">%1$d في المكتبة</string>
+
+    <string name="device_capabilities_format_offload">إرسال مباشر (Offload)</string>
+
+    <string name="device_capabilities_format_software">فك ترميز برمجى (Software)</string>
+
+    <string name="device_capabilities_format_unsupported">لم يتم الإبلاغ عن برنامج فك ترميز</string>
+
+    <string name="device_capabilities_formats_supported_count">%1$d مسار مدعوم</string>
+
+    <string name="device_capabilities_formats_title">توافق التنسيقات</string>
+
+    <string name="device_capabilities_formats_unknown_count">%1$d تنسيق غير معروف</string>
+
+    <string name="device_capabilities_hifi_pcm_float">Hi-Fi PCM Float</string>
+
+    <string name="device_capabilities_hifi_pcm_float_supporting">مسار مخرج 32-بت عائم</string>
+
+    <string name="device_capabilities_memory_available_of">متاح من أصل %1$s</string>
+
+    <string name="device_capabilities_memory_title">الذاكرة</string>
+
+    <string name="device_capabilities_metric_formats">التنسيقات</string>
+
+    <string name="device_capabilities_metric_hw_decoders">أجهزة فك الترميز المادية</string>
+
+    <string name="device_capabilities_metric_local_music">الأغاني المحلية</string>
+
+    <string name="device_capabilities_more_count">+%1$d أكثر</string>
+
+    <string name="device_capabilities_no">لا</string>
+
+    <string name="device_capabilities_offload_empty">لم تبلغ أي تنسيقات مضغوطة عن دعم ميزة الـ hardware offload.</string>
+
+    <string name="device_capabilities_offload_title">التنسيقات الجاهزة للإرسال المباشر (Offload)</string>
+
+    <string name="device_capabilities_output_bluetooth">صوت البلوتوث</string>
+
+    <string name="device_capabilities_output_builtin">المكبر المدمج</string>
+
+    <string name="device_capabilities_output_digital">مخرج رقمي</string>
+
+    <string name="device_capabilities_output_other">مخرج آخر</string>
+
+    <string name="device_capabilities_output_usb">صوت USB</string>
+
+    <string name="device_capabilities_output_wired">سماعة سلكية</string>
+
+    <string name="device_capabilities_outputs_empty">لم يتم الإبلاغ عن أي مسارات إخراج بواسطة أندرويد.</string>
+
+    <string name="device_capabilities_outputs_title">المخارج المكتشفة</string>
+
+    <string name="device_capabilities_playback_path_title">مسار التشغيل</string>
+
+    <string name="device_capabilities_ready_title">جاهز للتشغيل</string>
+
+    <string name="device_capabilities_renderers_count">%1$s مصّيرات</string>
+
+    <string name="device_capabilities_report_copied">تم نسخ التقرير إلى الحافظة</string>
+
+    <string name="device_capabilities_report_copy">نسخ</string>
+
+    <string name="device_capabilities_report_description">قم بإنشاء تقرير تشخيصي قابل للمشاركة لمساعدتنا في تصنيف مشكلات بطء التشغيل أو الفحص. يحتوي التقرير فقط على بيانات الجهاز، المكتبة، والتوقيت — لا يتضمن مسارات ملفات أو عناوين أو فنانين.</string>
+
+    <string name="device_capabilities_report_generate">إنشاء التقرير</string>
+
+    <string name="device_capabilities_report_regenerate">إعادة إنشاء</string>
+
+    <string name="device_capabilities_report_share">مشاركة</string>
+
+    <string name="device_capabilities_report_share_title">تقرير أداء PixelPlay</string>
+
+    <string name="device_capabilities_report_title">تقرير الأداء</string>
+
+    <string name="device_capabilities_review_title">التشغيل يتطلب مراجعة</string>
+
+    <string name="device_capabilities_storage_available">المتاح</string>
+
+    <string name="device_capabilities_storage_cloud_count">%1$d أغنية سحابية</string>
+
+    <string name="device_capabilities_storage_device_used">المستخدم من الجهاز</string>
+
+    <string name="device_capabilities_storage_less_than_one_percent">&lt;1%</string>
+
+    <string name="device_capabilities_storage_music_count">%1$d أغنية محلية</string>
+
+    <string name="device_capabilities_storage_music_footprint">البصمة التخزينية للموسيقى</string>
+
+    <string name="device_capabilities_storage_music_size">حجم الموسيقى</string>
+
+    <string name="device_capabilities_storage_percent">%1$d%%</string>
+
+    <string name="device_capabilities_storage_title">مساحة تخزين الموسيقى المحلية</string>
+
+    <string name="device_capabilities_storage_total">الإجمالي %1$s</string>
+
+    <string name="device_capabilities_storage_unavailable_count">%1$d ملف غير قابل للقراءة</string>
+
+    <string name="device_capabilities_unknown_short">--</string>
+
+    <string name="device_capabilities_yes">نعم</string>
+
+    <string name="device_info_title">معلومات الجهاز</string>
+
+    <string name="device_key_android_version">إصدار أندرويد</string>
+
+    <string name="device_key_brand">العلامة التجارية</string>
+
+    <string name="device_key_device">الجهاز</string>
+
+    <string name="device_key_hardware">المكونات المادية (Hardware)</string>
+
+    <string name="device_key_manufacturer">الشركة المصنعة</string>
+
+    <string name="device_key_model">الموديل</string>
+
+    <string name="device_key_sdk_version">إصدار SDK</string>
+
+    <string name="device_label_low_latency">دعم زمن الانتقال المنخفض</string>
+
+    <string name="device_label_pro_audio">دعم الصوت الاحترافي (Pro Audio)</string>
+
+    <string name="device_label_sample_rate">معدل العينة</string>
+
+    <string name="device_section_exoplayer">محرك ExoPlayer</string>
+
+    <string name="device_value_hz">%1$d هرتز</string>
+</resources>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accuracy_current">Current</string>
+
+    <string name="accuracy_more_accurate">More accurate</string>
+
+    <string name="accuracy_summary_balanced">%1$d • Balanced</string>
+
+    <string name="accuracy_summary_current">0 • Current</string>
+
+    <string name="accuracy_summary_precise">%1$d • Precise</string>
+
+    <string name="accuracy_summary_subtle">%1$d • Subtle</string>
+
+    <string name="apply">Apply</string>
+
+    <string name="collage_pattern_arrow_fanfare">Arrow Fanfare</string>
+
+    <string name="collage_pattern_cosmic_swirl">Cosmic Swirl</string>
+
+    <string name="collage_pattern_heart_garden">Heart Garden</string>
+
+    <string name="collage_pattern_honeycomb_groove">Honeycomb Groove</string>
+
+    <string name="collage_pattern_pixel_cookie">Pixel Cookie</string>
+
+    <string name="collage_pattern_pixel_mosaic">Pixel Mosaic</string>
+
+    <string name="collage_pattern_soft_orbit">Soft Orbit</string>
+
+    <string name="collage_pattern_stardust_scatter">Stardust Scatter</string>
+
+    <string name="collage_pattern_sunny_bloom">Sunny Bloom</string>
+
+    <string name="collage_pattern_vinyl_stack">Vinyl Stack</string>
+
+    <string name="color_accuracy_subtitle">0 keeps the current tuning. Higher values stay closer to the album art\'s dominant hue.</string>
+
+    <string name="color_accuracy_title">Color accuracy</string>
+
+    <string name="colors_title">Colors</string>
+
+    <string name="corner_dp_format">%1$d dp</string>
+
+    <string name="corner_radius_label">Corner Radius</string>
+
+    <string name="dialog_palette_progress_format">%1$d of %2$d completed</string>
+
+    <string name="dialog_palette_regenerate_failed">Could not regenerate palette for %1$s</string>
+
+    <string name="dialog_palette_regenerated">Palette regenerated for %1$s</string>
+
+    <string name="dialog_regenerate_palettes_confirm_body">This will clear cached theme data and rebuild all palette styles for %1$d unique album arts.</string>
+
+    <string name="dialog_regenerate_palettes_progress_body">Rebuilding cached palette variants for %1$d unique album arts. This can take a while on large libraries.</string>
+
+    <string name="dialog_regenerate_palettes_title">Regenerate all album palettes?</string>
+
+    <string name="dialog_regenerating_palettes_title">Regenerating album palettes…</string>
+
+    <string name="navbar_adjust_subtitle">Match the navbar shape\'s corners with your device\'s physical corners for a seamless look.</string>
+
+    <string name="navbar_adjust_title">Adjust Corner Radius</string>
+
+    <string name="navigation_rail_collapse">Collapse navigation</string>
+
+    <string name="navigation_rail_expand">Expand navigation</string>
+
+    <string name="palette_force_regenerate_subtitle">Select a song to clear cached theme data and regenerate all palette styles from the album art.</string>
+
+    <string name="palette_force_regenerate_title">Force Regenerate Album Palette</string>
+
+    <string name="palette_label_expressive">Expressive</string>
+
+    <string name="palette_label_fruit_salad">Fruit Salad</string>
+
+    <string name="palette_label_tonal_spot">Tonal Spot</string>
+
+    <string name="palette_label_vibrant">Vibrant</string>
+
+    <string name="palette_regenerating_progress">Regenerating palette…</string>
+
+    <string name="palette_style_expressive_desc">Bold hue shifts and contrast.</string>
+
+    <string name="palette_style_fruit_salad_desc">Playful rotated accents.</string>
+
+    <string name="palette_style_heading">Palette style</string>
+
+    <string name="palette_style_subtitle">Choose the album colors for the player UI.</string>
+
+    <string name="palette_style_tonal_spot_desc">Balanced and calm.</string>
+
+    <string name="palette_style_vibrant_desc">High saturation accents.</string>
+
+    <string name="toast_regenerated_palettes_all">Regenerated %1$d album art palettes</string>
+
+    <string name="toast_regenerated_palettes_partial">Regenerated %1$d of %2$d album art palettes</string>
+</resources>

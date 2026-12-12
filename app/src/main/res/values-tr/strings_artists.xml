@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_cd_configure">Yapılandır</string>
+
+    <string name="artist_ex_1_in">\"Sanatçı1/Sanatçı2\"</string>
+
+    <string name="artist_ex_1_out">Sanatçı1, Sanatçı2</string>
+
+    <string name="artist_ex_2_in">\"Drake feat. Rihanna\"</string>
+
+    <string name="artist_ex_2_out">Drake, Rihanna</string>
+
+    <string name="artist_ex_3_in">\"Marshmello x Bastille\"</string>
+
+    <string name="artist_ex_3_out">Marshmello, Bastille</string>
+
+    <string name="artist_ex_4_in">A\'dan \"Şarkı (ft. B)\"</string>
+
+    <string name="artist_ex_4_out">A, B</string>
+
+    <string name="artist_ex_5_in">\"AC\\DC\"</string>
+
+    <string name="artist_ex_5_out">AC/DC (kaçışlı)</string>
+
+    <string name="artist_example_arrow"> → </string>
+
+    <string name="artist_example_bullet">♪</string>
+
+    <string name="artist_examples_title">Örnekler</string>
+
+    <string name="artist_extract_from_title">Başlıktan Sanatçıları Çıkar</string>
+
+    <string name="artist_extract_from_title_sub">Şarkı başlıklarında feat., ft., with tespit et</string>
+
+    <string name="artist_group_by_album_artist">Albüm Sanatçısına Göre Grupla</string>
+
+    <string name="artist_group_by_album_artist_sub">Sanatçılar sekmesini ve albümleri albüm sanatçısına göre gruplar; böylece konuk ve derleme sanatçıları listeyi kalabalıklaştırmaz</string>
+
+    <string name="artist_info_body">Meloa, sanatçı etiketlerini karakter sınırlayıcılar (/, ;, &amp;) ve kelime sınırlayıcılar (feat., ft., vs., x) kullanarak böler. Kelime sınırlayıcılar büyük/küçük harf duyarsız olarak eşleştirilir.
+
+"Başlıktan Sanatçıları Çıkar" seçeneği, şarkı başlıklarındaki (feat. Artist) gibi kalıpları algılar.
+
+Karakter sınırlayıcıları etkisiz hale getirmek için ters eğik çizgi (\) kullanılabilir.</string>
+
+    <string name="artist_info_title">Çoklu Sanatçı Ayrıştırma Hakkında</string>
+
+    <string name="artist_item_char_delimiters">Karakter Sınırlayıcıları</string>
+
+    <string name="artist_item_char_delimiters_current">Mevcut: %1$s</string>
+
+    <string name="artist_item_word_delimiters">Kelime Sınırlayıcıları</string>
+
+    <string name="artist_rescan">Yeniden tara</string>
+
+    <string name="artist_rescan_banner_body">Sanatçı ayarları değişti. Uygulamak için kitaplığınızı yeniden tarayın.</string>
+
+    <string name="artist_rescan_banner_title">Yeniden Tarama Gerekli</string>
+
+    <string name="artist_rescan_scanning">Taranıyor…</string>
+
+    <string name="artist_section_library_org">Kitaplık Organizasyonu</string>
+
+    <string name="artist_section_multi_parsing">Çoklu Sanatçı Ayrıştırma</string>
+
+    <string name="artist_word_current_prefix">Mevcut: %1$s</string>
+
+    <string name="artist_word_none">Yok</string>
+
+    <string name="cd_collapse_title">%1$s Daralt</string>
+
+    <string name="cd_expand_title">%1$s Genişlet</string>
+
+    <string name="cd_open_album_title">%1$s albümünü aç</string>
+
+    <string name="cd_play_title">%1$s Oynat</string>
+
+    <string name="change_photo">Fotoğrafı değiştir</string>
+
+    <string name="edit_artist_image_cd">Sanatçı resmini düzenle</string>
+
+    <string name="reset_to_default">Varsayılana sıfırla</string>
+</resources>

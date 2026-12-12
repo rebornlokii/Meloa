@@ -449,7 +449,7 @@ fun EmbeddedQueuePane(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = stringResource(R.string.presentation_batch_e_queue_empty),
+                        text = stringResource(R.string.queue_empty),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.bodyLarge
                     )
@@ -561,7 +561,7 @@ fun EmbeddedQueuePane(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Rounded.DragIndicator,
-                                                contentDescription = stringResource(R.string.presentation_batch_b_reorder_song),
+                                                contentDescription = stringResource(R.string.reorder_song),
                                                 tint = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
                                         }
@@ -616,7 +616,7 @@ fun EmbeddedQueuePane(
                                 )
                                 Spacer(Modifier.width(4.dp))
                                 Text(
-                                    text = stringResource(R.string.presentation_batch_e_removed),
+                                    text = stringResource(R.string.queue_removed),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = colors.inverseOnSurface.copy(alpha = 0.7f),
                                 )
@@ -676,7 +676,7 @@ fun EmbeddedQueuePane(
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.MoreHoriz,
-                                contentDescription = stringResource(R.string.presentation_batch_e_cd_queue_actions),
+                                contentDescription = stringResource(R.string.cd_queue_actions),
                             )
                         }
                     }
@@ -731,7 +731,7 @@ fun EmbeddedQueuePane(
                             ) {
                                 if (currentSongDisplayIndex >= 0 && currentSongDisplayIndex < displaySongCount) {
                                     QueueToolbarMenuButton(
-                                        text = stringResource(R.string.presentation_batch_e_action_locate_current_song),
+                                        text = stringResource(R.string.action_locate_current_song),
                                         icon = Icons.Rounded.MyLocation,
                                         containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                                         contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -749,7 +749,7 @@ fun EmbeddedQueuePane(
                                     )
                                 }
                                 QueueToolbarMenuButton(
-                                    text = stringResource(R.string.presentation_batch_e_action_clear_queue),
+                                    text = stringResource(R.string.action_clear_queue),
                                     icon = Icons.Filled.ClearAll,
                                     containerColor = MaterialTheme.colorScheme.errorContainer,
                                     contentColor = MaterialTheme.colorScheme.onErrorContainer,
@@ -759,7 +759,7 @@ fun EmbeddedQueuePane(
                                     }
                                 )
                                 QueueToolbarMenuButton(
-                                    text = stringResource(R.string.presentation_batch_e_action_save_as_playlist),
+                                    text = stringResource(R.string.action_save_as_playlist),
                                     icon = Icons.Filled.LibraryAdd,
                                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -802,8 +802,8 @@ fun EmbeddedQueuePane(
         if (showClearQueueDialog) {
             AlertDialog(
                 onDismissRequest = { showClearQueueDialog = false },
-                title = { Text(stringResource(R.string.presentation_batch_e_clear_queue_dialog_title)) },
-                text = { Text(stringResource(R.string.presentation_batch_e_clear_queue_dialog_message)) },
+                title = { Text(stringResource(R.string.clear_queue_dialog_title)) },
+                text = { Text(stringResource(R.string.clear_queue_dialog_message)) },
                 confirmButton = {
                     TextButton(
                         onClick = {
@@ -811,7 +811,7 @@ fun EmbeddedQueuePane(
                             showClearQueueDialog = false
                         }
                     ) {
-                        Text(stringResource(R.string.presentation_batch_b_clear), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(stringResource(R.string.clear), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 },
                 dismissButton = {
@@ -829,11 +829,11 @@ fun EmbeddedQueuePane(
             val defaultName = remember(currentQueueSourceName) {
                 if (currentQueueSourceName.isNotBlank()) {
                     context.resources.getString(
-                        R.string.presentation_batch_e_queue_named_suffix,
+                        R.string.queue_named_suffix,
                         currentQueueSourceName
                     )
                 } else {
-                    context.resources.getString(R.string.presentation_batch_e_queue_current)
+                    context.resources.getString(R.string.queue_current)
                 }
             }
             SaveQueueAsPlaylistSheet(

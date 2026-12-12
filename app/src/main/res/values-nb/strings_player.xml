@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_picker_count_multiple">%1$d artister</string>
+
+    <string name="artist_picker_count_single">1 artist</string>
+
+    <string name="artist_picker_primary_label">Hovedartist</string>
+
+    <string name="artist_picker_shortcut_label">Artistside</string>
+
+    <string name="artist_picker_title">Velg en artist</string>
+
+    <string name="audio_bookmarks_actions">Bokmerkehandlinger</string>
+
+    <string name="audio_bookmarks_back_to_top">Til toppen</string>
+
+    <string name="audio_bookmarks_cd_add">Lagre bokmerke</string>
+
+    <string name="audio_bookmarks_cd_delete_selected">Slett valgte</string>
+
+    <string name="audio_bookmarks_cd_open">Lydbokmerker</string>
+
+    <string name="audio_bookmarks_cd_selected">Valgt</string>
+
+    <string name="audio_bookmarks_clear_filter">Fjern filter</string>
+
+    <plurals name="audio_bookmarks_delete_folders_message">
+        <item quantity="one">%1$d lagret øyeblikk blir fjernet permanent. Dette kan ikke angres.</item>
+        <item quantity="other">%1$d lagrede øyeblikk blir fjernet permanent. Dette kan ikke angres.</item>
+    </plurals>
+
+    <plurals name="audio_bookmarks_delete_folders_title">
+        <item quantity="one">Slette denne mappen?</item>
+        <item quantity="other">Slette %1$d mapper?</item>
+    </plurals>
+
+    <string name="audio_bookmarks_delete_moments_message">De valgte lagrede øyeblikkene blir fjernet permanent. Dette kan ikke angres.</string>
+
+    <plurals name="audio_bookmarks_delete_moments_title">
+        <item quantity="one">Slette dette øyeblikket?</item>
+        <item quantity="other">Slette %1$d øyeblikk?</item>
+    </plurals>
+
+    <string name="audio_bookmarks_name_label">Bokmerkenavn</string>
+
+    <string name="audio_bookmarks_selected_count">%1$d valgt</string>
+
+    <string name="audio_bookmarks_title">Bokmerker</string>
+
+    <string name="batch_edit_cover_art_heading">Masseredigering av cover</string>
+
+    <string name="batch_edit_cover_art_hint">Dette vil erstatte coveret for alle %d valgte sanger</string>
+
+    <string name="batch_edit_failed">Kunne ikke oppdatere sanger</string>
+
+    <string name="batch_edit_info_message">Bare endrede felt vil bli oppdatert. La felt stå tomme for å beholde eksisterende verdier.</string>
+
+    <string name="batch_edit_mixed_values">(Blandede verdier)</string>
+
+    <string name="batch_edit_multiple_covers">(Flere ulike cover)</string>
+
+    <string name="batch_edit_optional">(Valgfritt – la stå tomt for å hoppe over)</string>
+
+    <string name="batch_edit_partial_success">Oppdaterte %1$d av %2$d sanger. Noen filer kunne ikke redigeres.</string>
+
+    <string name="batch_edit_remove_all_art">Fjern alle cover</string>
+
+    <string name="batch_edit_set_cover_art">Angi cover for alle</string>
+
+    <string name="batch_edit_success">Oppdaterte %d sanger</string>
+
+    <string name="batch_edit_toolbar_title">Rediger %d sanger</string>
+
+    <string name="close_notification_player">Lukk spiller</string>
+
+    <string name="duplicates_group_count">%1$d kopier</string>
+
+    <string name="duplicates_group_title_format">%1$s — %2$s</string>
+
+    <string name="duplicates_none">Ingen duplikatspor funnet.</string>
+
+    <string name="duplicates_summary">%1$d grupper · %2$d spor</string>
+
+    <string name="duplicates_title">Duplikatspor</string>
+
+    <string name="external_playback_error">Kunne ikke åpne lydfilen.</string>
+
+    <string name="external_queue_label">Hurtigspilling</string>
+
+    <string name="metadata_edit_write_interrupted">Lagringen ble avbrutt. En kopi er tatt vare på, og sangen gjenopprettes senere.</string>
+
+    <string name="metadata_edit_write_still_pending">Ikke lagret: sangen må gjenopprettes først. Gi tilgang, frigjør plass og prøv igjen.</string>
+
+    <string name="metadata_restore_done">Sanger som ble ufullstendig lagret, er gjenopprettet</string>
+
+    <string name="metadata_restore_incomplete">Noen sanger kunne ikke gjenopprettes ennå. Appen prøver igjen senere.</string>
+
+    <string name="metadata_restore_permission_denied">Sangene ble ikke gjenopprettet. Appen spør igjen senere eller når du redigerer en.</string>
+
+    <string name="metadata_restore_permission_prompt">Gi tilgang for å gjenopprette sanger som ble ufullstendig lagret.</string>
+
+    <string name="metadata_updated_successfully">Metadata oppdatert</string>
+
+    <string name="next_track">Neste spor</string>
+
+    <string name="open_full_player">Åpne full spiller</string>
+
+    <string name="play_playback">Spill av</string>
+
+    <string name="playback_speed_custom_action">Angi nøyaktig hastighet</string>
+
+    <string name="playback_speed_custom_error">Angi en hastighet fra %1$s× til %2$s×</string>
+
+    <string name="playback_speed_custom_field_label">Hastighet</string>
+
+    <string name="playback_speed_custom_supporting">Fra %1$s× til %2$s×, opptil to desimaler</string>
+
+    <string name="playback_speed_custom_title">Nøyaktig avspillingshastighet</string>
+
+    <string name="playback_speed_decrease">Senk avspillingshastigheten</string>
+
+    <string name="playback_speed_description">Tonehøyden forblir den samme. Gjelder alt du spiller av.</string>
+
+    <string name="playback_speed_increase">Øk avspillingshastigheten</string>
+
+    <string name="playback_speed_multiplier_suffix">×</string>
+
+    <string name="playback_speed_presets">Forhåndsinnstillinger</string>
+
+    <string name="playback_speed_state_description">hastighet %1$s×</string>
+
+    <string name="playback_speed_value">%1$s×</string>
+
+    <string name="player_albums_added_to_queue_format">%1$d album lagt til i kø</string>
+
+    <string name="player_albums_queued_format">%1$d album i kø (%2$d sanger)</string>
+
+    <string name="player_albums_will_play_next_format">%1$d album spilles neste</string>
+
+    <string name="player_all_songs_already_in_favorites">Alle sanger er allerede i favoritter</string>
+
+    <string name="player_audio_output_more_devices">Flere enheter</string>
+
+    <string name="player_audio_output_more_devices_subtitle">Koble til eller bytt med systemets utgangsvelger</string>
+
+    <string name="player_audio_output_this_phone">Denne telefonen</string>
+
+    <string name="player_audio_output_title">Spill av på</string>
+
+    <string name="player_audio_output_unknown_device">Lydenhet</string>
+
+    <string name="player_audio_output_wired">Kablede hodetelefoner</string>
+
+    <string name="player_batch_delete_files_deleted_skipped_format">%1$d filer slettet (%2$d hoppet over – spilles av)</string>
+
+    <string name="player_batch_delete_partial_format">%1$d av %2$d filer slettet</string>
+
+    <string name="player_batch_genre_updated_all">Oppdaterte %1$d sanger!</string>
+
+    <string name="player_batch_genre_updated_partial">Oppdaterte %1$d sanger. Mislyktes: %2$d</string>
+
+    <string name="player_cannot_delete_currently_playing">Kan ikke slette sangen som spilles nå</string>
+
+    <string name="player_could_not_add_albums_next">Kunne ikke legge til valgte album som neste</string>
+
+    <string name="player_could_not_add_albums_queue">Kunne ikke legge valgte album i kø</string>
+
+    <string name="player_could_not_locate_song">Kunne ikke finne sangen</string>
+
+    <string name="player_could_not_queue_albums">Kunne ikke legge valgte album i kø</string>
+
+    <string name="player_could_not_queue_genres">Kunne ikke legge valgte sjangre i kø</string>
+
+    <string name="player_creating_zip">Oppretter ZIP-fil…</string>
+
+    <string name="player_default_track_title">Spor</string>
+
+    <string name="player_delete_file_not_found">Kan ikke slette filen eller filen ble ikke funnet</string>
+
+    <string name="player_delete_files_failed">Kunne ikke slette filer</string>
+
+    <string name="player_deletion_cancelled">Sletting avbrutt</string>
+
+    <string name="player_error_skipping">Kunne ikke spille dette sporet – hopper over</string>
+
+    <string name="player_file_deleted">Fil slettet</string>
+
+    <string name="player_no_playable_songs_in_albums">Ingen spillbare sanger funnet i valgte album</string>
+
+    <string name="player_no_playable_songs_in_genres">Ingen spillbare sanger funnet i valgte sjangere</string>
+
+    <string name="player_no_songs_in_library_toast">Ingen sanger funnet i biblioteket</string>
+
+    <string name="player_no_songs_to_shuffle">Ingen sanger å blande.</string>
+
+    <string name="player_no_songs_were_in_favorites">Ingen sanger var i favoritter</string>
+
+    <string name="player_only_first_n_albums_added_queue">Bare de første %1$d albumene ble lagt i kø</string>
+
+    <string name="player_only_first_n_albums_next">Bare de første %1$d albumene ble lagt til som neste</string>
+
+    <string name="player_only_first_n_albums_queued">Bare de første %1$d albumene ble lagt i kø</string>
+
+    <string name="player_permission_denied_edit_files">Tilgang nektet – kan ikke redigere filer</string>
+
+    <string name="player_permission_denied_edit_this_file">Tilgang nektet – kan ikke redigere denne filen</string>
+
+    <string name="player_permission_denied_save_lyrics">Tilgang nektet – kan ikke lagre sangtekster</string>
+
+    <string name="player_playback_stopped_eot">Avspilling stoppet: %1$s fullført (slutt på spor).</string>
+
+    <string name="player_queue_name_selected_albums">Valgte album</string>
+
+    <string name="player_queue_name_selected_genres">Valgte sjangre</string>
+
+    <string name="player_share_zip_failed_format">Deling mislyktes: %1$s</string>
+
+    <string name="player_song_not_found_in_list">Sang ikke funnet i gjeldende liste</string>
+
+    <string name="player_unsupported_format">Kan ikke spille %1$s: denne enheten har ingen dekoder for %2$s</string>
+
+    <string name="player_unsupported_format_unknown">dette formatet</string>
+
+    <string name="player_updating_n_songs">Oppdaterer %1$d sanger…</string>
+
+    <string name="previous_track">Forrige spor</string>
+
+    <string name="sleep_timer_cancelled_toast">Tidtaker avbrutt.</string>
+
+    <string name="sleep_timer_display_eot">Slutt på spor</string>
+
+    <string name="sleep_timer_eot_no_song_toast">Kan ikke aktivere slutt på spor: ingen aktiv sang.</string>
+
+    <string name="sleep_timer_eot_song_changed_toast">Tidtaker for slutt på spor deaktivert: sang endret fra %1$s til %2$s.</string>
+
+    <string name="sleep_timer_eot_stop_at_end_toast">Avspillingen vil stoppe ved slutten av sporet.</string>
+
+    <string name="sleep_timer_label_current_track">Gjeldende spor</string>
+
+    <string name="sleep_timer_label_previous_track">Forrige spor</string>
+
+    <string name="sleep_timer_n_minutes_format">%1$d minutter</string>
+
+    <plurals name="sleep_timer_play_count_times">
+        <item quantity="one">%d gang</item>
+        <item quantity="other">%d ganger</item>
+    </plurals>
+
+    <string name="sleep_timer_set_for_minutes_toast">Tidtaker satt til %1$d minutter.</string>
+
+    <string name="sleep_timer_ui_cancel_timer">Avbryt tidtaker</string>
+
+    <string name="sleep_timer_ui_custom_time">Egendefinert tid</string>
+
+    <string name="sleep_timer_ui_end_of_current_track">Slutt på gjeldende spor</string>
+
+    <string name="sleep_timer_ui_play_count_label">Antall spillinger: %1$s</string>
+
+    <string name="sleep_timer_ui_play_count_one_time">1 gang</string>
+
+    <string name="sleep_timer_ui_set_custom_duration">Angi egendefinert varighet</string>
+
+    <string name="sleep_timer_ui_slider_label_timer">Tidtaker</string>
+
+    <string name="sleep_timer_ui_title">Sleep timer</string>
+</resources>

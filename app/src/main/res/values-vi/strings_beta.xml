@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beta_sheet_avoid_1">Tiêu đề quá chung chung như "Ứng dụng bị lỗi"</string>
+
+    <string name="beta_sheet_avoid_2">Không nêu rõ phiên bản ứng dụng và thiết bị</string>
+
+    <string name="beta_sheet_avoid_3">Gộp nhiều lỗi khác nhau vào một báo cáo</string>
+
+    <string name="beta_sheet_avoid_title">Những điều nên tránh</string>
+
+    <string name="beta_sheet_before_1">Đảm bảo bạn đang sử dụng phiên bản mới nhất</string>
+
+    <string name="beta_sheet_before_2">Tìm kiếm xem lỗi này đã được ai báo cáo chưa</string>
+
+    <string name="beta_sheet_before_3">Chuẩn bị các bước cụ thể để tái hiện lại lỗi</string>
+
+    <string name="beta_sheet_before_4">Sao chép nhật ký sự cố hoặc ảnh chụp màn hình nếu có</string>
+
+    <string name="beta_sheet_before_title">Trước khi báo lỗi</string>
+
+    <string name="beta_sheet_bug_actual">Kết quả thực tế xảy ra</string>
+
+    <string name="beta_sheet_bug_expected">Kết quả mong đợi</string>
+
+    <string name="beta_sheet_bug_frequency">Tần suất xảy ra</string>
+
+    <string name="beta_sheet_bug_logs">Nhật ký hệ thống</string>
+
+    <string name="beta_sheet_bug_screenshot">Ảnh chụp màn hình minh họa</string>
+
+    <string name="beta_sheet_bug_steps">Các bước tái hiện lỗi</string>
+
+    <string name="beta_sheet_bug_summary">Tóm tắt sự cố</string>
+
+    <string name="beta_sheet_bug_summary_text">Mô tả ngắn gọn về sự cố bạn gặp phải</string>
+
+    <string name="beta_sheet_bug_template_title">Mẫu báo cáo lỗi</string>
+
+    <string name="beta_sheet_bug_title">Báo cáo lỗi phần mềm</string>
+
+    <string name="beta_sheet_env_android">Phiên bản Android</string>
+
+    <string name="beta_sheet_env_device">Tên thiết bị</string>
+
+    <string name="beta_sheet_env_extra">Thông tin bổ sung</string>
+
+    <string name="beta_sheet_env_source">Nguồn cài đặt</string>
+
+    <string name="beta_sheet_env_title">Môi trường thiết bị</string>
+
+    <string name="beta_sheet_env_version">Phiên bản ứng dụng</string>
+
+    <string name="beta_sheet_expect_1">Các tính năng thử nghiệm có thể thay đổi hoặc bị gỡ bỏ</string>
+
+    <string name="beta_sheet_expect_2">Hiệu năng và mức tiêu thụ pin đang tiếp tục được tối ưu</string>
+
+    <string name="beta_sheet_expect_3">Thường xuyên có các bản dựng cập nhật sửa lỗi</string>
+
+    <string name="beta_sheet_expect_4">Dữ liệu cấu hình có thể cần được đặt lại giữa các phiên bản lớn</string>
+
+    <string name="beta_sheet_expect_summary">Tổng quan chương trình thử nghiệm</string>
+
+    <string name="beta_sheet_expect_title">Những điều cần lưu ý</string>
+
+    <string name="beta_sheet_feature_alternatives">Các giải pháp thay thế đã cân nhắc</string>
+
+    <string name="beta_sheet_feature_mockup">Hình ảnh phác thảo / Minh họa</string>
+
+    <string name="beta_sheet_feature_problem">Vấn đề bạn đang gặp phải</string>
+
+    <string name="beta_sheet_feature_scope">Phạm vi áp dụng</string>
+
+    <string name="beta_sheet_feature_solution">Giải pháp bạn đề xuất</string>
+
+    <string name="beta_sheet_feature_summary">Mô tả ngắn gọn về ý tưởng</string>
+
+    <string name="beta_sheet_feature_title">Đề xuất tính năng mới</string>
+
+    <string name="beta_sheet_github_body">Theo dõi tiến độ phát triển, gửi phản hồi và tham gia đóng góp mã nguồn.</string>
+
+    <string name="beta_sheet_github_title">Mã nguồn mở trên GitHub</string>
+
+    <string name="beta_sheet_issue_type_bug">Lỗi (Bug)</string>
+
+    <string name="beta_sheet_issue_type_feature">Đề xuất tính năng (Feature Request)</string>
+
+    <string name="beta_sheet_issue_type_question">Câu hỏi / Thảo luận</string>
+
+    <string name="beta_sheet_issue_type_title">Loại vấn đề</string>
+
+    <string name="beta_sheet_nightly_access">Tải bản Nightly trên GitHub Actions</string>
+
+    <string name="beta_sheet_nightly_body">Các bản dựng này được tạo trực tiếp từ nhánh phát triển chính.</string>
+
+    <string name="beta_sheet_nightly_report_body">Vui lòng kèm theo mã băm commit (commit hash) khi báo lỗi bản Nightly.</string>
+
+    <string name="beta_sheet_nightly_report_title">Báo cáo lỗi bản Nightly</string>
+
+    <string name="beta_sheet_nightly_summary">Bản dựng tự động mỗi khi có thay đổi mã nguồn</string>
+
+    <string name="beta_sheet_nightly_title">Bản dựng hàng đêm (Nightly)</string>
+
+    <string name="beta_sheet_open_issues">Xem các vấn đề mở trên GitHub</string>
+
+    <string name="beta_sheet_privacy_body">Không gửi thông tin cá nhân hoặc tệp nhạy cảm trong báo cáo công khai trên GitHub.</string>
+
+    <string name="beta_sheet_privacy_title">Quyền riêng tư</string>
+
+    <string name="beta_sheet_quality_summary">Báo cáo chi tiết giúp giải quyết nhanh hơn</string>
+
+    <string name="beta_sheet_quality_title">Chất lượng báo cáo</string>
+
+    <string name="beta_sheet_report_bug">Báo cáo lỗi</string>
+
+    <string name="beta_sheet_report_summary">Mô tả chi tiết giúp chúng tôi nhanh chóng khắc phục lỗi.</string>
+
+    <string name="beta_sheet_report_title">Gửi báo cáo sự cố</string>
+
+    <string name="beta_sheet_title_example_1">Âm thanh bị ngắt quãng khi khóa màn hình trên Android 14</string>
+
+    <string name="beta_sheet_title_example_2">Không hiển thị lời bài hát tiếng Nhật chứa ký tự kanji</string>
+
+    <string name="beta_sheet_title_example_3">Thêm tùy chọn điều chỉnh tốc độ phát 1.25x</string>
+
+    <string name="beta_sheet_title_examples_title">Ví dụ về tiêu đề rõ ràng</string>
+
+    <string name="beta_sheet_welcome_body">Các tính năng mới có thể chưa hoàn thiện hoặc có lỗi. Ý kiến đóng góp của bạn giúp ứng dụng ngày càng tốt hơn.</string>
+
+    <string name="beta_sheet_welcome_body_stable">Bạn đang dùng bản dựng ổn định chính thức. Xem nhật ký thay đổi để khám phá tính năng mới và báo cáo sự cố nếu có.</string>
+
+    <string name="beta_sheet_welcome_title">Chào mừng bạn đến với Meloa %1$s</string>
+</resources>

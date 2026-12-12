@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adjust_cover_hint">Usa los gestos de pellizcar y arrastrar para encontrar el encuadre perfecto</string>
+
+    <string name="adjust_cover_title">Ajusta tu portada</string>
+
+    <string name="auto_generated_collage">Collage generado automáticamente</string>
+
+    <string name="background_color">Color de fondo</string>
+
+    <string name="cd_add_photo">Añadir foto</string>
+
+    <string name="cd_back_or_cancel">Atrás o cancelar</string>
+
+    <string name="change">Cambiar</string>
+
+    <string name="corner_radius">Radio de esquina</string>
+
+    <string name="create">Crear</string>
+
+    <string name="create_playlist_add_songs">Añadir canciones</string>
+
+    <string name="create_playlist_creation_mode_manual">Manual</string>
+
+    <string name="create_playlist_dialog_title">Nueva lista de reproducción</string>
+
+    <string name="create_playlist_edit_title">Editar lista</string>
+
+    <string name="create_playlist_name_label">Nombre de la lista</string>
+
+    <string name="create_playlist_name_placeholder">Mi lista</string>
+
+    <string name="create_playlist_subtitle">Elige el flujo de creación.</string>
+
+    <string name="create_playlist_title">Crear lista de reproducción</string>
+
+    <string name="creation_mode_manual_subtitle">Diseña la portada, el icono, la forma y selecciona las canciones tú mismo.</string>
+
+    <string name="creation_mode_smart">Inteligente</string>
+
+    <string name="curve">Curvatura</string>
+
+    <string name="delete_playlist">Eliminar lista de reproducción</string>
+
+    <string name="delete_playlist_confirm_body">¿Estás seguro de que deseas eliminar esta lista de reproducción?</string>
+
+    <string name="delete_playlist_confirm_title">¿Eliminar lista de reproducción?</string>
+
+    <plurals name="delete_playlists_confirmation_body">
+        <item quantity="one">¿Estás seguro de que deseas eliminar %d lista de reproducción?</item>
+        <item quantity="many">¿Estás seguro de que deseas eliminar %d listas de reproducción?</item>
+        <item quantity="other">¿Estás seguro de que deseas eliminar %d listas de reproducción?</item>
+    </plurals>
+
+    <plurals name="delete_playlists_confirmation_title">
+        <item quantity="one">¿Eliminar %d lista de reproducción?</item>
+        <item quantity="many">¿Eliminar %d listas de reproducción?</item>
+        <item quantity="other">¿Eliminar %d listas de reproducción?</item>
+    </plurals>
+
+    <string name="done">Hecho</string>
+
+    <string name="edit_cover_title">Editar portada</string>
+
+    <string name="export_playlist">Exportar lista</string>
+
+    <plurals name="exported_playlists_message">
+        <item quantity="one">Exportada %1$d lista a %2$s</item>
+        <item quantity="other">Exportadas %1$d listas a %2$s</item>
+    </plurals>
+
+    <string name="icon_symbol">Símbolo del icono</string>
+
+    <plurals name="n_songs_added_to_favorites">
+        <item quantity="one">%d canción añadida a favoritos</item>
+        <item quantity="other">%d canciones añadidas a favoritos</item>
+    </plurals>
+
+    <plurals name="n_songs_added_to_queue">
+        <item quantity="one">%d canción añadida a la cola</item>
+        <item quantity="other">%d canciones añadidas a la cola</item>
+    </plurals>
+
+    <plurals name="n_songs_removed_from_favorites">
+        <item quantity="one">%d canción quitada de favoritos</item>
+        <item quantity="other">%d canciones quitadas de favoritos</item>
+    </plurals>
+
+    <plurals name="n_songs_will_play_next">
+        <item quantity="one">%d canción se reproducirá a continuación</item>
+        <item quantity="other">%d canciones se reproducirán a continuación</item>
+    </plurals>
+
+    <string name="new_name">Nombre nuevo</string>
+
+    <string name="new_playlist">Nueva lista</string>
+
+    <string name="new_playlist_hint">Toca el botón \'Nueva lista\' para comenzar.</string>
+
+    <string name="new_smart_playlist">Nueva lista inteligente</string>
+
+    <string name="next">Siguiente</string>
+
+    <string name="no_playlist_created">No se ha creado ninguna lista de reproducción.</string>
+
+    <string name="pick_image">Elegir imagen</string>
+
+    <string name="play_it">Reproducir</string>
+
+    <string name="playlist_add_songs">Añadir canciones</string>
+
+    <string name="playlist_created_songs_added_toast">Lista creada y canciones añadidas</string>
+
+    <string name="playlist_creation_mode_manual">Manual</string>
+
+    <string name="playlist_dismissed_message">Lista descartada</string>
+
+    <string name="playlist_edit_action">Editar lista de reproducción</string>
+
+    <string name="playlist_empty_add_hint">Toca en \'Añadir canciones\' para comenzar.</string>
+
+    <string name="playlist_empty_folder_body">Esta carpeta no contiene canciones.</string>
+
+    <string name="playlist_empty_smart_body">Todavía no hay canciones que coincidan con esta regla inteligente.</string>
+
+    <string name="playlist_empty_title">Esta lista de reproducción está vacía.</string>
+
+    <string name="playlist_export_failed">Error al exportar: %1$s</string>
+
+    <string name="playlist_name_label">Nombre de la lista</string>
+
+    <string name="playlist_name_placeholder">Mi mezcla genial</string>
+
+    <string name="playlist_none_to_export">No hay listas para exportar</string>
+
+    <string name="playlist_none_to_share">No hay listas para compartir</string>
+
+    <string name="playlist_not_found">Lista de reproducción no encontrada.</string>
+
+    <string name="playlist_options_title">Opciones de la lista</string>
+
+    <string name="playlist_picker_add_songs_title">Añadir %1$d canciones a…</string>
+
+    <string name="playlist_picker_select_playlists">Seleccionar listas</string>
+
+    <string name="playlist_restored_toast">Lista restaurada</string>
+
+    <string name="playlist_saved_toast">Guardada</string>
+
+    <string name="playlist_share_chooser_title">Compartir listas</string>
+
+    <string name="playlist_share_failed">Error al compartir: %1$s</string>
+
+    <string name="playlist_songs_added_toast">Canciones añadidas a las listas</string>
+
+    <string name="remove">Quitar</string>
+
+    <string name="remove_songs">Quitar canciones</string>
+
+    <string name="rename_playlist_dialog_title">Renombrar lista</string>
+
+    <string name="reorder_song">Reorder canción</string>
+
+    <string name="reorder_songs">Reordenar canciones</string>
+
+    <string name="rotation">Rotación</string>
+
+    <string name="save">Guardar</string>
+
+    <string name="save_as_format">Guardar como: %1$s</string>
+
+    <string name="save_as_playlist_name_label">Nombre de la lista</string>
+
+    <string name="save_as_playlist_sheet_title">Guardar como lista de reproducción</string>
+
+    <string name="scale">Escala</string>
+
+    <string name="search_playlists_hint">Buscar listas de reproducción…</string>
+
+    <string name="set_default_transition">Establecer transición predeterminada</string>
+
+    <string name="shape_parameters">Parámetros de forma</string>
+
+    <string name="shape_style">Estilo de forma</string>
+
+    <plurals name="sharing_playlists_message">
+        <item quantity="one">Compartiendo %d lista</item>
+        <item quantity="other">Compartiendo %d listas</item>
+    </plurals>
+
+    <string name="sides">Lados</string>
+
+    <string name="smart_rule">Regla inteligente</string>
+
+    <string name="smart_rule_forgotten_favorites_subtitle">Favoritos que no has reproducido en un tiempo.</string>
+
+    <string name="smart_rule_forgotten_favorites_title">Favoritos olvidados</string>
+
+    <string name="smart_rule_new_gems_subtitle">Añadidas recientemente con pocas reproducciones.</string>
+
+    <string name="smart_rule_new_gems_title">Nuevas joyas</string>
+
+    <string name="smart_rule_recently_played_subtitle">Canciones que escuchaste más recientemente.</string>
+
+    <string name="smart_rule_recently_played_title">Reproducidas recientemente</string>
+
+    <string name="smart_rule_top_played_subtitle">Tus pistas más reproducidas.</string>
+
+    <string name="smart_rule_top_played_title">Más reproducidas</string>
+
+    <string name="smoothness">Suavidad</string>
+
+    <string name="song_picker_action_add">Añadir</string>
+
+    <string name="song_picker_error_load_failed">Error al cargar canciones</string>
+
+    <string name="song_picker_filter_favorites">Favoritas</string>
+
+    <string name="song_picker_load_more">Cargar más</string>
+
+    <string name="song_picker_search_label">Buscar o filtrar canciones…</string>
+
+    <string name="song_picker_title">Añadir canciones</string>
+
+    <string name="sort_songs">Ordenar canciones</string>
+
+    <string name="tab_default">Predeterminado</string>
+
+    <string name="tab_icon">Icono</string>
+
+    <string name="tab_image">Imagen</string>
+</resources>

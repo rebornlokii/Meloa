@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_capabilities_advanced_diagnostics_description">Nonaktif secara default. Merekam riwayat singkat lag untuk membantu troubleshooting beta.</string>
+
+    <string name="device_capabilities_advanced_diagnostics_expires">Aktif sampai %1$s</string>
+
+    <string name="device_capabilities_advanced_diagnostics_mark_lag">Tandai lag sekarang</string>
+
+    <string name="device_capabilities_advanced_diagnostics_marked">Momen lag ditandai</string>
+
+    <string name="device_capabilities_advanced_diagnostics_title">Diagnostik performa lanjutan</string>
+
+    <string name="device_capabilities_buffer_frames">%1$d frame per buffer</string>
+
+    <string name="device_capabilities_finding_clear_body">Trek yang Anda indeks cocok dengan dekoder yang dilaporkan Android di perangkat ini.</string>
+
+    <string name="device_capabilities_finding_clear_title">Tidak ada ketidakcocokan besar</string>
+
+    <string name="device_capabilities_finding_resample_body">Pustaka mencapai %1$d Hz, di atas sample rate output saat ini.</string>
+
+    <string name="device_capabilities_finding_resample_title">%1$d trek lokal mungkin diresampling</string>
+
+    <string name="device_capabilities_finding_unknown_body">Pemindaian ulang pustaka lengkap dapat mengisi data MIME, bitrate, dan sample-rate yang hilang.</string>
+
+    <string name="device_capabilities_finding_unknown_title">%1$d trek lokal memiliki metadata tidak diketahui</string>
+
+    <string name="device_capabilities_finding_unsupported_body">Format untuk ditinjau: %1$s.</string>
+
+    <string name="device_capabilities_finding_unsupported_title">%1$d trek mungkin tidak didekode secara asli</string>
+
+    <string name="device_capabilities_findings_title">Temuan Kompatibilitas</string>
+
+    <string name="device_capabilities_format_hardware">Dekoder perangkat keras</string>
+
+    <string name="device_capabilities_format_library_count">%1$d di pustaka</string>
+
+    <string name="device_capabilities_format_offload">Offload</string>
+
+    <string name="device_capabilities_format_software">Dekoder perangkat lunak</string>
+
+    <string name="device_capabilities_format_unsupported">Tidak ada dekoder dilaporkan</string>
+
+    <string name="device_capabilities_formats_supported_count">%1$d trek didukung</string>
+
+    <string name="device_capabilities_formats_title">Kompatibilitas Format</string>
+
+    <string name="device_capabilities_formats_unknown_count">%1$d format tidak diketahui</string>
+
+    <string name="device_capabilities_hifi_pcm_float">Hi-Fi PCM Float</string>
+
+    <string name="device_capabilities_hifi_pcm_float_supporting">Jalur output float 32-bit</string>
+
+    <string name="device_capabilities_memory_available_of">tersedia dari %1$s</string>
+
+    <string name="device_capabilities_memory_title">Memori</string>
+
+    <string name="device_capabilities_metric_formats">Format</string>
+
+    <string name="device_capabilities_metric_hw_decoders">Dekoder HW</string>
+
+    <string name="device_capabilities_metric_local_music">Lagu lokal</string>
+
+    <string name="device_capabilities_more_count">+%1$d lagi</string>
+
+    <string name="device_capabilities_no">Tidak</string>
+
+    <string name="device_capabilities_offload_empty">Tidak ada format terkompresi yang dilaporkan mendukung offload perangkat keras.</string>
+
+    <string name="device_capabilities_offload_title">Format siap offload</string>
+
+    <string name="device_capabilities_output_bluetooth">Audio Bluetooth</string>
+
+    <string name="device_capabilities_output_builtin">Output bawaan</string>
+
+    <string name="device_capabilities_output_digital">Output digital</string>
+
+    <string name="device_capabilities_output_other">Output lainnya</string>
+
+    <string name="device_capabilities_output_usb">Audio USB</string>
+
+    <string name="device_capabilities_output_wired">Audio berkabel</string>
+
+    <string name="device_capabilities_outputs_empty">Tidak ada rute output yang dilaporkan oleh Android.</string>
+
+    <string name="device_capabilities_outputs_title">Output yang terdeteksi</string>
+
+    <string name="device_capabilities_playback_path_title">Jalur Pemutaran</string>
+
+    <string name="device_capabilities_ready_title">Siap untuk pemutaran</string>
+
+    <string name="device_capabilities_renderers_count">%1$s renderer</string>
+
+    <string name="device_capabilities_report_copied">Laporan disalin ke papan klip</string>
+
+    <string name="device_capabilities_report_copy">Salin</string>
+
+    <string name="device_capabilities_report_description">Buat laporan diagnostik yang dapat dibagikan untuk membantu kami mengklasifikasikan lag pemutaran atau pemindaian. Laporan ini hanya berisi data perangkat, pustaka, dan waktu — tanpa jalur file, judul, atau artis.</string>
+
+    <string name="device_capabilities_report_generate">Buat laporan</string>
+
+    <string name="device_capabilities_report_regenerate">Regenerasi</string>
+
+    <string name="device_capabilities_report_share">Bagikan</string>
+
+    <string name="device_capabilities_report_share_title">Laporan performa Meloa</string>
+
+    <string name="device_capabilities_report_title">Laporan performa</string>
+
+    <string name="device_capabilities_review_title">Pemutaran perlu ditinjau</string>
+
+    <string name="device_capabilities_storage_available">Tersedia</string>
+
+    <string name="device_capabilities_storage_cloud_count">%1$d lagu cloud</string>
+
+    <string name="device_capabilities_storage_device_used">Perangkat digunakan</string>
+
+    <string name="device_capabilities_storage_less_than_one_percent">&lt;1%</string>
+
+    <string name="device_capabilities_storage_music_count">%1$d lagu lokal</string>
+
+    <string name="device_capabilities_storage_music_footprint">Jejak musik</string>
+
+    <string name="device_capabilities_storage_music_size">Ukuran musik</string>
+
+    <string name="device_capabilities_storage_percent">%1$d%%</string>
+
+    <string name="device_capabilities_storage_title">Penyimpanan Musik Lokal</string>
+
+    <string name="device_capabilities_storage_total">total %1$s</string>
+
+    <string name="device_capabilities_storage_unavailable_count">%1$d file tidak terbaca</string>
+
+    <string name="device_capabilities_unknown_short">--</string>
+
+    <string name="device_capabilities_yes">Ya</string>
+
+    <string name="device_info_title">Info Perangkat</string>
+
+    <string name="device_key_android_version">Versi Android</string>
+
+    <string name="device_key_brand">Merek</string>
+
+    <string name="device_key_device">Perangkat</string>
+
+    <string name="device_key_hardware">Perangkat Keras</string>
+
+    <string name="device_key_manufacturer">Produsen</string>
+
+    <string name="device_key_model">Model</string>
+
+    <string name="device_key_sdk_version">Versi SDK</string>
+
+    <string name="device_label_low_latency">Dukungan Latensi Rendah</string>
+
+    <string name="device_label_pro_audio">Dukungan Pro Audio</string>
+
+    <string name="device_label_sample_rate">Sample Rate</string>
+
+    <string name="device_section_exoplayer">Mesin ExoPlayer</string>
+
+    <string name="device_value_hz">%1$d Hz</string>
+</resources>

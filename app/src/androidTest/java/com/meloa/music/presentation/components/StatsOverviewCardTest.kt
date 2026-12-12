@@ -36,9 +36,9 @@ class StatsOverviewCardTest {
             }
         }
 
-        composeRule.onNodeWithText(string(R.string.presentation_batch_g_stats_empty_no_timeline_title))
+        composeRule.onNodeWithText(string(R.string.stats_empty_no_timeline_title))
             .assertIsDisplayed()
-        composeRule.onNodeWithText(string(R.string.presentation_batch_g_stats_overview_title))
+        composeRule.onNodeWithText(string(R.string.stats_overview_title))
             .performClick()
 
         composeRule.runOnIdle { assertThat(clicks).isEqualTo(1) }
@@ -55,9 +55,9 @@ class StatsOverviewCardTest {
             }
         }
 
-        composeRule.onNodeWithText(string(R.string.presentation_batch_g_stats_overview_title))
+        composeRule.onNodeWithText(string(R.string.stats_overview_title))
             .assertIsDisplayed()
-        composeRule.onNodeWithText(string(R.string.presentation_batch_g_stats_empty_no_timeline_title))
+        composeRule.onNodeWithText(string(R.string.stats_empty_no_timeline_title))
             .assertDoesNotExist()
     }
 
@@ -99,7 +99,7 @@ class StatsOverviewCardTest {
         }
 
         composeRule.onNodeWithText("Stats Test Track").assertExists()
-        composeRule.onNodeWithText(string(R.string.presentation_batch_g_stats_empty_no_timeline_title))
+        composeRule.onNodeWithText(string(R.string.stats_empty_no_timeline_title))
             .assertDoesNotExist()
     }
 

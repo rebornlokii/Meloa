@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_art_quality_high_line">Vysoké (800 px) – vyšší kvalita</string>
+
+    <string name="album_art_quality_low_line">Nízké (256 px) – lepší výkon</string>
+
+    <string name="album_art_quality_medium_line">Střední (512 px) – vyvážené</string>
+
+    <string name="album_art_quality_original_line">Původní – nejvyšší kvalita</string>
+
+    <string name="exp_album_art_resolution">Rozlišení obalů alb</string>
+
+    <string name="exp_album_carousel_subtitle">Zobrazí obal a karusel alb až po rozbalení panelu.</string>
+
+    <string name="exp_album_carousel_title">Karusel alb</string>
+
+    <string name="exp_animated_lyrics_subtitle">Použije pružné animace a vizuální efekty textu. Na méně výkonných zařízeních může snížit plynulost.</string>
+
+    <string name="exp_animated_lyrics_title">Animované texty skladeb (pro výkonná zařízení)</string>
+
+    <string name="exp_apply_on_close_subtitle">Při sbalování panelu zobrazí zástupné prvky po dosažení nastaveného prahu.</string>
+
+    <string name="exp_apply_on_close_title">Použít i při zavírání přehrávače</string>
+
+    <string name="exp_close_threshold_subtitle">Jak moc se musí panel sbalit, aby se znovu zobrazily zástupné prvky.</string>
+
+    <string name="exp_close_threshold_title">Práh sbalení</string>
+
+    <string name="exp_content_appears_at">Obsah se zobrazí při rozbalení na %1$d %%</string>
+
+    <string name="exp_delay_all_active_hint">Zpoždění je zapnuté u všech prvků. Pokud chcete nastavit jednotlivé části, vypněte možnost „Zpozdit vše“.</string>
+
+    <string name="exp_delay_everything_subtitle">Obsah přehrávače se zobrazí až po úplném rozbalení pozadí panelu.</string>
+
+    <string name="exp_delay_everything_title">Zpozdit vše</string>
+
+    <string name="exp_drag_release_bypass">Režim uvolnění gesta ignoruje prahy i chování při zavírání. Obsah se přepne až na konci gesta.</string>
+
+    <string name="exp_drag_release_subtitle">Obsah se zobrazí až po uvolnění gesta.</string>
+
+    <string name="exp_drag_release_title">Uvolnění gesta</string>
+
+    <string name="exp_expand_threshold_subtitle">Jak moc musí být panel rozbalený, aby se objevily zpožděné součásti.</string>
+
+    <string name="exp_expand_threshold_title">Práh rozbalení</string>
+
+    <string name="exp_placeholders_after_collapse">Zástupné prvky se zobrazí při sbalení o %1$d %%</string>
+
+    <string name="exp_playback_controls_subtitle">Zpozdí zobrazení tlačítek pro přehrání, pozastavení, posun a oblíbené.</string>
+
+    <string name="exp_playback_controls_title">Ovládání přehrávání</string>
+
+    <string name="exp_player_ui_tweaks_section">Nastavení načítání rozhraní přehrávače</string>
+
+    <string name="exp_progress_bar_subtitle">Zobrazí časovou osu a časové údaje až po dokončení rozbalení.</string>
+
+    <string name="exp_progress_bar_title">Ukazatel průběhu</string>
+
+    <string name="exp_screen_title">Experimentální funkce</string>
+
+    <string name="exp_song_metadata_subtitle">Zpozdí zobrazení názvu, interpreta a ovládacích prvků pro text a frontu.</string>
+
+    <string name="exp_song_metadata_title">Metadata skladby</string>
+
+    <string name="exp_step1_delay_header">Krok 1 · Vyberte, co se má zobrazit se zpožděním</string>
+
+    <string name="exp_step2_placeholders_header">Krok 2 · Nastavte chování zástupných prvků</string>
+
+    <string name="exp_step3_trigger_header">Krok 3 · Vyberte, kdy se zobrazí skutečný obsah</string>
+
+    <string name="exp_threshold_subtitle">Používá procento rozbalení.</string>
+
+    <string name="exp_threshold_title">Práh</string>
+
+    <string name="exp_transparent_placeholders_subtitle">Zástupné prvky zůstanou na svém místě, ale nebudou vidět.</string>
+
+    <string name="exp_transparent_placeholders_title">Zprůhlednit zástupné prvky</string>
+
+    <string name="exp_trigger_mode_locked">Chcete-li vybrat režim, zapněte zpoždění alespoň u jednoho prvku.</string>
+
+    <string name="exp_trigger_mode_unlocked">Vyberte režim. V režimu prahu se používají posuvníky, v režimu uvolnění se čeká na dokončení gesta.</string>
+
+    <string name="exp_use_placeholders_subtitle">Po dobu rozbalování použije jednoduché zástupné prvky, aby se rozložení neměnilo.</string>
+
+    <string name="exp_use_placeholders_title">Použít zástupné prvky pro zpožděné položky</string>
+
+    <string name="exp_visual_quality">Kvalita zobrazení</string>
+
+    <string name="experimental_cd_selected">Vybráno</string>
+</resources>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_album_download">Unduh album</string>
+
+    <string name="cloud_album_remove_downloads">Hapus unduhan</string>
+
+    <string name="cloud_download_action">Unduh</string>
+
+    <string name="cloud_download_progress">%1$d%%</string>
+
+    <string name="cloud_download_queued">Dalam antrean</string>
+
+    <string name="cloud_download_retry">Coba lagi</string>
+
+    <string name="cloud_download_selected">Unduh trek cloud yang dipilih</string>
+
+    <string name="cloud_download_selected_count">Unduh %1$d trek cloud</string>
+
+    <plurals name="cloud_download_selected_started">
+        <item quantity="other">Menyiapkan %1$d lagu cloud untuk diputar offline</item>
+    </plurals>
+
+    <string name="cloud_downloading">Mengunduh…</string>
+
+    <string name="cloud_downloads_active_section">Dalam antrean dan sedang diunduh</string>
+
+    <string name="cloud_downloads_completed_section">Selesai</string>
+
+    <string name="cloud_downloads_downloaded_size">Diunduh · %1$s</string>
+
+    <string name="cloud_downloads_empty_subtitle">Trek cloud yang Anda unduh akan muncul di sini.</string>
+
+    <string name="cloud_downloads_empty_title">Tidak ada unduhan offline</string>
+
+    <string name="cloud_downloads_failed_fallback">Unduhan gagal</string>
+
+    <string name="cloud_downloads_failed_section">Gagal</string>
+
+    <string name="cloud_downloads_section_count">%1$s · %2$d</string>
+
+    <string name="cloud_downloads_settings_subtitle">Kelola trek cloud offline dan penyimpanan</string>
+
+    <string name="cloud_downloads_storage_summary">%1$d selesai · %2$d total</string>
+
+    <string name="cloud_downloads_storage_used">Penyimpanan offline terpakai</string>
+
+    <string name="cloud_downloads_title">Unduhan</string>
+
+    <string name="cloud_downloads_unknown_track">Trek tidak dikenal</string>
+
+    <string name="cloud_playlist_download">Unduh playlist</string>
+
+    <string name="cloud_remove_download">Hapus unduhan</string>
+</resources>

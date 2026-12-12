@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_path_delimiter">Aggiungi delimitatore</string>
+
+    <string name="cd_add_word_delimiter">Aggiungi delimitatore parola</string>
+
+    <string name="cd_reset_defaults">Reimposta predefiniti</string>
+
+    <string name="delimiter_add_title">Aggiungi nuovo delimitatore</string>
+
+    <string name="delimiter_defaults_title">Delimitatori predefiniti</string>
+
+    <string name="delimiter_hint">es., / o ;</string>
+
+    <string name="delimiter_label_space">Spazio</string>
+
+    <string name="delimiter_reset_message">Questo cancellerà tutti i tuoi delimitatori personalizzati e ripristinerà i predefiniti. Questa azione non può essere annullata.</string>
+
+    <string name="delimiter_reset_title">Reimpostare delimitatori?</string>
+
+    <string name="delimiter_section_subtitle">Tocca un delimitatore per rimuoverlo. È richiesto almeno un delimitatore.</string>
+
+    <string name="delimiter_section_title">Delimitatori attuali</string>
+
+    <string name="delimiter_toast_added">Delimitatore aggiunto</string>
+
+    <string name="delimiter_toast_at_least_one">È richiesto almeno un delimitatore</string>
+
+    <string name="delimiter_toast_invalid">Il delimitatore esiste già o non è valido</string>
+
+    <string name="delimiter_toast_reset">Delimitatori reimpostati ai predefiniti</string>
+
+    <string name="file_explorer_cd_close">Chiudi</string>
+
+    <string name="file_explorer_cd_done">Fatto</string>
+
+    <string name="file_explorer_cd_go_root">Vai alla radice</string>
+
+    <string name="file_explorer_cd_navigate_up">Naviga su</string>
+
+    <string name="file_explorer_cd_refresh">Aggiorna</string>
+
+    <string name="file_explorer_done">Fatto</string>
+
+    <string name="file_explorer_empty_folders">Nessuna sottocartella qui</string>
+
+    <string name="file_explorer_hint">Tutto è consentito per impostazione predefinita. Tocca una cartella per escluderla dalle scansioni.</string>
+
+    <string name="file_explorer_loading_all_subfolders">Raccolta di tutte le cartelle musicali…</string>
+
+    <string name="file_explorer_mode_all_subfolders">Tutte le sottocartelle</string>
+
+    <string name="file_explorer_mode_folders">Cartelle</string>
+
+    <string name="folder_state_excluded">Esclusa</string>
+
+    <string name="folder_state_included">Inclusa</string>
+
+    <string name="path_delimiters_toolbar_title">Delimitatori</string>
+
+    <string name="word_delimiter_add_title">Aggiungi nuovo delimitatore parola</string>
+
+    <string name="word_delimiter_empty">Nessun delimitatore parola configurato</string>
+
+    <string name="word_delimiter_help_body">I delimitatori parola corrispondono senza distinzione maiuscole/minuscole con spazi attorno.\n\nI delimitatori a singolo carattere (like \"x\") richiedono spazi su entrambi i lati per evitare corrispondenze false.\n\nEsempi:\n  \"Drake feat. Rihanna\" -&gt; Drake, Rihanna\n  \"Marshmello x Bastille\" -&gt; Marshmello, Bastille\n  \"A vs. B\" -&gt; A, B</string>
+
+    <string name="word_delimiter_help_title">Come funzionano i delimitatori parola</string>
+
+    <string name="word_delimiter_hint">es., feat. o ft.</string>
+
+    <string name="word_delimiter_reset_message">Questo cancellerà tutti i tuoi delimitatori parola personalizzati e ripristinerà le parole chiave predefinite. Questa azione non può essere annullata.</string>
+
+    <string name="word_delimiter_reset_title">Reimpostare delimitatori parola?</string>
+
+    <string name="word_delimiter_section_subtitle">Queste parole chiave dividono i nomi artista quando circondate da spazi. Corrispondenza senza distinzione maiuscole/minuscole. Tocca per rimuovere.</string>
+
+    <string name="word_delimiter_section_title">Delimitatori parola attuali</string>
+
+    <string name="word_delimiter_toast_added">Delimitatore parola aggiunto</string>
+
+    <string name="word_delimiter_toast_invalid">Esiste già o non è valido</string>
+
+    <string name="word_delimiter_toast_reset">Delimitatori parola reimpostati ai predefiniti</string>
+
+    <string name="word_delimiters_screen_title">Delimitatori parola</string>
+</resources>

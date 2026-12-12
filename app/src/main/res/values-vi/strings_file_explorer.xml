@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_path_delimiter">Thêm ký tự phân tách</string>
+
+    <string name="cd_add_word_delimiter">Thêm từ phân tách</string>
+
+    <string name="cd_reset_defaults">Đặt lại về mặc định</string>
+
+    <string name="delimiter_add_title">Thêm ký tự phân tách</string>
+
+    <string name="delimiter_defaults_title">Ký tự mặc định</string>
+
+    <string name="delimiter_hint">vd: / hoặc ;</string>
+
+    <string name="delimiter_label_space">Dấu cách</string>
+
+    <string name="delimiter_reset_message">Thao tác này sẽ xóa tất cả ký tự tùy chỉnh và khôi phục về mặc định. Không thể hoàn tác.</string>
+
+    <string name="delimiter_reset_title">Đặt lại ký tự phân tách?</string>
+
+    <string name="delimiter_section_subtitle">Nhấn vào ký tự để xóa. Cần giữ lại ít nhất một ký tự.</string>
+
+    <string name="delimiter_section_title">Ký tự phân tách hiện tại</string>
+
+    <string name="delimiter_toast_added">Đã thêm ký tự phân tách</string>
+
+    <string name="delimiter_toast_at_least_one">Cần giữ lại ít nhất một ký tự phân tách</string>
+
+    <string name="delimiter_toast_invalid">Ký tự phân tách không hợp lệ</string>
+
+    <string name="delimiter_toast_reset">Đã đặt lại ký tự phân tách</string>
+
+    <string name="file_explorer_cd_close">Đóng</string>
+
+    <string name="file_explorer_cd_done">Xong</string>
+
+    <string name="file_explorer_cd_go_root">Về thư mục gốc</string>
+
+    <string name="file_explorer_cd_navigate_up">Lên thư mục cha</string>
+
+    <string name="file_explorer_cd_refresh">Làm mới</string>
+
+    <string name="file_explorer_done">Xong</string>
+
+    <string name="file_explorer_empty_folders">Không có thư mục con nào ở đây</string>
+
+    <string name="file_explorer_hint">Mọi thư mục được bao gồm mặc định. Loại trừ một thư mục để bỏ qua, hoặc mở thư mục đã loại trừ và chọn thư mục con để ghi đè.</string>
+
+    <string name="file_explorer_loading_all_subfolders">Đang tìm kiếm tất cả thư mục nhạc…</string>
+
+    <string name="file_explorer_mode_all_subfolders">Tất cả thư mục con</string>
+
+    <string name="file_explorer_mode_folders">Thư mục</string>
+
+    <string name="folder_state_excluded">Đã loại trừ</string>
+
+    <string name="folder_state_included">Đã bao gồm</string>
+
+    <string name="path_delimiters_toolbar_title">Ký tự phân tách</string>
+
+    <string name="word_delimiter_add_title">Thêm từ phân tách mới</string>
+
+    <string name="word_delimiter_empty">Chưa cấu hình từ phân tách nào</string>
+
+    <string name="word_delimiter_help_body">"Từ phân tách được so khớp không phân biệt hoa thường khi có khoảng trắng hai bên.\n\nTừ phân tách một ký tự (như \"x\") cần có khoảng trắng hai bên để tránh nhận nhầm.\n\nVí dụ:\n  \"Drake feat. Rihanna\" -> Drake, Rihanna\n  \"Marshmello x Bastille\" -> Marshmello, Bastille\n  \"A vs. B\" -> A, B"</string>
+
+    <string name="word_delimiter_help_title">Cách hoạt động của từ phân tách</string>
+
+    <string name="word_delimiter_hint">vd: feat. hoặc ft.</string>
+
+    <string name="word_delimiter_reset_message">Thao tác này sẽ xóa tất cả từ phân tách tùy chỉnh và khôi phục các từ khóa mặc định. Không thể hoàn tác.</string>
+
+    <string name="word_delimiter_reset_title">Đặt lại từ phân tách?</string>
+
+    <string name="word_delimiter_section_subtitle">Các từ khóa này tách tên nghệ sĩ khi có khoảng trắng hai bên. Không phân biệt hoa thường. Nhấn để xóa.</string>
+
+    <string name="word_delimiter_section_title">Từ phân tách hiện tại</string>
+
+    <string name="word_delimiter_toast_added">Đã thêm từ phân tách</string>
+
+    <string name="word_delimiter_toast_invalid">Đã tồn tại hoặc không hợp lệ</string>
+
+    <string name="word_delimiter_toast_reset">Đã đặt lại từ phân tách</string>
+
+    <string name="word_delimiters_screen_title">Từ phân tách</string>
+</resources>

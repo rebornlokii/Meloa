@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_delete_all">Smazat vše</string>
+
+    <string name="action_play_all">Přehrát vše</string>
+
+    <string name="album_sel_count">ALB: %1$d</string>
+
+    <string name="album_sel_limit">Limit na výběr: %1$d</string>
+
+    <string name="album_sel_queue_hint">Přehrávání i zařazení do fronty se řídí pořadím výběru.</string>
+
+    <string name="album_sel_selected">vybráno</string>
+
+    <string name="cd_add_all_to_queue">Přidat vše do fronty</string>
+
+    <string name="cd_add_selected_albums_to_queue">Přidat vybraná alba do fronty</string>
+
+    <string name="cd_delete_all_songs">Smazat vše</string>
+
+    <string name="cd_export_all">Exportovat vše</string>
+
+    <string name="cd_like_all">Přidat vše do oblíbených</string>
+
+    <string name="cd_merge_all">Sloučit vše</string>
+
+    <string name="cd_play_all">Přehrát vše</string>
+
+    <string name="cd_play_selected_albums">Přehrát vybraná alba</string>
+
+    <string name="cd_play_selected_albums_next">Přehrát vybraná alba jako další</string>
+
+    <string name="cd_share_all">Sdílet vše</string>
+
+    <string name="cd_share_all_as_zip">Sdílet vše jako ZIP</string>
+
+    <string name="cd_unlike_all">Odebrat vše z oblíbených</string>
+
+    <string name="list_cd_album_art_for">Obal alba: %1$s</string>
+
+    <string name="list_cd_more_for_title">Další možnosti pro %1$s</string>
+
+    <string name="list_cd_playing">Přehrává se</string>
+
+    <string name="list_cd_selected">Vybráno</string>
+
+    <string name="max_albums_selection">Můžete vybrat nejvýše %1$d alb</string>
+
+    <string name="multi_selection_genres_count_upper">ŽÁNRŮ: %1$d</string>
+
+    <string name="multi_selection_genres_queue_hint">Proveďte hromadnou akci se všemi skladbami z těchto žánrů.</string>
+
+    <string name="multi_selection_playlists_count_upper">PLAYLISTŮ: %1$d</string>
+
+    <string name="multi_selection_selected">vybráno</string>
+
+    <string name="multi_selection_songs_count_upper">SKLADEB: %1$d</string>
+
+    <string name="selection_all">Vše</string>
+
+    <string name="selection_cd_like">Přidat vybrané do oblíbených</string>
+
+    <string name="selection_cd_more">Další možnosti</string>
+
+    <string name="selection_cd_share">Sdílet vybrané</string>
+
+    <string name="selection_deselect">Zrušit výběr</string>
+
+    <string name="selection_n_songs">vybráno</string>
+
+    <string name="selection_one_song">vybraná skladba</string>
+
+    <string name="selection_play">Přehrát</string>
+
+    <string name="selection_select_between">Vybrat všechny skladby mezi vybranými</string>
+</resources>

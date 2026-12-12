@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adjust_cover_hint">Priblížením dvoma prstami a posúvaním upravte výrez</string>
+
+    <string name="adjust_cover_title">Upraviť výrez obalu</string>
+
+    <string name="auto_generated_collage">Automaticky vytvorená koláž</string>
+
+    <string name="background_color">Farba pozadia</string>
+
+    <string name="cd_add_photo">Pridať fotografiu</string>
+
+    <string name="cd_back_or_cancel">Späť alebo zrušiť</string>
+
+    <string name="change">Zmeniť</string>
+
+    <string name="corner_radius">Zaoblenie rohov</string>
+
+    <string name="create">Vytvoriť</string>
+
+    <string name="create_playlist_add_songs">Pridať skladby</string>
+
+    <string name="create_playlist_creation_mode_manual">Ručne</string>
+
+    <string name="create_playlist_dialog_title">Nový zoznam skladieb</string>
+
+    <string name="create_playlist_edit_title">Upraviť zoznam skladieb</string>
+
+    <string name="create_playlist_name_label">Názov zoznamu skladieb</string>
+
+    <string name="create_playlist_name_placeholder">Môj zoznam skladieb</string>
+
+    <string name="create_playlist_subtitle">Vyberte spôsob vytvorenia.</string>
+
+    <string name="create_playlist_title">Vytvoriť zoznam skladieb</string>
+
+    <string name="creation_mode_manual_subtitle">Navrhnite obal, ikonu a tvar a sami vyberte skladby.</string>
+
+    <string name="creation_mode_smart">Inteligentne</string>
+
+    <string name="curve">Zakrivenie</string>
+
+    <string name="delete_playlist">Odstrániť zoznam skladieb</string>
+
+    <string name="delete_playlist_confirm_body">Naozaj chcete odstrániť tento zoznam skladieb?</string>
+
+    <string name="delete_playlist_confirm_title">Odstrániť zoznam skladieb?</string>
+
+    <plurals name="delete_playlists_confirmation_body">
+        <item quantity="one">Naozaj chcete odstrániť %d zoznam skladieb?</item>
+        <item quantity="few">Naozaj chcete odstrániť %d zoznamy skladieb?</item>
+        <item quantity="many">Naozaj chcete odstrániť %d zoznamu skladieb?</item>
+        <item quantity="other">Naozaj chcete odstrániť %d zoznamov skladieb?</item>
+    </plurals>
+
+    <plurals name="delete_playlists_confirmation_title">
+        <item quantity="one">Odstrániť %d zoznam skladieb?</item>
+        <item quantity="few">Odstrániť %d zoznamy skladieb?</item>
+        <item quantity="many">Odstrániť %d zoznamu skladieb?</item>
+        <item quantity="other">Odstrániť %d zoznamov skladieb?</item>
+    </plurals>
+
+    <string name="done">Hotovo</string>
+
+    <string name="edit_cover_title">Upraviť obal</string>
+
+    <string name="export_playlist">Exportovať zoznam skladieb</string>
+
+    <plurals name="exported_playlists_message">
+        <item quantity="one">Exportoval sa %1$d zoznam skladieb do %2$s</item>
+        <item quantity="few">Exportovali sa %1$d zoznamy skladieb do %2$s</item>
+        <item quantity="many">Exportovalo sa %1$d zoznamu skladieb do %2$s</item>
+        <item quantity="other">Exportovalo sa %1$d zoznamov skladieb do %2$s</item>
+    </plurals>
+
+    <string name="icon_symbol">Symbol ikony</string>
+
+    <plurals name="n_songs_added_to_favorites">
+        <item quantity="one">Do obľúbených sa pridala %d skladba</item>
+        <item quantity="few">Do obľúbených sa pridali %d skladby</item>
+        <item quantity="many">Do obľúbených sa pridalo %d skladby</item>
+        <item quantity="other">Do obľúbených sa pridalo %d skladieb</item>
+    </plurals>
+
+    <plurals name="n_songs_added_to_queue">
+        <item quantity="one">Do frontu sa pridala %d skladba</item>
+        <item quantity="few">Do frontu sa pridali %d skladby</item>
+        <item quantity="many">Do frontu sa pridalo %d skladby</item>
+        <item quantity="other">Do frontu sa pridalo %d skladieb</item>
+    </plurals>
+
+    <plurals name="n_songs_removed_from_favorites">
+        <item quantity="one">Z obľúbených sa odstránila %d skladba</item>
+        <item quantity="few">Z obľúbených sa odstránili %d skladby</item>
+        <item quantity="many">Z obľúbených sa odstránilo %d skladby</item>
+        <item quantity="other">Z obľúbených sa odstránilo %d skladieb</item>
+    </plurals>
+
+    <plurals name="n_songs_will_play_next">
+        <item quantity="one">Nasleduje %d skladba</item>
+        <item quantity="few">Nasledujú %d skladby</item>
+        <item quantity="many">Nasleduje %d skladby</item>
+        <item quantity="other">Nasleduje %d skladieb</item>
+    </plurals>
+
+    <string name="new_name">Nový názov</string>
+
+    <string name="new_playlist">Nový zoznam skladieb</string>
+
+    <string name="new_playlist_hint">Začnite ťuknutím na tlačidlo Nový zoznam skladieb.</string>
+
+    <string name="new_smart_playlist">Nový inteligentný zoznam skladieb</string>
+
+    <string name="next">Ďalej</string>
+
+    <string name="no_playlist_created">Zatiaľ nebol vytvorený žiadny zoznam skladieb.</string>
+
+    <string name="pick_image">Vybrať obrázok</string>
+
+    <string name="play_it">Prehrať</string>
+
+    <string name="playlist_add_songs">Pridať skladby</string>
+
+    <string name="playlist_created_songs_added_toast">Zoznam bol vytvorený a skladby boli pridané</string>
+
+    <string name="playlist_creation_mode_manual">Ručne</string>
+
+    <string name="playlist_dismissed_message">Zoznam skladieb bol skrytý</string>
+
+    <string name="playlist_edit_action">Upraviť zoznam skladieb</string>
+
+    <string name="playlist_empty_add_hint">Začnite ťuknutím na možnosť Pridať skladby.</string>
+
+    <string name="playlist_empty_folder_body">V tomto priečinku nie sú žiadne skladby.</string>
+
+    <string name="playlist_empty_smart_body">Tomuto pravidlu zatiaľ nezodpovedajú žiadne skladby.</string>
+
+    <string name="playlist_empty_title">Tento zoznam skladieb je prázdny.</string>
+
+    <string name="playlist_export_failed">Export zlyhal: %1$s</string>
+
+    <string name="playlist_name_label">Názov zoznamu skladieb</string>
+
+    <string name="playlist_name_placeholder">Môj obľúbený mix</string>
+
+    <string name="playlist_none_to_export">Nie sú k dispozícii žiadne zoznamy na export</string>
+
+    <string name="playlist_none_to_share">Nie sú k dispozícii žiadne zoznamy na zdieľanie</string>
+
+    <string name="playlist_not_found">Zoznam skladieb sa nenašiel.</string>
+
+    <string name="playlist_options_title">Možnosti zoznamu skladieb</string>
+
+    <string name="playlist_picker_add_songs_title">Pridať skladby do… (počet: %1$d)</string>
+
+    <string name="playlist_picker_select_playlists">Vybrať zoznamy skladieb</string>
+
+    <string name="playlist_restored_toast">Zoznam skladieb bol obnovený</string>
+
+    <string name="playlist_saved_toast">Uložené</string>
+
+    <string name="playlist_share_chooser_title">Zdieľať zoznamy skladieb</string>
+
+    <string name="playlist_share_failed">Zdieľanie zlyhalo: %1$s</string>
+
+    <string name="playlist_songs_added_toast">Skladby boli pridané do zoznamov</string>
+
+    <string name="remove">Odstrániť</string>
+
+    <string name="remove_songs">Odstrániť skladby</string>
+
+    <string name="rename_playlist_dialog_title">Premenovať zoznam skladieb</string>
+
+    <string name="reorder_song">Presunúť skladbu</string>
+
+    <string name="reorder_songs">Zmeniť poradie skladieb</string>
+
+    <string name="rotation">Otočenie</string>
+
+    <string name="save">Uložiť</string>
+
+    <string name="save_as_format">Uložiť ako: %1$s</string>
+
+    <string name="save_as_playlist_name_label">Názov zoznamu skladieb</string>
+
+    <string name="save_as_playlist_sheet_title">Uložiť ako zoznam skladieb</string>
+
+    <string name="scale">Mierka</string>
+
+    <string name="search_playlists_hint">Hľadať zoznamy skladieb…</string>
+
+    <string name="set_default_transition">Nastaviť predvolený prechod</string>
+
+    <string name="shape_parameters">Parametre tvaru</string>
+
+    <string name="shape_style">Štýl tvaru</string>
+
+    <plurals name="sharing_playlists_message">
+        <item quantity="one">Zdieľa sa %d zoznam skladieb</item>
+        <item quantity="few">Zdieľajú sa %d zoznamy skladieb</item>
+        <item quantity="many">Zdieľa sa %d zoznamu skladieb</item>
+        <item quantity="other">Zdieľa sa %d zoznamov skladieb</item>
+    </plurals>
+
+    <string name="sides">Strany</string>
+
+    <string name="smart_rule">Pravidlo výberu</string>
+
+    <string name="smart_rule_forgotten_favorites_subtitle">Obľúbené skladby, ktoré ste dlho nepočúvali.</string>
+
+    <string name="smart_rule_forgotten_favorites_title">Zabudnuté obľúbené</string>
+
+    <string name="smart_rule_new_gems_subtitle">Nedávno pridané skladby s malým počtom prehratí.</string>
+
+    <string name="smart_rule_new_gems_title">Nové objavy</string>
+
+    <string name="smart_rule_recently_played_subtitle">Skladby, ktoré ste počúvali naposledy.</string>
+
+    <string name="smart_rule_recently_played_title">Nedávno prehrané</string>
+
+    <string name="smart_rule_top_played_subtitle">Skladby, ktoré počúvate najčastejšie.</string>
+
+    <string name="smart_rule_top_played_title">Najhranejšie</string>
+
+    <string name="smoothness">Plynulosť</string>
+
+    <string name="song_picker_action_add">Pridať</string>
+
+    <string name="song_picker_error_load_failed">Skladby sa nepodarilo načítať</string>
+
+    <string name="song_picker_filter_favorites">Obľúbené</string>
+
+    <string name="song_picker_load_more">Načítať ďalšie</string>
+
+    <string name="song_picker_search_label">Hľadať alebo filtrovať skladby…</string>
+
+    <string name="song_picker_title">Pridať skladby</string>
+
+    <string name="sort_songs">Zoradiť skladby</string>
+
+    <string name="tab_default">Predvolené</string>
+
+    <string name="tab_icon">Ikona</string>
+
+    <string name="tab_image">Obrázok</string>
+</resources>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_app_version">Phiên bản ứng dụng</string>
+
+    <string name="backup_cd_clear_selection">Bỏ chọn tất cả</string>
+
+    <string name="backup_cd_select_all">Chọn tất cả</string>
+
+    <string name="backup_confirm_export_pxpl">Xuất tệp sao lưu .pxpl</string>
+
+    <string name="backup_created">Ngày tạo</string>
+
+    <string name="backup_details">Chi tiết bản sao lưu</string>
+
+    <string name="backup_device">Thiết bị</string>
+
+    <string name="backup_dialog_creating">Đang tạo bản sao lưu…</string>
+
+    <string name="backup_dialog_restoring">Đang khôi phục dữ liệu…</string>
+
+    <string name="backup_dialog_supporting_export">Chọn chính xác những mục bạn muốn đưa vào gói sao lưu.</string>
+
+    <string name="backup_encrypt_subtitle">Đặt mật khẩu bảo vệ cho tệp sao lưu</string>
+
+    <string name="backup_encrypt_title">Mã hóa bản sao lưu</string>
+
+    <string name="backup_encrypted_prompt_body">Vui lòng nhập mật khẩu để mở khóa và khôi phục bản sao lưu này.</string>
+
+    <string name="backup_encrypted_prompt_title">Bản sao lưu đã được mã hóa</string>
+
+    <string name="backup_entries_replace_current">%1$d mục · Sẽ thay thế dữ liệu hiện có</string>
+
+    <string name="backup_entries_will_replace">%1$d mục · Sẽ thay thế dữ liệu hiện tại</string>
+
+    <string name="backup_exporting">Đang xuất bản sao lưu…</string>
+
+    <string name="backup_history_modules_line">%1$d mục · v%2$s · cấu trúc v%3$d</string>
+
+    <string name="backup_how_body">Tệp sao lưu chứa danh sách phát, bài hát yêu thích, thống kê và cấu hình của bạn. Tệp nhạc không nằm trong bản sao lưu này.</string>
+
+    <string name="backup_how_title">Sao lưu hoạt động thế nào?</string>
+
+    <string name="backup_importing">Đang nhập dữ liệu…</string>
+
+    <string name="backup_invalid_format">Bản sao lưu không hợp lệ: %1$s</string>
+
+    <string name="backup_manifest_device_line">%1$s %2$s</string>
+
+    <string name="backup_manifest_schema_v">v%1$d</string>
+
+    <string name="backup_modules_selected">Đã chọn %1$d trên %2$d mục</string>
+
+    <string name="backup_password_confirm_hint">Xác nhận mật khẩu</string>
+
+    <string name="backup_password_hint">Mật khẩu</string>
+
+    <string name="backup_password_mismatch">Mật khẩu không khớp</string>
+
+    <string name="backup_password_too_short">Mật khẩu phải có ít nhất 4 ký tự</string>
+
+    <string name="backup_progress_preparing_backup">Đang chuẩn bị sao lưu…</string>
+
+    <string name="backup_progress_preparing_restore">Đang chuẩn bị khôi phục…</string>
+
+    <string name="backup_progress_starting_backup_task">Đang bắt đầu sao lưu…</string>
+
+    <string name="backup_progress_starting_task">Đang bắt đầu sao lưu…</string>
+
+    <string name="backup_restore_modules">Các mục khôi phục</string>
+
+    <string name="backup_restore_selected">Khôi phục các mục đã chọn</string>
+
+    <string name="backup_restoring">Đang khôi phục dữ liệu…</string>
+
+    <string name="backup_schema">Cấu trúc (Schema)</string>
+
+    <string name="backup_sections_selected_format">%1$d / %2$d mục đã chọn</string>
+
+    <string name="backup_step_format">Bước %1$d / %2$d</string>
+
+    <string name="backup_summary_all">Tất cả các mục</string>
+
+    <string name="backup_summary_none">Chưa chọn mục nào</string>
+
+    <string name="backup_summary_partial">Đã chọn %1$d trên %2$d mục.</string>
+
+    <string name="backup_transfer_in_progress">Đang xử lý dữ liệu…</string>
+
+    <string name="backup_transfer_progress">Tiến độ truyền dữ liệu</string>
+
+    <string name="backup_unknown">Chưa có thông tin</string>
+
+    <string name="backup_unlock">Mở khóa</string>
+
+    <string name="backup_wrong_password">Mật khẩu không đúng. Vui lòng thử lại.</string>
+
+    <string name="data_exported_successfully">Đã xuất dữ liệu thành công</string>
+
+    <string name="data_restored_successfully">Đã khôi phục dữ liệu thành công</string>
+
+    <string name="export_failed_format">Xuất dữ liệu thất bại: %1$s</string>
+
+    <string name="import_backup_hint">Hỗ trợ các tệp sao lưu định dạng .pxpl</string>
+
+    <string name="import_backup_toolbar_title">Nhập bản sao lưu</string>
+
+    <string name="import_browse_file">Chọn tệp sao lưu</string>
+
+    <string name="import_inspecting">Đang kiểm tra tệp…</string>
+
+    <string name="import_no_recent_subtitle">Các bản sao lưu bạn đã tạo hoặc nhập sẽ hiển thị tại đây.</string>
+
+    <string name="import_no_recent_title">Không có bản sao lưu gần đây</string>
+
+    <string name="import_recent_backups">Bản sao lưu gần đây</string>
+
+    <string name="restore_completed_partial_issues">Khôi phục hoàn tất nhưng có một số vấn đề</string>
+
+    <string name="restore_completed_success">Khôi phục dữ liệu thành công</string>
+
+    <string name="restore_could_not_complete">Không thể hoàn tất khôi phục: %1$s</string>
+
+    <string name="restore_failed_format">Khôi phục thất bại: %1$s</string>
+
+    <string name="restore_partial_unresolved_format">Đã khôi phục, lỗi một số mục: %1$s</string>
+</resources>

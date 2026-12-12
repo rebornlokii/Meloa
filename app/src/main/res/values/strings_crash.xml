@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_report_clipboard_label">Crash log</string>
+
+    <string name="crash_report_date_line">Date: %1$s</string>
+
+    <string name="crash_report_error_label">Error:</string>
+
+    <string name="crash_report_share_chooser">Share crash report</string>
+
+    <string name="crash_report_share_subject">Meloa crash report</string>
+
+    <string name="crash_report_stack_preview_label">Stack trace (preview):</string>
+
+    <string name="crash_report_subtitle">The app crashed during your last session. Help us fix this by sharing the crash report.</string>
+
+    <string name="crash_report_title">Oops! Something went wrong</string>
+
+    <string name="toast_crash_log_copied">Crash log copied to clipboard</string>
+</resources>

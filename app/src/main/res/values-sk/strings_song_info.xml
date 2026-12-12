@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_to_favorites">Pridať do obľúbených</string>
+
+    <string name="cd_artist_icon">Interpret</string>
+
+    <string name="cd_audio_format_icon">Formát zvuku</string>
+
+    <string name="cd_choose_song_tone">Vybrať, ako použiť túto skladbu ako systémový zvuk</string>
+
+    <string name="cd_details_tab">Podrobnosti</string>
+
+    <string name="cd_disc_number_icon">Číslo disku</string>
+
+    <string name="cd_duration_icon">Trvanie</string>
+
+    <string name="cd_edit_song_metadata">Upraviť metadáta skladby</string>
+
+    <string name="cd_file_icon">Súbor</string>
+
+    <string name="cd_genre_icon">Žáner</string>
+
+    <string name="cd_info_icon">Informácie</string>
+
+    <string name="cd_provider_icon">Poskytovateľ</string>
+
+    <string name="cd_remove_from_favorites">Odstrániť z obľúbených</string>
+
+    <string name="cd_replaygain_album">ReplayGain albumu</string>
+
+    <string name="cd_replaygain_track">ReplayGain skladby</string>
+
+    <string name="cd_show_metadata_info">Zobraziť informácie</string>
+
+    <string name="cd_song_title_icon">Názov</string>
+
+    <string name="cd_track_number_icon">Číslo skladby</string>
+
+    <string name="edit_song_add_custom_field">Pridať pole metadát</string>
+
+    <string name="edit_song_apply_cover_art">Použiť obal</string>
+
+    <string name="edit_song_change_cover_art">Zmeniť obal</string>
+
+    <string name="edit_song_cover_art_heading">Obal</string>
+
+    <string name="edit_song_cover_art_hint">Vyberte štvorcový obrázok a upravte jeho výrez tak, aby dobre vyzeral v celej aplikácii.</string>
+
+    <string name="edit_song_crop_dialog_hint">Priblížením dvoma prstami a posúvaním upravte výrez.</string>
+
+    <string name="edit_song_crop_dialog_title">Upraviť obal</string>
+
+    <string name="edit_song_custom_field_name">Názov poľa</string>
+
+    <string name="edit_song_custom_field_value">Hodnota</string>
+
+    <string name="edit_song_custom_metadata_description">Nastavte hodnotenie od 0 do 5 alebo pridajte textové polia ako MOOD, COMMENT, YEAR či BPM.</string>
+
+    <string name="edit_song_custom_metadata_formats">Hodnotenie a vlastné polia možno zapísať do súborov MP3, WAV, AIFF, FLAC, OGG, Opus, M4A, M4B a MP4.</string>
+
+    <string name="edit_song_custom_metadata_heading">Voliteľné metadáta</string>
+
+    <string name="edit_song_custom_metadata_invalid">Skontrolujte voliteľné polia metadát.</string>
+
+    <string name="edit_song_delete_cover_art">Odstrániť obal</string>
+
+    <string name="edit_song_got_it">Rozumiem</string>
+
+    <string name="edit_song_info_dialog_body">Úprava metadát skladby môže zmeniť jej zobrazenie a zaradenie v knižnici. Zmeny sú trvalé a nemusia sa dať vrátiť späť.</string>
+
+    <string name="edit_song_info_dialog_title">Úprava metadát skladby</string>
+
+    <string name="edit_song_rating">Hodnotenie (0 – 5)</string>
+
+    <string name="edit_song_rating_not_set">Nenastavené</string>
+
+    <string name="edit_song_remove_custom_field">Odstrániť pole</string>
+
+    <string name="edit_song_toolbar_title">Upraviť skladbu</string>
+
+    <string name="edit_song_unable_to_load_image">Vybraný obrázok sa nepodarilo načítať</string>
+
+    <string name="song_field_album_artist">Interpret albumu</string>
+
+    <string name="song_field_artist">Interpret</string>
+
+    <string name="song_field_composer">Skladateľ</string>
+
+    <string name="song_field_disc_number">Číslo disku</string>
+
+    <string name="song_field_genre">Žáner</string>
+
+    <string name="song_field_replaygain_album_db">ReplayGain albumu (dB)</string>
+
+    <string name="song_field_replaygain_track_db">ReplayGain skladby (dB)</string>
+
+    <string name="song_field_title">Názov</string>
+
+    <string name="song_field_track_number">Číslo skladby</string>
+
+    <string name="song_info_choose_tone">Nastaviť ako zvuk</string>
+
+    <string name="song_info_label_duration">Trvanie</string>
+
+    <string name="song_info_label_path">Cesta k súboru</string>
+
+    <string name="song_info_label_provider">Poskytovateľ</string>
+
+    <string name="song_info_label_song_metadata">Informácie o skladbe</string>
+
+    <string name="song_info_ringtone_failed">Vyzváňanie sa nepodarilo nastaviť: %1$s</string>
+
+    <string name="song_info_ringtone_local_only">Ako vyzváňanie možno použiť iba miestne skladby.</string>
+
+    <string name="song_info_ringtone_missing_file">Zvukový súbor sa nepodarilo pripraviť na použitie ako vyzváňanie.</string>
+
+    <string name="song_info_ringtone_permission_missing">Povolenie meniť nastavenia systému nebolo udelené.</string>
+
+    <string name="song_info_ringtone_permission_prompt">Povoľte možnosť Meniť nastavenia systému a vráťte sa do Meloa. Nastavenie sa dokončí automaticky.</string>
+
+    <string name="song_info_set_as_short">Nastaviť ako</string>
+
+    <string name="song_info_share_chooser_title">Zdieľať súbor skladby cez</string>
+
+    <string name="song_info_tab_details">Podrobnosti</string>
+
+    <string name="song_info_tab_info_badge">ÚDAJE</string>
+
+    <string name="song_info_tab_options">Možnosti</string>
+
+    <string name="song_info_tab_options_badge">MOŽNOSTI</string>
+
+    <string name="song_info_tone_alarm_label">zvuk budíka</string>
+
+    <string name="song_info_tone_alarm_subtitle">Budíky</string>
+
+    <string name="song_info_tone_alarm_title">Zvuk budíka</string>
+
+    <string name="song_info_tone_confirm_action">Nastaviť zvuk</string>
+
+    <string name="song_info_tone_confirm_body">Nastaviť „%1$s“ ako %2$s?</string>
+
+    <string name="song_info_tone_confirm_title">Potvrdiť zmenu zvuku</string>
+
+    <string name="song_info_tone_notification_label">zvuk upozornenia</string>
+
+    <string name="song_info_tone_notification_subtitle">Správy a upozornenia aplikácií</string>
+
+    <string name="song_info_tone_notification_title">Zvuk upozornenia</string>
+
+    <string name="song_info_tone_picker_body">Vyberte, na čo sa má tento zvuk použiť.</string>
+
+    <string name="song_info_tone_picker_title">Použiť túto skladbu ako</string>
+
+    <string name="song_info_tone_ringtone_label">vyzváňanie</string>
+
+    <string name="song_info_tone_ringtone_subtitle">Prichádzajúce hovory</string>
+
+    <string name="song_info_tone_ringtone_title">Vyzváňanie telefónu</string>
+
+    <string name="song_info_tone_success">„%1$s“ je nastavená ako %2$s</string>
+</resources>

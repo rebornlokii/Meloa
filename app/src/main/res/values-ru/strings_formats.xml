@@ -1,19 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="duration_hours_medium">%1$d ч</string>
+
     <!-- Total durations, such as a playlist's length -->
     <string name="duration_hours_minutes_long">%1$d ч %2$02d мин</string>
-    <string name="duration_minutes_long">%1$d мин</string>
+
     <!-- Listening durations, such as the Stats overview total -->
     <string name="duration_hours_minutes_medium">%1$d ч %2$02d м</string>
-    <string name="duration_hours_medium">%1$d ч</string>
-    <string name="duration_minutes_medium">%1$d м</string>
-    <string name="duration_seconds_medium">%1$d с</string>
+
     <!-- Compact listening durations for Stats chips and tiles -->
     <string name="duration_hours_minutes_short">%1$dч %2$02dм</string>
+
     <string name="duration_hours_short">%1$dч</string>
+
+    <string name="duration_minutes_long">%1$d мин</string>
+
+    <string name="duration_minutes_medium">%1$d м</string>
+
     <string name="duration_minutes_short">%1$dм</string>
+
+    <string name="duration_seconds_medium">%1$d с</string>
+
     <string name="duration_seconds_short">%1$dс</string>
+
+    <plurals name="time_ago_days">
+        <item quantity="one">%d день назад</item>
+        <item quantity="few">%d дня назад</item>
+        <item quantity="many">%d дней назад</item>
+        <item quantity="other">%d дня назад</item>
+    </plurals>
+
+    <plurals name="time_ago_hours">
+        <item quantity="one">%d час назад</item>
+        <item quantity="few">%d часа назад</item>
+        <item quantity="many">%d часов назад</item>
+        <item quantity="other">%d часа назад</item>
+    </plurals>
+
+    <string name="time_ago_just_now">Только что</string>
+
+    <plurals name="time_ago_minutes">
+        <item quantity="one">%d минуту назад</item>
+        <item quantity="few">%d минуты назад</item>
+        <item quantity="many">%d минут назад</item>
+        <item quantity="other">%d минуты назад</item>
+    </plurals>
+
     <!-- Relative times, such as the last sync time -->
     <string name="time_ago_never">Никогда</string>
-    <string name="time_ago_just_now">Только что</string>
+
+    <string name="ui_format_percent_d">%1$d%%</string>
 </resources>

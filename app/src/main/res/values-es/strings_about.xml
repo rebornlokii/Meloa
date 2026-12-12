@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_contributions_format">%1$d contrib.</string>
+
+    <string name="about_licenses_sheet_subtitle">Software de terceros, fuentes y datos incluidos en esta app.</string>
+
+    <string name="about_licenses_subtitle">Bibliotecas de código abierto, fuentes y datos incluidos</string>
+
+    <string name="about_licenses_title">Licencias y atribución</string>
+
+    <string name="about_link_fdroid_subtitle">Disponible en el catálogo de F-Droid</string>
+
+    <string name="about_link_fdroid_title">F-Droid</string>
+
+    <string name="about_link_source_title">Código fuente</string>
+
+    <string name="about_maintainer_subtitle">Mantenimiento de la edición FOSS y de la original/no FOSS.</string>
+
+    <string name="about_maintainer_title">Responsables</string>
+
+    <string name="about_project_subtitle">Código, versiones y puntos de entrada a la comunidad.</string>
+
+    <string name="about_project_title">Proyecto</string>
+
+    <string name="about_signal_community_first">Comunidad primero</string>
+
+    <string name="about_signal_material3">Material 3 expresivo</string>
+
+    <string name="about_signal_open_source">Código abierto</string>
+
+    <string name="about_support_body">Ayuda a mantener, revisar y probar la edición FOSS en dispositivos Android reales.</string>
+
+    <string name="about_support_chip_ci">CI y versiones</string>
+
+    <string name="about_support_chip_foss">Mantenimiento FOSS</string>
+
+    <string name="about_support_chip_streaming">Música autoalojada</string>
+
+    <string name="about_support_cta">Patrocinar en GitHub</string>
+
+    <string name="about_support_eyebrow">GitHub Sponsors</string>
+
+    <string name="about_support_title">Apoya a Meloa</string>
+
+    <string name="about_tagline">Música local primero, streaming autoalojado y diseño Material 3 en un solo reproductor FOSS.</string>
+
+    <string name="about_version_format">Versión v%1$s</string>
+
+    <string name="cd_about_open_link">Abrir %1$s</string>
+
+    <string name="cd_contributor_avatar">Avatar de %1$s</string>
+
+    <string name="cd_contributor_icon">Icono de %1$s</string>
+
+    <string name="cd_open_github_profile">Abrir perfil de GitHub</string>
+
+    <string name="cd_open_telegram_profile">Abrir perfil de Telegram</string>
+
+    <string name="licenses_cd_clear_search">Borrar búsqueda</string>
+
+    <string name="licenses_cd_close">Cerrar</string>
+
+    <string name="licenses_cd_copy">Copiar texto de la licencia</string>
+
+    <string name="licenses_detail_license">Licencia</string>
+
+    <string name="licenses_detail_section">Sección</string>
+
+    <string name="licenses_detail_source">Origen</string>
+
+    <string name="licenses_empty_results">Ninguna licencia coincide con \"%1$s\"</string>
+
+    <string name="licenses_search_placeholder">Buscar bibliotecas o licencias…</string>
+
+    <string name="licenses_tab_all">Todo</string>
+
+    <string name="licenses_tab_contributors">Colaboradores</string>
+
+    <string name="licenses_tab_data">Datos</string>
+
+    <string name="licenses_tab_fonts">Fuentes</string>
+
+    <string name="licenses_tab_libraries">Bibliotecas</string>
+
+    <string name="licenses_tab_raw_notice">Aviso original</string>
+
+    <string name="licenses_toast_copied">Texto de la licencia copiado al portapapeles</string>
+
+    <string name="screen_about">Acerca de</string>
+</resources>

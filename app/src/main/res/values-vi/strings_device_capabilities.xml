@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_capabilities_advanced_diagnostics_description">Mặc định tắt. Ghi lại dòng thời gian trễ ngắn để hỗ trợ khắc phục sự cố trong bản beta.</string>
+
+    <string name="device_capabilities_advanced_diagnostics_expires">Hoạt động đến %1$s</string>
+
+    <string name="device_capabilities_advanced_diagnostics_mark_lag">Đánh dấu giật/lag ngay</string>
+
+    <string name="device_capabilities_advanced_diagnostics_marked">Đã đánh dấu thời điểm giật/lag</string>
+
+    <string name="device_capabilities_advanced_diagnostics_title">Chẩn đoán hiệu năng nâng cao</string>
+
+    <string name="device_capabilities_buffer_frames">%1$d khung hình mỗi bộ đệm</string>
+
+    <string name="device_capabilities_finding_clear_body">Các bài hát đã lập chỉ mục hoàn toàn khớp với bộ giải mã Android báo cáo trên thiết bị.</string>
+
+    <string name="device_capabilities_finding_clear_title">Không có vấn đề tương thích lớn</string>
+
+    <string name="device_capabilities_finding_resample_body">Thư viện đạt tới %1$d Hz, cao hơn tần số lấy mẫu đầu ra hiện tại.</string>
+
+    <string name="device_capabilities_finding_resample_title">%1$d bài hát cục bộ có thể bị lấy mẫu lại (resample)</string>
+
+    <string name="device_capabilities_finding_unknown_body">Quét lại toàn bộ thư viện có thể bổ sung thông tin MIME, tốc độ bit và tần số lấy mẫu còn thiếu.</string>
+
+    <string name="device_capabilities_finding_unknown_title">%1$d bài hát có siêu dữ liệu không xác định</string>
+
+    <string name="device_capabilities_finding_unsupported_body">Các định dạng cần kiểm tra: %1$s.</string>
+
+    <string name="device_capabilities_finding_unsupported_title">%1$d bài hát có thể không giải mã được tự nhiên</string>
+
+    <string name="device_capabilities_findings_title">Kết quả tương thích</string>
+
+    <string name="device_capabilities_format_hardware">Bộ giải mã phần cứng</string>
+
+    <string name="device_capabilities_format_library_count">%1$d bài trong thư viện</string>
+
+    <string name="device_capabilities_format_offload">Giải mã phần cứng (Offload)</string>
+
+    <string name="device_capabilities_format_software">Bộ giải mã phần mềm</string>
+
+    <string name="device_capabilities_format_unsupported">Không báo cáo bộ giải mã</string>
+
+    <string name="device_capabilities_formats_supported_count">%1$d bài hát được hỗ trợ</string>
+
+    <string name="device_capabilities_formats_title">Định dạng âm thanh</string>
+
+    <string name="device_capabilities_formats_unknown_count">%1$d định dạng không xác định</string>
+
+    <string name="device_capabilities_hifi_pcm_float">Hi-Fi PCM số thực (Float)</string>
+
+    <string name="device_capabilities_hifi_pcm_float_supporting">Đường truyền đầu ra số thực 32-bit</string>
+
+    <string name="device_capabilities_memory_available_of">khả dụng trên %1$s</string>
+
+    <string name="device_capabilities_memory_title">Bộ nhớ RAM</string>
+
+    <string name="device_capabilities_metric_formats">Định dạng hỗ trợ</string>
+
+    <string name="device_capabilities_metric_hw_decoders">Bộ giải mã phần cứng</string>
+
+    <string name="device_capabilities_metric_local_music">Nhạc cục bộ</string>
+
+    <string name="device_capabilities_more_count">+%1$d mục khác</string>
+
+    <string name="device_capabilities_no">Không</string>
+
+    <string name="device_capabilities_offload_empty">Không có định dạng nén nào báo cáo hỗ trợ giải mã phần cứng.</string>
+
+    <string name="device_capabilities_offload_title">Định dạng sẵn sàng phần cứng (Offload)</string>
+
+    <string name="device_capabilities_output_bluetooth">Âm thanh Bluetooth</string>
+
+    <string name="device_capabilities_output_builtin">Loa tích hợp</string>
+
+    <string name="device_capabilities_output_digital">Đầu ra kỹ thuật số</string>
+
+    <string name="device_capabilities_output_other">Đầu ra khác</string>
+
+    <string name="device_capabilities_output_usb">Âm thanh USB</string>
+
+    <string name="device_capabilities_output_wired">Tai nghe có dây</string>
+
+    <string name="device_capabilities_outputs_empty">Android không báo cáo tuyến đầu ra âm thanh nào.</string>
+
+    <string name="device_capabilities_outputs_title">Đầu ra phát hiện được</string>
+
+    <string name="device_capabilities_playback_path_title">Đường dẫn phát lại</string>
+
+    <string name="device_capabilities_ready_title">Sẵn sàng</string>
+
+    <string name="device_capabilities_renderers_count">%1$s bộ kết xuất (renderers)</string>
+
+    <string name="device_capabilities_report_copied">Đã sao chép báo cáo vào bộ nhớ tạm</string>
+
+    <string name="device_capabilities_report_copy">Sao chép</string>
+
+    <string name="device_capabilities_report_description">Tạo báo cáo chẩn đoán có thể chia sẻ để giúp chúng tôi phân loại độ trễ khi phát hoặc quét. Báo cáo chỉ chứa dữ liệu thiết bị, thư viện và thời gian — không bao gồm đường dẫn tệp, tiêu đề hoặc nghệ sĩ.</string>
+
+    <string name="device_capabilities_report_generate">Tạo báo cáo</string>
+
+    <string name="device_capabilities_report_regenerate">Tạo lại</string>
+
+    <string name="device_capabilities_report_share">Chia sẻ</string>
+
+    <string name="device_capabilities_report_share_title">Báo cáo hiệu năng Meloa</string>
+
+    <string name="device_capabilities_report_title">Báo cáo hiệu năng</string>
+
+    <string name="device_capabilities_review_title">Cần xem lại</string>
+
+    <string name="device_capabilities_storage_available">Còn trống</string>
+
+    <string name="device_capabilities_storage_cloud_count">%1$d bài hát đám mây</string>
+
+    <string name="device_capabilities_storage_device_used">Đã sử dụng</string>
+
+    <string name="device_capabilities_storage_less_than_one_percent">&lt; 1%</string>
+
+    <string name="device_capabilities_storage_music_count">%1$d bài hát cục bộ</string>
+
+    <string name="device_capabilities_storage_music_footprint">Tỷ lệ dung lượng nhạc</string>
+
+    <string name="device_capabilities_storage_music_size">Dung lượng nhạc</string>
+
+    <string name="device_capabilities_storage_percent">%1$d%%</string>
+
+    <string name="device_capabilities_storage_title">Bộ nhớ</string>
+
+    <string name="device_capabilities_storage_total">Tổng cộng %1$s</string>
+
+    <string name="device_capabilities_storage_unavailable_count">%1$d tệp không thể đọc</string>
+
+    <string name="device_capabilities_unknown_short">Không rõ</string>
+
+    <string name="device_capabilities_yes">Có</string>
+
+    <string name="device_info_title">Khả năng của thiết bị</string>
+
+    <string name="device_key_android_version">Phiên bản Android</string>
+
+    <string name="device_key_brand">Thương hiệu</string>
+
+    <string name="device_key_device">Mã thiết bị</string>
+
+    <string name="device_key_hardware">Phần cứng</string>
+
+    <string name="device_key_manufacturer">Nhà sản xuất</string>
+
+    <string name="device_key_model">Mẫu máy</string>
+
+    <string name="device_key_sdk_version">Cấp SDK</string>
+
+    <string name="device_label_low_latency">Độ trễ thấp</string>
+
+    <string name="device_label_pro_audio">Âm thanh chuyên nghiệp (Pro Audio)</string>
+
+    <string name="device_label_sample_rate">Tần số lấy mẫu</string>
+
+    <string name="device_section_exoplayer">Trình phát ExoPlayer</string>
+
+    <string name="device_value_hz">%1$d Hz</string>
+</resources>

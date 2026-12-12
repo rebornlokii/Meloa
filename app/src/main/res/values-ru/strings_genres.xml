@@ -1,6 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="library_tab_genres">Жанры</string>
-    <string name="lib_empty_genres_title">Жанры не найдены</string>
+    <string name="add_custom_genre">Добавить свой</string>
+
+    <string name="add_custom_genre_title">Добавить свой жанр</string>
+
+    <string name="cd_genre_illustration">Иллюстрация жанра</string>
+
+    <string name="genre_label_format">Жанр: %1$s</string>
+
+    <string name="genre_name_label">Название жанра</string>
+
+    <string name="genre_quick_fill">Быстро заполнить жанр</string>
+
+    <string name="genre_shuffle_label">Перемешать %1$s</string>
+
+    <string name="genre_sort_album">Альбом</string>
+
+    <string name="genre_sort_artist">Исполнитель</string>
+
+    <string name="genre_sort_by">Сортировать по</string>
+
+    <string name="genre_sort_shuffle">Перемешать</string>
+
+    <string name="genre_sort_title">Сортировка и воспроизведение</string>
+
+    <string name="genre_sort_title_opt">Название</string>
+
     <string name="lib_empty_genres_subtitle">Здесь появятся жанры из тегов ваших треков.</string>
+
+    <string name="lib_empty_genres_title">Жанры не найдены</string>
+
+    <string name="library_tab_genres">Жанры</string>
+
+    <string name="nav_error_genre_id_missing">Ошибка: отсутствует ID жанра</string>
+
+    <string name="new_genre">Новый жанр</string>
+
+    <string name="quick_fill">Быстрое заполнение</string>
+
+    <string name="quick_fill_choose_genre">Выбрать жанр</string>
+
+    <string name="quick_fill_select_songs">Выбрать песни</string>
+
+    <string name="search_songs_label">Поиск песен</string>
+
+    <string name="select_a_genre">Выберите жанр</string>
+
+    <string name="select_icon">Выбрать иконку</string>
 </resources>

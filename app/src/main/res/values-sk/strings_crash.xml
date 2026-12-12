@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_report_clipboard_label">Záznam o páde</string>
+
+    <string name="crash_report_date_line">Dátum: %1$s</string>
+
+    <string name="crash_report_error_label">Chyba:</string>
+
+    <string name="crash_report_share_chooser">Zdieľať hlásenie o páde</string>
+
+    <string name="crash_report_share_subject">Hlásenie o páde aplikácie Meloa</string>
+
+    <string name="crash_report_stack_preview_label">Priebeh volaní (ukážka):</string>
+
+    <string name="crash_report_subtitle">Aplikácia sa pri poslednom použití nečakane ukončila. Zdieľaním hlásenia o páde nám pomôžete problém opraviť.</string>
+
+    <string name="crash_report_title">Niečo sa pokazilo</string>
+
+    <string name="toast_crash_log_copied">Záznam o páde je skopírovaný do schránky</string>
+</resources>

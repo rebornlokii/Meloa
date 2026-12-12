@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_rebuild_database_message">Ini akan sepenuhnya membangun kembali pustaka musik Anda dari awal. Semua lirik yang diimpor, favorit, dan metadata kustom akan hilang. Tindakan ini tidak dapat dibatalkan.</string>
+
+    <string name="dialog_rebuild_database_title">Bangun kembali database?</string>
+
+    <string name="library_background_sync_cache">Membersihkan cache sampul album...</string>
+
+    <string name="library_background_sync_cloud">Menyinkronkan sumber cloud...</string>
+
+    <string name="library_background_sync_lyrics">Memindai lirik...</string>
+
+    <string name="rebuild">Bangun Ulang</string>
+
+    <string name="sync_complete">Sinkronisasi selesai</string>
+
+    <string name="sync_failed_toast">Sinkronisasi pustaka gagal. Tarik ke bawah untuk menyegarkan dan coba lagi.</string>
+
+    <string name="sync_files_progress">%1$d dari %2$d file</string>
+
+    <string name="sync_in_progress">Menyinkronkan pustaka…</string>
+
+    <string name="sync_indicator_rebuilding">Membangun kembali database</string>
+
+    <string name="sync_pending">Menunggu…</string>
+
+    <string name="sync_percent">%1$d%%</string>
+
+    <string name="sync_phase_cleaning_cache">Membersihkan cache sampul album</string>
+
+    <string name="sync_phase_completing">Menyelesaikan sinkronisasi</string>
+
+    <string name="sync_phase_preparing">Mempersiapkan sinkronisasi</string>
+
+    <string name="sync_phase_processing_tracks">Memproses lagu</string>
+
+    <string name="sync_phase_reading_mediastore">Membaca MediaStore</string>
+
+    <string name="sync_phase_saving_db">Menyimpan ke database</string>
+
+    <string name="sync_phase_scanning_lrc">Memindai file lirik</string>
+
+    <string name="sync_phase_syncing_cloud">Menyinkronkan sumber cloud</string>
+
+    <string name="sync_preparing_library">Mempersiapkan pustaka Anda…</string>
+
+    <string name="sync_processing">Memproses file…</string>
+
+    <string name="sync_progress_detailed">%1$s • %2$d%% (%3$d/%4$d)</string>
+
+    <string name="sync_progress_indeterminate">%1$s…</string>
+
+    <string name="sync_scanned_count">Memindai %1$d dari %2$d lagu</string>
+
+    <string name="sync_scanning">Memindai file musik…</string>
+
+    <string name="syncing_library">Menyinkronkan pustaka…</string>
+
+    <string name="toast_rebuilding_database">Membangun kembali database…</string>
+</resources>

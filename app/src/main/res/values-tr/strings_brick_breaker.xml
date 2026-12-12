@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brick_cd_close">Kapat</string>
+
+    <string name="brick_drag_paddle">Raketi hareket ettirmek için sürükleyin</string>
+
+    <string name="brick_game_over">OYUN BİTTİ</string>
+
+    <string name="brick_high">EN YÜKSEK %1$d</string>
+
+    <string name="brick_high_score">EN YÜKSEK PUAN  %1$d</string>
+
+    <string name="brick_level_complete">SEVİYE TAMAMLANDI!</string>
+
+    <string name="brick_next_level">Sonraki Seviye</string>
+
+    <string name="brick_play">Oynat</string>
+
+    <string name="brick_play_random">Rastgele Müzik Çal</string>
+
+    <string name="brick_restart">Oyunu Yeniden Başlat</string>
+
+    <string name="brick_score_line">Puan: %1$d</string>
+
+    <string name="brick_stat_lives">CAN</string>
+
+    <string name="brick_stat_lvl">SEVİYE %1$d</string>
+
+    <string name="brick_stat_score">PUAN</string>
+
+    <string name="brick_tap_relaunch">YENİDEN BAŞLATMAK İÇİN DOKUN</string>
+
+    <string name="brick_title">Tuğla Kırıcı</string>
+
+    <string name="brick_try_again">Tekrar Dene?</string>
+</resources>

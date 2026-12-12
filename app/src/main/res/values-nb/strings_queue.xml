@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_clear_queue">Tøm kø</string>
+
+    <string name="action_locate_current_song">Finn gjeldende sang</string>
+
+    <string name="action_save_as_playlist">Lagre som spilleliste</string>
+
+    <string name="cd_dismiss_song">Fjern sang</string>
+
+    <string name="cd_queue_actions">Kø-handlinger</string>
+
+    <string name="cd_remove_from_playlist">Fjern fra spilleliste</string>
+
+    <string name="cd_sleep_timer">Sleep timer</string>
+
+    <string name="cd_toggle_repeat">Gjenta sanger</string>
+
+    <string name="cd_toggle_shuffle">Bland sanger</string>
+
+    <string name="clear_queue_dialog_message">Er du sikker på at du vil tømme alle sanger fra køen, bortsett fra den gjeldende?</string>
+
+    <string name="clear_queue_dialog_title">Tøm kø</string>
+
+    <string name="enter_playlist_name">Skriv inn et navn</string>
+
+    <string name="more_options_for_song">Flere alternativer for %1$s</string>
+
+    <plurals name="n_songs_selected">
+        <item quantity="one">%d sang valgt</item>
+        <item quantity="other">%d sanger valgt</item>
+    </plurals>
+
+    <string name="no_songs_match_query">Ingen sanger samsvarer med \"%1$s\"</string>
+
+    <string name="queue_current">Gjeldende kø</string>
+
+    <string name="queue_empty">Køen er tom.</string>
+
+    <string name="queue_named_suffix">%1$s-kø</string>
+
+    <string name="queue_next_up">Neste</string>
+
+    <string name="queue_removed">fjernet</string>
+
+    <string name="queue_source_fallback">Kø</string>
+
+    <string name="queue_subtitle_empty">Køen er tom for øyeblikket.</string>
+
+    <plurals name="queue_tracks_lined_up">
+        <item quantity="one">1 spor i kø.</item>
+        <item quantity="other">%d spor i kø.</item>
+    </plurals>
+
+    <string name="search_songs_to_include_placeholder">Søk etter sanger…</string>
+</resources>

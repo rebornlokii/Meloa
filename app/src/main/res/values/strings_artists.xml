@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_cd_configure">Configure</string>
+
+    <string name="artist_ex_1_in">\"Artist1/Artist2\"</string>
+
+    <string name="artist_ex_1_out">Artist1, Artist2</string>
+
+    <string name="artist_ex_2_in">\"Drake feat. Rihanna\"</string>
+
+    <string name="artist_ex_2_out">Drake, Rihanna</string>
+
+    <string name="artist_ex_3_in">\"Marshmello x Bastille\"</string>
+
+    <string name="artist_ex_3_out">Marshmello, Bastille</string>
+
+    <string name="artist_ex_4_in">\"Song (ft. B)\" by A</string>
+
+    <string name="artist_ex_4_out">A, B</string>
+
+    <string name="artist_ex_5_in">\"AC\\DC\"</string>
+
+    <string name="artist_ex_5_out">AC/DC (escaped)</string>
+
+    <string name="artist_example_arrow"> → </string>
+
+    <string name="artist_example_bullet">♪</string>
+
+    <string name="artist_examples_title">Examples</string>
+
+    <string name="artist_extract_from_title">Extract Artists from Title</string>
+
+    <string name="artist_extract_from_title_sub">Detect feat., ft., with in song titles</string>
+
+    <string name="artist_group_by_album_artist">Group by Album Artist</string>
+
+    <string name="artist_group_by_album_artist_sub">Group the Artists tab and albums by album artist, so featured and compilation artists don\'t clutter the list</string>
+
+    <string name="artist_info_body">Meloa splits artist tags using character delimiters (/, ;, &amp;) and word delimiters (feat., ft., vs., x). Word delimiters are matched case-insensitively.
+
+"Extract Artists from Title" detects patterns like (feat. Artist) in song titles.
+
+Backslash (\) can be used to escape character delimiters.</string>
+
+    <string name="artist_info_title">About Multi-Artist Parsing</string>
+
+    <string name="artist_item_char_delimiters">Character Delimiters</string>
+
+    <string name="artist_item_char_delimiters_current">Current: %1$s</string>
+
+    <string name="artist_item_word_delimiters">Word Delimiters</string>
+
+    <string name="artist_rescan">Rescan</string>
+
+    <string name="artist_rescan_banner_body">Artist settings have changed. Rescan your library to apply.</string>
+
+    <string name="artist_rescan_banner_title">Rescan Required</string>
+
+    <string name="artist_rescan_scanning">Scanning…</string>
+
+    <string name="artist_section_library_org">Library Organization</string>
+
+    <string name="artist_section_multi_parsing">Multi-Artist Parsing</string>
+
+    <string name="artist_word_current_prefix">Current: %1$s</string>
+
+    <string name="artist_word_none">None</string>
+
+    <string name="cd_collapse_title">Collapse %1$s</string>
+
+    <string name="cd_expand_title">Expand %1$s</string>
+
+    <string name="cd_open_album_title">Open album %1$s</string>
+
+    <string name="cd_play_title">Play %1$s</string>
+
+    <string name="change_photo">Change photo</string>
+
+    <string name="edit_artist_image_cd">Edit artist image</string>
+
+    <string name="reset_to_default">Reset to default</string>
+</resources>

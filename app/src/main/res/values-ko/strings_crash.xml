@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_report_clipboard_label">크래시 로그</string>
+
+    <string name="crash_report_date_line">날짜: %1$s</string>
+
+    <string name="crash_report_error_label">오류:</string>
+
+    <string name="crash_report_share_chooser">크래시 보고서 공유</string>
+
+    <string name="crash_report_share_subject">Meloa 크래시 보고서</string>
+
+    <string name="crash_report_stack_preview_label">스택 트레이스 (미리보기):</string>
+
+    <string name="crash_report_subtitle">지난 세션 중에 앱이 종료되었습니다. 문제 해결을 위해 크래시 보고서를 공유해 주세요.</string>
+
+    <string name="crash_report_title">문제가 발생했습니다</string>
+
+    <string name="toast_crash_log_copied">크래시 로그가 클립보드에 복사되었습니다</string>
+</resources>

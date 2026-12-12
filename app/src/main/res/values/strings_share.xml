@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_save_song_card">Save song card</string>
+
+    <string name="cd_share_song_card">Share song card</string>
+
+    <string name="cd_share_song_file">Share song file</string>
+
+    <string name="share_card_chooser_title">Share song card</string>
+
+    <string name="share_card_format_square">Square</string>
+
+    <string name="share_card_format_story">Story</string>
+
+    <string name="share_card_now_playing">Now playing</string>
+
+    <string name="share_card_save">Save image</string>
+
+    <string name="share_card_save_failed">Could not save the music card</string>
+
+    <string name="share_card_saved">Card saved to Pictures</string>
+
+    <string name="share_card_share">Share</string>
+
+    <string name="share_card_share_failed">Could not share the music card</string>
+
+    <string name="share_card_share_text">%1$s by %2$s · %3$s</string>
+
+    <string name="share_card_title">Share music card</string>
+</resources>

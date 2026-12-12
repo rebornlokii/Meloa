@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_app_version">App-versjon</string>
+
+    <string name="backup_cd_clear_selection">Tøm valg</string>
+
+    <string name="backup_cd_select_all">Velg alle</string>
+
+    <string name="backup_confirm_export_pxpl">Eksporter .pxpl</string>
+
+    <string name="backup_created">Opprettet</string>
+
+    <string name="backup_details">Detaljer om sikkerhetskopi</string>
+
+    <string name="backup_device">Enhet</string>
+
+    <string name="backup_dialog_creating">Oppretter sikkerhetskopi</string>
+
+    <string name="backup_dialog_restoring">Gjenoppretter sikkerhetskopi</string>
+
+    <string name="backup_dialog_supporting_export">Velg nøyaktig hva du vil inkludere i sikkerhetskopien.</string>
+
+    <string name="backup_encrypt_subtitle">Beskytt filen med et passord (AES-256). Du trenger det for å gjenopprette.</string>
+
+    <string name="backup_encrypt_title">Krypter sikkerhetskopi</string>
+
+    <string name="backup_encrypted_prompt_body">Denne sikkerhetskopien er beskyttet med et passord. Skriv det inn for å fortsette.</string>
+
+    <string name="backup_encrypted_prompt_title">Kryptert sikkerhetskopi</string>
+
+    <string name="backup_entries_replace_current">%1$d oppføringer · Vil erstatte gjeldende data</string>
+
+    <string name="backup_entries_will_replace">%1$d oppføringer · Vil erstatte gjeldende data</string>
+
+    <string name="backup_exporting">Eksporterer</string>
+
+    <string name="backup_history_modules_line">%1$d moduler · v%2$s · skjema v%3$d</string>
+
+    <string name="backup_how_body">Velg seksjoner, eksporter en .pxpl-fil, og importer den senere. Gjenoppretting erstatter bare de valgte seksjonene.</string>
+
+    <string name="backup_how_title">Hvordan sikkerhetskopi fungerer</string>
+
+    <string name="backup_importing">Importerer</string>
+
+    <string name="backup_invalid_format">Ugyldig sikkerhetskopi: %1$s</string>
+
+    <string name="backup_manifest_device_line">%1$s %2$s</string>
+
+    <string name="backup_manifest_schema_v">v%1$d</string>
+
+    <string name="backup_modules_selected">%1$d av %2$d moduler valgt</string>
+
+    <string name="backup_password_confirm_hint">Bekreft passord</string>
+
+    <string name="backup_password_hint">Passord for sikkerhetskopi</string>
+
+    <string name="backup_password_mismatch">Passordene er ikke like.</string>
+
+    <string name="backup_password_too_short">Bruk minst 4 tegn.</string>
+
+    <string name="backup_progress_preparing_backup">Forbereder sikkerhetskopi</string>
+
+    <string name="backup_progress_preparing_restore">Forbereder gjenoppretting</string>
+
+    <string name="backup_progress_starting_backup_task">Starter sikkerhetskopieringsoppgave.</string>
+
+    <string name="backup_progress_starting_task">Starter gjenopprettingsoppgave.</string>
+
+    <string name="backup_restore_modules">Gjenopprett moduler</string>
+
+    <string name="backup_restore_selected">Gjenopprett valgte</string>
+
+    <string name="backup_restoring">Gjenoppretter</string>
+
+    <string name="backup_schema">Skjema</string>
+
+    <string name="backup_sections_selected_format">%1$d av %2$d seksjoner valgt</string>
+
+    <string name="backup_step_format">Trinn %1$d av %2$d</string>
+
+    <string name="backup_summary_all">Alle seksjoner valgt.</string>
+
+    <string name="backup_summary_none">Ingen seksjoner valgt.</string>
+
+    <string name="backup_summary_partial">Valgt %1$d av %2$d seksjoner.</string>
+
+    <string name="backup_transfer_in_progress">Overføring pågår…</string>
+
+    <string name="backup_transfer_progress">Overføring pågår…</string>
+
+    <string name="backup_unknown">Ukjent</string>
+
+    <string name="backup_unlock">Lås opp</string>
+
+    <string name="backup_wrong_password">Feil passord. Prøv igjen.</string>
+
+    <string name="data_exported_successfully">Data eksportert</string>
+
+    <string name="data_restored_successfully">Data gjenopprettet</string>
+
+    <string name="export_failed_format">Eksport mislyktes: %1$s</string>
+
+    <string name="import_backup_hint">Velg en .pxpl-fil for inspeksjon. Du velger hvilke seksjoner som skal gjenopprettes i neste trinn.</string>
+
+    <string name="import_backup_toolbar_title">Importer sikkerhetskopi</string>
+
+    <string name="import_browse_file">Bla etter fil</string>
+
+    <string name="import_inspecting">Inspiserer…</string>
+
+    <string name="import_no_recent_subtitle">Tidligere importerte sikkerhetskopier vil vises her.</string>
+
+    <string name="import_no_recent_title">Ingen nylige sikkerhetskopier</string>
+
+    <string name="import_recent_backups">Nylige sikkerhetskopier</string>
+
+    <string name="restore_completed_partial_issues">Gjenoppretting fullført med noen uløste problemer.</string>
+
+    <string name="restore_completed_success">Sikkerhetskopi gjenopprettet</string>
+
+    <string name="restore_could_not_complete">Gjenoppretting kunne ikke fullføres: %1$s</string>
+
+    <string name="restore_failed_format">Gjenoppretting mislyktes: %1$s</string>
+
+    <string name="restore_partial_unresolved_format">Gjenoppretting fullført med uløste problemer. Mislyktes: %1$s</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brick_cd_close">Tutup</string>
+
+    <string name="brick_drag_paddle">Seret untuk menggerakkan pemukul</string>
+
+    <string name="brick_game_over">PERMAINAN BERAKHIR</string>
+
+    <string name="brick_high">TERTINGGI %1$d</string>
+
+    <string name="brick_high_score">SKOR TERTINGGI  %1$d</string>
+
+    <string name="brick_level_complete">LEVEL SELESAI!</string>
+
+    <string name="brick_next_level">Level Berikutnya</string>
+
+    <string name="brick_play">Putar</string>
+
+    <string name="brick_play_random">Putar Musik Acak</string>
+
+    <string name="brick_restart">Mulai Ulang Game</string>
+
+    <string name="brick_score_line">Skor: %1$d</string>
+
+    <string name="brick_stat_lives">NYAWA</string>
+
+    <string name="brick_stat_lvl">LEVEL %1$d</string>
+
+    <string name="brick_stat_score">SKOR</string>
+
+    <string name="brick_tap_relaunch">KETUK UNTUK MEMULAI KEMBALI</string>
+
+    <string name="brick_title">Brick Breaker</string>
+
+    <string name="brick_try_again">Coba Lagi?</string>
+</resources>

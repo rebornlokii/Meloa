@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_hidden">Masqué</string>
+
+    <string name="cd_reset_presets_default">Réinitialiser aux valeurs par défaut</string>
+
+    <string name="cd_visible">Visible</string>
+
+    <string name="eq_band_bass">Basses</string>
+
+    <string name="eq_band_bass_low">Basses / Graves</string>
+
+    <string name="eq_band_high_mids">Hauts médiums</string>
+
+    <string name="eq_band_low_mids">Bas médiums</string>
+
+    <string name="eq_band_mid_high">Médiums / Aigus</string>
+
+    <string name="eq_band_treble">Aigus</string>
+
+    <string name="eq_bass_boost">Amplification des basses</string>
+
+    <string name="eq_change_view_mode_cd">Changer le mode d\'affichage</string>
+
+    <string name="eq_custom_preset_cd">Préréglage personnalisé</string>
+
+    <string name="eq_disable_cd">Désactiver l\'égaliseur</string>
+
+    <string name="eq_edit_presets_cd">Modifier les préréglages</string>
+
+    <string name="eq_edit_tab_title">Modifier</string>
+
+    <string name="eq_effect_not_supported">Non pris en charge</string>
+
+    <string name="eq_effect_not_supported_device">Non pris en charge sur cet appareil</string>
+
+    <string name="eq_enable_cd">Activer l\'égaliseur</string>
+
+    <string name="eq_frequency_response">Réponse en fréquence</string>
+
+    <string name="eq_loudness">Volume sonore</string>
+
+    <string name="eq_page_n">Page %1$d</string>
+
+    <string name="eq_presets_cd">Préréglages</string>
+
+    <string name="eq_unit_hz">Hz</string>
+
+    <string name="eq_virtualizer">Virtualiseur</string>
+
+    <string name="eq_volume">Volume</string>
+
+    <string name="equalizer_action_save_new">Enregistrer nouveau</string>
+
+    <string name="equalizer_preset_name_label">Nom du préréglage</string>
+
+    <string name="equalizer_rename_preset_title">Renommer le préréglage</string>
+
+    <string name="equalizer_save_custom_preset_body">Entrez un nom pour votre préréglage d\'égaliseur personnalisé.</string>
+
+    <string name="equalizer_save_custom_preset_title">Enregistrer le préréglage personnalisé</string>
+
+    <string name="error_name_empty">Le nom ne peut pas être vide</string>
+
+    <string name="manage_presets_title">Gérer les préréglages</string>
+
+    <string name="presets_cd_delete">Supprimer</string>
+
+    <string name="presets_cd_pin">Épingler</string>
+
+    <string name="presets_cd_rename">Renommer</string>
+
+    <string name="presets_cd_unpin">Désépingler</string>
+
+    <string name="presets_drag_hint">Faites glisser pour réordonner • Appuyez sur l\'œil pour afficher ou masquer</string>
+
+    <string name="presets_empty">Aucun préréglage personnalisé enregistré pour le moment.</string>
+
+    <string name="presets_saved_title">Préréglages enregistrés</string>
+
+    <string name="reset_presets_message">Cela restaurera l\'ordre et la visibilité des préréglages par défaut. Continuer ?</string>
+
+    <string name="reset_presets_title">Réinitialiser les préréglages</string>
+</resources>

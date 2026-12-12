@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="daily_mix_based_on_history">بناءً على تاريخ الاستماع</string>
+
+    <string name="daily_mix_heading">المزيج اليومي</string>
+
+    <string name="daily_mix_queue_name">المزيج اليومي (Daily Mix)</string>
+
+    <string name="daily_mix_see_all">تحقق من كامل المزيج اليومي</string>
+
+    <string name="daily_mix_title">المزيج اليومي</string>
+
+    <string name="date_today">اليوم</string>
+
+    <string name="date_yesterday">أمس</string>
+
+    <string name="home_empty_placeholder_refresh">تحديث</string>
+
+    <string name="home_empty_placeholder_subtitle">سيظهر مزيجك الموسيقي هنا عندما يعثر Meloa على أغانٍ أو يزامن مصدراً.</string>
+
+    <string name="home_empty_placeholder_title">لا توجد بيانات لعرضها بعد</string>
+
+    <string name="home_option_dj_mashup">مزج DJ (Mashup)</string>
+
+    <string name="home_recently_added_play_cd">تشغيل الأغاني المضافة مؤخراً</string>
+
+    <string name="home_recently_added_title">أُضيف مؤخراً</string>
+
+    <string name="home_your_mix_queue_name">المزيج الخاص بك</string>
+
+    <string name="home_your_mix_subtitle">مزيج اليوم المختار لك</string>
+
+    <string name="home_your_mix_title">المزيج\nالخاص بك</string>
+
+    <string name="play_latest">تشغيل الأحدث</string>
+
+    <string name="queue_recently_played">المشغلة حديثاً</string>
+
+    <string name="recent_empty_subtitle">قم بتغيير النطاق الزمني أو تشغيل المزيد من الأغاني لملء هذا الجدول الزمني.</string>
+
+    <string name="recent_empty_title">لا توجد أغانٍ مشغلة مؤخراً في %1$s</string>
+
+    <string name="recently_played_section_title">المشغلة حديثاً</string>
+
+    <string name="recently_played_title">المشغلة حديثاً</string>
+
+    <plurals name="songs_dot_duration">
+        <item quantity="zero">لا توجد أغانٍ • %2$s</item>
+        <item quantity="one">أغنية واحدة • %2$s</item>
+        <item quantity="two">أغنيتان • %2$s</item>
+        <item quantity="few">%1$d أغانٍ • %2$s</item>
+        <item quantity="many">%1$d أغنية • %2$s</item>
+        <item quantity="other">%1$d أغنية • %2$s</item>
+    </plurals>
+</resources>

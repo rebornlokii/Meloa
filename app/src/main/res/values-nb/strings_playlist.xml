@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adjust_cover_hint">Bruk gester for å finne den perfekte utsnittet</string>
+
+    <string name="adjust_cover_title">Juster coverbildet</string>
+
+    <string name="auto_generated_collage">Autogenerert kollasj</string>
+
+    <string name="background_color">Bakgrunnsfarge</string>
+
+    <string name="cd_add_photo">Legg til bilde</string>
+
+    <string name="cd_back_or_cancel">Tilbake eller Avbryt</string>
+
+    <string name="change">Endre</string>
+
+    <string name="corner_radius">Hjørneradius</string>
+
+    <string name="create">Opprett</string>
+
+    <string name="create_playlist_add_songs">Legg til sanger</string>
+
+    <string name="create_playlist_creation_mode_manual">Manuell</string>
+
+    <string name="create_playlist_dialog_title">Ny spilleliste</string>
+
+    <string name="create_playlist_edit_title">Rediger spilleliste</string>
+
+    <string name="create_playlist_name_label">Spillelistenavn</string>
+
+    <string name="create_playlist_name_placeholder">Min spilleliste</string>
+
+    <string name="create_playlist_subtitle">Velg opprettelsesmetode.</string>
+
+    <string name="create_playlist_title">Opprett spilleliste</string>
+
+    <string name="creation_mode_manual_subtitle">Design grafikk, ikon og form, og velg sanger selv.</string>
+
+    <string name="creation_mode_smart">Smart</string>
+
+    <string name="curve">Kurve</string>
+
+    <string name="delete_playlist">Slett spilleliste</string>
+
+    <string name="delete_playlist_confirm_body">Er du sikker på at du vil slette denne spillelisten?</string>
+
+    <string name="delete_playlist_confirm_title">Slett spilleliste?</string>
+
+    <plurals name="delete_playlists_confirmation_body">
+        <item quantity="one">Er du sikker på at du vil slette %d spilleliste?</item>
+        <item quantity="other">Er du sikker på at du vil slette %d spillelister?</item>
+    </plurals>
+
+    <plurals name="delete_playlists_confirmation_title">
+        <item quantity="one">Slett %d spilleliste?</item>
+        <item quantity="other">Slett %d spillelister?</item>
+    </plurals>
+
+    <string name="done">Ferdig</string>
+
+    <string name="edit_cover_title">Rediger cover</string>
+
+    <string name="export_playlist">Eksporter spilleliste</string>
+
+    <plurals name="exported_playlists_message">
+        <item quantity="one">Eksporterte %1$d spilleliste til %2$s</item>
+        <item quantity="other">Eksporterte %1$d spillelister til %2$s</item>
+    </plurals>
+
+    <string name="icon_symbol">Ikonsymbol</string>
+
+    <plurals name="n_songs_added_to_favorites">
+        <item quantity="one">%d sang lagt til i favoritter</item>
+        <item quantity="other">%d sanger lagt til i favoritter</item>
+    </plurals>
+
+    <plurals name="n_songs_added_to_queue">
+        <item quantity="one">%d sang lagt til i kø</item>
+        <item quantity="other">%d sanger lagt til i kø</item>
+    </plurals>
+
+    <plurals name="n_songs_removed_from_favorites">
+        <item quantity="one">%d sang fjernet fra favoritter</item>
+        <item quantity="other">%d sanger fjernet fra favoritter</item>
+    </plurals>
+
+    <plurals name="n_songs_will_play_next">
+        <item quantity="one">%d sang spilles neste</item>
+        <item quantity="other">%d sanger spilles neste</item>
+    </plurals>
+
+    <string name="new_name">Nytt navn</string>
+
+    <string name="new_playlist">Ny spilleliste</string>
+
+    <string name="new_playlist_hint">Trykk på «Ny spilleliste»-knappen for å starte.</string>
+
+    <string name="new_smart_playlist">Ny smart spilleliste</string>
+
+    <string name="next">Neste</string>
+
+    <string name="no_playlist_created">Ingen spillelister er opprettet ennå.</string>
+
+    <string name="pick_image">Velg bilde</string>
+
+    <string name="play_it">Spill den</string>
+
+    <string name="playlist_add_songs">Legg til sanger</string>
+
+    <string name="playlist_created_songs_added_toast">Spilleliste opprettet og sanger lagt til</string>
+
+    <string name="playlist_creation_mode_manual">Manuelt</string>
+
+    <string name="playlist_dismissed_message">Spilleliste lukket</string>
+
+    <string name="playlist_edit_action">Rediger spilleliste</string>
+
+    <string name="playlist_empty_add_hint">Trykk på \'Legg til sanger\' for å starte.</string>
+
+    <string name="playlist_empty_folder_body">Denne mappen inneholder ingen sanger.</string>
+
+    <string name="playlist_empty_smart_body">Ingen sanger samsvarer med denne smartregelen ennå.</string>
+
+    <string name="playlist_empty_title">Denne spillelisten er tom.</string>
+
+    <string name="playlist_export_failed">Eksport mislyktes: %1$s</string>
+
+    <string name="playlist_name_label">Navn på spilleliste</string>
+
+    <string name="playlist_name_placeholder">Min kule miks</string>
+
+    <string name="playlist_none_to_export">Ingen spillelister å eksportere</string>
+
+    <string name="playlist_none_to_share">Ingen spillelister å dele</string>
+
+    <string name="playlist_not_found">Spilleliste ikke funnet.</string>
+
+    <string name="playlist_options_title">Alternativer for spilleliste</string>
+
+    <string name="playlist_picker_add_songs_title">Legg til %1$d sanger i…</string>
+
+    <string name="playlist_picker_select_playlists">Velg spillelister</string>
+
+    <string name="playlist_restored_toast">Spilleliste gjenopprettet</string>
+
+    <string name="playlist_saved_toast">Lagret</string>
+
+    <string name="playlist_share_chooser_title">Del spillelister</string>
+
+    <string name="playlist_share_failed">Deling mislyktes: %1$s</string>
+
+    <string name="playlist_songs_added_toast">Sanger lagt til i spillelister</string>
+
+    <string name="remove">Fjern</string>
+
+    <string name="remove_songs">Fjern sanger</string>
+
+    <string name="rename_playlist_dialog_title">Gi nytt navn</string>
+
+    <string name="reorder_song">Endre rekkefølge på sang</string>
+
+    <string name="reorder_songs">Endre rekkefølge på sanger</string>
+
+    <string name="rotation">Rotasjon</string>
+
+    <string name="save">Lagre</string>
+
+    <string name="save_as_format">Lagre som: %1$s</string>
+
+    <string name="save_as_playlist_name_label">Navn på spilleliste</string>
+
+    <string name="save_as_playlist_sheet_title">Lagre som spilleliste</string>
+
+    <string name="scale">Skala</string>
+
+    <string name="search_playlists_hint">Søk etter spillelister…</string>
+
+    <string name="set_default_transition">Angi standard overgang</string>
+
+    <string name="shape_parameters">Form-parametere</string>
+
+    <string name="shape_style">Formstil</string>
+
+    <plurals name="sharing_playlists_message">
+        <item quantity="one">Deler %d spilleliste</item>
+        <item quantity="other">Deler %d spillelister</item>
+    </plurals>
+
+    <string name="sides">Sider</string>
+
+    <string name="smart_rule">Smart regel</string>
+
+    <string name="smart_rule_forgotten_favorites_subtitle">Favorittspor du ikke har spilt på en stund.</string>
+
+    <string name="smart_rule_forgotten_favorites_title">Glemte favoritter</string>
+
+    <string name="smart_rule_new_gems_subtitle">Nylig tillagte spor med få avspillinger.</string>
+
+    <string name="smart_rule_new_gems_title">Nye perler</string>
+
+    <string name="smart_rule_recently_played_subtitle">Sanger du har lyttet til nylig.</string>
+
+    <string name="smart_rule_recently_played_title">Nylig spilt</string>
+
+    <string name="smart_rule_top_played_subtitle">Dine mest spilte spor.</string>
+
+    <string name="smart_rule_top_played_title">Mest spilt</string>
+
+    <string name="smoothness">Glatthet</string>
+
+    <string name="song_picker_action_add">Legg til</string>
+
+    <string name="song_picker_error_load_failed">Kunne ikke laste sanger</string>
+
+    <string name="song_picker_filter_favorites">Likt</string>
+
+    <string name="song_picker_load_more">Last inn flere</string>
+
+    <string name="song_picker_search_label">Søk eller filtrer sanger…</string>
+
+    <string name="song_picker_title">Legg til sanger</string>
+
+    <string name="sort_songs">Sorter sanger</string>
+
+    <string name="tab_default">Standard</string>
+
+    <string name="tab_icon">Ikon</string>
+
+    <string name="tab_image">Bilde</string>
+</resources>

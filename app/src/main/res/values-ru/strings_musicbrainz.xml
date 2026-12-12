@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="musicbrainz_applied">Идентификаторы MusicBrainz сохранены. Отсутствующий год и названия-заглушки были дополнены.</string>
+
+    <string name="musicbrainz_choose_match">Выберите совпадение в MusicBrainz</string>
+
+    <string name="musicbrainz_lookup">Найти в MusicBrainz</string>
+
+    <string name="musicbrainz_lookup_failed">Не удалось найти данные в MusicBrainz</string>
+
+    <string name="musicbrainz_match_score">Степень совпадения: %1$d%%</string>
+
+    <string name="musicbrainz_no_results">Подходящие записи не найдены.</string>
+
+    <string name="musicbrainz_save_failed_fallback">Не удалось сохранить метаданные MusicBrainz</string>
+
+    <string name="musicbrainz_search_failed_fallback">Ошибка поиска в MusicBrainz</string>
+
+    <string name="musicbrainz_searching">Поиск подходящих записей…</string>
+</resources>

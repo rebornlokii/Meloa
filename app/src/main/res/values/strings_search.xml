@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_by_genre">Browse by genre</string>
+
+    <string name="cd_clear_search_query">Clear search</string>
+
+    <string name="cd_delete_search_history_item">Delete search history item</string>
+
+    <string name="cd_no_search_results">No results</string>
+
+    <string name="cd_search_history_icon">History</string>
+
+    <string name="cd_search_icon">Search</string>
+
+    <string name="cd_search_lyrics_lrclib">Search lyrics on lrclib.net</string>
+
+    <string name="clear_all">Clear all</string>
+
+    <string name="no_genres_available">No genres available.</string>
+
+    <string name="recent_searches">Recent searches</string>
+
+    <string name="search_filter_all">All</string>
+
+    <string name="search_no_results_for_query">No results for \"%1$s\"</string>
+
+    <string name="search_no_results_found">No results found.</string>
+
+    <string name="search_no_songs_match">No songs match your search.</string>
+
+    <string name="search_nothing_found">Nothing found</string>
+
+    <string name="search_placeholder">Search…</string>
+
+    <string name="search_songs_by_title_artist_album">Search by title, artist, or album</string>
+
+    <string name="search_try_different_or_filters">Try a different search term or check your filters.</string>
+</resources>

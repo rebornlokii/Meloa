@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_art_quality_high_line">Alta (800px) - Migliore qualità</string>
+
+    <string name="album_art_quality_low_line">Bassa (256px) - Migliori prestazioni</string>
+
+    <string name="album_art_quality_medium_line">Media (512px) - Bilanciata</string>
+
+    <string name="album_art_quality_original_line">Originale - Qualità massima</string>
+
+    <string name="exp_album_art_resolution">Risoluzione copertina album</string>
+
+    <string name="exp_album_carousel_subtitle">Ritarda copertina e carosello finché il foglio non è espanso.</string>
+
+    <string name="exp_album_carousel_title">Carosello album</string>
+
+    <string name="exp_animated_lyrics_subtitle">Usa animazioni a molla ed effetti visivi per i testi. Può causare cali di frame su dispositivi di fascia bassa.</string>
+
+    <string name="exp_animated_lyrics_title">Testi animati (Dispositivi high-end)</string>
+
+    <string name="exp_apply_on_close_subtitle">Usa la soglia di chiusura per tornare ai placeholder durante la chiusura.</string>
+
+    <string name="exp_apply_on_close_title">Applica anche alla chiusura del player</string>
+
+    <string name="exp_close_threshold_subtitle">Quanta chiusura è richiesta prima che i placeholder riprendano il controllo.</string>
+
+    <string name="exp_close_threshold_title">Soglia chiusura</string>
+
+    <string name="exp_content_appears_at">Contenuto visibile al %1$d%% di espansione</string>
+
+    <string name="exp_delay_all_active_hint">Tutti i componenti ritardati sono attivi. Disabilita \"Ritarda tutto\" per personalizzare ogni parte.</string>
+
+    <string name="exp_delay_everything_subtitle">Trattiene l\'intero contenuto del player finché lo sfondo del foglio non è completamente espanso.</string>
+
+    <string name="exp_delay_everything_title">Ritarda tutto</string>
+
+    <string name="exp_drag_release_bypass">La modalità rilascio trascinamento bypassa le soglie e il comportamento di chiusura. Lo scambio avviene solo quando il gesto di trascinamento del foglio termina.</string>
+
+    <string name="exp_drag_release_subtitle">Cambia solo dopo il rilascio del gesto.</string>
+
+    <string name="exp_drag_release_title">Rilascio trascinamento</string>
+
+    <string name="exp_expand_threshold_subtitle">Quanto deve essere espanso il foglio prima che i componenti ritardati diventino visibili.</string>
+
+    <string name="exp_expand_threshold_title">Soglia espansione</string>
+
+    <string name="exp_placeholders_after_collapse">Placeholder visibili dopo %1$d%% di chiusura</string>
+
+    <string name="exp_playback_controls_subtitle">Ritarda play/pausa, ricerca e controlli preferiti.</string>
+
+    <string name="exp_playback_controls_title">Controlli riproduzione</string>
+
+    <string name="exp_player_ui_tweaks_section">Ottimizzazioni caricamento PlayerUI</string>
+
+    <string name="exp_progress_bar_subtitle">Ritarda la timeline e le etichette orarie fino al completamento dell\'espansione.</string>
+
+    <string name="exp_progress_bar_title">Barra di avanzamento</string>
+
+    <string name="exp_screen_title">Sperimentale</string>
+
+    <string name="exp_song_metadata_subtitle">Ritarda titolo, artista e azioni testi/coda.</string>
+
+    <string name="exp_song_metadata_title">Metadati brano</string>
+
+    <string name="exp_step1_delay_header">Passo 1 · Scegli cosa ritardare</string>
+
+    <string name="exp_step2_placeholders_header">Passo 2 · Configura comportamento placeholder</string>
+
+    <string name="exp_step3_trigger_header">Passo 3 · Scegli quando i placeholder passano al contenuto reale</string>
+
+    <string name="exp_threshold_subtitle">Usa percentuale di espansione.</string>
+
+    <string name="exp_threshold_title">Soglia</string>
+
+    <string name="exp_transparent_placeholders_subtitle">I placeholder mantengono il loro spazio nel layout ma diventano invisibili.</string>
+
+    <string name="exp_transparent_placeholders_title">Rendi placeholder trasparenti</string>
+
+    <string name="exp_trigger_mode_locked">Abilita almeno un componente ritardato per sbloccare la modalità trigger.</string>
+
+    <string name="exp_trigger_mode_unlocked">Seleziona una modalità. La modalità soglia usa cursori; la modalità rilascio trascinamento attende il rilascio del gesto del foglio.</string>
+
+    <string name="exp_use_placeholders_subtitle">Mantieni stabile il layout renderizzando placeholder leggeri mentre i componenti attendono l\'espansione.</string>
+
+    <string name="exp_use_placeholders_title">Usa placeholder per elementi ritardati</string>
+
+    <string name="exp_visual_quality">Qualità visiva</string>
+
+    <string name="experimental_cd_selected">Selezionato</string>
+</resources>

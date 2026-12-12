@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_lyrics_align_center">가사 가운데 정렬</string>
+
+    <string name="cd_lyrics_align_left">가사 왼쪽 정렬</string>
+
+    <string name="cd_lyrics_align_right">가사 오른쪽 정렬</string>
+
+    <string name="cd_refresh_lyrics">가사 새로고침</string>
+
+    <string name="exp_blur_strength">블러 강도</string>
+
+    <string name="exp_blur_strength_subtitle">블러 효과의 강도를 조정합니다.</string>
+
+    <string name="exp_blur_strength_value">%1$.1fx</string>
+
+    <string name="exp_lyric_blur_subtitle">비활성 가사에 피사체 심도 블러를 적용합니다.</string>
+
+    <string name="exp_lyric_blur_title">가사 블러 효과</string>
+
+    <string name="failed_to_fetch_lyrics_from_remote">원격 서버에서 가사를 가져오지 못했습니다</string>
+
+    <string name="failed_to_search_for_lyrics">가사 검색 실패</string>
+
+    <string name="fetch_lyrics_show_options_subtitle">첫 번째 검색 결과를 자동으로 적용하는 대신 항상 선택 창 열기</string>
+
+    <string name="fetch_lyrics_show_options_title">가사 옵션 표시</string>
+
+    <string name="found_n_matches_format">%d개의 검색 결과 발견</string>
+
+    <string name="loading_lyrics">가사 불러오는 중…</string>
+
+    <string name="local_lrc_already_available">로컬(.lrc) 가사가 이미 있습니다. 온라인 가져오기를 건너뜁니다.</string>
+
+    <string name="lyrics">가사</string>
+
+    <string name="lyrics_already_available">가사가 이미 있습니다. 온라인 가져오기를 건너뜁니다.</string>
+
+    <string name="lyrics_background_vocals_subtitle">배경 보컬을 본 가사 아래에 작은 글씨로 표시합니다</string>
+
+    <string name="lyrics_background_vocals_title">배경 보컬</string>
+
+    <string name="lyrics_cd_options">가사 옵션</string>
+
+    <string name="lyrics_copied">가사가 클립보드에 복사되었습니다</string>
+
+    <string name="lyrics_copy_line_action">줄 복사</string>
+
+    <string name="lyrics_custom_search_hint">가사를 자동으로 찾을 수 없습니다. 제목이나 아티스트를 수정하여 수동으로 검색해 보세요.</string>
+
+    <string name="lyrics_duet_layout_subtitle">가사에 파트가 표시되어 있으면(v1:, v2:) 가수마다 다른 쪽에 표시합니다</string>
+
+    <string name="lyrics_duet_layout_title">듀엣 레이아웃</string>
+
+    <string name="lyrics_embedded_already_available">내장된 가사가 이미 있습니다. 온라인 가져오기를 건너뜁니다.</string>
+
+    <string name="lyrics_fetch_timeout">연결 시간이 초과되었습니다. 인터넷 연결을 확인해 주세요.</string>
+
+    <string name="lyrics_highlight_style_classic">즉시</string>
+
+    <string name="lyrics_highlight_style_classic_desc">각 음절이 시작되는 순간 바로 밝아집니다</string>
+
+    <string name="lyrics_highlight_style_fade">페이드</string>
+
+    <string name="lyrics_highlight_style_fade_desc">각 음절이 불리는 동안 서서히 나타납니다</string>
+
+    <string name="lyrics_highlight_style_subtitle">단어별 싱크 가사가 불리는 동안 밝아지는 방식</string>
+
+    <string name="lyrics_highlight_style_title">단어 강조</string>
+
+    <string name="lyrics_highlight_style_wipe">그라데이션 스윕</string>
+
+    <string name="lyrics_highlight_style_wipe_desc">부드러운 경계가 불리는 단어를 따라 흐릅니다</string>
+
+    <string name="lyrics_line_copied">가사 한 줄이 클립보드에 복사되었습니다</string>
+
+    <string name="lyrics_mode_static">정적</string>
+
+    <string name="lyrics_mode_synced">동기화됨</string>
+
+    <string name="lyrics_more_adjust_sync">동기화 조정</string>
+
+    <string name="lyrics_more_alignment">정렬</string>
+
+    <string name="lyrics_more_appearance">디자인</string>
+
+    <string name="lyrics_more_controls">컨트롤</string>
+
+    <string name="lyrics_more_copy_lyrics">가사 복사</string>
+
+    <string name="lyrics_more_dialog_reset_message">이 곡의 가사를 정말로 초기화하시겠습니까?</string>
+
+    <string name="lyrics_more_dialog_reset_title">가사를 초기화하시겠습니까?</string>
+
+    <string name="lyrics_more_disable_immersive_once">몰입 모드 해제 (1회)</string>
+
+    <string name="lyrics_more_hide_sync_controls">동기화 컨트롤 숨기기</string>
+
+    <string name="lyrics_more_keep_screen_on">화면 켜짐 유지</string>
+
+    <string name="lyrics_more_show_romanization">로마자 표기 표시</string>
+
+    <string name="lyrics_more_show_translations">번역 표시</string>
+
+    <string name="lyrics_network_error">네트워크 오류가 발생했습니다. 인터넷 연결을 확인해 주세요.</string>
+
+    <string name="lyrics_not_found">가사를 찾을 수 없음</string>
+
+    <string name="lyrics_offset_minus_half">−.5</string>
+
+    <string name="lyrics_offset_minus_point_one">−.1</string>
+
+    <string name="lyrics_offset_plus_half">+.5</string>
+
+    <string name="lyrics_offset_plus_point_one">+.1</string>
+
+    <string name="lyrics_offset_seconds_fmt">%1$+.1f초</string>
+
+    <string name="lyrics_offset_zero">0초</string>
+
+    <string name="lyrics_provided_by">가사 제공:</string>
+
+    <string name="lyrics_remote_disabled">설정에서 온라인 가사가 비활성화되어 있습니다.</string>
+
+    <string name="lyrics_save_failed">가사 저장 실패</string>
+
+    <string name="lyrics_saved_successfully">가사가 성공적으로 저장되었습니다</string>
+
+    <string name="lyrics_server_error">서버 오류(코드 %d)가 발생했습니다. 나중에 다시 시도해 주세요.</string>
+
+    <string name="lyrics_synced_badge">동기화됨</string>
+
+    <string name="no_lyrics_to_save">저장할 가사가 없습니다</string>
+
+    <string name="refresh_lyrics_processing">곡 %1$d / %2$d 처리 중</string>
+
+    <string name="refresh_lyrics_subtitle">lrclib을 사용하여 모든 곡의 가사를 자동으로 가져옵니다.</string>
+
+    <string name="refresh_lyrics_title">가사 새로고침</string>
+
+    <string name="reset_imported_lyrics">가져온 가사 초기화</string>
+
+    <string name="save_lyrics_dialog_message">저장할 버전을 선택하세요:</string>
+
+    <string name="save_lyrics_dialog_title">가사 저장</string>
+
+    <string name="save_plain_lyrics">일반(텍스트만)</string>
+
+    <string name="save_synced_lyrics">동기화됨(타임스탬프 포함)</string>
+
+    <string name="search_lyrics_online_prompt">온라인에서 가사를 검색하시겠습니까?</string>
+
+    <string name="searched_for_x_format">\"%s\" 검색 결과</string>
+
+    <string name="searching_lyrics">가사 검색 중…</string>
+
+    <string name="song_field_artist_optional">아티스트 (선택 사항)</string>
+</resources>

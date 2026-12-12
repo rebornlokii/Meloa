@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="musicbrainz_applied">تم حفظ معرّفات MusicBrainz. تم استكمال السنة المفقودة والأسماء المؤقتة.</string>
+
+    <string name="musicbrainz_choose_match">اختر تطابقاً من MusicBrainz</string>
+
+    <string name="musicbrainz_lookup">البحث في MusicBrainz</string>
+
+    <string name="musicbrainz_lookup_failed">فشلت عملية البحث في MusicBrainz</string>
+
+    <string name="musicbrainz_match_score">نسبة الثقة في التطابق: %1$d%%</string>
+
+    <string name="musicbrainz_no_results">لم يتم العثور على تسجيلات مناسبة.</string>
+
+    <string name="musicbrainz_save_failed_fallback">تعذر حفظ البيانات الوصفية من MusicBrainz</string>
+
+    <string name="musicbrainz_search_failed_fallback">فشل البحث في MusicBrainz</string>
+
+    <string name="musicbrainz_searching">جاري البحث عن تسجيلات مطابقة…</string>
+</resources>

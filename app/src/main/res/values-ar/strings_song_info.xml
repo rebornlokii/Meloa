@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_to_favorites">إضافة إلى المفضلة</string>
+
+    <string name="cd_album_icon">الألبوم</string>
+
+    <string name="cd_artist_icon">الفنان</string>
+
+    <string name="cd_audio_format_icon">صيغة الصوت</string>
+
+    <string name="cd_choose_song_tone">اختر كيفية استخدام هذه الأغنية كنغمة للنظام</string>
+
+    <string name="cd_details_tab">علامة تبويب التفاصيل</string>
+
+    <string name="cd_disc_number_icon">رقم القرص</string>
+
+    <string name="cd_duration_icon">المدة</string>
+
+    <string name="cd_edit_song_metadata">تعديل البيانات الوصفية للأغنية</string>
+
+    <string name="cd_file_icon">الملف</string>
+
+    <string name="cd_genre_icon">النوع</string>
+
+    <string name="cd_info_icon">معلومات</string>
+
+    <string name="cd_provider_icon">المزود</string>
+
+    <string name="cd_remove_from_favorites">إزالة من المفضلة</string>
+
+    <string name="cd_replaygain_album">ميزة ReplayGain للألبوم</string>
+
+    <string name="cd_replaygain_track">ميزة ReplayGain للمسار</string>
+
+    <string name="cd_show_metadata_info">إظهار المعلومات</string>
+
+    <string name="cd_song_title_icon">العنوان</string>
+
+    <string name="cd_track_number_icon">رقم المسار</string>
+
+    <string name="edit_song_add_custom_field">إضافة حقل بيانات وصفية</string>
+
+    <string name="edit_song_apply_cover_art">تطبيق غلاف الألبوم</string>
+
+    <string name="edit_song_change_cover_art">تغيير غلاف الألبوم</string>
+
+    <string name="edit_song_cover_art_heading">غلاف الألبوم</string>
+
+    <string name="edit_song_cover_art_hint">اختر صورة مربعة وقم بضبطها لتظهر بشكل ممتاز في جميع أنحاء التطبيق.</string>
+
+    <string name="edit_song_crop_dialog_hint">استخدم إيماءات القرص والسحب لتحديد الإطار المثالي.</string>
+
+    <string name="edit_song_crop_dialog_title">ضبط غلاف الألبوم</string>
+
+    <string name="edit_song_custom_field_name">اسم الحقل</string>
+
+    <string name="edit_song_custom_field_value">القيمة</string>
+
+    <string name="edit_song_custom_metadata_description">عيّن تقييمًا من 0 إلى 5 أو أضف حقولًا نصية مثل MOOD وCOMMENT وYEAR وBPM.</string>
+
+    <string name="edit_song_custom_metadata_formats">يمكن كتابة التقييم والحقول المخصصة في ملفات MP3 وWAV وAIFF وFLAC وOGG وOpus وM4A وM4B وMP4.</string>
+
+    <string name="edit_song_custom_metadata_heading">بيانات وصفية اختيارية</string>
+
+    <string name="edit_song_custom_metadata_invalid">تحقق من حقول البيانات الوصفية الاختيارية.</string>
+
+    <string name="edit_song_delete_cover_art">حذف غلاف الألبوم</string>
+
+    <string name="edit_song_got_it">فهمت ذلك</string>
+
+    <string name="edit_song_info_dialog_body">قد يؤثر تعديل البيانات الوصفية للأغنية على كيفية عرضها وتنظيمها في مكتبتك. هذه التغييرات دائمة وقد لا يمكن التراجع عنها.</string>
+
+    <string name="edit_song_info_dialog_title">تعديل البيانات الوصفية للأغنية</string>
+
+    <string name="edit_song_rating">التقييم (0–5)</string>
+
+    <string name="edit_song_rating_not_set">غير محدد</string>
+
+    <string name="edit_song_remove_custom_field">إزالة الحقل</string>
+
+    <string name="edit_song_toolbar_title">تعديل الأغنية</string>
+
+    <string name="edit_song_unable_to_load_image">تعذر تحميل الصورة المحددة</string>
+
+    <string name="placeholder_replaygain_album_example">-8.20</string>
+
+    <string name="placeholder_replaygain_track_example">-6.50</string>
+
+    <string name="song_field_album">الألبوم</string>
+
+    <string name="song_field_album_artist">فنان الألبوم</string>
+
+    <string name="song_field_artist">الفنان</string>
+
+    <string name="song_field_composer">الملحن</string>
+
+    <string name="song_field_disc_number">رقم القرص</string>
+
+    <string name="song_field_genre">النوع</string>
+
+    <string name="song_field_replaygain_album_db">ميزة ReplayGain للألبوم (ديسيبل)</string>
+
+    <string name="song_field_replaygain_track_db">ميزة ReplayGain للمسار (ديسيبل)</string>
+
+    <string name="song_field_title">العنوان</string>
+
+    <string name="song_field_track_number">رقم المسار</string>
+
+    <string name="song_info_choose_tone">تعيين كنغمة صوتية</string>
+
+    <string name="song_info_label_duration">المدة</string>
+
+    <string name="song_info_label_path">المسار</string>
+
+    <string name="song_info_label_provider">المزود</string>
+
+    <string name="song_info_label_song_metadata">معلومات الأغنية</string>
+
+    <string name="song_info_ringtone_failed">تعذر تعيين نغمة الرنين: %1$s</string>
+
+    <string name="song_info_ringtone_local_only">يمكن استخدام الأغاني المحلية فقط كنغمات رنين.</string>
+
+    <string name="song_info_ringtone_missing_file">تعذر إعداد ملف الصوت هذا كنغمة رنين.</string>
+
+    <string name="song_info_ringtone_permission_missing">لم يتم تمكين إذن تعديل إعدادات النظام.</string>
+
+    <string name="song_info_ringtone_permission_prompt">فعّل إذن تعديل إعدادات النظام، ثم عد إلى Meloa لإتمام العملية تلقائياً.</string>
+
+    <string name="song_info_set_as_short">تعيين كـ</string>
+
+    <string name="song_info_share_chooser_title">مشاركة ملف الأغنية عبر</string>
+
+    <string name="song_info_tab_details">التفاصيل</string>
+
+    <string name="song_info_tab_info_badge">المعلومات</string>
+
+    <string name="song_info_tab_options">الخيارات</string>
+
+    <string name="song_info_tab_options_badge">الخيارات</string>
+
+    <string name="song_info_tone_alarm_label">صوت منبه</string>
+
+    <string name="song_info_tone_alarm_subtitle">منبهات الساعة</string>
+
+    <string name="song_info_tone_alarm_title">صوت المنبه</string>
+
+    <string name="song_info_tone_confirm_action">تعيين الصوت</string>
+
+    <string name="song_info_tone_confirm_body">هل تريد تعيين \"%1$s\" كـ %2$s الخاص بك؟</string>
+
+    <string name="song_info_tone_confirm_title">تأكيد تغيير الصوت</string>
+
+    <string name="song_info_tone_notification_label">صوت إشعارات</string>
+
+    <string name="song_info_tone_notification_subtitle">الرسائل وتنبيهات التطبيقات</string>
+
+    <string name="song_info_tone_notification_title">صوت الإشعارات</string>
+
+    <string name="song_info_tone_picker_body">اختر المكان الذي يجب أن يثبّت Meloa هذا الصوت فيه.</string>
+
+    <string name="song_info_tone_picker_title">استخدام هذه الأغنية كـ</string>
+
+    <string name="song_info_tone_ringtone_label">نغمة رنين</string>
+
+    <string name="song_info_tone_ringtone_subtitle">المكالمات الواردة</string>
+
+    <string name="song_info_tone_ringtone_title">نغمة رنين الهاتف</string>
+
+    <string name="song_info_tone_success">تم تعيين \"%1$s\" كـ %2$s الخاص بك</string>
+</resources>

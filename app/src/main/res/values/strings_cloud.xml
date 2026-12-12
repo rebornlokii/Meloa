@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_album_download">Download album</string>
+
+    <string name="cloud_album_remove_downloads">Remove downloads</string>
+
+    <string name="cloud_download_action">Download</string>
+
+    <string name="cloud_download_all_action">Download all cloud tracks</string>
+
+    <string name="cloud_download_all_description">This queues tracks from your synced cloud libraries for offline listening. Tracks already downloaded or in progress are skipped.</string>
+
+    <string name="cloud_download_all_title">Download all cloud tracks?</string>
+
+    <string name="cloud_download_batch_failed">Could not queue all cloud downloads. Check Downloads for any tracks already queued.</string>
+
+    <string name="cloud_download_batch_queued">Queued downloads: %1$d</string>
+
+    <string name="cloud_download_export_change_folder">Change folder</string>
+
+    <string name="cloud_download_export_choose_folder">Choose folder</string>
+
+    <string name="cloud_download_export_completed">Copy saved to the export folder.</string>
+
+    <string name="cloud_download_export_copy">Export a copy</string>
+
+    <string name="cloud_download_export_disable">Stop saving copies</string>
+
+    <string name="cloud_download_export_failed">Could not save the copy. Check access to the export folder.</string>
+
+    <string name="cloud_download_export_folder_description">Offline copies always stay private to Meloa. Choose a folder, such as Music, to also save a separate copy of new downloads.</string>
+
+    <string name="cloud_download_export_folder_failed">Could not use that folder. Choose a writable folder.</string>
+
+    <string name="cloud_download_export_folder_selected">Saving copies to: %1$s</string>
+
+    <string name="cloud_download_export_folder_title">Export folder</string>
+
+    <string name="cloud_download_no_synced_tracks">No synced cloud tracks. Sync a cloud library first.</string>
+
+    <string name="cloud_download_nothing_to_queue">All synced cloud tracks are already downloaded or queued.</string>
+
+    <string name="cloud_download_progress">%1$d%%</string>
+
+    <string name="cloud_download_queued">Queued</string>
+
+    <string name="cloud_download_queueing">Queuing downloads…</string>
+
+    <string name="cloud_download_results_channel">Cloud download results</string>
+
+    <string name="cloud_download_retry">Retry</string>
+
+    <string name="cloud_download_saved_and_exported">Track saved offline and exported</string>
+
+    <string name="cloud_download_saved_export_failed">Track saved offline, but export failed</string>
+
+    <string name="cloud_download_saved_offline">Track saved for offline playback</string>
+
+    <string name="cloud_download_selected">Download selected cloud tracks</string>
+
+    <string name="cloud_download_selected_count">Download %1$d cloud tracks</string>
+
+    <plurals name="cloud_download_selected_started">
+        <item quantity="one">Preparing %1$d cloud track for offline playback</item>
+        <item quantity="other">Preparing %1$d cloud tracks for offline playback</item>
+    </plurals>
+
+    <string name="cloud_downloading">Downloading…</string>
+
+    <string name="cloud_downloads_active_section">Queued and downloading</string>
+
+    <string name="cloud_downloads_completed_section">Completed</string>
+
+    <string name="cloud_downloads_downloaded_size">Downloaded · %1$s</string>
+
+    <string name="cloud_downloads_empty_subtitle">Cloud tracks you download will appear here.</string>
+
+    <string name="cloud_downloads_empty_title">No offline downloads</string>
+
+    <string name="cloud_downloads_failed_fallback">Download failed</string>
+
+    <string name="cloud_downloads_failed_section">Failed</string>
+
+    <string name="cloud_downloads_section_count">%1$s · %2$d</string>
+
+    <string name="cloud_downloads_settings_subtitle">Manage offline cloud tracks and storage</string>
+
+    <string name="cloud_downloads_storage_summary">%1$d completed · %2$d total</string>
+
+    <string name="cloud_downloads_storage_used">Offline storage used</string>
+
+    <string name="cloud_downloads_title">Downloads</string>
+
+    <string name="cloud_downloads_unknown_track">Unknown track</string>
+
+    <string name="cloud_playlist_download">Download playlist</string>
+
+    <string name="cloud_remove_download">Remove download</string>
+</resources>

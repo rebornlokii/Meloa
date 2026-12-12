@@ -906,7 +906,7 @@ private fun CollapsibleAlbumSectionHeader(
         ) {
             val canOpenAlbum = section.albumId != 0L && section.albumId != -1L
             val openAlbumLabel = stringResource(
-                R.string.presentation_batch_d_cd_open_album_title,
+                R.string.cd_open_album_title,
                 section.title
             )
             SmartImage(
@@ -954,14 +954,14 @@ private fun CollapsibleAlbumSectionHeader(
                     contentColor = MaterialTheme.colorScheme.onTertiaryContainer
                 )
             ) {
-                Icon(Icons.Rounded.PlayArrow, contentDescription = stringResource(R.string.presentation_batch_d_cd_play_title, section.title))
+                Icon(Icons.Rounded.PlayArrow, contentDescription = stringResource(R.string.cd_play_title, section.title))
             }
             Icon(
                 imageVector = Icons.Rounded.ExpandMore,
                 contentDescription = if (isExpanded) {
-                    stringResource(R.string.presentation_batch_d_cd_collapse_title, section.title)
+                    stringResource(R.string.cd_collapse_title, section.title)
                 } else {
-                    stringResource(R.string.presentation_batch_d_cd_expand_title, section.title)
+                    stringResource(R.string.cd_expand_title, section.title)
                 },
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.graphicsLayer {
@@ -1187,7 +1187,7 @@ private fun SharedArtistTopBarProbe(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Edit,
-                            contentDescription = stringResource(R.string.presentation_batch_d_edit_artist_image_cd)
+                            contentDescription = stringResource(R.string.edit_artist_image_cd)
                         )
                     }
 
@@ -1338,7 +1338,7 @@ private fun CustomCollapsingTopBar(
                             containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                             contentColor = MaterialTheme.colorScheme.onSurface
                         ) {
-                            Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.presentation_batch_d_edit_artist_image_cd))
+                            Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.edit_artist_image_cd))
                         }
                         ExpressiveDropdownMenu(
                             expanded = showImageMenu,
@@ -1488,8 +1488,8 @@ private fun artistImageMenuActions(
     onChangeImage: () -> Unit,
     onClearCustomImage: () -> Unit
 ): ImmutableList<DetailHeroMenuAction> {
-    val changePhoto = stringResource(R.string.presentation_batch_d_change_photo)
-    val resetToDefault = stringResource(R.string.presentation_batch_d_reset_to_default)
+    val changePhoto = stringResource(R.string.change_photo)
+    val resetToDefault = stringResource(R.string.reset_to_default)
     return remember(hasCustomImage, changePhoto, resetToDefault, onChangeImage, onClearCustomImage) {
         val changePhotoAction = DetailHeroMenuAction(changePhoto, Icons.Rounded.AddAPhoto, onChangeImage)
         if (hasCustomImage) {

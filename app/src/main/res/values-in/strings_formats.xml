@@ -1,19 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="duration_hours_medium">%1$d j</string>
+
     <!-- Total durations, such as a playlist's length -->
     <string name="duration_hours_minutes_long">%1$d jam %2$02d menit</string>
-    <string name="duration_minutes_long">%1$d menit</string>
+
     <!-- Listening durations, such as the Stats overview total -->
     <string name="duration_hours_minutes_medium">%1$d j %2$02d m</string>
-    <string name="duration_hours_medium">%1$d j</string>
-    <string name="duration_minutes_medium">%1$d m</string>
-    <string name="duration_seconds_medium">%1$d d</string>
+
     <!-- Compact listening durations for Stats chips and tiles -->
     <string name="duration_hours_minutes_short">%1$dj %2$02dm</string>
+
     <string name="duration_hours_short">%1$dj</string>
+
+    <string name="duration_minutes_long">%1$d menit</string>
+
+    <string name="duration_minutes_medium">%1$d m</string>
+
     <string name="duration_minutes_short">%1$dm</string>
+
+    <string name="duration_seconds_medium">%1$d d</string>
+
     <string name="duration_seconds_short">%1$dd</string>
+
+    <plurals name="time_ago_days">
+        <item quantity="other">%d hari yang lalu</item>
+    </plurals>
+
+    <plurals name="time_ago_hours">
+        <item quantity="other">%d jam yang lalu</item>
+    </plurals>
+
+    <string name="time_ago_just_now">Baru saja</string>
+
+    <plurals name="time_ago_minutes">
+        <item quantity="other">%d menit yang lalu</item>
+    </plurals>
+
     <!-- Relative times, such as the last sync time -->
     <string name="time_ago_never">Tidak pernah</string>
-    <string name="time_ago_just_now">Baru saja</string>
+
+    <string name="ui_format_percent_d">%1$d%%</string>
 </resources>

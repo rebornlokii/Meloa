@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_picker_count_multiple">%1$d nghệ sĩ</string>
+
+    <string name="artist_picker_count_single">1 nghệ sĩ</string>
+
+    <string name="artist_picker_primary_label">Nghệ sĩ chính</string>
+
+    <string name="artist_picker_shortcut_label">Nghệ sĩ</string>
+
+    <string name="artist_picker_title">Chọn nghệ sĩ</string>
+
+    <string name="audio_bookmarks_actions">Tác vụ dấu trang</string>
+
+    <string name="audio_bookmarks_back_to_top">Lên đầu trang</string>
+
+    <string name="audio_bookmarks_cd_add">Thêm dấu trang</string>
+
+    <string name="audio_bookmarks_cd_delete_selected">Xóa các mục đã chọn</string>
+
+    <string name="audio_bookmarks_cd_open">Mở dấu trang âm thanh</string>
+
+    <string name="audio_bookmarks_cd_selected">Đã chọn</string>
+
+    <string name="audio_bookmarks_clear_filter">Xóa bộ lọc</string>
+
+    <plurals name="audio_bookmarks_delete_folders_message">
+        <item quantity="other">%1$d khoảnh khắc đã lưu sẽ bị xóa vĩnh viễn. Không thể hoàn tác thao tác này.</item>
+    </plurals>
+
+    <plurals name="audio_bookmarks_delete_folders_title">
+        <item quantity="other">Xóa %1$d thư mục?</item>
+    </plurals>
+
+    <string name="audio_bookmarks_delete_moments_message">Các khoảnh khắc đã chọn sẽ bị xóa vĩnh viễn.</string>
+
+    <plurals name="audio_bookmarks_delete_moments_title">
+        <item quantity="other">Xóa %1$d khoảnh khắc?</item>
+    </plurals>
+
+    <string name="audio_bookmarks_name_label">Tên dấu trang</string>
+
+    <string name="audio_bookmarks_selected_count">Đã chọn %1$d</string>
+
+    <string name="audio_bookmarks_title">Dấu trang âm thanh</string>
+
+    <string name="batch_edit_cover_art_heading">Ảnh bìa hàng loạt</string>
+
+    <string name="batch_edit_cover_art_hint">Thao tác này sẽ thay thế ảnh bìa cho tất cả %d bài hát đã chọn</string>
+
+    <string name="batch_edit_failed">Không thể cập nhật các bài hát</string>
+
+    <string name="batch_edit_info_message">Chỉ các trường được sửa đổi mới được cập nhật. Để trống các trường để giữ nguyên giá trị hiện có.</string>
+
+    <string name="batch_edit_mixed_values">(Nhiều giá trị khác nhau)</string>
+
+    <string name="batch_edit_multiple_covers">(Nhiều ảnh bìa khác nhau)</string>
+
+    <string name="batch_edit_optional">(Tùy chọn - để trống để bỏ qua)</string>
+
+    <string name="batch_edit_partial_success">Đã cập nhật %1$d trên %2$d bài hát. Một số tệp không thể chỉnh sửa.</string>
+
+    <string name="batch_edit_remove_all_art">Xóa toàn bộ ảnh bìa</string>
+
+    <string name="batch_edit_set_cover_art">Đặt ảnh bìa cho tất cả</string>
+
+    <string name="batch_edit_success">Đã cập nhật thành công %d bài hát</string>
+
+    <string name="batch_edit_toolbar_title">Chỉnh sửa %d bài hát</string>
+
+    <string name="close_notification_player">Đóng trình phát</string>
+
+    <string name="duplicates_group_count">%1$d bản sao</string>
+
+    <string name="duplicates_group_title_format">%1$s — %2$s</string>
+
+    <string name="duplicates_none">Không tìm thấy bài hát trùng lặp nào.</string>
+
+    <string name="duplicates_summary">%1$d nhóm · %2$d bài hát</string>
+
+    <string name="duplicates_title">Bài hát trùng lặp</string>
+
+    <string name="external_playback_error">Lỗi phát lại bên ngoài</string>
+
+    <string name="external_queue_label">Hàng đợi bên ngoài</string>
+
+    <string name="metadata_edit_write_interrupted">Lưu bị gián đoạn. Bản sao đã được giữ lại và bài hát sẽ được khôi phục sau.</string>
+
+    <string name="metadata_edit_write_still_pending">Chưa lưu: bài hát cần được khôi phục trước. Hãy cấp quyền truy cập, dọn bớt dung lượng rồi thử lại.</string>
+
+    <string name="metadata_restore_done">Đã khôi phục các bài hát bị gián đoạn khi lưu</string>
+
+    <string name="metadata_restore_incomplete">Một số bài hát chưa thể khôi phục. Ứng dụng sẽ thử lại sau.</string>
+
+    <string name="metadata_restore_permission_denied">Chưa khôi phục bài hát. Ứng dụng sẽ hỏi lại sau hoặc khi bạn chỉnh sửa.</string>
+
+    <string name="metadata_restore_permission_prompt">Cho phép truy cập để khôi phục bài hát chưa hoàn tất do lưu bị gián đoạn.</string>
+
+    <string name="metadata_updated_successfully">Đã cập nhật siêu dữ liệu thành công</string>
+
+    <string name="next_track">Bài tiếp theo</string>
+
+    <string name="open_full_player">Mở toàn bộ trình phát</string>
+
+    <string name="play_playback">Phát</string>
+
+    <string name="playback_speed_custom_action">Nhập tốc độ chính xác</string>
+
+    <string name="playback_speed_custom_error">Nhập tốc độ từ %1$s× đến %2$s×</string>
+
+    <string name="playback_speed_custom_field_label">Tốc độ</string>
+
+    <string name="playback_speed_custom_supporting">Từ %1$s× đến %2$s×, tối đa hai chữ số thập phân</string>
+
+    <string name="playback_speed_custom_title">Tốc độ phát chính xác</string>
+
+    <string name="playback_speed_decrease">Giảm tốc độ</string>
+
+    <string name="playback_speed_description">Giữ nguyên cao độ cho tất cả bài hát.</string>
+
+    <string name="playback_speed_increase">Tăng tốc độ</string>
+
+    <string name="playback_speed_multiplier_suffix">×</string>
+
+    <string name="playback_speed_presets">Tốc độ cài đặt sẵn</string>
+
+    <string name="playback_speed_state_description">Tốc độ %1$s×</string>
+
+    <string name="playback_speed_value">%1$s×</string>
+
+    <string name="player_albums_added_to_queue_format">Đã thêm %1$d album vào hàng đợi</string>
+
+    <string name="player_albums_queued_format">Đã đưa %1$d album vào hàng đợi (%2$d bài hát)</string>
+
+    <string name="player_albums_will_play_next_format">Sẽ phát tiếp %1$d album</string>
+
+    <string name="player_all_songs_already_in_favorites">Tất cả các bài hát đã có trong danh sách yêu thích</string>
+
+    <string name="player_audio_output_more_devices">Thêm thiết bị</string>
+
+    <string name="player_audio_output_more_devices_subtitle">Chuyển sang thiết bị Bluetooth hoặc đầu ra khác</string>
+
+    <string name="player_audio_output_this_phone">Điện thoại này</string>
+
+    <string name="player_audio_output_title">Thiết bị phát âm thanh</string>
+
+    <string name="player_audio_output_unknown_device">Thiết bị không xác định</string>
+
+    <string name="player_audio_output_wired">Tai nghe có dây</string>
+
+    <string name="player_batch_delete_files_deleted_skipped_format">Đã xóa %1$d tệp, bỏ qua %2$d tệp</string>
+
+    <string name="player_batch_delete_partial_format">Đã xóa %1$d trên %2$d tệp</string>
+
+    <string name="player_batch_genre_updated_all">Đã cập nhật thành công %1$d bài hát!</string>
+
+    <string name="player_batch_genre_updated_partial">Đã cập nhật %1$d bài hát. Thất bại: %2$d</string>
+
+    <string name="player_cannot_delete_currently_playing">Không thể xóa bài hát đang phát</string>
+
+    <string name="player_could_not_add_albums_next">Không thể thêm album để phát tiếp</string>
+
+    <string name="player_could_not_add_albums_queue">Không thể thêm album vào hàng đợi</string>
+
+    <string name="player_could_not_locate_song">Không thể định vị bài hát</string>
+
+    <string name="player_could_not_queue_albums">Không thể đưa album vào hàng đợi</string>
+
+    <string name="player_could_not_queue_genres">Không thể đưa các thể loại vào hàng đợi</string>
+
+    <string name="player_creating_zip">Đang tạo tệp ZIP…</string>
+
+    <string name="player_default_track_title">Chưa chọn bài hát</string>
+
+    <string name="player_delete_file_not_found">Không tìm thấy tệp để xóa</string>
+
+    <string name="player_delete_files_failed">Không thể xóa tệp</string>
+
+    <string name="player_deletion_cancelled">Đã hủy thao tác xóa</string>
+
+    <string name="player_error_skipping">Không thể phát bài hát này — đang bỏ qua</string>
+
+    <string name="player_file_deleted">Đã xóa tệp</string>
+
+    <string name="player_no_playable_songs_in_albums">Không có bài hát nào có thể phát trong các album này</string>
+
+    <string name="player_no_playable_songs_in_genres">Không có bài hát nào có thể phát trong các thể loại này</string>
+
+    <string name="player_no_songs_in_library_toast">Không có bài hát nào trong thư viện</string>
+
+    <string name="player_no_songs_to_shuffle">Không có bài hát nào để xáo trộn</string>
+
+    <string name="player_no_songs_were_in_favorites">Không có bài hát nào trong danh sách yêu thích</string>
+
+    <string name="player_only_first_n_albums_added_queue">Chỉ thêm %1$d album đầu tiên vào hàng đợi</string>
+
+    <string name="player_only_first_n_albums_next">Chỉ phát tiếp theo %1$d album đầu tiên</string>
+
+    <string name="player_only_first_n_albums_queued">Chỉ đưa %1$d album đầu tiên vào hàng đợi</string>
+
+    <string name="player_permission_denied_edit_files">Quyền bị từ chối: Không thể chỉnh sửa tệp</string>
+
+    <string name="player_permission_denied_edit_this_file">Quyền bị từ chối: Không thể chỉnh sửa tệp này</string>
+
+    <string name="player_permission_denied_save_lyrics">Quyền bị từ chối: Không thể lưu lời bài hát</string>
+
+    <string name="player_playback_stopped_eot">Đã dừng phát: %1$s đã kết thúc (Hết bài).</string>
+
+    <string name="player_queue_name_selected_albums">Album đã chọn</string>
+
+    <string name="player_queue_name_selected_genres">Thể loại đã chọn</string>
+
+    <string name="player_share_zip_failed_format">Không thể tạo tệp ZIP: %1$s</string>
+
+    <string name="player_song_not_found_in_list">Không tìm thấy bài hát trong danh sách</string>
+
+    <string name="player_unsupported_format">Không thể phát %1$s: thiết bị này không có bộ giải mã cho %2$s</string>
+
+    <string name="player_unsupported_format_unknown">định dạng này</string>
+
+    <string name="player_updating_n_songs">Đang cập nhật %1$d bài hát…</string>
+
+    <string name="previous_track">Bài trước</string>
+
+    <string name="sleep_timer_cancelled_toast">Đã hủy hẹn giờ ngủ</string>
+
+    <string name="sleep_timer_display_eot">Hết bài hát hiện tại</string>
+
+    <string name="sleep_timer_eot_no_song_toast">Không có bài hát nào đang phát để hẹn giờ dừng</string>
+
+    <string name="sleep_timer_eot_song_changed_toast">Đã tắt hẹn giờ hết bài: bài hát đã đổi từ %1$s sang %2$s.</string>
+
+    <string name="sleep_timer_eot_stop_at_end_toast">Sẽ dừng phát lại khi hết bài hát hiện tại</string>
+
+    <string name="sleep_timer_label_current_track">Bài hiện tại</string>
+
+    <string name="sleep_timer_label_previous_track">Bài trước</string>
+
+    <string name="sleep_timer_n_minutes_format">%1$d phút</string>
+
+    <plurals name="sleep_timer_play_count_times">
+        <item quantity="other">%d lần</item>
+    </plurals>
+
+    <string name="sleep_timer_set_for_minutes_toast">Đã hẹn giờ ngủ sau %1$d phút</string>
+
+    <string name="sleep_timer_ui_cancel_timer">Hủy hẹn giờ</string>
+
+    <string name="sleep_timer_ui_custom_time">Thời gian tùy chỉnh</string>
+
+    <string name="sleep_timer_ui_end_of_current_track">Khi hết bài hát hiện tại</string>
+
+    <string name="sleep_timer_ui_play_count_label">Số bài hát cần phát: %1$s</string>
+
+    <string name="sleep_timer_ui_play_count_one_time">1 bài hát</string>
+
+    <string name="sleep_timer_ui_set_custom_duration">Đặt thời lượng tùy chỉnh</string>
+
+    <string name="sleep_timer_ui_slider_label_timer">Thời gian hẹn giờ</string>
+
+    <string name="sleep_timer_ui_title">Hẹn giờ ngủ</string>
+</resources>

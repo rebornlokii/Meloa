@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_to_favorites">Legg til i favoritter</string>
+
+    <string name="cd_album_icon">Album</string>
+
+    <string name="cd_artist_icon">Artist</string>
+
+    <string name="cd_audio_format_icon">Lydformat</string>
+
+    <string name="cd_choose_song_tone">Velg hvordan denne sangen skal brukes som systemlyd</string>
+
+    <string name="cd_details_tab">Detaljer</string>
+
+    <string name="cd_disc_number_icon">Disknummer</string>
+
+    <string name="cd_duration_icon">Varighet</string>
+
+    <string name="cd_edit_song_metadata">Rediger sangmetadata</string>
+
+    <string name="cd_file_icon">Fil</string>
+
+    <string name="cd_genre_icon">Sjanger</string>
+
+    <string name="cd_info_icon">Informasjon</string>
+
+    <string name="cd_provider_icon">Leverandør</string>
+
+    <string name="cd_remove_from_favorites">Fjern fra favoritter</string>
+
+    <string name="cd_replaygain_album">ReplayGain album</string>
+
+    <string name="cd_replaygain_track">ReplayGain spor</string>
+
+    <string name="cd_show_metadata_info">Vis informasjon</string>
+
+    <string name="cd_song_title_icon">Tittel</string>
+
+    <string name="cd_track_number_icon">Spornummer</string>
+
+    <string name="edit_song_add_custom_field">Legg til metadatafelt</string>
+
+    <string name="edit_song_apply_cover_art">Bruk coverkunst</string>
+
+    <string name="edit_song_change_cover_art">Endre coverkunst</string>
+
+    <string name="edit_song_cover_art_heading">Coverkunst</string>
+
+    <string name="edit_song_cover_art_hint">Velg et kvadratisk bilde og juster det slik at coveret ser bra ut i hele appen.</string>
+
+    <string name="edit_song_crop_dialog_hint">Bruk klyp- og dra-gester for å finne den perfekte innrammingen.</string>
+
+    <string name="edit_song_crop_dialog_title">Juster coveret ditt</string>
+
+    <string name="edit_song_custom_field_name">Feltnavn</string>
+
+    <string name="edit_song_custom_field_value">Verdi</string>
+
+    <string name="edit_song_custom_metadata_description">Angi en vurdering fra 0–5 eller legg til tekstfelt som MOOD, COMMENT, YEAR eller BPM.</string>
+
+    <string name="edit_song_custom_metadata_formats">Vurdering og egendefinerte felt kan skrives til MP3-, WAV-, AIFF-, FLAC-, OGG-, Opus-, M4A-, M4B- og MP4-filer.</string>
+
+    <string name="edit_song_custom_metadata_heading">Valgfri metadata</string>
+
+    <string name="edit_song_custom_metadata_invalid">Sjekk de valgfrie metadatafeltene.</string>
+
+    <string name="edit_song_delete_cover_art">Slett coverkunst</string>
+
+    <string name="edit_song_got_it">Forstått</string>
+
+    <string name="edit_song_info_dialog_body">Redigering av sangmetadata kan påvirke hvordan den vises og organiseres i biblioteket ditt. Endringer er permanente og kan ikke angres.</string>
+
+    <string name="edit_song_info_dialog_title">Redigerer sangmetadata</string>
+
+    <string name="edit_song_rating">Vurdering (0–5)</string>
+
+    <string name="edit_song_rating_not_set">Ikke angitt</string>
+
+    <string name="edit_song_remove_custom_field">Fjern felt</string>
+
+    <string name="edit_song_toolbar_title">Rediger sang</string>
+
+    <string name="edit_song_unable_to_load_image">Kunne ikke laste det valgte bildet</string>
+
+    <string name="placeholder_replaygain_album_example">-8.20</string>
+
+    <string name="placeholder_replaygain_track_example">-6.50</string>
+
+    <string name="song_field_album">Album</string>
+
+    <string name="song_field_album_artist">Albumartist</string>
+
+    <string name="song_field_artist">Artist</string>
+
+    <string name="song_field_composer">Komponist</string>
+
+    <string name="song_field_disc_number">Disknummer</string>
+
+    <string name="song_field_genre">Sjanger</string>
+
+    <string name="song_field_replaygain_album_db">ReplayGain-album (dB)</string>
+
+    <string name="song_field_replaygain_track_db">ReplayGain-spor (dB)</string>
+
+    <string name="song_field_title">Tittel</string>
+
+    <string name="song_field_track_number">Spornummer</string>
+
+    <string name="song_info_choose_tone">Angi som lyd</string>
+
+    <string name="song_info_label_duration">Varighet</string>
+
+    <string name="song_info_label_path">Filbane</string>
+
+    <string name="song_info_label_provider">Leverandør</string>
+
+    <string name="song_info_label_song_metadata">Sanginfo</string>
+
+    <string name="song_info_ringtone_failed">Kunne ikke angi ringetone: %1$s</string>
+
+    <string name="song_info_ringtone_local_only">Kun lokale sanger kan brukes som ringetoner.</string>
+
+    <string name="song_info_ringtone_missing_file">Kunne ikke klargjøre denne lydfilen som ringetone.</string>
+
+    <string name="song_info_ringtone_permission_missing">Endre systeminnstillinger ble ikke aktivert.</string>
+
+    <string name="song_info_ringtone_permission_prompt">Slå på «Endre systeminnstillinger», og gå deretter tilbake til Meloa for å fullføre automatisk.</string>
+
+    <string name="song_info_set_as_short">Angi som</string>
+
+    <string name="song_info_share_chooser_title">Del sangfil via</string>
+
+    <string name="song_info_tab_details">Detaljer</string>
+
+    <string name="song_info_tab_info_badge">INFO</string>
+
+    <string name="song_info_tab_options">Alternativer</string>
+
+    <string name="song_info_tab_options_badge">ALTERNATIVER</string>
+
+    <string name="song_info_tone_alarm_label">alarmlyd</string>
+
+    <string name="song_info_tone_alarm_subtitle">Klokkealarmer</string>
+
+    <string name="song_info_tone_alarm_title">Alarmlyd</string>
+
+    <string name="song_info_tone_confirm_action">Angi lyd</string>
+
+    <string name="song_info_tone_confirm_body">Angi \"%1$s\" som din %2$s?</string>
+
+    <string name="song_info_tone_confirm_title">Bekreft lydendring</string>
+
+    <string name="song_info_tone_notification_label">varselslyd</string>
+
+    <string name="song_info_tone_notification_subtitle">Meldinger og app-varsler</string>
+
+    <string name="song_info_tone_notification_title">Varselslyd</string>
+
+    <string name="song_info_tone_picker_body">Velg hvor Meloa skal installere denne lyden.</string>
+
+    <string name="song_info_tone_picker_title">Bruk denne sangen som</string>
+
+    <string name="song_info_tone_ringtone_label">ringetone</string>
+
+    <string name="song_info_tone_ringtone_subtitle">Innkommende anrop</string>
+
+    <string name="song_info_tone_ringtone_title">Telefonringetone</string>
+
+    <string name="song_info_tone_success">Angitt \"%1$s\" som din %2$s</string>
+</resources>

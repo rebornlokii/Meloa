@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="daily_mix_based_on_history">Basé sur l\'historique</string>
+
+    <string name="daily_mix_heading">DAILY MIX</string>
+
+    <string name="daily_mix_queue_name">Mix du jour</string>
+
+    <string name="daily_mix_see_all">Voir tout le Daily Mix</string>
+
+    <string name="daily_mix_title">Daily Mix</string>
+
+    <string name="date_today">Aujourd\'hui</string>
+
+    <string name="date_yesterday">Hier</string>
+
+    <string name="home_empty_placeholder_refresh">Actualiser</string>
+
+    <string name="home_empty_placeholder_subtitle">Votre mix apparaîtra ici lorsque Meloa trouvera des chansons ou synchronisera une source.</string>
+
+    <string name="home_empty_placeholder_title">Aucune donnée à afficher pour le moment</string>
+
+    <string name="home_option_dj_mashup">Espace DJ</string>
+
+    <string name="home_recently_added_play_cd">Lire les titres ajoutés récemment</string>
+
+    <string name="home_recently_added_title">Ajoutés récemment</string>
+
+    <string name="home_your_mix_queue_name">Votre Mix</string>
+
+    <string name="home_your_mix_subtitle">Votre mix du jour</string>
+
+    <string name="home_your_mix_title">Votre\nMix</string>
+
+    <string name="play_latest">Lire le dernier</string>
+
+    <string name="queue_recently_played">Écouté récemment</string>
+
+    <string name="recent_empty_subtitle">Modifiez la période ou écoutez plus de chansons pour remplir cette chronologie.</string>
+
+    <string name="recent_empty_title">Aucune lecture récente dans %1$s</string>
+
+    <string name="recently_played_section_title">Écoutés récemment</string>
+
+    <string name="recently_played_title">Écouté récemment</string>
+
+    <plurals name="songs_dot_duration">
+        <item quantity="one">%1$d chanson • %2$s</item>
+        <item quantity="other">%1$d chansons • %2$s</item>
+    </plurals>
+</resources>

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adjust_cover_hint">Cubit dan geser untuk menyesuaikan framing</string>
+
+    <string name="adjust_cover_title">Sesuaikan sampul album Anda</string>
+
+    <string name="auto_generated_collage">Kolase yang dibuat otomatis</string>
+
+    <string name="background_color">Warna Latar Belakang</string>
+
+    <string name="cd_add_photo">Tambah Foto</string>
+
+    <string name="cd_back_or_cancel">Kembali atau Batal</string>
+
+    <string name="change">Ubah</string>
+
+    <string name="corner_radius">Radius Sudut</string>
+
+    <string name="create">Buat</string>
+
+    <string name="create_playlist_add_songs">Tambah Lagu</string>
+
+    <string name="create_playlist_creation_mode_manual">Manual</string>
+
+    <string name="create_playlist_dialog_title">Playlist baru</string>
+
+    <string name="create_playlist_edit_title">Edit Playlist</string>
+
+    <string name="create_playlist_name_label">Nama playlist</string>
+
+    <string name="create_playlist_name_placeholder">Playlist saya</string>
+
+    <string name="create_playlist_subtitle">Pilih alur pembuatan.</string>
+
+    <string name="create_playlist_title">Buat playlist</string>
+
+    <string name="creation_mode_manual_subtitle">Desain sampul, ikon, bentuk, dan pilih lagu sendiri.</string>
+
+    <string name="creation_mode_smart">Pintar</string>
+
+    <string name="curve">Kurva</string>
+
+    <string name="delete_playlist">Hapus playlist</string>
+
+    <string name="delete_playlist_confirm_body">Apakah Anda yakin ingin menghapus playlist ini?</string>
+
+    <string name="delete_playlist_confirm_title">Hapus playlist?</string>
+
+    <plurals name="delete_playlists_confirmation_body">
+        <item quantity="other">Apakah Anda yakin ingin menghapus %d playlist?</item>
+    </plurals>
+
+    <plurals name="delete_playlists_confirmation_title">
+        <item quantity="other">Hapus %d playlist?</item>
+    </plurals>
+
+    <string name="done">Selesai</string>
+
+    <string name="edit_cover_title">Edit Sampul</string>
+
+    <string name="export_playlist">Ekspor Playlist</string>
+
+    <plurals name="exported_playlists_message">
+        <item quantity="one">Mengekspor %1$d playlist ke %2$s</item>
+        <item quantity="other">Mengekspor %1$d playlist ke %2$s</item>
+    </plurals>
+
+    <string name="icon_symbol">Simbol Ikon</string>
+
+    <plurals name="n_songs_added_to_favorites">
+        <item quantity="one">%d lagu ditambahkan ke favorit</item>
+        <item quantity="other">%d lagu ditambahkan ke favorit</item>
+    </plurals>
+
+    <plurals name="n_songs_added_to_queue">
+        <item quantity="one">%d lagu ditambahkan ke antrean</item>
+        <item quantity="other">%d lagu ditambahkan ke antrean</item>
+    </plurals>
+
+    <plurals name="n_songs_removed_from_favorites">
+        <item quantity="one">%d lagu dihapus dari favorit</item>
+        <item quantity="other">%d lagu dihapus dari favorit</item>
+    </plurals>
+
+    <plurals name="n_songs_will_play_next">
+        <item quantity="one">%d lagu akan diputar berikutnya</item>
+        <item quantity="other">%d lagu akan diputar berikutnya</item>
+    </plurals>
+
+    <string name="new_name">Nama baru</string>
+
+    <string name="new_playlist">Playlist baru</string>
+
+    <string name="new_playlist_hint">Sentuh tombol \'Playlist Baru\' untuk memulai.</string>
+
+    <string name="new_smart_playlist">Playlist pintar baru</string>
+
+    <string name="next">Berikutnya</string>
+
+    <string name="no_playlist_created">Belum ada playlist yang dibuat.</string>
+
+    <string name="pick_image">Pilih Gambar</string>
+
+    <string name="play_it">Putar</string>
+
+    <string name="playlist_add_songs">Tambah lagu</string>
+
+    <string name="playlist_created_songs_added_toast">Playlist dibuat dan lagu ditambahkan</string>
+
+    <string name="playlist_creation_mode_manual">Manual</string>
+
+    <string name="playlist_dismissed_message">Playlist ditutup</string>
+
+    <string name="playlist_edit_action">Edit playlist</string>
+
+    <string name="playlist_empty_add_hint">Ketuk \'Tambah Lagu\' untuk memulai.</string>
+
+    <string name="playlist_empty_folder_body">Folder ini tidak berisi lagu.</string>
+
+    <string name="playlist_empty_smart_body">Belum ada lagu yang cocok dengan aturan pintar ini.</string>
+
+    <string name="playlist_empty_title">Playlist ini kosong.</string>
+
+    <string name="playlist_export_failed">Gagal mengekspor: %1$s</string>
+
+    <string name="playlist_name_label">Nama Playlist</string>
+
+    <string name="playlist_name_placeholder">Campuran hebat saya</string>
+
+    <string name="playlist_none_to_export">Tidak ada playlist untuk diekspor</string>
+
+    <string name="playlist_none_to_share">Tidak ada playlist untuk dibagikan</string>
+
+    <string name="playlist_not_found">Playlist tidak ditemukan.</string>
+
+    <string name="playlist_options_title">Opsi playlist</string>
+
+    <string name="playlist_picker_add_songs_title">Tambahkan %1$d lagu ke…</string>
+
+    <string name="playlist_picker_select_playlists">Pilih playlist</string>
+
+    <string name="playlist_restored_toast">Daftar putar dipulihkan</string>
+
+    <string name="playlist_saved_toast">Tersimpan</string>
+
+    <string name="playlist_share_chooser_title">Bagikan playlist</string>
+
+    <string name="playlist_share_failed">Gagal berbagi: %1$s</string>
+
+    <string name="playlist_songs_added_toast">Lagu ditambahkan ke playlist</string>
+
+    <string name="remove">Hapus</string>
+
+    <string name="remove_songs">Hapus lagu</string>
+
+    <string name="rename_playlist_dialog_title">Ubah Nama Playlist</string>
+
+    <string name="reorder_song">Urutkan ulang lagu</string>
+
+    <string name="reorder_songs">Urutkan ulang lagu</string>
+
+    <string name="rotation">Rotasi</string>
+
+    <string name="save">Simpan</string>
+
+    <string name="save_as_format">Simpan sebagai: %1$s</string>
+
+    <string name="save_as_playlist_name_label">Nama playlist</string>
+
+    <string name="save_as_playlist_sheet_title">Simpan sebagai playlist</string>
+
+    <string name="scale">Skala</string>
+
+    <string name="search_playlists_hint">Cari playlist…</string>
+
+    <string name="set_default_transition">Atur transisi default</string>
+
+    <string name="shape_parameters">Parameter bentuk</string>
+
+    <string name="shape_style">Gaya Bentuk</string>
+
+    <plurals name="sharing_playlists_message">
+        <item quantity="one">Membagikan %d playlist</item>
+        <item quantity="other">Membagikan %d playlist</item>
+    </plurals>
+
+    <string name="sides">Sisi</string>
+
+    <string name="smart_rule">Aturan Pintar</string>
+
+    <string name="smart_rule_forgotten_favorites_subtitle">Trek favorit yang sudah lama tidak Anda putar.</string>
+
+    <string name="smart_rule_forgotten_favorites_title">Favorit yang Terlupakan</string>
+
+    <string name="smart_rule_new_gems_subtitle">Trek yang baru ditambahkan dengan jumlah putaran rendah.</string>
+
+    <string name="smart_rule_new_gems_title">Permata Baru</string>
+
+    <string name="smart_rule_recently_played_subtitle">Lagu yang paling baru-baru ini Anda dengarkan.</string>
+
+    <string name="smart_rule_recently_played_title">Baru-baru Ini Diputar</string>
+
+    <string name="smart_rule_top_played_subtitle">Trek Anda yang paling sering diputar.</string>
+
+    <string name="smart_rule_top_played_title">Paling Sering Diputar</string>
+
+    <string name="smoothness">Kehalusan</string>
+
+    <string name="song_picker_action_add">Tambah</string>
+
+    <string name="song_picker_error_load_failed">Gagal memuat lagu</string>
+
+    <string name="song_picker_filter_favorites">Suka</string>
+
+    <string name="song_picker_load_more">Muat lebih banyak</string>
+
+    <string name="song_picker_search_label">Cari atau filter lagu…</string>
+
+    <string name="song_picker_title">Tambah lagu</string>
+
+    <string name="sort_songs">Urutkan Lagu</string>
+
+    <string name="tab_default">Default</string>
+
+    <string name="tab_icon">Ikon</string>
+
+    <string name="tab_image">Gambar</string>
+</resources>

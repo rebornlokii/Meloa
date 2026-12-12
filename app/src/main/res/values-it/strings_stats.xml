@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="stats_active_days_count">
+        <item quantity="one">%d giorno attivo</item>
+        <item quantity="many">%d giorni attivi</item>
+        <item quantity="other">%d giorni attivi</item>
+    </plurals>
+
+    <plurals name="stats_artists_count">
+        <item quantity="one">%d artista</item>
+        <item quantity="many">%d artisti</item>
+        <item quantity="other">%d artisti</item>
+    </plurals>
+
+    <string name="stats_avatar_placeholder">\?</string>
+
+    <string name="stats_avg_plays_per_track">Media riproduzioni/brano</string>
+
+    <string name="stats_cd_refresh">Aggiorna statistiche di ascolto</string>
+
+    <plurals name="stats_days_count">
+        <item quantity="one">%d giorno</item>
+        <item quantity="many">%d giorni</item>
+        <item quantity="other">%d giorni</item>
+    </plurals>
+
+    <string name="stats_em_dash">—</string>
+
+    <string name="stats_empty_no_albums_subtitle">Gli album che ascolti più spesso appariranno qui.</string>
+
+    <string name="stats_empty_no_albums_title">Nessun album principale</string>
+
+    <string name="stats_empty_no_artists_subtitle">Continua ad ascoltare e i tuoi artisti preferiti appariranno qui.</string>
+
+    <string name="stats_empty_no_artists_title">Nessun artista principale</string>
+
+    <string name="stats_empty_no_category_subtitle">Premi play per mostrare i tuoi highlight di ascolto</string>
+
+    <string name="stats_empty_no_category_title">Ancora nessun dato categoria</string>
+
+    <string name="stats_empty_no_concentration_subtitle">Riproduci più brani per vedere quanto è focalizzato il tuo ascolto.</string>
+
+    <string name="stats_empty_no_concentration_title">Ancora nessun dato di concentrazione</string>
+
+    <string name="stats_empty_no_timeline_subtitle">Premi play per iniziare a costruire la tua cronologia di ascolto</string>
+
+    <string name="stats_empty_no_timeline_title">Ancora nessun dato di ascolto</string>
+
+    <string name="stats_empty_no_tracks_subtitle">Ascolta i tuoi preferiti per vederli evidenziati qui.</string>
+
+    <string name="stats_empty_no_tracks_title">Nessun brano principale</string>
+
+    <string name="stats_grouped_4h">Raggruppato in segmenti di 4 ore</string>
+
+    <string name="stats_grouped_by_month">Raggruppato per mese</string>
+
+    <string name="stats_grouped_by_year">Raggruppato per anno</string>
+
+    <string name="stats_grouped_dow">Raggruppato per giorno della settimana</string>
+
+    <string name="stats_grouped_week_of_month">Raggruppato per settimana del mese</string>
+
+    <string name="stats_habit_avg_session">Media sessione</string>
+
+    <string name="stats_habit_longest_session">Sessione più lunga</string>
+
+    <string name="stats_habit_longest_streak">Serie più lunga</string>
+
+    <string name="stats_habit_most_active_day">Giorno più attivo</string>
+
+    <string name="stats_habit_no_playback_yet">Ancora nessuna riproduzione</string>
+
+    <string name="stats_habit_sessions_per_day">Sessioni/giorno</string>
+
+    <string name="stats_heavy_rotation_subtitle">Ciò che hai riascoltato di più in questo periodo.</string>
+
+    <string name="stats_hero_listening">Ascolto</string>
+
+    <string name="stats_hero_per_day">%1$s / giorno</string>
+
+    <string name="stats_hero_plays">Riproduzioni</string>
+
+    <string name="stats_n_plays">%1$d riproduzioni</string>
+
+    <string name="stats_overview_avg_per_day">Media al giorno</string>
+
+    <string name="stats_overview_title">Statistiche di ascolto</string>
+
+    <string name="stats_overview_top_track">Brano principale</string>
+
+    <string name="stats_overview_top_track_line">%1$s • %2$d riproduzioni</string>
+
+    <string name="stats_overview_total_plays">Riproduzioni totali</string>
+
+    <string name="stats_peak_segment">Segmento di picco</string>
+
+    <string name="stats_percent">%1$d%%</string>
+
+    <plurals name="stats_plays_count">
+        <item quantity="one">%d ascolto</item>
+        <item quantity="many">%d ascolti</item>
+        <item quantity="other">%d ascolti</item>
+    </plurals>
+
+    <string name="stats_range_all_time">Sempre</string>
+
+    <string name="stats_range_month_to_date">Mese in corso</string>
+
+    <string name="stats_range_today">Oggi</string>
+
+    <string name="stats_range_week_to_date">Settimana in corso</string>
+
+    <string name="stats_range_year_to_date">Anno in corso</string>
+
+    <string name="stats_rhythm_all_time">Progressione complessiva</string>
+
+    <string name="stats_rhythm_daily">Ritmo giornaliero</string>
+
+    <string name="stats_rhythm_monthly">Ritmo mensile</string>
+
+    <string name="stats_rhythm_weekly">Ritmo settimanale</string>
+
+    <string name="stats_rhythm_year">Panoramica annuale</string>
+
+    <string name="stats_section_heavy_rotation">In loop</string>
+
+    <string name="stats_section_listening_habits">Abitudini di ascolto</string>
+
+    <string name="stats_section_listening_timeline">Cronologia ascolto</string>
+
+    <string name="stats_section_listening_variety">Varietà di ascolto</string>
+
+    <plurals name="stats_sessions_count">
+        <item quantity="one">%d sessione</item>
+        <item quantity="many">%d sessioni</item>
+        <item quantity="other">%d sessioni</item>
+    </plurals>
+
+    <string name="stats_slice_others">Altri</string>
+
+    <string name="stats_slice_top_1">Top 1</string>
+
+    <string name="stats_slice_top_2_3">Top 2-3</string>
+
+    <string name="stats_tab_albums">Album</string>
+
+    <string name="stats_tab_artists">Artisti</string>
+
+    <string name="stats_tab_genres">Generi</string>
+
+    <string name="stats_tab_tracks">Brani</string>
+
+    <string name="stats_timeline_metric_avg_session">Media sessione</string>
+
+    <string name="stats_timeline_metric_avg_session_desc">Durata media di ascolto per ogni segmento.</string>
+
+    <string name="stats_timeline_metric_listening_time">Tempo di ascolto</string>
+
+    <string name="stats_timeline_metric_listening_time_desc">Ascolto totale catturato nell\'intervallo selezionato.</string>
+
+    <string name="stats_timeline_metric_play_count">Conteggio riproduzioni</string>
+
+    <string name="stats_timeline_metric_play_count_desc">Quante sessioni hai completato per segmento.</string>
+
+    <string name="stats_timeline_support_all">Le barre annuali riassumono la tua intera storia.</string>
+
+    <string name="stats_timeline_support_day">Diviso in finestre di 4 ore per rivelare il tuo ritmo giornaliero.</string>
+
+    <string name="stats_timeline_support_month">Le barre settimanali mostrano l\'andamento del mese.</string>
+
+    <string name="stats_timeline_support_week">Le barre giornaliere rendono facile confrontare le abitudini settimana per settimana.</string>
+
+    <string name="stats_timeline_support_year">Le barre mensili mostrano la stagionalità durante l\'anno.</string>
+
+    <string name="stats_title">Statistiche di ascolto</string>
+
+    <string name="stats_top_pick">Il preferito</string>
+
+    <string name="stats_top_three_share_label">Quota top 3</string>
+
+    <string name="stats_track_concentration_subtitle">Come il tuo tempo di ascolto è distribuito tra i tuoi brani principali.</string>
+
+    <plurals name="stats_tracks_count">
+        <item quantity="one">%d brano</item>
+        <item quantity="many">%d brani</item>
+        <item quantity="other">%d brani</item>
+    </plurals>
+
+    <string name="stats_week_label">Settimana %1$d</string>
+</resources>

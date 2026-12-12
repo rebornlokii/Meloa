@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_expand_menu">Развернуть меню</string>
+
+    <string name="cd_finish">Готово</string>
+
+    <string name="cd_next_step">Далее</string>
+
+    <string name="customize_corner_radius">Настроить радиус скругления</string>
+
+    <string name="restore_selected">Восстановить выбранное</string>
+
+    <string name="restoring">Восстановление</string>
+
+    <string name="setup_all_set_body">Теперь можно наслаждаться музыкой.</string>
+
+    <string name="setup_all_set_title">Готово!</string>
+
+    <string name="setup_app_navigation_subtitle">Выберите стиль нижней панели навигации.</string>
+
+    <string name="setup_app_navigation_title">Навигация приложения</string>
+
+    <string name="setup_backup_created_format">Создано %1$s</string>
+
+    <string name="setup_backup_from_version">Резервная копия из версии %1$s</string>
+
+    <string name="setup_backup_have_description">Если у вас уже есть резервная копия Meloa, восстановите её сейчас и пропустите большую часть оставшейся настройки на этом устройстве.</string>
+
+    <string name="setup_backup_have_title">У вас есть резервная копия?</string>
+
+    <string name="setup_battery_optimization_description">Некоторые устройства Android агрессивно закрывают фоновые приложения. Отключите оптимизацию батареи для Meloa, чтобы избежать неожиданных прерываний воспроизведения.</string>
+
+    <string name="setup_battery_optimization_title">Оптимизация батареи</string>
+
+    <string name="setup_beta_label">Бета</string>
+
+    <string name="setup_beta_symbol">β</string>
+
+    <string name="setup_checking_backup">Проверка пакета резервной копии…</string>
+
+    <string name="setup_choose_folders_ignore">Выбрать папки для игнорирования</string>
+
+    <string name="setup_compact_mode">Компактный режим</string>
+
+    <string name="setup_compact_mode_pill_hint">Минималистичная навигация-пилюля</string>
+
+    <string name="setup_compact_mode_tab_hint">Стандартные вкладки</string>
+
+    <string name="setup_disable_battery_optimization">Отключить оптимизацию</string>
+
+    <string name="setup_enable_notifications">Включить уведомления</string>
+
+    <string name="setup_excluded_folders_description">По умолчанию сканируются все папки. Выберите места, которые нужно игнорировать при создании медиатеки.</string>
+
+    <string name="setup_excluded_folders_title">Исключённые папки</string>
+
+    <string name="setup_external_artist_images_description">Загружать недостающие фото исполнителей из Deezer и кэшировать их локально.</string>
+
+    <string name="setup_external_artist_images_title">Изображения исполнителей из Deezer</string>
+
+    <string name="setup_external_lyrics_description">Искать на lrclib.net, когда локального или встроенного текста нет.</string>
+
+    <string name="setup_external_lyrics_title">Онлайн-тексты из LRCLIB</string>
+
+    <string name="setup_external_services_footer">Позже это можно изменить в Настройки &gt; Управление музыкой &gt; Дополнительные онлайн-сервисы.</string>
+
+    <string name="setup_external_services_subtitle">По умолчанию Meloa работает офлайн. Включайте только те онлайн-запросы, которые вам нужны.</string>
+
+    <string name="setup_external_services_title">Дополнительные онлайн-сервисы</string>
+
+    <string name="setup_gate_preparing">Подготовка к настройке…</string>
+
+    <string name="setup_grant_media_permission">Предоставить доступ к медиафайлам</string>
+
+    <string name="setup_grant_permission_generic">Предоставить доступ</string>
+
+    <string name="setup_import_backup">Импортировать резервную копию</string>
+
+    <string name="setup_inspecting_backup">Проверка резервной копии</string>
+
+    <string name="setup_intro_body">Давайте всё настроим.</string>
+
+    <string name="setup_lets_go">Поехали!</string>
+
+    <string name="setup_library_layout_footer">Позже это можно изменить в Настройки &gt; Внешний вид &gt; Навигация по медиатеке.</string>
+
+    <string name="setup_library_layout_subtitle">Выберите предпочтительный способ навигации по медиатеке.</string>
+
+    <string name="setup_library_layout_title">Макет медиатеки</string>
+
+    <string name="setup_modules_selected_format">%1$d из %2$d модулей выбрано</string>
+
+    <string name="setup_nav_floating_pill_description">Плавающая пилюля со скруглёнными углами</string>
+
+    <string name="setup_nav_full_width_description">Стандартная панель на всю ширину</string>
+
+    <string name="setup_navbar_default_style">Стиль по умолчанию</string>
+
+    <string name="setup_navbar_footer">Позже это можно изменить в Настройки &gt; Внешний вид &gt; Стиль панели навигации.</string>
+
+    <string name="setup_permission_alarms_description">Необязательно, но рекомендуется, если вы используете таймер сна и хотите, чтобы Meloa останавливал воспроизведение точно вовремя.</string>
+
+    <string name="setup_permission_alarms_title">Будильники и напоминания</string>
+
+    <string name="setup_permission_granted">Разрешение предоставлено</string>
+
+    <string name="setup_permission_media_description">Meloa нужен доступ к вашим аудиофайлам, чтобы создать музыкальную медиатеку.</string>
+
+    <string name="setup_permission_media_title">Доступ к медиафайлам</string>
+
+    <string name="setup_permission_notifications_description">Включите уведомления, чтобы управлять музыкой с экрана блокировки и панели уведомлений.</string>
+
+    <string name="setup_permission_notifications_title">Уведомления</string>
+
+    <string name="setup_preview_songs_label">Треки</string>
+
+    <string name="setup_recommended">Рекомендуется</string>
+
+    <string name="setup_restore_backup_subtitle">Проверьте, что хотите импортировать, перед завершением настройки.</string>
+
+    <string name="setup_restore_backup_title">Восстановление резервной копии</string>
+
+    <string name="setup_restoring_backup">Восстановление резервной копии</string>
+
+    <string name="setup_step_format">Шаг %1$d из %2$d</string>
+
+    <string name="setup_theme_dark_description">Стандартная тёмная тема Material 3 для Meloa.</string>
+
+    <string name="setup_theme_dark_title">Тёмная</string>
+
+    <string name="setup_theme_follow_description">Следовать текущим настройкам оформления телефона.</string>
+
+    <string name="setup_theme_follow_title">Как в системе</string>
+
+    <string name="setup_theme_footer">Позже это можно изменить в Настройки &gt; Внешний вид &gt; Тема приложения.</string>
+
+    <string name="setup_theme_light_description">Более светлая тема Material 3 для всего приложения.</string>
+
+    <string name="setup_theme_light_title">Светлая</string>
+
+    <string name="setup_theme_subtitle">Выберите внешний вид приложения перед началом работы.</string>
+
+    <string name="setup_theme_title">Тема приложения</string>
+
+    <string name="setup_welcome_prefix">Добро пожаловать в </string>
+
+    <string name="skip_for_now">Пропустить</string>
+
+    <string name="skip_not_now">Пропустить / Пока нет</string>
+
+    <string name="tab_albums">АЛЬБОМЫ</string>
+
+    <string name="tab_artists">ИСПОЛНИТЕЛИ</string>
+
+    <string name="tab_songs">ТРЕКИ</string>
+
+    <string name="toast_grant_all_permissions">Пожалуйста, предоставьте все необходимые разрешения.</string>
+
+    <string name="toast_grant_permission_first">Сначала предоставьте необходимое разрешение.</string>
+
+    <string name="toast_grant_storage_first">Сначала предоставьте доступ к хранилищу</string>
+
+    <string name="unknown_version">Неизвестная версия</string>
+</resources>

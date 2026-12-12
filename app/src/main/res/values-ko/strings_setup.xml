@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_expand_menu">메뉴 확장</string>
+
+    <string name="cd_finish">완료</string>
+
+    <string name="cd_next_step">다음</string>
+
+    <string name="customize_corner_radius">모서리 반경 사용자 지정</string>
+
+    <string name="restore_selected">선택 항목 복구</string>
+
+    <string name="restoring">복구 중</string>
+
+    <string name="setup_all_set_body">이제 음악을 즐길 준비가 되었습니다.</string>
+
+    <string name="setup_all_set_title">준비 완료!</string>
+
+    <string name="setup_app_navigation_subtitle">하단 내비게이션 바의 스타일을 선택하세요.</string>
+
+    <string name="setup_app_navigation_title">앱 내비게이션</string>
+
+    <string name="setup_backup_created_format">생성일: %1$s</string>
+
+    <string name="setup_backup_from_version">버전 %1$s의 백업</string>
+
+    <string name="setup_backup_have_description">이미 Meloa 백업이 있다면 지금 복구하여 이 기기의 나머지 설정 대부분을 건너뛸 수 있습니다.</string>
+
+    <string name="setup_backup_have_title">백업 파일이 있나요?</string>
+
+    <string name="setup_battery_optimization_description">일부 Android 기기는 백그라운드 앱을 강제로 종료합니다. 예기치 않은 재생 중단을 방지하려면 배터리 최적화를 비활성화하세요.</string>
+
+    <string name="setup_battery_optimization_title">배터리 최적화</string>
+
+    <string name="setup_beta_label">베타</string>
+
+    <string name="setup_beta_symbol">β</string>
+
+    <string name="setup_checking_backup">백업 패키지 확인 중…</string>
+
+    <string name="setup_choose_folders_ignore">무시할 폴더 선택</string>
+
+    <string name="setup_compact_mode">컴팩트 모드</string>
+
+    <string name="setup_compact_mode_pill_hint">최소 알약 내비게이션 사용 중</string>
+
+    <string name="setup_compact_mode_tab_hint">표준 탭 행 사용 중</string>
+
+    <string name="setup_disable_battery_optimization">최적화 비활성화</string>
+
+    <string name="setup_enable_notifications">알림 활성화</string>
+
+    <string name="setup_excluded_folders_description">기본적으로 모든 폴더가 스캔됩니다. 라이브러리 구축 시 무시할 위치를 선택하세요.</string>
+
+    <string name="setup_excluded_folders_title">제외된 폴더</string>
+
+    <string name="setup_external_artist_images_description">없는 아티스트 사진을 Deezer에서 가져와 로컬에 캐시합니다.</string>
+
+    <string name="setup_external_artist_images_title">Deezer의 아티스트 이미지</string>
+
+    <string name="setup_external_lyrics_description">로컬 또는 내장 가사가 없을 때 lrclib.net에서 검색합니다.</string>
+
+    <string name="setup_external_lyrics_title">LRCLIB의 온라인 가사</string>
+
+    <string name="setup_external_services_footer">나중에 설정 &gt; 음악 관리 &gt; 선택적 온라인 서비스에서 변경할 수 있습니다.</string>
+
+    <string name="setup_external_services_subtitle">Meloa는 기본적으로 오프라인으로 작동합니다. 원하는 조회 기능만 활성화하세요.</string>
+
+    <string name="setup_external_services_title">선택적 온라인 서비스</string>
+
+    <string name="setup_gate_preparing">설정 준비 중…</string>
+
+    <string name="setup_grant_media_permission">미디어 권한 허용</string>
+
+    <string name="setup_grant_permission_generic">권한 허용</string>
+
+    <string name="setup_import_backup">백업 가져오기</string>
+
+    <string name="setup_inspecting_backup">백업 검사 중</string>
+
+    <string name="setup_intro_body">모든 설정을 완료해 보겠습니다.</string>
+
+    <string name="setup_lets_go">시작하기!</string>
+
+    <string name="setup_library_layout_footer">나중에 설정 &gt; 디자인 &gt; 라이브러리 내비게이션에서 변경할 수 있습니다.</string>
+
+    <string name="setup_library_layout_subtitle">선호하는 라이브러리 탐색 방식을 선택하세요.</string>
+
+    <string name="setup_library_layout_title">라이브러리 레이아웃</string>
+
+    <string name="setup_modules_selected_format">%2$d개 중 %1$d개 모듈 선택됨</string>
+
+    <string name="setup_nav_floating_pill_description">둥근 모서리의 플로팅 알약 스타일</string>
+
+    <string name="setup_nav_full_width_description">표준 전체 너비 바 스타일</string>
+
+    <string name="setup_navbar_default_style">기본 스타일</string>
+
+    <string name="setup_navbar_footer">나중에 설정 &gt; 디자인 &gt; 내비게이션 바 스타일에서 변경할 수 있습니다.</string>
+
+    <string name="setup_permission_alarms_description">선택 사항이지만, 취침 타이머를 사용하며 Meloa가 정확한 시간에 재생을 멈추게 하려면 허용하는 것이 좋습니다.</string>
+
+    <string name="setup_permission_alarms_title">알람 및 리마인더</string>
+
+    <string name="setup_permission_granted">권한 허용됨</string>
+
+    <string name="setup_permission_media_description">음악 라이브러리를 구성하려면 Meloa가 오디오 파일에 접근할 수 있어야 합니다.</string>
+
+    <string name="setup_permission_media_title">미디어 권한</string>
+
+    <string name="setup_permission_notifications_description">잠금 화면 및 알림창에서 음악을 제어하려면 알림을 활성화하세요.</string>
+
+    <string name="setup_permission_notifications_title">알림</string>
+
+    <string name="setup_preview_songs_label">곡</string>
+
+    <string name="setup_recommended">권장</string>
+
+    <string name="setup_restore_backup_subtitle">설정을 마치기 전에 가져올 항목을 검토하세요.</string>
+
+    <string name="setup_restore_backup_title">백업 복구</string>
+
+    <string name="setup_restoring_backup">백업 복구 중</string>
+
+    <string name="setup_step_format">%2$d단계 중 %1$d단계</string>
+
+    <string name="setup_theme_dark_description">Meloa의 기본 Material 3 다크 룩입니다.</string>
+
+    <string name="setup_theme_dark_title">어두운 테마</string>
+
+    <string name="setup_theme_follow_description">휴대전화의 현재 디자인 설정에 맞춥니다.</string>
+
+    <string name="setup_theme_follow_title">시스템 설정 따르기</string>
+
+    <string name="setup_theme_footer">나중에 설정 &gt; 디자인 &gt; 앱 테마에서 변경할 수 있습니다.</string>
+
+    <string name="setup_theme_light_description">앱 전체에 적용되는 밝은 Material 3 디자인입니다.</string>
+
+    <string name="setup_theme_light_title">밝은 테마</string>
+
+    <string name="setup_theme_subtitle">라이브러리를 탐색하기 전에 원하는 스타일을 선택하세요.</string>
+
+    <string name="setup_theme_title">앱 테마</string>
+
+    <string name="setup_welcome_prefix">환영합니다! </string>
+
+    <string name="skip_for_now">건너뛰기</string>
+
+    <string name="skip_not_now">건너뛰기</string>
+
+    <string name="tab_albums">앨범</string>
+
+    <string name="tab_artists">아티스트</string>
+
+    <string name="tab_songs">곡</string>
+
+    <string name="toast_grant_all_permissions">모든 필수 권한을 허용해 주세요.</string>
+
+    <string name="toast_grant_permission_first">먼저 필요한 권한을 허용해 주세요.</string>
+
+    <string name="toast_grant_storage_first">먼저 저장공간 권한을 허용해 주세요</string>
+
+    <string name="unknown_version">알 수 없는 버전</string>
+</resources>

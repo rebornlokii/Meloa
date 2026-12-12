@@ -1,19 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="duration_hours_medium">%1$d t</string>
+
     <!-- Total durations, such as a playlist's length -->
     <string name="duration_hours_minutes_long">%1$d t %2$02d min</string>
-    <string name="duration_minutes_long">%1$d min</string>
+
     <!-- Listening durations, such as the Stats overview total -->
     <string name="duration_hours_minutes_medium">%1$d t %2$02d m</string>
-    <string name="duration_hours_medium">%1$d t</string>
-    <string name="duration_minutes_medium">%1$d m</string>
-    <string name="duration_seconds_medium">%1$d s</string>
+
     <!-- Compact listening durations for Stats chips and tiles -->
     <string name="duration_hours_minutes_short">%1$dt %2$02dm</string>
+
     <string name="duration_hours_short">%1$dt</string>
+
+    <string name="duration_minutes_long">%1$d min</string>
+
+    <string name="duration_minutes_medium">%1$d m</string>
+
     <string name="duration_minutes_short">%1$dm</string>
+
+    <string name="duration_seconds_medium">%1$d s</string>
+
     <string name="duration_seconds_short">%1$ds</string>
+
+    <plurals name="time_ago_days">
+        <item quantity="one">%d dag siden</item>
+        <item quantity="other">%d dager siden</item>
+    </plurals>
+
+    <plurals name="time_ago_hours">
+        <item quantity="one">%d time siden</item>
+        <item quantity="other">%d timer siden</item>
+    </plurals>
+
+    <string name="time_ago_just_now">Akkurat nå</string>
+
+    <plurals name="time_ago_minutes">
+        <item quantity="one">%d minutt siden</item>
+        <item quantity="other">%d minutter siden</item>
+    </plurals>
+
     <!-- Relative times, such as the last sync time -->
     <string name="time_ago_never">Aldri</string>
-    <string name="time_ago_just_now">Akkurat nå</string>
+
+    <string name="ui_format_percent_d">%1$d%%</string>
 </resources>

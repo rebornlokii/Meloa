@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts_available_services">Các dịch vụ khả dụng</string>
+
+    <string name="accounts_connect_service">Kết nối %1$s</string>
+
+    <string name="accounts_linked_services">Dịch vụ đã liên kết</string>
+
+    <string name="accounts_listenbrainz_connect">Kết nối</string>
+
+    <string name="accounts_listenbrainz_connect_failed">Không thể kết nối. Kiểm tra mã khóa và URL máy chủ rồi thử lại.</string>
+
+    <string name="accounts_listenbrainz_custom_server">Đang gửi lịch sử nghe tới %1$s</string>
+
+    <string name="accounts_listenbrainz_get_token">Mở listenbrainz.org</string>
+
+    <string name="accounts_listenbrainz_invalid_url">Nhập URL máy chủ hợp lệ, ví dụ https://maloja.example.com/apis/listenbrainz</string>
+
+    <string name="accounts_listenbrainz_needs_reauth">Mã khóa không còn hợp lệ — kết nối lại để tiếp tục gửi lịch sử nghe. Các lượt nghe trong hàng đợi được giữ lại.</string>
+
+    <string name="accounts_listenbrainz_now_playing_format">%1$s — %2$s</string>
+
+    <string name="accounts_listenbrainz_now_playing_idle">Hiện không phát bài nào</string>
+
+    <string name="accounts_listenbrainz_now_playing_label">Đang gửi bài đang phát</string>
+
+    <string name="accounts_listenbrainz_reconnect">Kết nối lại</string>
+
+    <string name="accounts_listenbrainz_scrobble_jellyfin">Gửi lịch sử phát trực tuyến Jellyfin</string>
+
+    <string name="accounts_listenbrainz_scrobble_local">Gửi lịch sử nghe tệp cục bộ</string>
+
+    <string name="accounts_listenbrainz_scrobble_navidrome">Gửi lịch sử phát trực tuyến Subsonic</string>
+
+    <string name="accounts_listenbrainz_server_hint">URL máy chủ (tùy chọn)</string>
+
+    <string name="accounts_listenbrainz_server_supporting">Để trống đối với listenbrainz.org. Hoạt động với các máy chủ tự lưu trữ hỗ trợ API ListenBrainz như Maloja.</string>
+
+    <string name="accounts_listenbrainz_stat_listens">Tổng lượt nghe</string>
+
+    <string name="accounts_listenbrainz_stat_queued">Đang chờ gửi</string>
+
+    <string name="accounts_listenbrainz_title">ListenBrainz</string>
+
+    <string name="accounts_listenbrainz_toggle_hint">Nếu máy chủ của bạn đã tự gửi lịch sử tới ListenBrainz, hãy tắt nguồn đó tại đây để tránh trùng lặp.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_body">Dán mã khóa người dùng (user token) của bạn để gửi lịch sử nghe nhạc lên ListenBrainz. Bạn có thể tìm thấy mã này trong cài đặt trên listenbrainz.org.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_title">Kết nối ListenBrainz</string>
+
+    <string name="accounts_listenbrainz_token_hint">Mã khóa người dùng</string>
+
+    <string name="accounts_logging_out">Đang đăng xuất…</string>
+
+    <string name="accounts_no_linked_body">Kết nối nhà cung cấp dịch vụ để quản lý từ màn hình này.</string>
+
+    <string name="accounts_no_linked_title">Chưa có tài khoản liên kết nào</string>
+
+    <string name="accounts_open_service">Mở dịch vụ</string>
+
+    <string name="accounts_status_connected">Đã kết nối</string>
+
+    <string name="accounts_unable_open_screen">Không thể mở màn hình tài khoản</string>
+</resources>

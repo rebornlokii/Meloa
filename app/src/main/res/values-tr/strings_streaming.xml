@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_logout">Oturumu kapat</string>
+
+    <string name="cd_sync">Senkronize et</string>
+
+    <string name="dash_action_disconnect">Bağlantıyı kes</string>
+
+    <string name="dash_action_sync">Senkronize et</string>
+
+    <string name="dash_action_sync_library">Kitaplığı senkronize et</string>
+
+    <string name="dash_jellyfin_sync_favorites_failed">Favoriler Jellyfin ile eşitlenemedi</string>
+
+    <string name="dash_jellyfin_sync_favorites_subtitle">Beğenilen şarkıları Jellyfin favorileriyle çift yönlü eşitle</string>
+
+    <string name="dash_jellyfin_sync_favorites_synced">Favoriler Jellyfin ile eşitlendi</string>
+
+    <string name="dash_jellyfin_sync_favorites_title">Favorileri eşitle</string>
+
+    <string name="dash_last_synced_format">Son senkronizasyon: %1$s</string>
+
+    <string name="dash_libraries_all">Tüm kitaplıklar</string>
+
+    <string name="dash_libraries_all_subtitle">Bu sunucunun sunduğu tüm kitaplıkları dahil et</string>
+
+    <string name="dash_libraries_change">Değiştir</string>
+
+    <string name="dash_libraries_folder_subtitle">Bu kitaplığı sonraki kitaplık senkronizasyonuna dahil et</string>
+
+    <string name="dash_libraries_load_failed">Kitaplıklar yüklenemedi; senkronizasyon tümünü kullanacak</string>
+
+    <string name="dash_libraries_more_count">+%1$d daha</string>
+
+    <string name="dash_libraries_not_music">Müzik kitaplığı değil</string>
+
+    <string name="dash_libraries_selected_count">%2$d kitaplıktan %1$d tanesi seçildi</string>
+
+    <string name="dash_libraries_sheet_subtitle">Ana kitaplık senkronize edilirken hangi sunucu kitaplıklarının dahil edileceğini seçin.</string>
+
+    <string name="dash_libraries_sync_needed">Değişikliklerin uygulanması için kitaplığı senkronize edin</string>
+
+    <string name="dash_libraries_title">Kitaplıklar</string>
+
+    <string name="dash_library_playlist_title">Kitaplık</string>
+
+    <string name="dash_playlists_empty_hint_jellyfin">Jellyfin çalma listelerinizi getirmek için senkronizasyona dokunun</string>
+
+    <string name="dash_playlists_empty_hint_subsonic">Çalma listelerinizi getirmek için senkronizasyona dokunun</string>
+
+    <string name="dash_playlists_empty_title">Henüz senkronize edilmiş çalma listesi yok</string>
+
+    <string name="dash_playlists_synced_count">%1$d çalma listesi senkronize edildi</string>
+
+    <string name="dash_quick_actions">Hızlı eylemler</string>
+
+    <string name="dash_quick_actions_jellyfin_subtitle">Jellyfin sunucu bağlantınızı yönetin.</string>
+
+    <string name="dash_quick_actions_subsonic_subtitle">Navidrome, Airsonic ve diğer Subsonic uyumlu sunucuları yönetin.</string>
+
+    <string name="dash_song_count">%1$d şarkı</string>
+
+    <string name="dash_status_fetching_albums">Albüm listesi getiriliyor…</string>
+
+    <string name="dash_status_fetching_playlists">Çalma listeleri getiriliyor…</string>
+
+    <string name="dash_status_fetching_songs_from_format">%1$s kaynağından şarkılar getiriliyor…</string>
+
+    <string name="dash_status_library_sync_complete">Kitaplık senkronizasyonu tamamlandı</string>
+
+    <string name="dash_status_no_songs_found">Kitaplık şarkısı bulunamadı</string>
+
+    <string name="dash_status_saving_songs_format">%1$d şarkı veritabanına kaydediliyor…</string>
+
+    <string name="dash_status_sync_complete">Senkronizasyon tamamlandı</string>
+
+    <string name="dash_status_syncing">Senkronize ediliyor</string>
+
+    <string name="dash_status_syncing_library">Kitaplık senkronize ediliyor…</string>
+
+    <string name="dash_status_syncing_playlist_format">Çalma listesi senkronize ediliyor: %1$s</string>
+
+    <string name="dash_status_updating_local">Yerel kitaplık güncelleniyor…</string>
+
+    <string name="dash_title_playlists">Çalma listeleri</string>
+
+    <string name="error_share_song_format">Şarkı paylaşılamadı: %1$s</string>
+
+    <string name="screen_subsonic_dashboard_title">Subsonic</string>
+
+    <string name="streaming_subtitle">Bulut hesaplarınızdan müzik akışı yapın</string>
+
+    <string name="streaming_title">Bulut Akışı</string>
+
+    <string name="toast_added_to_queue">Sıraya eklendi</string>
+
+    <string name="toast_playing_next">Sırada oynatılacak</string>
+
+    <string name="toast_playlist_created">Çalma listesi başarıyla oluşturuldu</string>
+</resources>

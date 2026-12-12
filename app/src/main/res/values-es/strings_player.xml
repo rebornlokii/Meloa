@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_picker_count_multiple">%1$d artistas</string>
+
+    <string name="artist_picker_count_single">1 artista</string>
+
+    <string name="artist_picker_primary_label">Artista principal</string>
+
+    <string name="artist_picker_shortcut_label">Página del artista</string>
+
+    <string name="artist_picker_title">Elige un artista</string>
+
+    <string name="audio_bookmarks_actions">Acciones del marcador</string>
+
+    <string name="audio_bookmarks_back_to_top">Volver arriba</string>
+
+    <string name="audio_bookmarks_cd_add">Guardar marcador</string>
+
+    <string name="audio_bookmarks_cd_delete_selected">Eliminar seleccionados</string>
+
+    <string name="audio_bookmarks_cd_open">Marcadores de audio</string>
+
+    <string name="audio_bookmarks_cd_selected">Seleccionado</string>
+
+    <string name="audio_bookmarks_clear_filter">Borrar filtro</string>
+
+    <plurals name="audio_bookmarks_delete_folders_message">
+        <item quantity="one">Se eliminará permanentemente %1$d momento guardado. Esta acción no se puede deshacer.</item>
+        <item quantity="other">Se eliminarán permanentemente %1$d momentos guardados. Esta acción no se puede deshacer.</item>
+    </plurals>
+
+    <plurals name="audio_bookmarks_delete_folders_title">
+        <item quantity="one">¿Eliminar %1$d carpeta?</item>
+        <item quantity="other">¿Eliminar %1$d carpetas?</item>
+    </plurals>
+
+    <string name="audio_bookmarks_delete_moments_message">Los momentos guardados seleccionados se eliminarán permanentemente. Esta acción no se puede deshacer.</string>
+
+    <plurals name="audio_bookmarks_delete_moments_title">
+        <item quantity="one">¿Eliminar %1$d momento?</item>
+        <item quantity="other">¿Eliminar %1$d momentos?</item>
+    </plurals>
+
+    <string name="audio_bookmarks_name_label">Nombre del marcador</string>
+
+    <string name="audio_bookmarks_selected_count">%1$d seleccionados</string>
+
+    <string name="audio_bookmarks_title">Marcadores</string>
+
+    <string name="batch_edit_cover_art_heading">Portada por lotes</string>
+
+    <string name="batch_edit_cover_art_hint">Esto reemplazará la portada de todas las %d canciones seleccionadas</string>
+
+    <string name="batch_edit_failed">Error al actualizar canciones</string>
+
+    <string name="batch_edit_info_message">Solo se actualizarán los campos modificados. Deja los campos vacíos para conservar los valores existentes.</string>
+
+    <string name="batch_edit_mixed_values">(Valores mezclados)</string>
+
+    <string name="batch_edit_multiple_covers">(Varias portadas diferentes)</string>
+
+    <string name="batch_edit_optional">(Opcional - dejar vacío para omitir)</string>
+
+    <string name="batch_edit_partial_success">Se han actualizado %1$d de %2$d canciones. Algunos archivos no pudieron ser editados.</string>
+
+    <string name="batch_edit_remove_all_art">Eliminar todas las portadas</string>
+
+    <string name="batch_edit_set_cover_art">Establecer portada para todas</string>
+
+    <string name="batch_edit_success">Se han actualizado correctamente %d canciones</string>
+
+    <string name="batch_edit_toolbar_title">Editar %d canciones</string>
+
+    <string name="close_notification_player">Cerrar reproductor</string>
+
+    <string name="duplicates_group_count">%1$d copias</string>
+
+    <string name="duplicates_group_title_format">%1$s — %2$s</string>
+
+    <string name="duplicates_none">No se encontraron pistas duplicadas.</string>
+
+    <string name="duplicates_summary">%1$d grupos · %2$d pistas</string>
+
+    <string name="duplicates_title">Pistas duplicadas</string>
+
+    <string name="external_playback_error">No se puede abrir ese archivo de audio.</string>
+
+    <string name="external_queue_label">Reproducción rápida</string>
+
+    <string name="metadata_edit_write_interrupted">Guardado interrumpido. Se conservó una copia y la canción se restaurará más tarde.</string>
+
+    <string name="metadata_edit_write_still_pending">No se guardó: hay que restaurar la canción. Permite el acceso, libera espacio y reintenta.</string>
+
+    <string name="metadata_restore_done">Se restauraron las canciones guardadas de forma incompleta</string>
+
+    <string name="metadata_restore_incomplete">Algunas canciones aún no se pudieron restaurar. La app lo reintentará más tarde.</string>
+
+    <string name="metadata_restore_permission_denied">Canciones no restauradas. La app volverá a preguntar más tarde o al editar una.</string>
+
+    <string name="metadata_restore_permission_prompt">Permite el acceso para restaurar canciones guardadas de forma incompleta.</string>
+
+    <string name="metadata_updated_successfully">Metadatos actualizados correctamente</string>
+
+    <string name="next_track">Pista siguiente</string>
+
+    <string name="open_full_player">Abrir reproductor completo</string>
+
+    <string name="play_playback">Reproducir</string>
+
+    <string name="playback_speed_custom_action">Introducir velocidad exacta</string>
+
+    <string name="playback_speed_custom_error">Introduce una velocidad de %1$s× a %2$s×</string>
+
+    <string name="playback_speed_custom_field_label">Velocidad</string>
+
+    <string name="playback_speed_custom_supporting">De %1$s× a %2$s×, hasta dos decimales</string>
+
+    <string name="playback_speed_custom_title">Velocidad de reproducción exacta</string>
+
+    <string name="playback_speed_decrease">Reducir la velocidad de reproducción</string>
+
+    <string name="playback_speed_description">El tono no cambia. Se aplica a todo lo que reproduces.</string>
+
+    <string name="playback_speed_increase">Aumentar la velocidad de reproducción</string>
+
+    <string name="playback_speed_multiplier_suffix">×</string>
+
+    <string name="playback_speed_presets">Preajustes</string>
+
+    <string name="playback_speed_state_description">velocidad %1$s×</string>
+
+    <string name="playback_speed_value">%1$s×</string>
+
+    <string name="player_albums_added_to_queue_format">%1$d álbumes añadidos a la cola</string>
+
+    <string name="player_albums_queued_format">%1$d álbumes en cola (%2$d canciones)</string>
+
+    <string name="player_albums_will_play_next_format">%1$d álbumes se reproducirán a continuación</string>
+
+    <string name="player_all_songs_already_in_favorites">Todas las canciones ya están en favoritos</string>
+
+    <string name="player_audio_output_more_devices">Más dispositivos</string>
+
+    <string name="player_audio_output_more_devices_subtitle">Conecta o cambia con el selector de salida del sistema</string>
+
+    <string name="player_audio_output_this_phone">Este teléfono</string>
+
+    <string name="player_audio_output_title">Reproducir en</string>
+
+    <string name="player_audio_output_unknown_device">Dispositivo de audio</string>
+
+    <string name="player_audio_output_wired">Auriculares con cable</string>
+
+    <string name="player_batch_delete_files_deleted_skipped_format">%1$d archivos eliminados (%2$d omitidos - reproduciéndose)</string>
+
+    <string name="player_batch_delete_partial_format">%1$d de %2$d archivos eliminados</string>
+
+    <string name="player_batch_genre_updated_all">¡Se han actualizado correctamente %1$d canciones!</string>
+
+    <string name="player_batch_genre_updated_partial">Se han actualizado %1$d canciones. Fallaron: %2$d</string>
+
+    <string name="player_cannot_delete_currently_playing">No se puede eliminar la canción que se está reproduciendo actualmente</string>
+
+    <string name="player_could_not_add_albums_next">No se pudieron añadir los álbumes seleccionados a continuación</string>
+
+    <string name="player_could_not_add_albums_queue">No se pudieron añadir los álbumes seleccionados a la cola</string>
+
+    <string name="player_could_not_locate_song">No se pudo localizar la canción</string>
+
+    <string name="player_could_not_queue_albums">No se pudieron poner en cola los álbumes seleccionados</string>
+
+    <string name="player_could_not_queue_genres">No se pudieron poner en cola los géneros seleccionados</string>
+
+    <string name="player_creating_zip">Creando archivo ZIP…</string>
+
+    <string name="player_default_track_title">Pista</string>
+
+    <string name="player_delete_file_not_found">No se puede eliminar el archivo o archivo no encontrado</string>
+
+    <string name="player_delete_files_failed">Error al eliminar archivos</string>
+
+    <string name="player_deletion_cancelled">Eliminación cancelada</string>
+
+    <string name="player_error_skipping">No se pudo reproducir esta pista; se omite</string>
+
+    <string name="player_file_deleted">Archivo eliminado</string>
+
+    <string name="player_no_playable_songs_in_albums">No se encontraron canciones reproducibles en los álbumes seleccionados</string>
+
+    <string name="player_no_playable_songs_in_genres">No se encontraron canciones reproducibles en los géneros seleccionados</string>
+
+    <string name="player_no_songs_in_library_toast">No se encontraron canciones en la biblioteca</string>
+
+    <string name="player_no_songs_to_shuffle">No hay canciones para el modo aleatorio.</string>
+
+    <string name="player_no_songs_were_in_favorites">Ninguna canción estaba en favoritos</string>
+
+    <string name="player_only_first_n_albums_added_queue">Solo se han añadido a la cola los primeros %1$d álbumes</string>
+
+    <string name="player_only_first_n_albums_next">Solo se han añadido a continuación los primeros %1$d álbumes</string>
+
+    <string name="player_only_first_n_albums_queued">Solo se han puesto en cola los primeros %1$d álbumes</string>
+
+    <string name="player_permission_denied_edit_files">Permiso denegado – no se pueden editar archivos</string>
+
+    <string name="player_permission_denied_edit_this_file">Permiso denegado – no se puede editar este archivo</string>
+
+    <string name="player_permission_denied_save_lyrics">Permiso denegado – no se pueden guardar letras</string>
+
+    <string name="player_playback_stopped_eot">Reproducción detenida: %1$s finalizó (fin de pista).</string>
+
+    <string name="player_queue_name_selected_albums">Álbumes seleccionados</string>
+
+    <string name="player_queue_name_selected_genres">Géneros seleccionados</string>
+
+    <string name="player_share_zip_failed_format">Error al compartir: %1$s</string>
+
+    <string name="player_song_not_found_in_list">Canción no encontrada en la lista actual</string>
+
+    <string name="player_unsupported_format">No se puede reproducir %1$s: este dispositivo no tiene decodificador para %2$s</string>
+
+    <string name="player_unsupported_format_unknown">este formato</string>
+
+    <string name="player_updating_n_songs">Actualizando %1$d canciones…</string>
+
+    <string name="previous_track">Pista anterior</string>
+
+    <string name="sleep_timer_cancelled_toast">Temporizador cancelado.</string>
+
+    <string name="sleep_timer_display_eot">Fin de pista</string>
+
+    <string name="sleep_timer_eot_no_song_toast">No se puede activar el fin de pista: no hay canción activa.</string>
+
+    <string name="sleep_timer_eot_song_changed_toast">Temporizador de fin de pista desactivado: canción cambiada de %1$s a %2$s.</string>
+
+    <string name="sleep_timer_eot_stop_at_end_toast">La reproducción se detendrá al final de la pista.</string>
+
+    <string name="sleep_timer_label_current_track">Pista actual</string>
+
+    <string name="sleep_timer_label_previous_track">Pista anterior</string>
+
+    <string name="sleep_timer_n_minutes_format">%1$d minutos</string>
+
+    <plurals name="sleep_timer_play_count_times">
+        <item quantity="one">%d vez</item>
+        <item quantity="other">%d veces</item>
+    </plurals>
+
+    <string name="sleep_timer_set_for_minutes_toast">Temporizador establecido para %1$d minutos.</string>
+
+    <string name="sleep_timer_ui_cancel_timer">Cancelar temporizador</string>
+
+    <string name="sleep_timer_ui_custom_time">Personalizado</string>
+
+    <string name="sleep_timer_ui_end_of_current_track">Fin de la pista actual</string>
+
+    <string name="sleep_timer_ui_play_count_label">Veces a reproducir: %1$s</string>
+
+    <string name="sleep_timer_ui_play_count_one_time">1 vez</string>
+
+    <string name="sleep_timer_ui_set_custom_duration">Establecer duración personalizada</string>
+
+    <string name="sleep_timer_ui_slider_label_timer">Temporizador</string>
+
+    <string name="sleep_timer_ui_title">Temporizador de apagado</string>
+</resources>

@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_cover_for">Obal alba %1$s</string>
+
+    <string name="album_id_not_found">ID alba se nenašlo</string>
+
+    <string name="album_not_found">Album se nenašlo</string>
+
+    <string name="artist_id_not_found">ID interpreta se nenašlo</string>
+
+    <string name="cd_artist">Interpret</string>
+
+    <string name="cd_artist_format">Interpret: %1$s</string>
+
+    <string name="cd_folder">Složka</string>
+
+    <string name="cd_generic_artist">Výchozí obrázek interpreta</string>
+
+    <string name="cd_no_songs_in_library">Žádné skladby nenalezeny</string>
+
+    <string name="cd_play_album">Přehrát album</string>
+
+    <string name="cd_play_artist">Přehrát skladby interpreta</string>
+
+    <string name="cd_play_playlist">Přehrát playlist</string>
+
+    <string name="cd_shuffle_play_album">Přehrát album náhodně</string>
+
+    <string name="cd_sort_options">Možnosti řazení</string>
+
+    <string name="cd_toggle_grid_list">Přepnout zobrazení mřížky nebo seznamu</string>
+
+    <string name="cloud_only">Jen cloud</string>
+
+    <string name="cloud_sources_heading">Cloudové zdroje</string>
+
+    <string name="could_not_find_artist">Interpret se nenašel</string>
+
+    <plurals name="delete_songs_confirmation_title">
+        <item quantity="one">Smazat %d skladbu?</item>
+        <item quantity="few">Smazat %d skladby?</item>
+        <item quantity="many">Smazat %d skladby?</item>
+        <item quantity="other">Smazat %d skladeb?</item>
+    </plurals>
+
+    <string name="delete_songs_permanent_message">Tyto skladby budou trvale smazány ze zařízení a nebude možné je obnovit.</string>
+
+    <string name="detail_hero_add_to_playlist">Přidat do playlistu</string>
+
+    <string name="detail_hero_add_to_queue">Přidat do fronty</string>
+
+    <string name="detail_hero_album_count_many">Počet alb: %1$d</string>
+
+    <string name="detail_hero_album_count_one">1 album</string>
+
+    <string name="detail_hero_more_actions">Další akce</string>
+
+    <string name="detail_hero_pause">Pozastavit</string>
+
+    <string name="detail_hero_play">Přehrát</string>
+
+    <string name="detail_hero_play_next">Přehrát jako další</string>
+
+    <string name="detail_hero_resume">Pokračovat</string>
+
+    <string name="detail_hero_shuffle">Přehrát náhodně</string>
+
+    <string name="dialog_delete_song_message">„%1$s“ (%2$s)\n\nTato skladba bude trvale smazána ze zařízení a nebude možné ji obnovit.</string>
+
+    <string name="dialog_delete_song_title">Smazat skladbu?</string>
+
+    <string name="disc_number_header">Disk %d</string>
+
+    <string name="edit_library_tabs_cd">Upravit</string>
+
+    <string name="error_loading_album">Chyba při načítání alba: %s</string>
+
+    <string name="error_loading_artist">Chyba při načítání interpreta: %s</string>
+
+    <string name="folder_name_fallback">Složka</string>
+
+    <string name="invalid_album_id">Neplatné ID alba</string>
+
+    <string name="invalid_artist_id">Neplatné ID interpreta</string>
+
+    <string name="lib_empty_albums_all_subtitle">Alba se zobrazí, až budou v knihovně skladby s údaji o albu.</string>
+
+    <string name="lib_empty_albums_all_title">Nejsou k dispozici žádná alba</string>
+
+    <string name="lib_empty_albums_offline_subtitle">Místní alba se vytvářejí z místních skladeb.</string>
+
+    <string name="lib_empty_albums_offline_title">Žádná místní alba nenalezena</string>
+
+    <string name="lib_empty_albums_online_subtitle">Po synchronizaci se tady zobrazí skladby z cloudu s údaji o albu.</string>
+
+    <string name="lib_empty_albums_online_title">Žádná alba z cloudu nenalezena</string>
+
+    <string name="lib_empty_artists_all_subtitle">Interpreti se zobrazí po načtení skladeb z libovolného zdroje.</string>
+
+    <string name="lib_empty_artists_all_title">Nejsou k dispozici žádní interpreti</string>
+
+    <string name="lib_empty_artists_offline_subtitle">U místních skladeb zatím nejsou k dispozici údaje o interpretech.</string>
+
+    <string name="lib_empty_artists_offline_title">Žádní místní interpreti nenalezeni</string>
+
+    <string name="lib_empty_artists_online_subtitle">Interpreti z cloudu se zobrazí po synchronizaci vzdálených skladeb.</string>
+
+    <string name="lib_empty_artists_online_title">Žádní interpreti z cloudu nenalezeni</string>
+
+    <string name="lib_empty_folders_subtitle">Tady se zobrazí složky s hudbou z interního úložiště.</string>
+
+    <string name="lib_empty_folders_title">Žádné složky nenalezeny</string>
+
+    <string name="lib_empty_liked_all_subtitle">Klepnutím na srdce při přehrávání uložíte skladbu sem.</string>
+
+    <string name="lib_empty_liked_all_title">Zatím žádné oblíbené skladby</string>
+
+    <string name="lib_empty_liked_offline_subtitle">Přepněte filtr zdrojů nebo přidejte skladby ze zařízení do oblíbených.</string>
+
+    <string name="lib_empty_liked_offline_title">Žádné oblíbené místní skladby</string>
+
+    <string name="lib_empty_liked_online_subtitle">Přidejte skladby z Navidrome nebo Jellyfinu do oblíbených, aby se tu zobrazily.</string>
+
+    <string name="lib_empty_liked_online_title">Žádné oblíbené skladby z cloudu</string>
+
+    <string name="lib_empty_playlists_subtitle">Uspořádejte si knihovnu vytvořením prvního playlistu.</string>
+
+    <string name="lib_empty_playlists_title">Zatím žádné playlisty</string>
+
+    <string name="lib_empty_songs_all_subtitle">Přidejte hudbu do zařízení nebo synchronizujte cloudový zdroj a pusťte se do poslechu.</string>
+
+    <string name="lib_empty_songs_all_title">Zatím žádné skladby</string>
+
+    <string name="lib_empty_songs_offline_subtitle">Zkuste jiný filtr zdrojů nebo znovu prohledejte knihovnu v zařízení.</string>
+
+    <string name="lib_empty_songs_offline_title">Žádné místní skladby nenalezeny</string>
+
+    <string name="lib_empty_songs_online_subtitle">Synchronizujte skladby z Navidrome nebo Jellyfinu, případně přepněte na místní zdroj.</string>
+
+    <string name="lib_empty_songs_online_title">Žádné skladby z cloudu nenalezeny</string>
+
+    <string name="library_action_new">Nový</string>
+
+    <string name="library_error_loading_albums">Chyba při načítání alb</string>
+
+    <string name="library_error_loading_artists">Chyba při načítání interpretů</string>
+
+    <string name="library_error_loading_songs">Chyba při načítání skladeb</string>
+
+    <string name="library_no_songs_in_library_message">V knihovně se nenašly žádné skladby.</string>
+
+    <string name="library_no_songs_rescan_hint">Pokud máte v zařízení hudbu, zkuste knihovnu znovu prohledat v nastavení.</string>
+
+    <string name="library_retry">Zkusit znovu</string>
+
+    <string name="library_storage_filter_all_songs">Všechny skladby</string>
+
+    <string name="library_storage_filter_offline">Místní</string>
+
+    <string name="library_storage_filter_online">V cloudu</string>
+
+    <string name="library_tab_albums">Alba</string>
+
+    <string name="library_tab_artists">Interpreti</string>
+
+    <string name="library_tab_folders">Složky</string>
+
+    <string name="library_tab_liked">Oblíbené</string>
+
+    <string name="library_tab_playlists">Playlisty</string>
+
+    <string name="library_tab_songs">Skladby</string>
+
+    <string name="library_tabs_sheet_subtitle">Přejděte přímo na libovolnou kartu nebo změňte jejich pořadí.</string>
+
+    <string name="library_tabs_sheet_title">Karty knihovny</string>
+
+    <string name="library_title">Knihovna</string>
+
+    <string name="merge_playlists_body">Vybrané playlisty (%1$d) se sloučí do jednoho.</string>
+
+    <string name="merge_playlists_placeholder">Sloučený playlist</string>
+
+    <string name="merge_playlists_prompt">Zadejte název sloučeného playlistu:</string>
+
+    <string name="merge_playlists_title">Sloučit playlisty</string>
+
+    <plurals name="n_files_deleted">
+        <item quantity="one">%d soubor byl smazán</item>
+        <item quantity="few">%d soubory byly smazány</item>
+        <item quantity="many">%d souboru bylo smazáno</item>
+        <item quantity="other">%d souborů bylo smazáno</item>
+    </plurals>
+
+    <string name="no_valid_songs">Nenašly se žádné skladby k přehrání</string>
+
+    <string name="playlist_view">Zobrazení playlistu</string>
+
+    <string name="reorder_tabs_cd">Změnit pořadí karet</string>
+
+    <string name="reorder_tabs_hidden_title">Skryté karty</string>
+
+    <string name="reorder_tabs_hide_action">Skrýt kartu</string>
+
+    <string name="reorder_tabs_label">Změnit pořadí karet</string>
+
+    <string name="reorder_tabs_reordering">Změna pořadí karet…</string>
+
+    <string name="reorder_tabs_reset_dialog_body">Obnovit výchozí pořadí karet?</string>
+
+    <string name="reorder_tabs_reset_dialog_title">Obnovit pořadí</string>
+
+    <string name="reorder_tabs_sheet_title">Změnit pořadí karet knihovny</string>
+
+    <string name="reorder_tabs_show_action">Zobrazit kartu</string>
+
+    <string name="reorder_tabs_visible_title">Viditelné karty</string>
+
+    <string name="sd_card_unavailable">Karta SD teď není k dispozici.</string>
+
+    <string name="storage_internal">Interní úložiště</string>
+
+    <string name="storage_sd_card">Karta SD</string>
+
+    <string name="switch_is_on">Přepínač je zapnutý</string>
+
+    <string name="unknown_album">Neznámé album</string>
+
+    <string name="unknown_artist">Neznámý interpret</string>
+
+    <string name="unknown_song_title">Neznámá skladba</string>
+
+    <string name="view_section_layout">Rozložení</string>
+
+    <string name="view_section_view">Zobrazení</string>
+</resources>

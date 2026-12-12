@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_art_quality_high_line">Høy (800px) – Beste kvalitet</string>
+
+    <string name="album_art_quality_low_line">Lav (256px) – Bedre ytelse</string>
+
+    <string name="album_art_quality_medium_line">Middels (512px) – Balansert</string>
+
+    <string name="album_art_quality_original_line">Original – Maksimal kvalitet</string>
+
+    <string name="exp_album_art_resolution">Albumkunst-oppløsning</string>
+
+    <string name="exp_album_carousel_subtitle">Forsink albumkunst og karusell til arket er utvidet.</string>
+
+    <string name="exp_album_carousel_title">Albumkarusell</string>
+
+    <string name="exp_animated_lyrics_subtitle">Bruker animasjoner og visuelle effekter for sangtekster. Kan påvirke ytelsen på svakere enheter.</string>
+
+    <string name="exp_animated_lyrics_title">Animerte sangtekster (High-end enheter)</string>
+
+    <string name="exp_apply_on_close_subtitle">Bruk lukke-terskel for å bytte tilbake til plassholdere ved sammenfolding.</string>
+
+    <string name="exp_apply_on_close_title">Bruk også ved lukking av spiller</string>
+
+    <string name="exp_close_threshold_subtitle">Hvor mye sammenfolding som kreves før plassholdere tar over igjen.</string>
+
+    <string name="exp_close_threshold_title">Lukke-terskel</string>
+
+    <string name="exp_content_appears_at">Innhold vises ved %1$d%% utvidelse</string>
+
+    <string name="exp_delay_all_active_hint">Alle forsinkede komponenter er aktive. Deaktiver \"Forsink alt\" for å tilpasse hver del.</string>
+
+    <string name="exp_delay_everything_subtitle">Hold tilbake alt spillerinnhold til arkbakgrunnen er fullt utvidet.</string>
+
+    <string name="exp_delay_everything_title">Forsink alt</string>
+
+    <string name="exp_drag_release_bypass">Dra-slipp-modus omgår terskler og lukke-atferd. Byttet skjer kun når arkdrage-gesten avsluttes.</string>
+
+    <string name="exp_drag_release_subtitle">Bytter kun etter at gesten slippes.</string>
+
+    <string name="exp_drag_release_title">Dra og slipp</string>
+
+    <string name="exp_expand_threshold_subtitle">Hvor mye arket må være utvidet før forsinkede komponenter vises.</string>
+
+    <string name="exp_expand_threshold_title">Utvidelsesterskel</string>
+
+    <string name="exp_placeholders_after_collapse">Plassholdere vises etter %1$d%% sammenfolding</string>
+
+    <string name="exp_playback_controls_subtitle">Forsink spill/pause, spol og favoritt-kontroller.</string>
+
+    <string name="exp_playback_controls_title">Avspillingskontroller</string>
+
+    <string name="exp_player_ui_tweaks_section">Innlastingsjusteringer for SpillerUI</string>
+
+    <string name="exp_progress_bar_subtitle">Forsink tidslinje og tidsetiketter til utvidelsen er fullført.</string>
+
+    <string name="exp_progress_bar_title">Fremdriftslinje</string>
+
+    <string name="exp_screen_title">Eksperimentelt</string>
+
+    <string name="exp_song_metadata_subtitle">Forsink tittel, artist og sangtekst-/køhandlinger.</string>
+
+    <string name="exp_song_metadata_title">Sangmetadata</string>
+
+    <string name="exp_step1_delay_header">Trinn 1 · Velg hva som skal forsinkes</string>
+
+    <string name="exp_step2_placeholders_header">Trinn 2 · Konfigurer plassholder-atferd</string>
+
+    <string name="exp_step3_trigger_header">Trinn 3 · Velg når plassholdere bytter til reelt innhold</string>
+
+    <string name="exp_threshold_subtitle">Bruker utvidelsesprosent.</string>
+
+    <string name="exp_threshold_title">Terskel</string>
+
+    <string name="exp_transparent_placeholders_subtitle">Plassholdere beholder layoutplassen sin, men blir usynlige.</string>
+
+    <string name="exp_transparent_placeholders_title">Gjør plassholdere gjennomsiktige</string>
+
+    <string name="exp_trigger_mode_locked">Aktiver minst én forsinket komponent for å låse opp utløsermodus.</string>
+
+    <string name="exp_trigger_mode_unlocked">Velg én modus. Terskel-modus bruker glidere; Dra-slipp-modus venter til du slipper arkgesturen.</string>
+
+    <string name="exp_use_placeholders_subtitle">Hold layouten stabil ved å vise lette plassholdere mens komponenter venter på utvidelse.</string>
+
+    <string name="exp_use_placeholders_title">Bruk plassholdere for forsinkede elementer</string>
+
+    <string name="exp_visual_quality">Visuell kvalitet</string>
+
+    <string name="experimental_cd_selected">Valgt</string>
+</resources>

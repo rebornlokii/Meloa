@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_path_delimiter">添加分隔符</string>
+
+    <string name="cd_add_word_delimiter">添加词语分隔符</string>
+
+    <string name="cd_reset_defaults">恢复默认</string>
+
+    <string name="delimiter_add_title">新增分隔符</string>
+
+    <string name="delimiter_defaults_title">默认分隔符</string>
+
+    <string name="delimiter_hint">例如：/ 或 ;</string>
+
+    <string name="delimiter_label_space">空格</string>
+
+    <string name="delimiter_reset_message">将会清除全部自定义分隔符，恢复默认设置，该操作不可撤销。</string>
+
+    <string name="delimiter_reset_title">重置分隔符？</string>
+
+    <string name="delimiter_section_subtitle">点击分隔符即可移除，至少保留一个分隔符。</string>
+
+    <string name="delimiter_section_title">当前分隔符</string>
+
+    <string name="delimiter_toast_added">分隔符已添加</string>
+
+    <string name="delimiter_toast_at_least_one">至少需要保留一个分隔符</string>
+
+    <string name="delimiter_toast_invalid">分隔符已存在或无效</string>
+
+    <string name="delimiter_toast_reset">分隔符已恢复默认</string>
+
+    <string name="file_explorer_cd_close">关闭</string>
+
+    <string name="file_explorer_cd_done">完成</string>
+
+    <string name="file_explorer_cd_go_root">回到根目录</string>
+
+    <string name="file_explorer_cd_navigate_up">返回上一级</string>
+
+    <string name="file_explorer_cd_refresh">刷新</string>
+
+    <string name="file_explorer_done">完成</string>
+
+    <string name="file_explorer_empty_folders">此处没有子文件夹</string>
+
+    <string name="file_explorer_hint">默认全部文件夹纳入扫描。排除文件夹即可跳过该目录；也可打开已排除目录，将内部子文件夹重新加入扫描。</string>
+
+    <string name="file_explorer_loading_all_subfolders">正在收集所有音乐文件夹…</string>
+
+    <string name="file_explorer_mode_all_subfolders">所有子文件夹</string>
+
+    <string name="file_explorer_mode_folders">文件夹</string>
+
+    <string name="folder_state_excluded">已排除</string>
+
+    <string name="folder_state_included">已包含</string>
+
+    <string name="path_delimiters_toolbar_title">分隔符</string>
+
+    <string name="word_delimiter_add_title">新增词语分隔符</string>
+
+    <string name="word_delimiter_empty">尚未配置词语分隔符</string>
+
+    <string name="word_delimiter_help_body">词语分隔符匹配不区分大小写，前后需要带有空格。\n\n单字符分隔符（例如“x”）两侧均需要空格，避免误匹配。\n\n示例：\n  “Drake feat. Rihanna” → Drake、Rihanna\n  “Marshmello x Bastille” → Marshmello、Bastille\n  “A vs. B” → A、B</string>
+
+    <string name="word_delimiter_help_title">词语分隔符工作原理</string>
+
+    <string name="word_delimiter_hint">例如：feat. 或 ft.</string>
+
+    <string name="word_delimiter_reset_message">这将清除全部自定义词语分隔符，恢复默认关键词，该操作不可撤销。</string>
+
+    <string name="word_delimiter_reset_title">重置词语分隔符？</string>
+
+    <string name="word_delimiter_section_subtitle">该关键词在两侧存在空格时用于拆分艺术家名称，匹配不区分大小写。点击可移除。</string>
+
+    <string name="word_delimiter_section_title">当前词语分隔符</string>
+
+    <string name="word_delimiter_toast_added">词语分隔符已添加</string>
+
+    <string name="word_delimiter_toast_invalid">已存在或格式无效</string>
+
+    <string name="word_delimiter_toast_reset">词语分隔符已恢复默认</string>
+
+    <string name="word_delimiters_screen_title">词语分隔符</string>
+</resources>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accuracy_current">Aktuální</string>
+
+    <string name="accuracy_more_accurate">Věrnější</string>
+
+    <string name="accuracy_summary_balanced">%1$d • Vyvážená</string>
+
+    <string name="accuracy_summary_current">0 • Aktuální</string>
+
+    <string name="accuracy_summary_precise">%1$d • Přesná</string>
+
+    <string name="accuracy_summary_subtle">%1$d • Jemná</string>
+
+    <string name="apply">Použít</string>
+
+    <string name="collage_pattern_arrow_fanfare">Fanfára šipek</string>
+
+    <string name="collage_pattern_cosmic_swirl">Kosmický vír</string>
+
+    <string name="collage_pattern_heart_garden">Zahrada srdcí</string>
+
+    <string name="collage_pattern_honeycomb_groove">Rytmus včelí plástve</string>
+
+    <string name="collage_pattern_pixel_cookie">Pixelová sušenka</string>
+
+    <string name="collage_pattern_pixel_mosaic">Pixelová mozaika</string>
+
+    <string name="collage_pattern_soft_orbit">Jemná oběžná dráha</string>
+
+    <string name="collage_pattern_stardust_scatter">Rozsypaný hvězdný prach</string>
+
+    <string name="collage_pattern_sunny_bloom">Slunečný květ</string>
+
+    <string name="collage_pattern_vinyl_stack">Hromádka vinylů</string>
+
+    <string name="color_accuracy_subtitle">Hodnota 0 zachová aktuální nastavení. Vyšší hodnoty se víc blíží převládajícímu odstínu obalu alba.</string>
+
+    <string name="color_accuracy_title">Věrnost barev</string>
+
+    <string name="colors_title">Barvy</string>
+
+    <string name="corner_radius_label">Zaoblení rohů</string>
+
+    <string name="dialog_palette_progress_format">Dokončeno: %1$d z %2$d</string>
+
+    <string name="dialog_palette_regenerate_failed">Paletu pro %1$s se nepodařilo vytvořit znovu</string>
+
+    <string name="dialog_palette_regenerated">Paleta byla vytvořena znovu pro %1$s</string>
+
+    <string name="dialog_regenerate_palettes_confirm_body">Vymažou se data motivů z mezipaměti a znovu se vytvoří všechny styly palet pro %1$d různých obalů alb.</string>
+
+    <string name="dialog_regenerate_palettes_progress_body">Obnovují se varianty palet v mezipaměti pro %1$d různých obalů alb. U velké knihovny to může chvíli trvat.</string>
+
+    <string name="dialog_regenerate_palettes_title">Vytvořit znovu všechny palety obalů alb?</string>
+
+    <string name="dialog_regenerating_palettes_title">Obnovování palet obalů alb…</string>
+
+    <string name="navbar_adjust_subtitle">Přizpůsobte zaoblení navigační lišty rohům zařízení, aby vzhled působil jednotně.</string>
+
+    <string name="navbar_adjust_title">Upravit zaoblení rohů</string>
+
+    <string name="navigation_rail_collapse">Sbalit navigaci</string>
+
+    <string name="navigation_rail_expand">Rozbalit navigaci</string>
+
+    <string name="palette_force_regenerate_subtitle">Vyberte skladbu. Data motivu v mezipaměti se vymažou a podle obalu alba se znovu vytvoří všechny styly palet.</string>
+
+    <string name="palette_force_regenerate_title">Vynutit obnovu palety alba</string>
+
+    <string name="palette_label_expressive">Expresivní</string>
+
+    <string name="palette_label_fruit_salad">Ovocný mix</string>
+
+    <string name="palette_label_tonal_spot">Tlumené tóny</string>
+
+    <string name="palette_label_vibrant">Syté barvy</string>
+
+    <string name="palette_regenerating_progress">Obnovování palety…</string>
+
+    <string name="palette_style_expressive_desc">Výrazný posun odstínů a vysoký kontrast.</string>
+
+    <string name="palette_style_fruit_salad_desc">Hravé kombinace posunutých odstínů.</string>
+
+    <string name="palette_style_heading">Styl palety</string>
+
+    <string name="palette_style_subtitle">Vyberte barvy z alba pro rozhraní přehrávače.</string>
+
+    <string name="palette_style_tonal_spot_desc">Vyvážené a klidné barvy.</string>
+
+    <string name="palette_style_vibrant_desc">Výrazné a syté akcenty.</string>
+
+    <string name="toast_regenerated_palettes_all">Obnovené palety obalů alb: %1$d</string>
+
+    <string name="toast_regenerated_palettes_partial">Obnovené palety obalů alb: %1$d z %2$d</string>
+</resources>

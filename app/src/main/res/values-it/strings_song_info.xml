@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_to_favorites">Aggiungi ai preferiti</string>
+
+    <string name="cd_album_icon">Album</string>
+
+    <string name="cd_artist_icon">Artista</string>
+
+    <string name="cd_audio_format_icon">Formato audio</string>
+
+    <string name="cd_choose_song_tone">Scegli come usare questo brano come suono di sistema</string>
+
+    <string name="cd_details_tab">Dettagli</string>
+
+    <string name="cd_disc_number_icon">Numero disco</string>
+
+    <string name="cd_duration_icon">Durata</string>
+
+    <string name="cd_edit_song_metadata">Modifica metadati brano</string>
+
+    <string name="cd_file_icon">File</string>
+
+    <string name="cd_genre_icon">Genere</string>
+
+    <string name="cd_info_icon">Informazioni</string>
+
+    <string name="cd_provider_icon">Provider</string>
+
+    <string name="cd_remove_from_favorites">Rimuovi dai preferiti</string>
+
+    <string name="cd_replaygain_album">ReplayGain album</string>
+
+    <string name="cd_replaygain_track">ReplayGain traccia</string>
+
+    <string name="cd_show_metadata_info">Mostra informazioni</string>
+
+    <string name="cd_song_title_icon">Titolo</string>
+
+    <string name="cd_track_number_icon">Numero traccia</string>
+
+    <string name="edit_song_add_custom_field">Aggiungi campo metadati</string>
+
+    <string name="edit_song_apply_cover_art">Applica copertina</string>
+
+    <string name="edit_song_change_cover_art">Cambia copertina</string>
+
+    <string name="edit_song_cover_art_heading">Copertina</string>
+
+    <string name="edit_song_cover_art_hint">Seleziona un\'immagine quadrata e ritoccalaffinché la copertina abbia un bell\'aspetto in tutta l\'app.</string>
+
+    <string name="edit_song_crop_dialog_hint">Usa i gesti di pizzico e trascinamento per trovare l\'inquadratura perfetta.</string>
+
+    <string name="edit_song_crop_dialog_title">Regola la tua copertina</string>
+
+    <string name="edit_song_custom_field_name">Nome campo</string>
+
+    <string name="edit_song_custom_field_value">Valore</string>
+
+    <string name="edit_song_custom_metadata_description">Imposta una valutazione da 0 a 5 o aggiungi campi di testo come MOOD, COMMENT, YEAR o BPM.</string>
+
+    <string name="edit_song_custom_metadata_formats">La valutazione e i campi personalizzati possono essere scritti nei file MP3, WAV, AIFF, FLAC, OGG, Opus, M4A, M4B e MP4.</string>
+
+    <string name="edit_song_custom_metadata_heading">Metadati facoltativi</string>
+
+    <string name="edit_song_custom_metadata_invalid">Controlla i campi dei metadati facoltativi.</string>
+
+    <string name="edit_song_delete_cover_art">Elimina copertina</string>
+
+    <string name="edit_song_got_it">Ho capito</string>
+
+    <string name="edit_song_info_dialog_body">La modifica dei metadati di un brano può influire su come viene visualizzato e organizzato nella tua libreria. Le modifiche sono permanenti e potrebbero non essere reversibili.</string>
+
+    <string name="edit_song_info_dialog_title">Modifica metadati brano</string>
+
+    <string name="edit_song_rating">Valutazione (0–5)</string>
+
+    <string name="edit_song_rating_not_set">Non impostata</string>
+
+    <string name="edit_song_remove_custom_field">Rimuovi campo</string>
+
+    <string name="edit_song_toolbar_title">Modifica brano</string>
+
+    <string name="edit_song_unable_to_load_image">Impossibile caricare l\'immagine selezionata</string>
+
+    <string name="placeholder_replaygain_album_example">-8,20</string>
+
+    <string name="placeholder_replaygain_track_example">-6,50</string>
+
+    <string name="song_field_album">Album</string>
+
+    <string name="song_field_album_artist">Artista album</string>
+
+    <string name="song_field_artist">Artista</string>
+
+    <string name="song_field_composer">Compositore</string>
+
+    <string name="song_field_disc_number">Numero disco</string>
+
+    <string name="song_field_genre">Genere</string>
+
+    <string name="song_field_replaygain_album_db">ReplayGain album (dB)</string>
+
+    <string name="song_field_replaygain_track_db">ReplayGain traccia (dB)</string>
+
+    <string name="song_field_title">Titolo</string>
+
+    <string name="song_field_track_number">Numero traccia</string>
+
+    <string name="song_info_choose_tone">Imposta come suono</string>
+
+    <string name="song_info_label_duration">Durata</string>
+
+    <string name="song_info_label_path">Percorso</string>
+
+    <string name="song_info_label_provider">Provider</string>
+
+    <string name="song_info_label_song_metadata">Info brano</string>
+
+    <string name="song_info_ringtone_failed">Impossibile cambiare suono: %1$s</string>
+
+    <string name="song_info_ringtone_local_only">Solo i brani locali possono essere usati come suoni di sistema.</string>
+
+    <string name="song_info_ringtone_missing_file">Impossibile preparare questo file audio.</string>
+
+    <string name="song_info_ringtone_permission_missing">Modifica impostazioni di sistema non attivata.</string>
+
+    <string name="song_info_ringtone_permission_prompt">Attiva Modifica impostazioni di sistema, poi torna a Meloa per completare automaticamente.</string>
+
+    <string name="song_info_set_as_short">Imposta</string>
+
+    <string name="song_info_share_chooser_title">Condividi file brano tramite</string>
+
+    <string name="song_info_tab_details">Dettagli</string>
+
+    <string name="song_info_tab_info_badge">INFO</string>
+
+    <string name="song_info_tab_options">Opzioni</string>
+
+    <string name="song_info_tab_options_badge">OPZIONI</string>
+
+    <string name="song_info_tone_alarm_label">suono sveglia</string>
+
+    <string name="song_info_tone_alarm_subtitle">Sveglie dell\'orologio</string>
+
+    <string name="song_info_tone_alarm_title">Suono sveglia</string>
+
+    <string name="song_info_tone_confirm_action">Imposta suono</string>
+
+    <string name="song_info_tone_confirm_body">Impostare \"%1$s\" come %2$s?</string>
+
+    <string name="song_info_tone_confirm_title">Conferma cambio suono</string>
+
+    <string name="song_info_tone_notification_label">suono notifiche</string>
+
+    <string name="song_info_tone_notification_subtitle">Messaggi e avvisi app</string>
+
+    <string name="song_info_tone_notification_title">Suono notifiche</string>
+
+    <string name="song_info_tone_picker_body">Scegli dove Meloa deve installare questo suono.</string>
+
+    <string name="song_info_tone_picker_title">Usa questo brano come</string>
+
+    <string name="song_info_tone_ringtone_label">suoneria</string>
+
+    <string name="song_info_tone_ringtone_subtitle">Chiamate in arrivo</string>
+
+    <string name="song_info_tone_ringtone_title">Suoneria telefono</string>
+
+    <string name="song_info_tone_success">\"%1$s\" impostato come %2$s</string>
+</resources>

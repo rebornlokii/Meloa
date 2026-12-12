@@ -101,7 +101,7 @@ class LibrarySortBottomSheetTest {
 
         sortRow(R.string.sort_method_duration).assertIsSelected()
         sortRow(R.string.sort_method_artist).performClick()
-        composeRule.onNodeWithText(string(R.string.presentation_batch_g_sort_ascending)).performClick()
+        composeRule.onNodeWithText(string(R.string.sort_ascending)).performClick()
 
         composeRule.runOnIdle {
             assertThat(songSorts)

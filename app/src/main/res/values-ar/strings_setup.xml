@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_expand_menu">توسيع القائمة</string>
+
+    <string name="cd_finish">إنهاء</string>
+
+    <string name="cd_next_step">التالي</string>
+
+    <string name="customize_corner_radius">تخصيص نصف قطر الزوايا</string>
+
+    <string name="restore_selected">استعادة المحدد</string>
+
+    <string name="restoring">جاري الاستعادة</string>
+
+    <string name="setup_all_set_body">أنت مستعد الآن للاستمتاع بموسيقاك.</string>
+
+    <string name="setup_all_set_title">كل شيء جاهز!</string>
+
+    <string name="setup_app_navigation_subtitle">اختر نمط شريط التنقل السفلي.</string>
+
+    <string name="setup_app_navigation_title">التنقل داخل التطبيق</string>
+
+    <string name="setup_backup_created_format">تم الإنشاء في %1$s</string>
+
+    <string name="setup_backup_from_version">نسخة احتياطية من الإصدار %1$s</string>
+
+    <string name="setup_backup_have_description">إذا كانت لديك نسخة احتياطية من Meloa، فاستعدها الآن لتتخطى معظم خطوات الإعداد المتبقية على هذا الجهاز.</string>
+
+    <string name="setup_backup_have_title">هل لديك نسخة احتياطية؟</string>
+
+    <string name="setup_battery_optimization_description">تقوم بعض أجهزة Android بإغلاق تطبيقات الخلفية بشكل حاد. قم بتعطيل تحسين البطارية لتطبيق Meloa لمنع انقطاع التشغيل غير المتوقع.</string>
+
+    <string name="setup_battery_optimization_title">تحسين استهلاك البطارية</string>
+
+    <string name="setup_beta_label">تجريبي (Beta)</string>
+
+    <string name="setup_beta_symbol">β</string>
+
+    <string name="setup_checking_backup">جاري التحقق من حزمة النسخة الاحتياطية…</string>
+
+    <string name="setup_choose_folders_ignore">اختر المجلدات لتجاهلها</string>
+
+    <string name="setup_compact_mode">الوضع المدمج</string>
+
+    <string name="setup_compact_mode_pill_hint">يتم استخدام شريط التنقل الكبسولة المدمج</string>
+
+    <string name="setup_compact_mode_tab_hint">يتم استخدام صف علامات التبويب القياسي</string>
+
+    <string name="setup_disable_battery_optimization">تعطيل التحسين</string>
+
+    <string name="setup_enable_notifications">تمكين الإشعارات</string>
+
+    <string name="setup_excluded_folders_description">يتم فحص جميع المجلدات افتراضياً. اختر أي مواقع تريد تجاهلها عند بناء مكتبتك.</string>
+
+    <string name="setup_excluded_folders_title">المجلدات المستبعدة</string>
+
+    <string name="setup_external_artist_images_description">جلب صور الفنانين المفقودة من Deezer وتخزينها محلياً.</string>
+
+    <string name="setup_external_artist_images_title">صور الفنانين من Deezer</string>
+
+    <string name="setup_external_lyrics_description">البحث في lrclib.net عند عدم توفر كلمات محلية أو مضمنة.</string>
+
+    <string name="setup_external_lyrics_title">كلمات الأغاني عبر الإنترنت من LRCLIB</string>
+
+    <string name="setup_external_services_footer">يمكنك تغيير ذلك لاحقاً من الإعدادات &gt; إدارة الموسيقى &gt; خدمات الإنترنت الاختيارية.</string>
+
+    <string name="setup_external_services_subtitle">يعمل Meloa دون اتصال بشكل افتراضي. فعّل عمليات البحث التي تريدها فقط.</string>
+
+    <string name="setup_external_services_title">خدمات الإنترنت الاختيارية</string>
+
+    <string name="setup_gate_preparing">جاري تحضير الإعداد…</string>
+
+    <string name="setup_grant_media_permission">منح إذن الوسائط</string>
+
+    <string name="setup_grant_permission_generic">منح الإذن</string>
+
+    <string name="setup_import_backup">استيراد نسخة احتياطية</string>
+
+    <string name="setup_inspecting_backup">جاري فحص النسخة الاحتياطية</string>
+
+    <string name="setup_intro_body">دعنا نقوم بإعداد كل شيء من أجلك.</string>
+
+    <string name="setup_lets_go">هيا بنا!</string>
+
+    <string name="setup_library_layout_footer">يمكنك تغيير هذا لاحقاً من الإعدادات &gt; المظهر &gt; التنقل في المكتبة.</string>
+
+    <string name="setup_library_layout_subtitle">اختر الطريقة المفضلّة لديك للتنقل في مكتبتك.</string>
+
+    <string name="setup_library_layout_title">تخطيط المكتبة</string>
+
+    <string name="setup_modules_selected_format">تم تحديد %1$d من أصل %2$d من الوحدات</string>
+
+    <string name="setup_nav_floating_pill_description">شريط كبسولة عائم بزوايا مستديرة</string>
+
+    <string name="setup_nav_full_width_description">شريط قياسي بالعرض الكامل</string>
+
+    <string name="setup_navbar_default_style">النمط الافتراضي</string>
+
+    <string name="setup_navbar_footer">يمكنك تغيير هذا لاحقاً من الإعدادات &gt; المظهر &gt; نمط شريط التنقل.</string>
+
+    <string name="setup_permission_alarms_description">اختياري، لكنه موصى به إذا كنت تستخدم مؤقت النوم وتريد أن يوقف Meloa التشغيل في الوقت المحدد تماماً.</string>
+
+    <string name="setup_permission_alarms_title">المنبهات والتذكيرات</string>
+
+    <string name="setup_permission_granted">تم منح الإذن</string>
+
+    <string name="setup_permission_media_description">يحتاج Meloa إلى الوصول إلى ملفاتك الصوتية لبناء مكتبتك الموسيقية.</string>
+
+    <string name="setup_permission_media_title">إذن الوصول إلى الوسائط</string>
+
+    <string name="setup_permission_notifications_description">قم بتمكين الإشعارات للتحكم في موسيقاك من شاشة القفل ولوحة الإشعارات.</string>
+
+    <string name="setup_permission_notifications_title">الإشعارات</string>
+
+    <string name="setup_preview_songs_label">الأغاني</string>
+
+    <string name="setup_recommended">موصى به</string>
+
+    <string name="setup_restore_backup_subtitle">راجع ما تريد استيراده قبل إنهاء الإعداد.</string>
+
+    <string name="setup_restore_backup_title">استعادة النسخة الاحتياطية</string>
+
+    <string name="setup_restoring_backup">جاري استعادة النسخة الاحتياطية</string>
+
+    <string name="setup_step_format">الخطوة %1$d من أصل %2$d</string>
+
+    <string name="setup_theme_dark_description">مظهر Material 3 الداكن الافتراضي لتطبيق Meloa.</string>
+
+    <string name="setup_theme_dark_title">داكن</string>
+
+    <string name="setup_theme_follow_description">مطابقة إعداد المظهر الحالي لهاتفك.</string>
+
+    <string name="setup_theme_follow_title">تتبع النظام</string>
+
+    <string name="setup_theme_footer">يمكنك تغيير هذا لاحقاً من الإعدادات &gt; المظهر &gt; مظهر التطبيق.</string>
+
+    <string name="setup_theme_light_description">مظهر Material 3 أكثر سطوعاً في جميع أنحاء التطبيق.</string>
+
+    <string name="setup_theme_light_title">فاتح</string>
+
+    <string name="setup_theme_subtitle">اختر المظهر الذي تريده قبل البدء في استكشاف مكتبتك.</string>
+
+    <string name="setup_theme_title">مظهر التطبيق</string>
+
+    <string name="setup_welcome_prefix">مرحباً بك في </string>
+
+    <string name="skip_for_now">تخطي في الوقت الحالي</string>
+
+    <string name="skip_not_now">تخطي / ليس الآن</string>
+
+    <string name="tab_albums">الألبومات</string>
+
+    <string name="tab_artists">الفنانون</string>
+
+    <string name="tab_songs">الأغاني</string>
+
+    <string name="toast_grant_all_permissions">يرجى منح جميع الأذونات المطلوبة.</string>
+
+    <string name="toast_grant_permission_first">يرجى منح الإذن المطلوب أولاً.</string>
+
+    <string name="toast_grant_storage_first">يرجى منح أذونات التخزين أولاً</string>
+
+    <string name="unknown_version">إصدار غير معروف</string>
+</resources>

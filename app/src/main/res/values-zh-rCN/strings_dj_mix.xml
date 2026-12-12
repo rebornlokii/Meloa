@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="loading">正在加载…</string>
+
+    <string name="mashup_artist_placeholder">…</string>
+
+    <string name="mashup_cd_play_pause">播放/暂停</string>
+
+    <string name="mashup_crossfader">交叉推子</string>
+
+    <string name="mashup_deck_1">混音台 1</string>
+
+    <string name="mashup_deck_2">混音台 2</string>
+
+    <string name="mashup_deck_n">混音台 %1$d</string>
+
+    <string name="mashup_load_song_cd">载入歌曲</string>
+
+    <string name="mashup_no_song_loaded">尚未载入歌曲</string>
+
+    <string name="mashup_select_song_title">选择歌曲</string>
+
+    <string name="mashup_speed">播放速度</string>
+
+    <string name="mashup_speed_multiplier">x%1$.2f</string>
+
+    <string name="mashup_stem_separation_unavailable">人声/伴奏分离功能暂不可用。</string>
+
+    <string name="mashup_title">DJ 工作台</string>
+
+    <string name="mashup_volume">音量</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_report_clipboard_label">Log crash</string>
+
+    <string name="crash_report_date_line">Tanggal: %1$s</string>
+
+    <string name="crash_report_error_label">Kesalahan:</string>
+
+    <string name="crash_report_share_chooser">Bagikan laporan crash</string>
+
+    <string name="crash_report_share_subject">Laporan crash Meloa</string>
+
+    <string name="crash_report_stack_preview_label">Stack trace (pratinjau):</string>
+
+    <string name="crash_report_subtitle">Aplikasi berhenti mendadak selama sesi terakhir Anda. Bantu kami memperbaikinya dengan membagikan laporan crash.</string>
+
+    <string name="crash_report_title">Ups! Terjadi kesalahan</string>
+
+    <string name="toast_crash_log_copied">Log crash disalin ke papan klip</string>
+</resources>

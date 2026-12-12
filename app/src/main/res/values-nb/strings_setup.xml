@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_expand_menu">Utvid meny</string>
+
+    <string name="cd_finish">Fullfør</string>
+
+    <string name="cd_next_step">Neste</string>
+
+    <string name="customize_corner_radius">Juster hjørneradius</string>
+
+    <string name="restore_selected">Gjenopprett valgte</string>
+
+    <string name="restoring">Gjenoppretter</string>
+
+    <string name="setup_all_set_body">Du er klar til å nyte musikken din.</string>
+
+    <string name="setup_all_set_title">Alt klart!</string>
+
+    <string name="setup_app_navigation_subtitle">Velg stil på navigasjonslinjen.</string>
+
+    <string name="setup_app_navigation_title">App-navigasjon</string>
+
+    <string name="setup_backup_created_format">Opprettet %1$s</string>
+
+    <string name="setup_backup_from_version">Sikkerhetskopi fra %1$s</string>
+
+    <string name="setup_backup_have_description">Hvis du allerede har en Meloa-sikkerhetskopi, kan du gjenopprette den nå og hoppe over det meste av resten av oppsettet på denne enheten.</string>
+
+    <string name="setup_backup_have_title">Har du en sikkerhetskopi?</string>
+
+    <string name="setup_battery_optimization_description">Deaktiver optimalisering for å unngå avbrudd i avspillingen.</string>
+
+    <string name="setup_battery_optimization_title">Batterioptimalisering</string>
+
+    <string name="setup_beta_label">Beta</string>
+
+    <string name="setup_beta_symbol">β</string>
+
+    <string name="setup_checking_backup">Sjekker sikkerhetskopi…</string>
+
+    <string name="setup_choose_folders_ignore">Velg mapper som skal ignoreres</string>
+
+    <string name="setup_compact_mode">Kompakt modus</string>
+
+    <string name="setup_compact_mode_pill_hint">Bruker minimal navigasjon</string>
+
+    <string name="setup_compact_mode_tab_hint">Bruker standard fanerekke</string>
+
+    <string name="setup_disable_battery_optimization">Deaktiver optimalisering</string>
+
+    <string name="setup_enable_notifications">Aktiver varslinger</string>
+
+    <string name="setup_excluded_folders_description">Alle mapper skannes som standard. Velg steder du vil ignorere.</string>
+
+    <string name="setup_excluded_folders_title">Ekskluderte mapper</string>
+
+    <string name="setup_external_artist_images_description">Hent manglende artistbilder fra Deezer og lagre dem lokalt i cachen.</string>
+
+    <string name="setup_external_artist_images_title">Artistbilder fra Deezer</string>
+
+    <string name="setup_external_lyrics_description">Søk på lrclib.net når lokale eller innebygde sangtekster mangler.</string>
+
+    <string name="setup_external_lyrics_title">Sangtekster fra nett via LRCLIB</string>
+
+    <string name="setup_external_services_footer">Du kan endre dette senere i Innstillinger &gt; Musikkbehandling &gt; Valgfrie nettjenester.</string>
+
+    <string name="setup_external_services_subtitle">Meloa fungerer offline som standard. Aktiver bare oppslagene du vil ha.</string>
+
+    <string name="setup_external_services_title">Valgfrie nettjenester</string>
+
+    <string name="setup_gate_preparing">Forbereder oppsett…</string>
+
+    <string name="setup_grant_media_permission">Gi medietilgang</string>
+
+    <string name="setup_grant_permission_generic">Gi tillatelse</string>
+
+    <string name="setup_import_backup">Importer sikkerhetskopi</string>
+
+    <string name="setup_inspecting_backup">Inspiserer sikkerhetskopi</string>
+
+    <string name="setup_intro_body">La oss sette opp alt for deg.</string>
+
+    <string name="setup_lets_go">La oss begynne!</string>
+
+    <string name="setup_library_layout_footer">Du kan endre dette senere i innstillinger.</string>
+
+    <string name="setup_library_layout_subtitle">Velg hvordan du vil navigere i biblioteket.</string>
+
+    <string name="setup_library_layout_title">Bibliotekslayout</string>
+
+    <string name="setup_modules_selected_format">%1$d av %2$d moduler valgt</string>
+
+    <string name="setup_nav_floating_pill_description">Flytende felt med runde hjørner</string>
+
+    <string name="setup_nav_full_width_description">Standard bar i full bredde</string>
+
+    <string name="setup_navbar_default_style">Standardstil</string>
+
+    <string name="setup_navbar_footer">Du kan endre dette senere i innstillinger.</string>
+
+    <string name="setup_permission_alarms_description">Valgfritt, men anbefalt hvis du bruker Sleep timer og vil at Meloa skal stoppe avspillingen nøyaktig i tide.</string>
+
+    <string name="setup_permission_alarms_title">Alarmer og påminnelser</string>
+
+    <string name="setup_permission_granted">Tillatelse gitt</string>
+
+    <string name="setup_permission_media_description">Meloa trenger tilgang til lydfilene dine for å bygge musikkbiblioteket ditt.</string>
+
+    <string name="setup_permission_media_title">Medietilgang</string>
+
+    <string name="setup_permission_notifications_description">Aktiver varslinger for å styre musikken fra låst skjerm.</string>
+
+    <string name="setup_permission_notifications_title">Varslinger</string>
+
+    <string name="setup_preview_songs_label">Sanger</string>
+
+    <string name="setup_recommended">Anbefalt</string>
+
+    <string name="setup_restore_backup_subtitle">Se gjennom hva du vil importere før du fullfører oppsettet.</string>
+
+    <string name="setup_restore_backup_title">Gjenopprett sikkerhetskopi</string>
+
+    <string name="setup_restoring_backup">Gjenoppretter sikkerhetskopi</string>
+
+    <string name="setup_step_format">Trinn %1$d av %2$d</string>
+
+    <string name="setup_theme_dark_description">Standard mørkt Material 3-utseende for Meloa.</string>
+
+    <string name="setup_theme_dark_title">Mørkt</string>
+
+    <string name="setup_theme_follow_description">Bruk telefonens gjeldende innstilling.</string>
+
+    <string name="setup_theme_follow_title">Følg system</string>
+
+    <string name="setup_theme_footer">Du kan endre dette senere i innstillinger.</string>
+
+    <string name="setup_theme_light_description">Et lysere Material 3-utseende.</string>
+
+    <string name="setup_theme_light_title">Lyst</string>
+
+    <string name="setup_theme_subtitle">Velg utseendet du ønsker før du begynner.</string>
+
+    <string name="setup_theme_title">App-tema</string>
+
+    <string name="setup_welcome_prefix">Velkommen til </string>
+
+    <string name="skip_for_now">Hopp over</string>
+
+    <string name="skip_not_now">Hopp over</string>
+
+    <string name="tab_albums">ALBUM</string>
+
+    <string name="tab_artists">ARTISTER</string>
+
+    <string name="tab_songs">SANGER</string>
+
+    <string name="toast_grant_all_permissions">Vennligst gi alle nødvendige tillatelser.</string>
+
+    <string name="toast_grant_permission_first">Vennligst gi nødvendig tillatelse først.</string>
+
+    <string name="toast_grant_storage_first">Gi lagringstilgang først</string>
+
+    <string name="unknown_version">Ukjent versjon</string>
+</resources>

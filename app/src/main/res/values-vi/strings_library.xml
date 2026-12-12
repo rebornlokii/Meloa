@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_cover_for">Ảnh bìa album của %1$s</string>
+
+    <string name="album_detail_meta_line">%1$s • %2$s</string>
+
+    <string name="album_id_not_found">Không tìm thấy album</string>
+
+    <string name="album_not_found">Không tìm thấy album</string>
+
+    <string name="artist_id_not_found">Không tìm thấy nghệ sĩ</string>
+
+    <string name="cd_artist">Nghệ sĩ</string>
+
+    <string name="cd_artist_format">Nghệ sĩ %1$s</string>
+
+    <string name="cd_folder">Thư mục</string>
+
+    <string name="cd_generic_artist">Nghệ sĩ</string>
+
+    <string name="cd_no_songs_in_library">Không tìm thấy bài hát nào</string>
+
+    <string name="cd_play_album">Phát album</string>
+
+    <string name="cd_play_artist">Phát nghệ sĩ</string>
+
+    <string name="cd_play_playlist">Phát danh sách phát</string>
+
+    <string name="cd_shuffle_play_album">Phát ngẫu nhiên album</string>
+
+    <string name="cd_sort_options">Tùy chọn sắp xếp</string>
+
+    <string name="cd_toggle_grid_list">Chuyển đổi dạng lưới / danh sách</string>
+
+    <string name="cloud_only">Chỉ đám mây</string>
+
+    <string name="cloud_sources_heading">Đám mây</string>
+
+    <string name="could_not_find_artist">Không thể tìm thấy nghệ sĩ</string>
+
+    <plurals name="delete_songs_confirmation_title">
+        <item quantity="other">Xóa %d bài hát?</item>
+    </plurals>
+
+    <string name="delete_songs_permanent_message">Thao tác này sẽ xóa vĩnh viễn các bài hát đã chọn khỏi thiết bị của bạn.</string>
+
+    <string name="detail_hero_add_to_playlist">Thêm vào danh sách phát</string>
+
+    <string name="detail_hero_add_to_queue">Thêm vào hàng đợi</string>
+
+    <string name="detail_hero_album_count_many">%1$d album</string>
+
+    <string name="detail_hero_album_count_one">1 album</string>
+
+    <string name="detail_hero_duration_hours">%1$d giờ %2$d phút</string>
+
+    <string name="detail_hero_duration_minutes">%1$d phút</string>
+
+    <string name="detail_hero_more_actions">Tác vụ khác</string>
+
+    <string name="detail_hero_pause">Tạm dừng</string>
+
+    <string name="detail_hero_play">Phát</string>
+
+    <string name="detail_hero_play_next">Phát tiếp theo</string>
+
+    <string name="detail_hero_resume">Tiếp tục</string>
+
+    <string name="detail_hero_shuffle">Xáo trộn</string>
+
+    <string name="dialog_delete_song_message">"%1$s" của %2$s\n\nBài hát này sẽ bị xóa vĩnh viễn khỏi thiết bị và không thể khôi phục.</string>
+
+    <string name="dialog_delete_song_title">Xóa bài hát?</string>
+
+    <string name="disc_number_header">Đĩa %d</string>
+
+    <string name="edit_library_tabs_cd">Chỉnh sửa</string>
+
+    <string name="error_loading_album">Lỗi tải dữ liệu album: %s</string>
+
+    <string name="error_loading_artist">Lỗi tải dữ liệu nghệ sĩ: %s</string>
+
+    <string name="folder_name_fallback">Thư mục</string>
+
+    <string name="invalid_album_id">Mã album không hợp lệ</string>
+
+    <string name="invalid_artist_id">Mã nghệ sĩ không hợp lệ</string>
+
+    <string name="lib_empty_albums_all_subtitle">Album sẽ xuất hiện ở đây ngay khi thư viện của bạn có các bài hát được nhóm lại.</string>
+
+    <string name="lib_empty_albums_all_title">Không có album nào</string>
+
+    <string name="lib_empty_albums_offline_subtitle">Cần có bài hát cục bộ để tạo các nhóm album cục bộ.</string>
+
+    <string name="lib_empty_albums_offline_title">Không tìm thấy album cục bộ nào</string>
+
+    <string name="lib_empty_albums_online_subtitle">Các bài hát đám mây có dữ liệu album sẽ xuất hiện ở đây sau khi đồng bộ.</string>
+
+    <string name="lib_empty_albums_online_title">Không tìm thấy album đám mây nào</string>
+
+    <string name="lib_empty_artists_all_subtitle">Nghệ sĩ sẽ hiển thị sau khi các bài hát được lập chỉ mục từ bất kỳ nguồn nào.</string>
+
+    <string name="lib_empty_artists_all_title">Không có nghệ sĩ nào</string>
+
+    <string name="lib_empty_artists_offline_subtitle">Hiện tại không có siêu dữ liệu nghệ sĩ cho các bài hát cục bộ.</string>
+
+    <string name="lib_empty_artists_offline_title">Không tìm thấy nghệ sĩ cục bộ nào</string>
+
+    <string name="lib_empty_artists_online_subtitle">Nghệ sĩ đám mây sẽ xuất hiện khi các bài hát từ xa được đồng bộ.</string>
+
+    <string name="lib_empty_artists_online_title">Không tìm thấy nghệ sĩ đám mây nào</string>
+
+    <string name="lib_empty_folders_subtitle">Các thư mục trong bộ nhớ trong có chứa nhạc sẽ xuất hiện ở đây.</string>
+
+    <string name="lib_empty_folders_title">Không tìm thấy thư mục nào</string>
+
+    <string name="lib_empty_liked_all_subtitle">Nhấn vào biểu tượng trái tim khi đang phát một bài hát để lưu vào đây.</string>
+
+    <string name="lib_empty_liked_all_title">Chưa có bài hát yêu thích nào</string>
+
+    <string name="lib_empty_liked_offline_subtitle">Chuyển bộ lọc nguồn hoặc nhấn thích các bài hát từ thiết bị của bạn.</string>
+
+    <string name="lib_empty_liked_offline_title">Không có bài hát cục bộ nào được thích</string>
+
+    <string name="lib_empty_liked_online_subtitle">Thích các bài hát Navidrome hoặc Jellyfin để xem chúng ở đây.</string>
+
+    <string name="lib_empty_liked_online_title">Không có bài hát đám mây nào được thích</string>
+
+    <string name="lib_empty_playlists_subtitle">Tạo danh sách phát đầu tiên để sắp xếp thư viện của bạn.</string>
+
+    <string name="lib_empty_playlists_title">Chưa có danh sách phát nào</string>
+
+    <string name="lib_empty_songs_all_subtitle">Thêm nhạc vào thiết bị hoặc đồng bộ nguồn đám mây để bắt đầu nghe.</string>
+
+    <string name="lib_empty_songs_all_title">Chưa có bài hát nào</string>
+
+    <string name="lib_empty_songs_offline_subtitle">Hãy thử bộ lọc nguồn khác hoặc quét lại thư viện trên thiết bị.</string>
+
+    <string name="lib_empty_songs_offline_title">Không tìm thấy bài hát cục bộ nào</string>
+
+    <string name="lib_empty_songs_online_subtitle">Đồng bộ bài hát từ Navidrome hoặc Jellyfin, hoặc chuyển sang nguồn cục bộ.</string>
+
+    <string name="lib_empty_songs_online_title">Không tìm thấy bài hát đám mây nào</string>
+
+    <string name="library_action_new">Mới</string>
+
+    <string name="library_error_loading_albums">Lỗi tải album</string>
+
+    <string name="library_error_loading_artists">Lỗi tải nghệ sĩ</string>
+
+    <string name="library_error_loading_songs">Lỗi tải bài hát</string>
+
+    <string name="library_no_songs_in_library_message">Không tìm thấy bài hát nào trong thư viện của bạn.</string>
+
+    <string name="library_no_songs_rescan_hint">Hãy thử quét lại thư viện trong cài đặt nếu bạn có nhạc trên thiết bị.</string>
+
+    <string name="library_retry">Thử lại</string>
+
+    <string name="library_storage_filter_all_songs">Tất cả bài hát</string>
+
+    <string name="library_storage_filter_offline">Cục bộ</string>
+
+    <string name="library_storage_filter_online">Đám mây</string>
+
+    <string name="library_tab_albums">Album</string>
+
+    <string name="library_tab_artists">Nghệ sĩ</string>
+
+    <string name="library_tab_folders">Thư mục</string>
+
+    <string name="library_tab_liked">Đã thích</string>
+
+    <string name="library_tab_playlists">Danh sách phát</string>
+
+    <string name="library_tab_songs">Bài hát</string>
+
+    <string name="library_tabs_sheet_subtitle">Chuyển trực tiếp đến bất kỳ thẻ nào hoặc sắp xếp lại thứ tự.</string>
+
+    <string name="library_tabs_sheet_title">Các thẻ thư viện</string>
+
+    <string name="library_title">Thư viện</string>
+
+    <string name="merge_playlists_body">Thao tác này sẽ hợp nhất %1$d danh sách phát đã chọn thành một.</string>
+
+    <string name="merge_playlists_placeholder">Danh sách phát hợp nhất</string>
+
+    <string name="merge_playlists_prompt">Nhập tên cho danh sách phát hợp nhất:</string>
+
+    <string name="merge_playlists_title">Hợp nhất danh sách phát</string>
+
+    <plurals name="n_files_deleted">
+        <item quantity="other">Đã xóa %d tệp</item>
+    </plurals>
+
+    <string name="no_valid_songs">Không có bài hát hợp lệ nào</string>
+
+    <string name="playlist_view">Chế độ xem danh sách phát</string>
+
+    <string name="reorder_tabs_cd">Sắp xếp lại các thẻ</string>
+
+    <string name="reorder_tabs_hidden_title">Thẻ đã ẩn</string>
+
+    <string name="reorder_tabs_hide_action">Ẩn thẻ</string>
+
+    <string name="reorder_tabs_label">Sắp xếp lại các thẻ</string>
+
+    <string name="reorder_tabs_reordering">Đang sắp xếp lại các thẻ…</string>
+
+    <string name="reorder_tabs_reset_dialog_body">Đặt lại thứ tự thẻ về mặc định?</string>
+
+    <string name="reorder_tabs_reset_dialog_title">Đặt lại thứ tự</string>
+
+    <string name="reorder_tabs_sheet_title">Sắp xếp lại các thẻ thư viện</string>
+
+    <string name="reorder_tabs_show_action">Hiện thẻ</string>
+
+    <string name="reorder_tabs_visible_title">Thẻ hiển thị</string>
+
+    <string name="sd_card_unavailable">Thẻ SD hiện không khả dụng.</string>
+
+    <string name="storage_internal">Bộ nhớ trong</string>
+
+    <string name="storage_sd_card">Thẻ SD</string>
+
+    <string name="switch_is_on">Công tắc đang bật</string>
+
+    <string name="unknown_album">Album không xác định</string>
+
+    <string name="unknown_artist">Nghệ sĩ không xác định</string>
+
+    <string name="unknown_song_title">Bài hát không xác định</string>
+
+    <string name="view_section_layout">Bố cục</string>
+
+    <string name="view_section_view">Xem</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_report_clipboard_label">Sao chép nhật ký lỗi vào bộ nhớ tạm</string>
+
+    <string name="crash_report_date_line">Thời gian: %1$s</string>
+
+    <string name="crash_report_error_label">Chi tiết lỗi:</string>
+
+    <string name="crash_report_share_chooser">Chia sẻ nhật ký sự cố qua</string>
+
+    <string name="crash_report_share_subject">Báo cáo sự cố Meloa</string>
+
+    <string name="crash_report_stack_preview_label">Xem trước nhật ký lỗi (Stack trace):</string>
+
+    <string name="crash_report_subtitle">Ứng dụng gặp lỗi không mong muốn. Bạn có thể sao chép nhật ký lỗi để gửi báo cáo.</string>
+
+    <string name="crash_report_title">Đã xảy ra sự cố</string>
+
+    <string name="toast_crash_log_copied">Đã sao chép nhật ký lỗi</string>
+</resources>

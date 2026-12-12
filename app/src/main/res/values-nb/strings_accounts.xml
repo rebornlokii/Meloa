@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts_available_services">Tilgjengelige tjenester</string>
+
+    <string name="accounts_connect_service">Koble til %1$s</string>
+
+    <string name="accounts_linked_services">Tilknyttede tjenester</string>
+
+    <string name="accounts_listenbrainz_connect">Koble til</string>
+
+    <string name="accounts_listenbrainz_connect_failed">Kunne ikke koble til. Sjekk tokenet og server-URL-en, og prøv igjen.</string>
+
+    <string name="accounts_listenbrainz_custom_server">Scrobbler til %1$s</string>
+
+    <string name="accounts_listenbrainz_get_token">Åpne listenbrainz.org</string>
+
+    <string name="accounts_listenbrainz_invalid_url">Skriv inn en gyldig server-URL, for eksempel https://maloja.example.com/apis/listenbrainz</string>
+
+    <string name="accounts_listenbrainz_needs_reauth">Tokenet ditt er ikke lenger gyldig – koble til på nytt for å fortsette å scrobble. Lyttinger i kø beholdes.</string>
+
+    <string name="accounts_listenbrainz_now_playing_format">%1$s — %2$s</string>
+
+    <string name="accounts_listenbrainz_now_playing_idle">Ingenting spilles akkurat nå</string>
+
+    <string name="accounts_listenbrainz_now_playing_label">Scrobbler nå</string>
+
+    <string name="accounts_listenbrainz_reconnect">Koble til på nytt</string>
+
+    <string name="accounts_listenbrainz_scrobble_jellyfin">Scrobble Jellyfin-strømming</string>
+
+    <string name="accounts_listenbrainz_scrobble_local">Scrobble lokale filer</string>
+
+    <string name="accounts_listenbrainz_scrobble_navidrome">Scrobble Subsonic-strømming</string>
+
+    <string name="accounts_listenbrainz_server_hint">Server-URL (valgfritt)</string>
+
+    <string name="accounts_listenbrainz_server_supporting">La stå tomt for listenbrainz.org. Fungerer med selvhostede servere som støtter ListenBrainz-API-et, som Maloja.</string>
+
+    <string name="accounts_listenbrainz_stat_listens">Lyttinger totalt</string>
+
+    <string name="accounts_listenbrainz_stat_queued">I kø</string>
+
+    <string name="accounts_listenbrainz_title">ListenBrainz</string>
+
+    <string name="accounts_listenbrainz_toggle_hint">Hvis serveren din allerede scrobbler til ListenBrainz, slå av den kilden her for å unngå doble lyttinger.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_body">Lim inn brukertokenet ditt for å scrobble lyttingene dine til ListenBrainz. Du finner det i innstillingene dine på listenbrainz.org.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_title">Koble til ListenBrainz</string>
+
+    <string name="accounts_listenbrainz_token_hint">Brukertoken</string>
+
+    <string name="accounts_logging_out">Logger ut…</string>
+
+    <string name="accounts_no_linked_body">Koble til en leverandør for å administrere den fra denne skjermen.</string>
+
+    <string name="accounts_no_linked_title">Ingen tilkoblede kontoer ennå</string>
+
+    <string name="accounts_open_service">Åpne tjeneste</string>
+
+    <string name="accounts_status_connected">Tilkoblet</string>
+
+    <string name="accounts_unable_open_screen">Kan ikke åpne denne skjermen akkurat nå.</string>
+</resources>

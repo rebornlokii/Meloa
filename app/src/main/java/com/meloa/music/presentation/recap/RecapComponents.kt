@@ -463,7 +463,7 @@ internal fun RecapStatTile(
 /** Initials for an image-less artist, or the app's placeholder when the name has none. */
 @Composable
 internal fun rememberMonogram(name: String): String {
-    val placeholder = stringResource(R.string.presentation_batch_g_stats_avatar_placeholder)
+    val placeholder = stringResource(R.string.stats_avatar_placeholder)
     return remember(name, placeholder) {
         name.split(" ")
             .filter { it.isNotBlank() }

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_delete_all">Tümünü sil</string>
+
+    <string name="action_play_all">Tümünü oynat</string>
+
+    <string name="album_sel_count">%1$d ALBÜM</string>
+
+    <string name="album_sel_limit">Sınır: seçim başına %1$d albüm.</string>
+
+    <string name="album_sel_queue_hint">Kuyruğa ekle ve oynat, seçim sıranıza göre davranır.</string>
+
+    <string name="album_sel_selected">seçildi</string>
+
+    <string name="cd_add_all_to_queue">Tümünü kuyruğa ekle</string>
+
+    <string name="cd_add_selected_albums_to_queue">Seçilen albümleri kuyruğa ekle</string>
+
+    <string name="cd_delete_all_songs">Tümünü sil</string>
+
+    <string name="cd_export_all">Tümünü dışa aktar</string>
+
+    <string name="cd_like_all">Tümünü beğen</string>
+
+    <string name="cd_merge_all">Tümünü birleştir</string>
+
+    <string name="cd_play_all">Tümünü oynat</string>
+
+    <string name="cd_play_selected_albums">Seçilen albümleri oynat</string>
+
+    <string name="cd_play_selected_albums_next">Seçilen albümleri sıradaki olarak oynat</string>
+
+    <string name="cd_share_all">Tümünü paylaş</string>
+
+    <string name="cd_share_all_as_zip">Tümünü ZIP olarak paylaş</string>
+
+    <string name="cd_unlike_all">Tümünün beğenisini kaldır</string>
+
+    <string name="list_cd_album_art_for">%1$s için albüm kapağı</string>
+
+    <string name="list_cd_more_for_title">%1$s için daha fazla seçenek</string>
+
+    <string name="list_cd_playing">Playing</string>
+
+    <string name="list_cd_selected">Seçildi</string>
+
+    <string name="list_song_artist_album">%1$s • %2$s</string>
+
+    <string name="max_albums_selection">En fazla %1$d albüm seçebilirsiniz</string>
+
+    <string name="multi_selection_genres_count_upper">%1$d TÜR</string>
+
+    <string name="multi_selection_genres_queue_hint">Bu türlerdeki tüm şarkılarda toplu işlemler gerçekleştirin.</string>
+
+    <string name="multi_selection_playlists_count_upper">%1$d ÇALMA LİSTESİ</string>
+
+    <string name="multi_selection_selected">seçildi</string>
+
+    <string name="multi_selection_songs_count_upper">%1$d ŞARKI</string>
+
+    <string name="selection_all">Tümü</string>
+
+    <string name="selection_cd_like">Seçilenleri beğen</string>
+
+    <string name="selection_cd_more">Daha fazla seçenek</string>
+
+    <string name="selection_cd_share">Seçilenleri paylaş</string>
+
+    <string name="selection_deselect">Seçimi kaldır</string>
+
+    <string name="selection_n_songs">şarkı seçildi</string>
+
+    <string name="selection_one_song">şarkı seçildi</string>
+
+    <string name="selection_overflow_count">+%1$d</string>
+
+    <string name="selection_play">Oynat</string>
+</resources>

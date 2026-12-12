@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_cd_configure">Nastavit</string>
+
+    <string name="artist_ex_1_in">„Interpret1/Interpret2“</string>
+
+    <string name="artist_ex_1_out">Interpret1, Interpret2</string>
+
+    <string name="artist_ex_4_in">„Skladba (ft. B)“ od A</string>
+
+    <string name="artist_ex_5_out">AC/DC (oddělovač ignorován)</string>
+
+    <string name="artist_examples_title">Příklady</string>
+
+    <string name="artist_extract_from_title">Získat interprety z názvu skladby</string>
+
+    <string name="artist_extract_from_title_sub">Rozpozná výrazy feat., ft. a with v názvech skladeb</string>
+
+    <string name="artist_group_by_album_artist">Seskupit podle interpreta alba</string>
+
+    <string name="artist_group_by_album_artist_sub">Karta Interpreti i alba se seskupí podle interpreta alba, takže se v seznamu nebudou míchat hosté ani interpreti z kompilací</string>
+
+    <string name="artist_info_body">Meloa rozděluje metadata interpretů pomocí znaků (/, ;, &amp;) a slovních oddělovačů (feat., ft., vs., x). U slovních oddělovačů nezáleží na velikosti písmen.\n\nVolba „Získat interprety z názvu skladby“ rozpozná v názvu vzory jako (feat. Interpret).\n\nZpětné lomítko (\\) zajistí, že se následující znak nebude brát jako oddělovač.</string>
+
+    <string name="artist_info_title">Jak funguje rozpoznávání více interpretů</string>
+
+    <string name="artist_item_char_delimiters">Znakové oddělovače</string>
+
+    <string name="artist_item_char_delimiters_current">Aktuální: %1$s</string>
+
+    <string name="artist_item_word_delimiters">Slovní oddělovače</string>
+
+    <string name="artist_rescan">Znovu prohledat</string>
+
+    <string name="artist_rescan_banner_body">Nastavení interpretů se změnilo. Změny se projeví po novém prohledání knihovny.</string>
+
+    <string name="artist_rescan_banner_title">Je nutné znovu prohledat knihovnu</string>
+
+    <string name="artist_rescan_scanning">Prohledávání…</string>
+
+    <string name="artist_section_library_org">Uspořádání knihovny</string>
+
+    <string name="artist_section_multi_parsing">Rozpoznávání více interpretů</string>
+
+    <string name="artist_word_current_prefix">Aktuální: %1$s</string>
+
+    <string name="artist_word_none">Žádné</string>
+
+    <string name="cd_collapse_title">Sbalit %1$s</string>
+
+    <string name="cd_expand_title">Rozbalit %1$s</string>
+
+    <string name="cd_open_album_title">Otevřít album %1$s</string>
+
+    <string name="cd_play_title">Přehrát %1$s</string>
+
+    <string name="change_photo">Změnit fotku</string>
+
+    <string name="edit_artist_image_cd">Upravit obrázek interpreta</string>
+
+    <string name="reset_to_default">Obnovit výchozí nastavení</string>
+</resources>

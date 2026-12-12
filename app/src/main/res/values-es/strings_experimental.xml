@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_art_quality_high_line">Alta (800px) - Mejor calidad</string>
+
+    <string name="album_art_quality_low_line">Baja (256px) - Mejor rendimiento</string>
+
+    <string name="album_art_quality_medium_line">Media (512px) - Equilibrado</string>
+
+    <string name="album_art_quality_original_line">Original - Máxima calidad</string>
+
+    <string name="exp_album_art_resolution">Resolución de la carátula del álbum</string>
+
+    <string name="exp_album_carousel_subtitle">Retrasar la carátula del álbum y el carrusel hasta que el panel esté expandido.</string>
+
+    <string name="exp_album_carousel_title">Carrusel de álbumes</string>
+
+    <string name="exp_animated_lyrics_subtitle">Usa animaciones con resorte y efectos visuales para las letras. Puede causar caídas de FPS en dispositivos modestos.</string>
+
+    <string name="exp_animated_lyrics_title">Letras animadas (dispositivos potentes)</string>
+
+    <string name="exp_apply_on_close_subtitle">Usar el umbral de cierre para volver a los marcadores de posición al colapsar.</string>
+
+    <string name="exp_apply_on_close_title">Aplicar también al cerrar el reproductor</string>
+
+    <string name="exp_close_threshold_subtitle">Cuánto colapso se requiere antes de que los marcadores de posición vuelvan a tomar el control.</string>
+
+    <string name="exp_close_threshold_title">Umbral de cierre</string>
+
+    <string name="exp_content_appears_at">El contenido aparece al %1$d%% de expansión</string>
+
+    <string name="exp_delay_all_active_hint">Todos los componentes retrasados están activos. Desactiva \"Retrasar todo\" para personalizar cada parte.</string>
+
+    <string name="exp_delay_everything_subtitle">Mantener todo el contenido del reproductor hasta que el fondo del panel esté completamente expandido.</string>
+
+    <string name="exp_delay_everything_title">Retrasar todo</string>
+
+    <string name="exp_drag_release_bypass">El modo Soltar arrastre omite los umbrales y el comportamiento de cierre. El intercambio ocurre solo cuando termina el gesto de arrastre del panel.</string>
+
+    <string name="exp_drag_release_subtitle">Cambia solo después de soltar el gesto.</string>
+
+    <string name="exp_drag_release_title">Soltar arrastre</string>
+
+    <string name="exp_expand_threshold_subtitle">Qué tan expandido debe estar el panel antes de que los componentes retrasados sean visibles.</string>
+
+    <string name="exp_expand_threshold_title">Umbral de expansión</string>
+
+    <string name="exp_placeholders_after_collapse">Los marcadores de posición aparecen después del %1$d%% de colapso</string>
+
+    <string name="exp_playback_controls_subtitle">Retrasar los controles de reproducción/pausa, búsqueda y favoritos.</string>
+
+    <string name="exp_playback_controls_title">Controles de reproducción</string>
+
+    <string name="exp_player_ui_tweaks_section">Ajustes de carga de la interfaz del reproductor</string>
+
+    <string name="exp_progress_bar_subtitle">Retrasar la línea de tiempo y las etiquetas de tiempo hasta que se complete la expansión.</string>
+
+    <string name="exp_progress_bar_title">Barra de progreso</string>
+
+    <string name="exp_screen_title">Experimental</string>
+
+    <string name="exp_song_metadata_subtitle">Retrasar el título, el artista y las acciones de letras/cola.</string>
+
+    <string name="exp_song_metadata_title">Metadatos de la canción</string>
+
+    <string name="exp_step1_delay_header">Paso 1 · Elige qué retrasar</string>
+
+    <string name="exp_step2_placeholders_header">Paso 2 · Configurar el comportamiento de los marcadores de posición</string>
+
+    <string name="exp_step3_trigger_header">Paso 3 · Elegir cuándo los marcadores de posición cambian al contenido real</string>
+
+    <string name="exp_threshold_subtitle">Usa el porcentaje de expansión.</string>
+
+    <string name="exp_threshold_title">Umbral</string>
+
+    <string name="exp_transparent_placeholders_subtitle">Los marcadores de posición mantienen su espacio de diseño pero se vuelven invisibles.</string>
+
+    <string name="exp_transparent_placeholders_title">Hacer que los marcadores de posición sean transparentes</string>
+
+    <string name="exp_trigger_mode_locked">Activa al menos un componente retrasado para desbloquear el modo de activación.</string>
+
+    <string name="exp_trigger_mode_unlocked">Selecciona un modo. El modo Umbral usa deslizadores; el modo Soltar arrastre espera hasta que sueltes el gesto del panel.</string>
+
+    <string name="exp_use_placeholders_subtitle">Mantener el diseño estable renderizando marcadores de posición ligeros mientras los componentes esperan la expansión.</string>
+
+    <string name="exp_use_placeholders_title">Usar marcadores de posición para los elementos retrasados</string>
+
+    <string name="exp_visual_quality">Calidad visual</string>
+
+    <string name="experimental_cd_selected">Seleccionado</string>
+</resources>

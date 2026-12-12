@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="stats_active_days_count">
+        <item quantity="one">%d aktívny deň</item>
+        <item quantity="few">%d aktívne dni</item>
+        <item quantity="many">%d aktívneho dňa</item>
+        <item quantity="other">%d aktívnych dní</item>
+    </plurals>
+
+    <plurals name="stats_artists_count">
+        <item quantity="one">%d interpret</item>
+        <item quantity="few">%d interpreti</item>
+        <item quantity="many">%d interpreta</item>
+        <item quantity="other">%d interpretov</item>
+    </plurals>
+
+    <string name="stats_avg_plays_per_track">Priemer prehratí na skladbu</string>
+
+    <string name="stats_cd_refresh">Obnoviť štatistiky počúvania</string>
+
+    <plurals name="stats_days_count">
+        <item quantity="one">%d deň</item>
+        <item quantity="few">%d dni</item>
+        <item quantity="many">%d dňa</item>
+        <item quantity="other">%d dní</item>
+    </plurals>
+
+    <string name="stats_empty_no_albums_subtitle">Zobrazia sa tu albumy, ku ktorým sa často vraciate.</string>
+
+    <string name="stats_empty_no_albums_title">Zatiaľ žiadne najpočúvanejšie albumy</string>
+
+    <string name="stats_empty_no_artists_subtitle">Počúvajte ďalej a vaši obľúbení interpreti sa tu zobrazia.</string>
+
+    <string name="stats_empty_no_artists_title">Zatiaľ žiadni najpočúvanejší interpreti</string>
+
+    <string name="stats_empty_no_category_subtitle">Po spustení prehrávania sa tu zobrazia najpočúvanejšie položky</string>
+
+    <string name="stats_empty_no_category_title">Zatiaľ žiadne údaje o kategóriách</string>
+
+    <string name="stats_empty_no_concentration_subtitle">Prehrajte viac skladieb a zistite, nakoľko sa vraciate k tým istým.</string>
+
+    <string name="stats_empty_no_concentration_title">Zatiaľ žiadne údaje o rozložení počúvania</string>
+
+    <string name="stats_empty_no_timeline_subtitle">Spustite hudbu a začnite si vytvárať časovú os počúvania</string>
+
+    <string name="stats_empty_no_timeline_title">Zatiaľ žiadne údaje o počúvaní</string>
+
+    <string name="stats_empty_no_tracks_subtitle">Počúvajte obľúbené skladby a zobrazia sa tu.</string>
+
+    <string name="stats_empty_no_tracks_title">Zatiaľ žiadne najpočúvanejšie skladby</string>
+
+    <string name="stats_grouped_4h">Rozdelené do štvorhodinových úsekov</string>
+
+    <string name="stats_grouped_by_month">Zoskupené podľa mesiaca</string>
+
+    <string name="stats_grouped_by_year">Zoskupené podľa roka</string>
+
+    <string name="stats_grouped_dow">Zoskupené podľa dňa v týždni</string>
+
+    <string name="stats_grouped_week_of_month">Zoskupené podľa týždňa v mesiaci</string>
+
+    <string name="stats_habit_avg_session">Priemerná dĺžka relácie</string>
+
+    <string name="stats_habit_longest_session">Najdlhšia relácia</string>
+
+    <string name="stats_habit_longest_streak">Najdlhšie obdobie bez vynechania</string>
+
+    <string name="stats_habit_most_active_day">Najaktívnejší deň</string>
+
+    <string name="stats_habit_no_playback_yet">Zatiaľ sa nič neprehralo</string>
+
+    <string name="stats_habit_sessions_per_day">Relácie za deň</string>
+
+    <string name="stats_heavy_rotation_subtitle">K čomu ste sa v tomto období najčastejšie vracali.</string>
+
+    <string name="stats_hero_listening">Počúvanie</string>
+
+    <string name="stats_hero_per_day">%1$s za deň</string>
+
+    <string name="stats_hero_plays">Prehratia</string>
+
+    <string name="stats_n_plays">Prehratia: %1$d</string>
+
+    <string name="stats_overview_avg_per_day">Denný priemer</string>
+
+    <string name="stats_overview_title">Štatistiky počúvania</string>
+
+    <string name="stats_overview_top_track">Najhranejšia skladba</string>
+
+    <string name="stats_overview_top_track_line">%1$s • Prehratia: %2$d</string>
+
+    <string name="stats_overview_total_plays">Celkový počet prehratí</string>
+
+    <string name="stats_peak_segment">Najaktívnejší úsek</string>
+
+    <string name="stats_percent">%1$d %%</string>
+
+    <plurals name="stats_plays_count">
+        <item quantity="one">%d prehratie</item>
+        <item quantity="few">%d prehratia</item>
+        <item quantity="many">%d prehratia</item>
+        <item quantity="other">%d prehratí</item>
+    </plurals>
+
+    <string name="stats_range_all_time">Za celé obdobie</string>
+
+    <string name="stats_range_month_to_date">Od začiatku mesiaca</string>
+
+    <string name="stats_range_today">Dnes</string>
+
+    <string name="stats_range_week_to_date">Od začiatku týždňa</string>
+
+    <string name="stats_range_year_to_date">Od začiatku roka</string>
+
+    <string name="stats_rhythm_all_time">Vývoj za celé obdobie</string>
+
+    <string name="stats_rhythm_daily">Denný rytmus</string>
+
+    <string name="stats_rhythm_monthly">Mesačný rytmus</string>
+
+    <string name="stats_rhythm_weekly">Týždenný rytmus</string>
+
+    <string name="stats_rhythm_year">Rok v skratke</string>
+
+    <string name="stats_section_heavy_rotation">Najčastejšie prehrávané</string>
+
+    <string name="stats_section_listening_habits">Návyky pri počúvaní</string>
+
+    <string name="stats_section_listening_timeline">Časová os počúvania</string>
+
+    <string name="stats_section_listening_variety">Pestrosť počúvania</string>
+
+    <plurals name="stats_sessions_count">
+        <item quantity="one">%d relácia</item>
+        <item quantity="few">%d relácie</item>
+        <item quantity="many">%d relácie</item>
+        <item quantity="other">%d relácií</item>
+    </plurals>
+
+    <string name="stats_slice_others">Ostatné</string>
+
+    <string name="stats_slice_top_1">1. miesto</string>
+
+    <string name="stats_slice_top_2_3">2. a 3. miesto</string>
+
+    <string name="stats_tab_albums">Albumy</string>
+
+    <string name="stats_tab_artists">Interpreti</string>
+
+    <string name="stats_tab_genres">Žánre</string>
+
+    <string name="stats_tab_tracks">Skladby</string>
+
+    <string name="stats_timeline_metric_avg_session">Priemerná dĺžka relácie</string>
+
+    <string name="stats_timeline_metric_avg_session_desc">Priemerná dĺžka počúvania v jednotlivých úsekoch.</string>
+
+    <string name="stats_timeline_metric_listening_time">Čas počúvania</string>
+
+    <string name="stats_timeline_metric_listening_time_desc">Celkový čas počúvania zaznamenaný vo vybranom období.</string>
+
+    <string name="stats_timeline_metric_play_count">Počet prehratí</string>
+
+    <string name="stats_timeline_metric_play_count_desc">Počet dokončených relácií v jednotlivých úsekoch.</string>
+
+    <string name="stats_timeline_support_all">Ročné stĺpce zhŕňajú celú históriu počúvania.</string>
+
+    <string name="stats_timeline_support_day">Štvorhodinové úseky ukazujú, kedy počas dňa najviac počúvate.</string>
+
+    <string name="stats_timeline_support_month">Týždenné stĺpce ukazujú vývoj počúvania v priebehu mesiaca.</string>
+
+    <string name="stats_timeline_support_week">Denné stĺpce uľahčujú porovnanie návykov medzi týždňami.</string>
+
+    <string name="stats_timeline_support_year">Mesačné stĺpce ukazujú, ako sa počúvanie mení počas roka.</string>
+
+    <string name="stats_title">Štatistiky počúvania</string>
+
+    <string name="stats_top_pick">Najpočúvanejšie</string>
+
+    <string name="stats_top_three_share_label">Podiel troch najhranejších</string>
+
+    <string name="stats_track_concentration_subtitle">Ako sa váš čas počúvania rozdeľuje medzi najpočúvanejšie skladby.</string>
+
+    <plurals name="stats_tracks_count">
+        <item quantity="one">%d skladba</item>
+        <item quantity="few">%d skladby</item>
+        <item quantity="many">%d skladby</item>
+        <item quantity="other">%d skladieb</item>
+    </plurals>
+
+    <string name="stats_week_label">Týždeň %1$d</string>
+</resources>

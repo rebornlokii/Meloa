@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brick_cd_close">Fermer</string>
+
+    <string name="brick_drag_paddle">Faites glisser pour déplacer la raquette</string>
+
+    <string name="brick_game_over">PARTIE TERMINÉE</string>
+
+    <string name="brick_high">RECORD %1$d</string>
+
+    <string name="brick_high_score">MEILLEUR SCORE  %1$d</string>
+
+    <string name="brick_level_complete">NIVEAU TERMINÉ !</string>
+
+    <string name="brick_next_level">Niveau suivant</string>
+
+    <string name="brick_play">Lire</string>
+
+    <string name="brick_play_random">Lire de la musique aléatoire</string>
+
+    <string name="brick_restart">Recommencer la partie</string>
+
+    <string name="brick_score_line">Score : %1$d</string>
+
+    <string name="brick_stat_lives">VIES</string>
+
+    <string name="brick_stat_lvl">NIV %1$d</string>
+
+    <string name="brick_stat_score">SCORE</string>
+
+    <string name="brick_tap_relaunch">APPUYER POUR RELANCER</string>
+
+    <string name="brick_title">Casse-briques</string>
+
+    <string name="brick_try_again">Réessayer ?</string>
+</resources>

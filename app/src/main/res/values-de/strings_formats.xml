@@ -1,19 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="duration_hours_medium">%1$d Std.</string>
+
     <!-- Total durations, such as a playlist's length -->
     <string name="duration_hours_minutes_long">%1$d Std. %2$02d Min.</string>
-    <string name="duration_minutes_long">%1$d Min.</string>
+
     <!-- Listening durations, such as the Stats overview total -->
     <string name="duration_hours_minutes_medium">%1$d Std. %2$02d Min.</string>
-    <string name="duration_hours_medium">%1$d Std.</string>
-    <string name="duration_minutes_medium">%1$d Min.</string>
-    <string name="duration_seconds_medium">%1$d Sek.</string>
+
     <!-- Compact listening durations for Stats chips and tiles -->
     <string name="duration_hours_minutes_short">%1$d Std. %2$02d Min.</string>
+
     <string name="duration_hours_short">%1$d Std.</string>
+
+    <string name="duration_minutes_long">%1$d Min.</string>
+
+    <string name="duration_minutes_medium">%1$d Min.</string>
+
     <string name="duration_minutes_short">%1$d Min.</string>
+
+    <string name="duration_seconds_medium">%1$d Sek.</string>
+
     <string name="duration_seconds_short">%1$d Sek.</string>
+
+    <plurals name="time_ago_days">
+        <item quantity="one">Vor %d Tag</item>
+        <item quantity="other">Vor %d Tagen</item>
+    </plurals>
+
+    <plurals name="time_ago_hours">
+        <item quantity="one">Vor %d Stunde</item>
+        <item quantity="other">Vor %d Stunden</item>
+    </plurals>
+
+    <string name="time_ago_just_now">Gerade eben</string>
+
+    <plurals name="time_ago_minutes">
+        <item quantity="one">Vor %d Minute</item>
+        <item quantity="other">Vor %d Minuten</item>
+    </plurals>
+
     <!-- Relative times, such as the last sync time -->
     <string name="time_ago_never">Nie</string>
-    <string name="time_ago_just_now">Gerade eben</string>
+
+    <string name="ui_format_percent_d">%1$d%%</string>
 </resources>

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="stats_active_days_count">
+        <item quantity="one">%d active day</item>
+        <item quantity="other">%d active days</item>
+    </plurals>
+
+    <plurals name="stats_artists_count">
+        <item quantity="one">%d artist</item>
+        <item quantity="other">%d artists</item>
+    </plurals>
+
+    <string name="stats_avatar_placeholder">\?</string>
+
+    <string name="stats_avg_plays_per_track">Avg plays/track</string>
+
+    <string name="stats_cd_refresh">Refresh listening stats</string>
+
+    <plurals name="stats_days_count">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+
+    <string name="stats_em_dash">—</string>
+
+    <string name="stats_empty_no_albums_subtitle">Albums you revisit often will appear here.</string>
+
+    <string name="stats_empty_no_albums_title">No top albums</string>
+
+    <string name="stats_empty_no_artists_subtitle">Keep listening and your favorite artists will show up here.</string>
+
+    <string name="stats_empty_no_artists_title">No top artists</string>
+
+    <string name="stats_empty_no_category_subtitle">Press play to surface your listening highlights</string>
+
+    <string name="stats_empty_no_category_title">No category data yet</string>
+
+    <string name="stats_empty_no_concentration_subtitle">Play more tracks to see how focused your listening is.</string>
+
+    <string name="stats_empty_no_concentration_title">No concentration data yet</string>
+
+    <string name="stats_empty_no_timeline_subtitle">Press play to start building your listening timeline</string>
+
+    <string name="stats_empty_no_timeline_title">No listening data yet</string>
+
+    <string name="stats_empty_no_tracks_subtitle">Listen to your favorites to see them highlighted here.</string>
+
+    <string name="stats_empty_no_tracks_title">No top tracks</string>
+
+    <string name="stats_grouped_4h">Grouped into 4-hour segments</string>
+
+    <string name="stats_grouped_by_month">Grouped by month</string>
+
+    <string name="stats_grouped_by_year">Grouped by year</string>
+
+    <string name="stats_grouped_dow">Grouped by day of week</string>
+
+    <string name="stats_grouped_week_of_month">Grouped by week of month</string>
+
+    <string name="stats_habit_avg_session">Avg session</string>
+
+    <string name="stats_habit_longest_session">Longest session</string>
+
+    <string name="stats_habit_longest_streak">Longest streak</string>
+
+    <string name="stats_habit_most_active_day">Most active day</string>
+
+    <string name="stats_habit_no_playback_yet">No playback yet</string>
+
+    <string name="stats_habit_sessions_per_day">Sessions/day</string>
+
+    <string name="stats_heavy_rotation_subtitle">What you kept coming back to in this range.</string>
+
+    <string name="stats_hero_listening">Listening</string>
+
+    <string name="stats_hero_per_day">%1$s / day</string>
+
+    <string name="stats_hero_plays">Plays</string>
+
+    <string name="stats_n_plays">%1$d plays</string>
+
+    <string name="stats_overview_avg_per_day">Avg per day</string>
+
+    <string name="stats_overview_title">Listening stats</string>
+
+    <string name="stats_overview_top_track">Top track</string>
+
+    <string name="stats_overview_top_track_line">%1$s • %2$d plays</string>
+
+    <string name="stats_overview_total_plays">Total plays</string>
+
+    <string name="stats_peak_segment">Peak segment</string>
+
+    <string name="stats_percent">%1$d%%</string>
+
+    <plurals name="stats_plays_count">
+        <item quantity="one">%d play</item>
+        <item quantity="other">%d plays</item>
+    </plurals>
+
+    <string name="stats_range_all_time">All Time</string>
+
+    <string name="stats_range_month_to_date">Month to Date</string>
+
+    <string name="stats_range_today">Today</string>
+
+    <string name="stats_range_week_to_date">Week to Date</string>
+
+    <string name="stats_range_year_to_date">Year to Date</string>
+
+    <string name="stats_rhythm_all_time">All-time progression</string>
+
+    <string name="stats_rhythm_daily">Daily rhythm</string>
+
+    <string name="stats_rhythm_monthly">Monthly rhythm</string>
+
+    <string name="stats_rhythm_weekly">Weekly rhythm</string>
+
+    <string name="stats_rhythm_year">Year at a glance</string>
+
+    <string name="stats_section_heavy_rotation">Heavy rotation</string>
+
+    <string name="stats_section_listening_habits">Listening habits</string>
+
+    <string name="stats_section_listening_timeline">Listening timeline</string>
+
+    <string name="stats_section_listening_variety">Listening variety</string>
+
+    <plurals name="stats_sessions_count">
+        <item quantity="one">%d session</item>
+        <item quantity="other">%d sessions</item>
+    </plurals>
+
+    <string name="stats_slice_others">Others</string>
+
+    <string name="stats_slice_top_1">Top 1</string>
+
+    <string name="stats_slice_top_2_3">Top 2-3</string>
+
+    <string name="stats_tab_albums">Albums</string>
+
+    <string name="stats_tab_artists">Artists</string>
+
+    <string name="stats_tab_genres">Genres</string>
+
+    <string name="stats_tab_tracks">Tracks</string>
+
+    <string name="stats_timeline_metric_avg_session">Avg. session</string>
+
+    <string name="stats_timeline_metric_avg_session_desc">Average listening length for each segment.</string>
+
+    <string name="stats_timeline_metric_listening_time">Listening time</string>
+
+    <string name="stats_timeline_metric_listening_time_desc">Total listening captured in the selected range.</string>
+
+    <string name="stats_timeline_metric_play_count">Play count</string>
+
+    <string name="stats_timeline_metric_play_count_desc">How many sessions you completed per segment.</string>
+
+    <string name="stats_timeline_support_all">Yearly bars summarize your full history.</string>
+
+    <string name="stats_timeline_support_day">Split into 4-hour windows to reveal your daily rhythm.</string>
+
+    <string name="stats_timeline_support_month">Weekly bars show how the month is trending.</string>
+
+    <string name="stats_timeline_support_week">Daily bars make week-to-week habits easy to compare.</string>
+
+    <string name="stats_timeline_support_year">Monthly bars show seasonality across the year.</string>
+
+    <string name="stats_title">Listening Stats</string>
+
+    <string name="stats_top_pick">Top pick</string>
+
+    <string name="stats_top_three_share_label">Top 3 share</string>
+
+    <string name="stats_track_concentration_subtitle">How your listening time is distributed across your top tracks.</string>
+
+    <plurals name="stats_tracks_count">
+        <item quantity="one">%d track</item>
+        <item quantity="other">%d tracks</item>
+    </plurals>
+
+    <string name="stats_week_label">Week %1$d</string>
+</resources>

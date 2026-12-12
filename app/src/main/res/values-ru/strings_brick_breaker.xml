@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brick_cd_close">Закрыть</string>
+
+    <string name="brick_drag_paddle">Перетаскивайте платформу</string>
+
+    <string name="brick_game_over">ИГРА ОКОНЧЕНА</string>
+
+    <string name="brick_high">РЕК %1$d</string>
+
+    <string name="brick_high_score">РЕКОРД %1$d</string>
+
+    <string name="brick_level_complete">УРОВЕНЬ ПРОЙДЕН!</string>
+
+    <string name="brick_next_level">Следующий уровень</string>
+
+    <string name="brick_play">Воспроизвести</string>
+
+    <string name="brick_play_random">Случайная музыка</string>
+
+    <string name="brick_restart">Начать заново</string>
+
+    <string name="brick_score_line">Очки: %1$d</string>
+
+    <string name="brick_stat_lives">ЖИЗНИ</string>
+
+    <string name="brick_stat_lvl">УР. %1$d</string>
+
+    <string name="brick_stat_score">ОЧКИ</string>
+
+    <string name="brick_tap_relaunch">НАЖМИТЕ ДЛЯ ПЕРЕЗАПУСКА</string>
+
+    <string name="brick_title">Brick Breaker</string>
+
+    <string name="brick_try_again">Попробовать снова?</string>
+</resources>

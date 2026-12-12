@@ -447,7 +447,7 @@ class PlaybackStatsRepositoryTest {
         val testContext = mockk<android.content.Context>(relaxed = true)
         every { testContext.filesDir } returns uniqueDir
         every {
-            testContext.getString(R.string.presentation_batch_g_stats_week_label, *anyVararg())
+            testContext.getString(R.string.stats_week_label, *anyVararg())
         } answers {
             // MockK may hand the vararg over as one array argument or as separate arguments.
             val formatArgs = args.drop(1).flatMap { arg ->

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_action_allow_installs">Tillat installasjoner</string>
+
+    <string name="updates_action_cancel">Avbryt</string>
+
+    <string name="updates_action_check">Se etter oppdateringer</string>
+
+    <string name="updates_action_check_again">Sjekk på nytt</string>
+
+    <string name="updates_action_dismiss">Lukk</string>
+
+    <string name="updates_action_install">Last ned og installer</string>
+
+    <string name="updates_action_open_prompt">Åpne installasjonsdialogen</string>
+
+    <string name="updates_action_release_notes">Utgivelsesnotater</string>
+
+    <string name="updates_action_switch">Slik bytter du</string>
+
+    <string name="updates_auto_check_subtitle">Se etter oppdateringer én gang om dagen og få varsel når en er tilgjengelig.</string>
+
+    <string name="updates_auto_check_title">Sjekk automatisk</string>
+
+    <string name="updates_channel_alpha">Alpha</string>
+
+    <string name="updates_channel_alpha_description">Et bygg for hver flettede endring, publisert på GitHub. Forvent noen ujevnheter.</string>
+
+    <string name="updates_channel_alpha_source">Alpha · GitHub</string>
+
+    <string name="updates_channel_stable">Stabil</string>
+
+    <string name="updates_channel_stable_description">Testede utgivelser som bygges og signeres av github.</string>
+
+    <string name="updates_channel_stable_source">Stabil · github</string>
+
+    <string name="updates_channel_title">Utgivelseskanal</string>
+
+    <string name="updates_error_check">Fikk ikke kontakt med oppdateringsserveren. Sjekk tilkoblingen din og prøv igjen.</string>
+
+    <string name="updates_error_download">Nedlastingen mislyktes. Prøv igjen.</string>
+
+    <string name="updates_error_install">Android kunne ikke installere oppdateringen.</string>
+
+    <string name="updates_error_invalid_apk">Den nedlastede filen er ikke en oppdatering for denne appen.</string>
+
+    <string name="updates_error_not_newer">Det nedlastede bygget er ikke nyere enn det som er installert.</string>
+
+    <string name="updates_error_nothing_published">Det er ikke publisert noe bygg for denne enheten i denne kanalen ennå.</string>
+
+    <string name="updates_installed_version">Installert: %1$s</string>
+
+    <string name="updates_notification_channel">Appoppdateringer</string>
+
+    <string name="updates_notification_confirm_text">Trykk for å bekrefte installasjonen.</string>
+
+    <string name="updates_notification_confirm_title">Fullfør oppdateringen av Meloa</string>
+
+    <string name="updates_notification_text">Meloa %1$s er klar til å installeres.</string>
+
+    <string name="updates_notification_title">Oppdatering tilgjengelig</string>
+
+    <string name="updates_status_available">Versjon %1$s er tilgjengelig.</string>
+
+    <string name="updates_status_checking">Ser etter oppdateringer…</string>
+
+    <string name="updates_status_confirm">Bekreft installasjonen av %1$s i systemdialogen.</string>
+
+    <string name="updates_status_downloading">Laster ned %1$s…</string>
+
+    <string name="updates_status_downloading_progress">Laster ned %1$s… %2$d %%</string>
+
+    <string name="updates_status_idle">Sjekk om et nyere bygg er tilgjengelig.</string>
+
+    <string name="updates_status_installing">Installerer %1$s…</string>
+
+    <string name="updates_status_permission">La Meloa installere apper for å fullføre oppdateringen til %1$s.</string>
+
+    <string name="updates_status_reinstall">Versjon %1$s ligger i kanalen %2$s. Hvis du bytter kanal, må du installere appen på nytt.</string>
+
+    <string name="updates_status_reinstall_signature">Versjon %1$s kan ikke installeres over dette bygget: den er signert med en annen nøkkel eller bruker et annet pakkenavn (for eksempel et debug-bygg).</string>
+
+    <string name="updates_status_up_to_date">Du har det nyeste %1$s-bygget.</string>
+
+    <string name="updates_switch_action_backup">Ta sikkerhetskopi</string>
+
+    <string name="updates_switch_action_close">Lukk</string>
+
+    <string name="updates_switch_action_download">Last ned APK</string>
+
+    <string name="updates_switch_action_open_github">Åpne github-siden</string>
+
+    <string name="updates_switch_action_uninstall">Avinstaller</string>
+
+    <string name="updates_switch_dialog_body">Stabile bygg kommer fra github og alpha-bygg fra GitHub. De er signert med ulike nøkler, så Android kan ikke oppdatere det ene med det andre. Avinstallering sletter appens data, så ta sikkerhetskopi først.</string>
+
+    <string name="updates_switch_dialog_title">Ominstallering kreves</string>
+
+    <string name="updates_switch_step_backup">1. Lag en sikkerhetskopi og lagre filen utenfor appen.</string>
+
+    <string name="updates_switch_step_download_alpha">2. Last ned %1$s-APK-en.</string>
+
+    <string name="updates_switch_step_download_stable">2. Installer github hvis du ikke har det, og åpne Meloa der.</string>
+
+    <string name="updates_switch_step_uninstall">3. Avinstaller denne appen, installer det nye bygget og gjenopprett sikkerhetskopien.</string>
+
+    <string name="updates_title">Oppdateringer</string>
+</resources>

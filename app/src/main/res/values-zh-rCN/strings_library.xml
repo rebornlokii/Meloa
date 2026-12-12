@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_cover_for">%1$s 的封面</string>
+
+    <string name="album_detail_meta_line">%1$s · %2$s</string>
+
+    <string name="album_id_not_found">未找到该专辑ID</string>
+
+    <string name="album_not_found">未找到专辑</string>
+
+    <string name="artist_id_not_found">未找到该歌手ID</string>
+
+    <string name="cd_artist">艺术家</string>
+
+    <string name="cd_artist_format">艺术家：%1$s</string>
+
+    <string name="cd_folder">文件夹</string>
+
+    <string name="cd_generic_artist">未知艺术家</string>
+
+    <string name="cd_no_songs_in_library">未找到歌曲</string>
+
+    <string name="cd_play_album">播放专辑</string>
+
+    <string name="cd_play_artist">播放该艺术家</string>
+
+    <string name="cd_play_playlist">播放歌单</string>
+
+    <string name="cd_shuffle_play_album">随机播放专辑</string>
+
+    <string name="cd_sort_options">排序选项</string>
+
+    <string name="cd_toggle_grid_list">切换网格/列表视图</string>
+
+    <string name="cloud_only">仅云端</string>
+
+    <string name="cloud_sources_heading">云端</string>
+
+    <string name="could_not_find_artist">找不到该歌手</string>
+
+    <plurals name="delete_songs_confirmation_title">
+        <item quantity="other">确定删除 %d 首歌曲？</item>
+    </plurals>
+
+    <string name="delete_songs_permanent_message">这些歌曲将从设备永久删除，无法恢复！</string>
+
+    <string name="detail_hero_add_to_playlist">添加到歌单</string>
+
+    <string name="detail_hero_add_to_queue">添加到队列</string>
+
+    <string name="detail_hero_album_count_many">%1$d 张专辑</string>
+
+    <string name="detail_hero_album_count_one">1 张专辑</string>
+
+    <string name="detail_hero_duration_hours">%1$d 小时 %2$d 分钟</string>
+
+    <string name="detail_hero_duration_minutes">%1$d 分钟</string>
+
+    <string name="detail_hero_more_actions">更多操作</string>
+
+    <string name="detail_hero_pause">暂停</string>
+
+    <string name="detail_hero_play">播放</string>
+
+    <string name="detail_hero_play_next">下一首播放</string>
+
+    <string name="detail_hero_resume">继续播放</string>
+
+    <string name="detail_hero_shuffle">随机播放</string>
+
+    <string name="dialog_delete_song_message">“%1$s” — %2$s\n\n该歌曲会从设备永久删除，无法恢复。</string>
+
+    <string name="dialog_delete_song_title">删除歌曲？</string>
+
+    <string name="disc_number_header">第 %d 碟</string>
+
+    <string name="edit_library_tabs_cd">编辑</string>
+
+    <string name="error_loading_album">加载专辑数据出错：%s</string>
+
+    <string name="error_loading_artist">加载歌手数据出错：%s</string>
+
+    <string name="folder_name_fallback">文件夹</string>
+
+    <string name="invalid_album_id">无效的专辑ID</string>
+
+    <string name="invalid_artist_id">无效的歌手ID</string>
+
+    <string name="lib_empty_albums_all_subtitle">音乐库完成曲目分组后，专辑就会显示在此。</string>
+
+    <string name="lib_empty_albums_all_title">暂无专辑</string>
+
+    <string name="lib_empty_albums_offline_subtitle">需要存在本地歌曲才能生成本地专辑分组。</string>
+
+    <string name="lib_empty_albums_offline_title">未找到本地专辑</string>
+
+    <string name="lib_empty_albums_online_subtitle">同步完成后，带有专辑信息的云端歌曲将会展示在此。</string>
+
+    <string name="lib_empty_albums_online_title">未找到云端专辑</string>
+
+    <string name="lib_empty_artists_all_subtitle">任意来源的歌曲完成索引后就会显示艺术家。</string>
+
+    <string name="lib_empty_artists_all_title">暂无艺术家</string>
+
+    <string name="lib_empty_artists_offline_subtitle">当前本地歌曲缺少艺术家元数据。</string>
+
+    <string name="lib_empty_artists_offline_title">未找到本地艺术家</string>
+
+    <string name="lib_empty_artists_online_subtitle">同步远程歌曲之后，云端艺术家条目就会出现。</string>
+
+    <string name="lib_empty_artists_online_title">未找到云端艺术家</string>
+
+    <string name="lib_empty_folders_subtitle">存放音乐的内部存储文件夹会显示在这里。</string>
+
+    <string name="lib_empty_folders_title">未找到文件夹</string>
+
+    <string name="lib_empty_liked_all_subtitle">播放歌曲时点击爱心图标，即可收藏到这里。</string>
+
+    <string name="lib_empty_liked_all_title">还没有喜欢的歌曲</string>
+
+    <string name="lib_empty_liked_offline_subtitle">切换数据源，或是收藏设备上的歌曲。</string>
+
+    <string name="lib_empty_liked_offline_title">暂无本地收藏歌曲</string>
+
+    <string name="lib_empty_liked_online_subtitle">收藏 Navidrome 或 Jellyfin 的曲目就会在此显示。</string>
+
+    <string name="lib_empty_liked_online_title">暂无云端收藏歌曲</string>
+
+    <string name="lib_empty_playlists_subtitle">创建第一个歌单来整理你的音乐库。</string>
+
+    <string name="lib_empty_playlists_title">暂无歌单</string>
+
+    <string name="lib_empty_songs_all_subtitle">向设备存入音乐或者同步云端资源即可开始播放。</string>
+
+    <string name="lib_empty_songs_all_title">暂无歌曲</string>
+
+    <string name="lib_empty_songs_offline_subtitle">更换筛选条件或重新扫描设备音乐库。</string>
+
+    <string name="lib_empty_songs_offline_title">未找到本地歌曲</string>
+
+    <string name="lib_empty_songs_online_subtitle">同步 Navidrome / Jellyfin 歌曲，或切换至本地源。</string>
+
+    <string name="lib_empty_songs_online_title">未找到云端歌曲</string>
+
+    <string name="library_action_new">新建</string>
+
+    <string name="library_error_loading_albums">加载专辑出错</string>
+
+    <string name="library_error_loading_artists">加载艺术家出错</string>
+
+    <string name="library_error_loading_songs">加载歌曲出错</string>
+
+    <string name="library_no_songs_in_library_message">音乐库内未找到歌曲。</string>
+
+    <string name="library_no_songs_rescan_hint">设备内存有音乐的话，请前往设置重新扫描音乐库。</string>
+
+    <string name="library_retry">重试</string>
+
+    <string name="library_storage_filter_all_songs">全部歌曲</string>
+
+    <string name="library_storage_filter_offline">本地</string>
+
+    <string name="library_storage_filter_online">云端</string>
+
+    <string name="library_tab_albums">专辑</string>
+
+    <string name="library_tab_artists">艺术家</string>
+
+    <string name="library_tab_folders">文件夹</string>
+
+    <string name="library_tab_liked">我喜欢</string>
+
+    <string name="library_tab_playlists">歌单</string>
+
+    <string name="library_tab_songs">歌曲</string>
+
+    <string name="library_tabs_sheet_subtitle">快速跳转至任意标签，或是调整标签顺序。</string>
+
+    <string name="library_tabs_sheet_title">音乐库标签</string>
+
+    <string name="library_title">音乐库</string>
+
+    <string name="merge_playlists_body">将会把选中的 %1$d 个歌单合并为一个。</string>
+
+    <string name="merge_playlists_placeholder">合并后的歌单</string>
+
+    <string name="merge_playlists_prompt">输入合并后歌单的名称：</string>
+
+    <string name="merge_playlists_title">合并歌单</string>
+
+    <plurals name="n_files_deleted">
+        <item quantity="other">已删除 %d 个文件</item>
+    </plurals>
+
+    <string name="no_valid_songs">没有可播放的歌曲</string>
+
+    <string name="playlist_view">歌单视图</string>
+
+    <string name="reorder_tabs_cd">调整标签顺序</string>
+
+    <string name="reorder_tabs_hidden_title">已隐藏的标签</string>
+
+    <string name="reorder_tabs_hide_action">隐藏标签</string>
+
+    <string name="reorder_tabs_label">调整标签顺序</string>
+
+    <string name="reorder_tabs_reordering">正在调整标签顺序…</string>
+
+    <string name="reorder_tabs_reset_dialog_body">确定将标签顺序重置为默认吗？</string>
+
+    <string name="reorder_tabs_reset_dialog_title">恢复默认顺序</string>
+
+    <string name="reorder_tabs_sheet_title">调整库标签顺序</string>
+
+    <string name="reorder_tabs_show_action">显示标签</string>
+
+    <string name="reorder_tabs_visible_title">已显示的标签</string>
+
+    <string name="sd_card_unavailable">SD卡当前不可用。</string>
+
+    <string name="storage_internal">内置存储</string>
+
+    <string name="storage_sd_card">SD卡</string>
+
+    <string name="switch_is_on">开关已开启</string>
+
+    <string name="unknown_album">未知专辑</string>
+
+    <string name="unknown_artist">未知歌手</string>
+
+    <string name="unknown_song_title">未知曲目</string>
+
+    <string name="view_section_layout">布局</string>
+
+    <string name="view_section_view">视图</string>
+</resources>

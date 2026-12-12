@@ -1,6 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="library_tab_genres">Sjangere</string>
-    <string name="lib_empty_genres_title">Ingen sjangere funnet</string>
+    <string name="add_custom_genre">Legg til egendefinert</string>
+
+    <string name="add_custom_genre_title">Legg til egendefinert sjanger</string>
+
+    <string name="cd_genre_illustration">Sjangerillustrasjon</string>
+
+    <string name="genre_label_format">Sjanger: %1$s</string>
+
+    <string name="genre_name_label">Sjangernavn</string>
+
+    <string name="genre_quick_fill">Hurtigutfylling av sjanger</string>
+
+    <string name="genre_shuffle_label">%1$s-blanding</string>
+
+    <string name="genre_sort_album">Album</string>
+
+    <string name="genre_sort_artist">Artist</string>
+
+    <string name="genre_sort_by">Sorter etter</string>
+
+    <string name="genre_sort_shuffle">Bland</string>
+
+    <string name="genre_sort_title">Sorter og spill</string>
+
+    <string name="genre_sort_title_opt">Tittel</string>
+
     <string name="lib_empty_genres_subtitle">Sjangere fra taggene på sangene dine vises her.</string>
+
+    <string name="lib_empty_genres_title">Ingen sjangere funnet</string>
+
+    <string name="library_tab_genres">Sjangere</string>
+
+    <string name="nav_error_genre_id_missing">Feil: Sjanger-ID mangler</string>
+
+    <string name="new_genre">Ny sjanger</string>
+
+    <string name="quick_fill">Quick Fill</string>
+
+    <string name="quick_fill_choose_genre">Velg sjanger</string>
+
+    <string name="quick_fill_select_songs">Velg sanger</string>
+
+    <string name="search_songs_label">Søk etter sanger</string>
+
+    <string name="select_a_genre">Velg en sjanger</string>
+
+    <string name="select_icon">Velg ikon</string>
 </resources>

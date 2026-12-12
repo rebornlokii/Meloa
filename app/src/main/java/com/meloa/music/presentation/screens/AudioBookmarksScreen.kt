@@ -1493,7 +1493,7 @@ private fun BookmarkSelectionTopBar(
                 Icon(
                     imageVector = Icons.Rounded.SelectAll,
                     contentDescription = stringResource(
-                        if (allSelected) R.string.presentation_batch_e_deselect_all else R.string.cd_select_all
+                        if (allSelected) R.string.deselect_all else R.string.cd_select_all
                     )
                 )
             }

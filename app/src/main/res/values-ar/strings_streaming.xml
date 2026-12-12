@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_logout">تسجيل الخروج</string>
+
+    <string name="cd_sync">مزامنة</string>
+
+    <string name="dash_action_disconnect">قطع الاتصال</string>
+
+    <string name="dash_action_sync">مزامنة</string>
+
+    <string name="dash_action_sync_library">مزامنة المكتبة</string>
+
+    <string name="dash_jellyfin_sync_favorites_failed">تعذرت مزامنة المفضلة مع Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_subtitle">مزامنة ثنائية الاتجاه للأغاني المعجب بها مع مفضلة Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_synced">تمت مزامنة المفضلة مع Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_title">مزامنة المفضلة</string>
+
+    <string name="dash_last_synced_format">آخر مزامنة: %1$s</string>
+
+    <string name="dash_libraries_all">جميع المكتبات</string>
+
+    <string name="dash_libraries_all_subtitle">تضمين كل مكتبة يوفرها هذا الخادم</string>
+
+    <string name="dash_libraries_change">تغيير</string>
+
+    <string name="dash_libraries_folder_subtitle">تضمين هذه المكتبة في عملية المزامنة التالية</string>
+
+    <string name="dash_libraries_load_failed">تعذر تحميل المكتبات؛ ستتم مزامنتها كلها</string>
+
+    <string name="dash_libraries_more_count">+%1$d أكثر</string>
+
+    <string name="dash_libraries_not_music">ليست مكتبة موسيقية</string>
+
+    <string name="dash_libraries_selected_count">تم تحديد %1$d من أصل %2$d</string>
+
+    <string name="dash_libraries_sheet_subtitle">اختر مكتبات الخادم التي سيتم تضمينها عند مزامنة المكتبة الرئيسية.</string>
+
+    <string name="dash_libraries_sync_needed">زامن المكتبة لتطبيق التغييرات</string>
+
+    <string name="dash_libraries_title">المكتبات</string>
+
+    <string name="dash_library_playlist_title">المكتبة</string>
+
+    <string name="dash_playlists_empty_hint_jellyfin">اضغط على مزامنة لجلب قوائم تشغيل Jellyfin الخاصة بك</string>
+
+    <string name="dash_playlists_empty_hint_subsonic">اضغط على مزامنة لجلب قوائم التشغيل الخاصة بك</string>
+
+    <string name="dash_playlists_empty_title">لم يتم مزامنة أي قوائم تشغيل بعد</string>
+
+    <string name="dash_playlists_synced_count">تم مزامنة %1$d قائمة تشغيل</string>
+
+    <string name="dash_quick_actions">إجراءات سريعة</string>
+
+    <string name="dash_quick_actions_jellyfin_subtitle">إدارة اتصال خادم Jellyfin الخاص بك.</string>
+
+    <string name="dash_quick_actions_subsonic_subtitle">إدارة خوادم Navidrome وAirsonic والخوادم الأخرى المتوافقة مع Subsonic.</string>
+
+    <string name="dash_song_count">%1$d أغانٍ</string>
+
+    <string name="dash_status_fetching_albums">جاري جلب قائمة الألبومات…</string>
+
+    <string name="dash_status_fetching_playlists">جاري جلب قوائم التشغيل…</string>
+
+    <string name="dash_status_fetching_songs_from_format">جاري جلب الأغاني من %1$s…</string>
+
+    <string name="dash_status_library_sync_complete">اكتملت مزامنة المكتبة</string>
+
+    <string name="dash_status_no_songs_found">لم يتم العثور على أغانٍ في المكتبة</string>
+
+    <string name="dash_status_saving_songs_format">جاري حفظ %1$d أغانٍ في قاعدة البيانات…</string>
+
+    <string name="dash_status_sync_complete">اكتملت المزامنة</string>
+
+    <string name="dash_status_syncing">جاري المزامنة</string>
+
+    <string name="dash_status_syncing_library">جاري مزامنة المكتبة…</string>
+
+    <string name="dash_status_syncing_playlist_format">جاري مزامنة قائمة التشغيل: %1$s</string>
+
+    <string name="dash_status_updating_local">جاري تحديث المكتبة المحلية…</string>
+
+    <string name="dash_title_playlists">قوائم التشغيل</string>
+
+    <string name="error_share_song_format">تعذر مشاركة الأغنية: %1$s</string>
+
+    <string name="screen_subsonic_dashboard_title">Subsonic</string>
+
+    <string name="streaming_subtitle">بث الموسيقى مباشرة من حساباتك السحابية</string>
+
+    <string name="streaming_title">البث السحابي</string>
+
+    <string name="toast_added_to_queue">تمت الإضافة إلى قائمة الانتظار</string>
+
+    <string name="toast_playing_next">سيتم التشغيل تالياً</string>
+
+    <string name="toast_playlist_created">تم إنشاء قائمة التشغيل بنجاح</string>
+</resources>

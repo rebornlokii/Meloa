@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_art_quality_high_line">Tinggi (800px) - Kualitas terbaik</string>
+
+    <string name="album_art_quality_low_line">Rendah (256px) - Performa lebih baik</string>
+
+    <string name="album_art_quality_medium_line">Sedang (512px) - Seimbang</string>
+
+    <string name="album_art_quality_original_line">Asli - Kualitas maksimum</string>
+
+    <string name="exp_album_art_resolution">Resolusi Sampul Album</string>
+
+    <string name="exp_album_carousel_subtitle">Tunda sampul album dan karousel sampai panel mengembang.</string>
+
+    <string name="exp_album_carousel_title">Karousel album</string>
+
+    <string name="exp_animated_lyrics_subtitle">Menggunakan animasi spring dan efek visual untuk lirik. Mungkin menyebabkan penurunan frame pada perangkat kelas rendah.</string>
+
+    <string name="exp_animated_lyrics_title">Lirik Animasi (Perangkat kelas atas)</string>
+
+    <string name="exp_apply_on_close_subtitle">Gunakan ambang batas penutupan untuk beralih kembali to placeholder saat menutup.</string>
+
+    <string name="exp_apply_on_close_title">Juga terapkan pada penutupan pemutar</string>
+
+    <string name="exp_close_threshold_subtitle">Seberapa banyak lipatan yang diperlukan sebelum placeholder mengambil alih lagi.</string>
+
+    <string name="exp_close_threshold_title">Ambang batas penutupan</string>
+
+    <string name="exp_content_appears_at">Konten muncul pada ekspansi %1$d%%</string>
+
+    <string name="exp_delay_all_active_hint">Semua komponen yang ditunda aktif. Nonaktifkan \"Tunda semuanya\" untuk menyesuaikan setiap bagian.</string>
+
+    <string name="exp_delay_everything_subtitle">Tahan seluruh konten pemutar sampai latar belakang panel mengembang sepenuhnya.</string>
+
+    <string name="exp_delay_everything_title">Tunda semuanya</string>
+
+    <string name="exp_drag_release_bypass">Mode lepas seret mengabaikan ambang batas dan perilaku penutupan. Pertukaran terjadi hanya ketika gerakan seret panel berakhir.</string>
+
+    <string name="exp_drag_release_subtitle">Beralih hanya setelah gerakan dilepaskan.</string>
+
+    <string name="exp_drag_release_title">Lepas seret</string>
+
+    <string name="exp_expand_threshold_subtitle">Seberapa mengembang panel sebelum komponen yang ditunda menjadi terlihat.</string>
+
+    <string name="exp_expand_threshold_title">Ambang batas ekspansi</string>
+
+    <string name="exp_placeholders_after_collapse">Placeholder muncul setelah lipatan %1$d%%</string>
+
+    <string name="exp_playback_controls_subtitle">Tunda kontrol putar/jeda, cari, dan favorit.</string>
+
+    <string name="exp_playback_controls_title">Kontrol pemutaran</string>
+
+    <string name="exp_player_ui_tweaks_section">Penyesuaian pemuatan PlayerUI</string>
+
+    <string name="exp_progress_bar_subtitle">Tunda lini masa dan label waktu hingga ekspansi selesai.</string>
+
+    <string name="exp_progress_bar_title">Bilah kemajuan</string>
+
+    <string name="exp_screen_title">Eksperimental</string>
+
+    <string name="exp_song_metadata_subtitle">Tunda judul, artis, dan tindakan lirik/antrean.</string>
+
+    <string name="exp_song_metadata_title">Metadata lagu</string>
+
+    <string name="exp_step1_delay_header">Langkah 1 · Pilih apa yang akan ditunda</string>
+
+    <string name="exp_step2_placeholders_header">Langkah 2 · Konfigurasikan perilaku placeholder</string>
+
+    <string name="exp_step3_trigger_header">Langkah 3 · Pilih saat placeholder beralih ke konten asli</string>
+
+    <string name="exp_threshold_subtitle">Menggunakan persentase ekspansi.</string>
+
+    <string name="exp_threshold_title">Ambang Batas</string>
+
+    <string name="exp_transparent_placeholders_subtitle">Placeholder mempertahankan ruang tata letaknya tetapi menjadi tidak terlihat.</string>
+
+    <string name="exp_transparent_placeholders_title">Buat placeholder transparan</string>
+
+    <string name="exp_trigger_mode_locked">Aktifkan setidaknya satu komponen yang ditunda untuk membuka kunci mode pemicu.</string>
+
+    <string name="exp_trigger_mode_unlocked">Pilih satu mode. Mode ambang batas menggunakan slider; Mode lepas seret menunggu hingga Anda melepaskan gerakan panel.</string>
+
+    <string name="exp_use_placeholders_subtitle">Jaga tata letak tetap stabil dengan merender placeholder ringan saat komponen menunggu ekspansi.</string>
+
+    <string name="exp_use_placeholders_title">Gunakan placeholder untuk item yang ditunda</string>
+
+    <string name="exp_visual_quality">Kualitas Visual</string>
+
+    <string name="experimental_cd_selected">Terpilih</string>
+</resources>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts_available_services">Servizi disponibili</string>
+
+    <string name="accounts_connect_service">Connetti %1$s</string>
+
+    <string name="accounts_linked_services">Servizi collegati</string>
+
+    <string name="accounts_listenbrainz_connect">Connetti</string>
+
+    <string name="accounts_listenbrainz_connect_failed">Connessione non riuscita. Controlla il token e l\'URL del server, poi riprova.</string>
+
+    <string name="accounts_listenbrainz_custom_server">Scrobbling su %1$s</string>
+
+    <string name="accounts_listenbrainz_get_token">Apri listenbrainz.org</string>
+
+    <string name="accounts_listenbrainz_invalid_url">Inserisci un URL server valido, ad esempio https://maloja.example.com/apis/listenbrainz</string>
+
+    <string name="accounts_listenbrainz_needs_reauth">Il tuo token non è più valido: riconnettiti per riprendere lo scrobbling. Gli ascolti in coda vengono conservati.</string>
+
+    <string name="accounts_listenbrainz_now_playing_format">%1$s — %2$s</string>
+
+    <string name="accounts_listenbrainz_now_playing_idle">Nessuna riproduzione al momento</string>
+
+    <string name="accounts_listenbrainz_now_playing_label">Scrobbling in corso</string>
+
+    <string name="accounts_listenbrainz_reconnect">Riconnetti</string>
+
+    <string name="accounts_listenbrainz_scrobble_jellyfin">Scrobbling dello streaming Jellyfin</string>
+
+    <string name="accounts_listenbrainz_scrobble_local">Scrobbling dei file locali</string>
+
+    <string name="accounts_listenbrainz_scrobble_navidrome">Scrobbling dello streaming Subsonic</string>
+
+    <string name="accounts_listenbrainz_server_hint">URL server (opzionale)</string>
+
+    <string name="accounts_listenbrainz_server_supporting">Lascia vuoto per listenbrainz.org. Funziona con i server self-hosted che supportano l\'API ListenBrainz, come Maloja.</string>
+
+    <string name="accounts_listenbrainz_stat_listens">Ascolti totali</string>
+
+    <string name="accounts_listenbrainz_stat_queued">In coda</string>
+
+    <string name="accounts_listenbrainz_title">ListenBrainz</string>
+
+    <string name="accounts_listenbrainz_toggle_hint">Se il tuo server invia già gli ascolti a ListenBrainz, disattiva qui quella sorgente per evitare ascolti duplicati.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_body">Incolla il tuo token utente per inviare i tuoi ascolti a ListenBrainz. Lo trovi nelle impostazioni del tuo account su listenbrainz.org.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_title">Connetti ListenBrainz</string>
+
+    <string name="accounts_listenbrainz_token_hint">Token utente</string>
+
+    <string name="accounts_logging_out">Disconnessione in corso…</string>
+
+    <string name="accounts_no_linked_body">Connetti un provider per gestirlo da questa schermata.</string>
+
+    <string name="accounts_no_linked_title">Nessun account collegato</string>
+
+    <string name="accounts_open_service">Apri servizio</string>
+
+    <string name="accounts_status_connected">Connesso</string>
+
+    <string name="accounts_unable_open_screen">Impossibile aprire questa schermata al momento.</string>
+</resources>

@@ -1,19 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="duration_hours_medium">%1$d sa</string>
+
     <!-- Total durations, such as a playlist's length -->
     <string name="duration_hours_minutes_long">%1$d sa %2$02d dk</string>
-    <string name="duration_minutes_long">%1$d dk</string>
+
     <!-- Listening durations, such as the Stats overview total -->
     <string name="duration_hours_minutes_medium">%1$d sa %2$02d dk</string>
-    <string name="duration_hours_medium">%1$d sa</string>
-    <string name="duration_minutes_medium">%1$d dk</string>
-    <string name="duration_seconds_medium">%1$d sn</string>
+
     <!-- Compact listening durations for Stats chips and tiles -->
     <string name="duration_hours_minutes_short">%1$dsa %2$02ddk</string>
+
     <string name="duration_hours_short">%1$dsa</string>
+
+    <string name="duration_minutes_long">%1$d dk</string>
+
+    <string name="duration_minutes_medium">%1$d dk</string>
+
     <string name="duration_minutes_short">%1$ddk</string>
+
+    <string name="duration_seconds_medium">%1$d sn</string>
+
     <string name="duration_seconds_short">%1$dsn</string>
+
+    <plurals name="time_ago_days">
+        <item quantity="one">%d gün önce</item>
+        <item quantity="other">%d gün önce</item>
+    </plurals>
+
+    <plurals name="time_ago_hours">
+        <item quantity="one">%d saat önce</item>
+        <item quantity="other">%d saat önce</item>
+    </plurals>
+
+    <string name="time_ago_just_now">Az önce</string>
+
+    <plurals name="time_ago_minutes">
+        <item quantity="one">%d dakika önce</item>
+        <item quantity="other">%d dakika önce</item>
+    </plurals>
+
     <!-- Relative times, such as the last sync time -->
     <string name="time_ago_never">Hiçbir zaman</string>
-    <string name="time_ago_just_now">Az önce</string>
+
+    <string name="ui_format_percent_d">%%%1$d</string>
 </resources>

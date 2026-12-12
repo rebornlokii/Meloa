@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_cover_for">%1$s 커버</string>
+
+    <string name="album_detail_meta_line">%1$s • %2$s</string>
+
+    <string name="album_id_not_found">앨범 ID를 찾을 수 없습니다</string>
+
+    <string name="album_not_found">앨범을 찾을 수 없습니다</string>
+
+    <string name="artist_id_not_found">아티스트 ID를 찾을 수 없습니다</string>
+
+    <string name="cd_artist">아티스트</string>
+
+    <string name="cd_artist_format">아티스트: %1$s</string>
+
+    <string name="cd_folder">폴더</string>
+
+    <string name="cd_generic_artist">일반 아티스트</string>
+
+    <string name="cd_no_songs_in_library">곡을 찾을 수 없음</string>
+
+    <string name="cd_play_album">앨범 재생</string>
+
+    <string name="cd_play_artist">아티스트 재생</string>
+
+    <string name="cd_play_playlist">플레이리스트 재생</string>
+
+    <string name="cd_shuffle_play_album">앨범 셔플 재생</string>
+
+    <string name="cd_sort_options">정렬 옵션</string>
+
+    <string name="cd_toggle_grid_list">그리드/목록 보기 전환</string>
+
+    <string name="cloud_only">클라우드 전용</string>
+
+    <string name="cloud_sources_heading">클라우드</string>
+
+    <string name="could_not_find_artist">아티스트를 찾을 수 없습니다</string>
+
+    <plurals name="delete_songs_confirmation_title">
+        <item quantity="other">곡 %d개를 삭제하시겠습니까?</item>
+    </plurals>
+
+    <string name="delete_songs_permanent_message">이 곡들은 기기에서 영구적으로 삭제되며 복구할 수 없습니다.</string>
+
+    <string name="detail_hero_add_to_playlist">플레이리스트에 추가</string>
+
+    <string name="detail_hero_add_to_queue">대기열에 추가</string>
+
+    <string name="detail_hero_album_count_many">앨범 %1$d개</string>
+
+    <string name="detail_hero_album_count_one">앨범 1개</string>
+
+    <string name="detail_hero_duration_hours">%1$d시간 %2$d분</string>
+
+    <string name="detail_hero_duration_minutes">%1$d분</string>
+
+    <string name="detail_hero_more_actions">추가 작업</string>
+
+    <string name="detail_hero_pause">일시정지</string>
+
+    <string name="detail_hero_play">재생</string>
+
+    <string name="detail_hero_play_next">다음에 재생</string>
+
+    <string name="detail_hero_resume">이어서 재생</string>
+
+    <string name="detail_hero_shuffle">셔플</string>
+
+    <string name="dialog_delete_song_message">아티스트 %2$s의 \"%1$s\"\n\n이 곡은 기기에서 영구적으로 삭제되며 복구할 수 없습니다.</string>
+
+    <string name="dialog_delete_song_title">곡을 삭제하시겠습니까?</string>
+
+    <string name="disc_number_header">디스크 %d</string>
+
+    <string name="edit_library_tabs_cd">편집</string>
+
+    <string name="error_loading_album">앨범 데이터를 불러오는 중 오류 발생: %s</string>
+
+    <string name="error_loading_artist">아티스트 데이터를 불러오는 중 오류 발생: %s</string>
+
+    <string name="folder_name_fallback">폴더</string>
+
+    <string name="invalid_album_id">유효하지 않은 앨범 ID</string>
+
+    <string name="invalid_artist_id">유효하지 않은 아티스트 ID</string>
+
+    <string name="lib_empty_albums_all_subtitle">라이브러리의 트랙이 그룹화되는 대로 앨범이 여기에 표시됩니다.</string>
+
+    <string name="lib_empty_albums_all_title">사용 가능한 앨범 없음</string>
+
+    <string name="lib_empty_albums_offline_subtitle">로컬 앨범 그룹을 만들려면 로컬 곡이 필요합니다.</string>
+
+    <string name="lib_empty_albums_offline_title">로컬 앨범을 찾을 수 없음</string>
+
+    <string name="lib_empty_albums_online_subtitle">동기화 후 앨범 데이터가 있는 클라우드 곡이 여기에 표시됩니다.</string>
+
+    <string name="lib_empty_albums_online_title">클라우드 앨범을 찾을 수 없음</string>
+
+    <string name="lib_empty_artists_all_subtitle">소스에서 곡이 인덱싱된 후 아티스트가 표시됩니다.</string>
+
+    <string name="lib_empty_artists_all_title">사용 가능한 아티스트 없음</string>
+
+    <string name="lib_empty_artists_offline_subtitle">현재 로컬 곡에 대한 아티스트 메타데이터를 사용할 수 없습니다.</string>
+
+    <string name="lib_empty_artists_offline_title">로컬 아티스트를 찾을 수 없음</string>
+
+    <string name="lib_empty_artists_online_subtitle">원격 곡이 동기화되면 클라우드 아티스트 항목이 나타납니다.</string>
+
+    <string name="lib_empty_artists_online_title">클라우드 아티스트를 찾을 수 없음</string>
+
+    <string name="lib_empty_folders_subtitle">음악이 포함된 내부 저장소 폴더가 여기에 표시됩니다.</string>
+
+    <string name="lib_empty_folders_title">폴더를 찾을 수 없음</string>
+
+    <string name="lib_empty_liked_all_subtitle">곡을 재생하는 동안 하트 아이콘을 눌러 여기에 저장하세요.</string>
+
+    <string name="lib_empty_liked_all_title">좋아요 표시한 곡이 없습니다</string>
+
+    <string name="lib_empty_liked_offline_subtitle">소스 필터를 전환하거나 기기의 곡에 좋아요를 표시하세요.</string>
+
+    <string name="lib_empty_liked_offline_title">좋아요 표시한 로컬 곡 없음</string>
+
+    <string name="lib_empty_liked_online_subtitle">이 화면에서 보려면 Navidrome 또는 Jellyfin 트랙에 좋아요를 표시하세요.</string>
+
+    <string name="lib_empty_liked_online_title">좋아요 표시한 클라우드 곡 없음</string>
+
+    <string name="lib_empty_playlists_subtitle">첫 번째 플레이리스트를 만들어 라이브러리를 정리해 보세요.</string>
+
+    <string name="lib_empty_playlists_title">플레이리스트가 아직 없습니다</string>
+
+    <string name="lib_empty_songs_all_subtitle">기기에 음악을 추가하거나 클라우드 소스를 동기화하여 감상을 시작하세요.</string>
+
+    <string name="lib_empty_songs_all_title">아직 곡이 없습니다</string>
+
+    <string name="lib_empty_songs_offline_subtitle">다른 소스 필터를 시도하거나 기기 라이브러리를 다시 스캔하세요.</string>
+
+    <string name="lib_empty_songs_offline_title">로컬 곡을 찾을 수 없음</string>
+
+    <string name="lib_empty_songs_online_subtitle">Navidrome 또는 Jellyfin 곡을 동기화하거나 로컬 소스로 전환하세요.</string>
+
+    <string name="lib_empty_songs_online_title">클라우드 곡을 찾을 수 없음</string>
+
+    <string name="library_action_new">새로 만들기</string>
+
+    <string name="library_error_loading_albums">앨범을 불러오는 중 오류 발생</string>
+
+    <string name="library_error_loading_artists">아티스트를 불러오는 중 오류 발생</string>
+
+    <string name="library_error_loading_songs">곡을 불러오는 중 오류 발생</string>
+
+    <string name="library_no_songs_in_library_message">라이브러리에 곡이 없습니다.</string>
+
+    <string name="library_no_songs_rescan_hint">기기에 음악이 있는 경우 설정에서 라이브러리를 다시 스캔해 보세요.</string>
+
+    <string name="library_retry">재시도</string>
+
+    <string name="library_storage_filter_all_songs">전체 곡</string>
+
+    <string name="library_storage_filter_offline">로컬</string>
+
+    <string name="library_storage_filter_online">클라우드</string>
+
+    <string name="library_tab_albums">앨범</string>
+
+    <string name="library_tab_artists">아티스트</string>
+
+    <string name="library_tab_folders">폴더</string>
+
+    <string name="library_tab_liked">좋아요 표시한 곡</string>
+
+    <string name="library_tab_playlists">플레이리스트</string>
+
+    <string name="library_tab_songs">곡</string>
+
+    <string name="library_tabs_sheet_subtitle">원하는 탭으로 바로 이동하거나 순서를 변경하세요.</string>
+
+    <string name="library_tabs_sheet_title">라이브러리 탭</string>
+
+    <string name="library_title">라이브러리</string>
+
+    <string name="merge_playlists_body">선택한 %1$d개의 플레이리스트를 하나로 병합합니다.</string>
+
+    <string name="merge_playlists_placeholder">병합된 플레이리스트</string>
+
+    <string name="merge_playlists_prompt">병합된 플레이리스트의 이름을 입력하세요:</string>
+
+    <string name="merge_playlists_title">플레이리스트 병합</string>
+
+    <plurals name="n_files_deleted">
+        <item quantity="other">파일 %d개가 삭제되었습니다</item>
+    </plurals>
+
+    <string name="no_valid_songs">재생할 수 있는 유효한 곡이 없습니다</string>
+
+    <string name="playlist_view">플레이리스트 보기</string>
+
+    <string name="reorder_tabs_cd">탭 순서 변경</string>
+
+    <string name="reorder_tabs_hidden_title">숨겨진 탭</string>
+
+    <string name="reorder_tabs_hide_action">탭 숨기기</string>
+
+    <string name="reorder_tabs_label">탭 순서 변경</string>
+
+    <string name="reorder_tabs_reordering">탭 순서 변경 중…</string>
+
+    <string name="reorder_tabs_reset_dialog_body">탭 순서를 기본값으로 재설정하시겠습니까?</string>
+
+    <string name="reorder_tabs_reset_dialog_title">순서 초기화</string>
+
+    <string name="reorder_tabs_sheet_title">라이브러리 탭 순서 변경</string>
+
+    <string name="reorder_tabs_show_action">탭 표시</string>
+
+    <string name="reorder_tabs_visible_title">표시되는 탭</string>
+
+    <string name="sd_card_unavailable">현재 SD 카드를 사용할 수 없습니다.</string>
+
+    <string name="storage_internal">내부 저장공간</string>
+
+    <string name="storage_sd_card">SD 카드</string>
+
+    <string name="switch_is_on">스위치 켜짐</string>
+
+    <string name="unknown_album">알 수 없는 앨범</string>
+
+    <string name="unknown_artist">알 수 없는 아티스트</string>
+
+    <string name="unknown_song_title">알 수 없는 트랙</string>
+
+    <string name="view_section_layout">레이아웃</string>
+
+    <string name="view_section_view">보기</string>
+</resources>

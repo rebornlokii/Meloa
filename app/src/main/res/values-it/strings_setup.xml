@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_expand_menu">Espandi menu</string>
+
+    <string name="cd_finish">Fine</string>
+
+    <string name="cd_next_step">Avanti</string>
+
+    <string name="customize_corner_radius">Personalizza raggio angoli</string>
+
+    <string name="restore_selected">Ripristina selezionati</string>
+
+    <string name="restoring">Ripristino in corso</string>
+
+    <string name="setup_all_set_body">Sei pronto per goderti la tua musica.</string>
+
+    <string name="setup_all_set_title">Tutto pronto!</string>
+
+    <string name="setup_app_navigation_subtitle">Scegli lo stile della barra di navigazione inferiore.</string>
+
+    <string name="setup_app_navigation_title">Navigazione app</string>
+
+    <string name="setup_backup_created_format">Creato %1$s</string>
+
+    <string name="setup_backup_from_version">Backup da %1$s</string>
+
+    <string name="setup_backup_have_description">Se hai già un backup di Meloa, ripristinalo ora e salta gran parte della configurazione rimanente su questo dispositivo.</string>
+
+    <string name="setup_backup_have_title">Hai un backup?</string>
+
+    <string name="setup_battery_optimization_description">Alcuni dispositivi Android chiudono aggressivamente le app in background. Disabilita l\'ottimizzazione batteria per Meloa per prevenire interruzioni di riproduzione impreviste.</string>
+
+    <string name="setup_battery_optimization_title">Ottimizzazione batteria</string>
+
+    <string name="setup_beta_label">Beta</string>
+
+    <string name="setup_beta_symbol">β</string>
+
+    <string name="setup_checking_backup">Controllo pacchetto backup…</string>
+
+    <string name="setup_choose_folders_ignore">Scegli cartelle da ignorare</string>
+
+    <string name="setup_compact_mode">Modalità compatta</string>
+
+    <string name="setup_compact_mode_pill_hint">Uso navigazione pill minimale</string>
+
+    <string name="setup_compact_mode_tab_hint">Uso riga schede standard</string>
+
+    <string name="setup_disable_battery_optimization">Disabilita ottimizzazione</string>
+
+    <string name="setup_enable_notifications">Abilita notifiche</string>
+
+    <string name="setup_excluded_folders_description">Tutte le cartelle sono scansionate per impostazione predefinita. Scegli le posizioni da ignorare durante la costruzione della tua libreria.</string>
+
+    <string name="setup_excluded_folders_title">Cartelle escluse</string>
+
+    <string name="setup_external_artist_images_description">Recupera da Deezer le foto degli artisti mancanti e salvale nella cache locale.</string>
+
+    <string name="setup_external_artist_images_title">Immagini artista da Deezer</string>
+
+    <string name="setup_external_lyrics_description">Cerca su lrclib.net quando mancano i testi locali o incorporati.</string>
+
+    <string name="setup_external_lyrics_title">Testi online da LRCLIB</string>
+
+    <string name="setup_external_services_footer">Puoi cambiarlo in seguito in Impostazioni &gt; Gestione musica &gt; Servizi online opzionali.</string>
+
+    <string name="setup_external_services_subtitle">Meloa funziona offline per impostazione predefinita. Attiva solo le ricerche che vuoi.</string>
+
+    <string name="setup_external_services_title">Servizi online opzionali</string>
+
+    <string name="setup_gate_preparing">Preparazione della configurazione…</string>
+
+    <string name="setup_grant_media_permission">Concedi permesso media</string>
+
+    <string name="setup_grant_permission_generic">Concedi autorizzazione</string>
+
+    <string name="setup_import_backup">Importa backup</string>
+
+    <string name="setup_inspecting_backup">Ispezione backup</string>
+
+    <string name="setup_intro_body">Prepariamo tutto per te.</string>
+
+    <string name="setup_lets_go">Iniziamo!</string>
+
+    <string name="setup_library_layout_footer">Puoi cambiarlo in seguito in Impostazioni &gt; Aspetto &gt; Navigazione libreria.</string>
+
+    <string name="setup_library_layout_subtitle">Scegli il tuo modo preferito di navigare nella libreria.</string>
+
+    <string name="setup_library_layout_title">Layout libreria</string>
+
+    <string name="setup_modules_selected_format">%1$d di %2$d moduli selezionati</string>
+
+    <string name="setup_nav_floating_pill_description">Pill fluttuante con angoli arrotondati</string>
+
+    <string name="setup_nav_full_width_description">Barra standard a larghezza piena</string>
+
+    <string name="setup_navbar_default_style">Stile predefinito</string>
+
+    <string name="setup_navbar_footer">Puoi cambiarlo in seguito in Impostazioni &gt; Aspetto &gt; Stile barra navigazione.</string>
+
+    <string name="setup_permission_alarms_description">Facoltativo, ma consigliato se usi il timer di spegnimento e vuoi che Meloa interrompa la riproduzione esattamente all\'ora impostata.</string>
+
+    <string name="setup_permission_alarms_title">Allarmi e promemoria</string>
+
+    <string name="setup_permission_granted">Permesso concesso</string>
+
+    <string name="setup_permission_media_description">Meloa ha bisogno di accedere ai tuoi file audio per creare la tua libreria musicale.</string>
+
+    <string name="setup_permission_media_title">Permesso media</string>
+
+    <string name="setup_permission_notifications_description">Abilita le notifiche per controllare la tua musica dalla schermata di blocco e dal pannello notifiche.</string>
+
+    <string name="setup_permission_notifications_title">Notifiche</string>
+
+    <string name="setup_preview_songs_label">Brani</string>
+
+    <string name="setup_recommended">Consigliato</string>
+
+    <string name="setup_restore_backup_subtitle">Rivedi cosa vuoi importare prima di completare il setup.</string>
+
+    <string name="setup_restore_backup_title">Ripristina backup</string>
+
+    <string name="setup_restoring_backup">Ripristino backup</string>
+
+    <string name="setup_step_format">Passo %1$d di %2$d</string>
+
+    <string name="setup_theme_dark_description">L\'aspetto scuro Material 3 predefinito per Meloa.</string>
+
+    <string name="setup_theme_dark_title">Scuro</string>
+
+    <string name="setup_theme_follow_description">Corrisponde all\'impostazione di aspetto attuale del telefono.</string>
+
+    <string name="setup_theme_follow_title">Segui sistema</string>
+
+    <string name="setup_theme_footer">Puoi cambiarlo in seguito in Impostazioni &gt; Aspetto &gt; Tema app.</string>
+
+    <string name="setup_theme_light_description">Un aspetto Material 3 più luminoso in tutta l\'app.</string>
+
+    <string name="setup_theme_light_title">Chiaro</string>
+
+    <string name="setup_theme_subtitle">Scegli l\'aspetto che preferisci prima di iniziare a esplorare la tua libreria.</string>
+
+    <string name="setup_theme_title">Tema app</string>
+
+    <string name="setup_welcome_prefix">Benvenuto in </string>
+
+    <string name="skip_for_now">Salta per ora</string>
+
+    <string name="skip_not_now">Salta / Non ora</string>
+
+    <string name="tab_albums">ALBUM</string>
+
+    <string name="tab_artists">ARTISTI</string>
+
+    <string name="tab_songs">BRANI</string>
+
+    <string name="toast_grant_all_permissions">Concedi tutti i permessi richiesti.</string>
+
+    <string name="toast_grant_permission_first">Concedi prima il permesso richiesto.</string>
+
+    <string name="toast_grant_storage_first">Concedi prima i permessi di archiviazione</string>
+
+    <string name="unknown_version">Versione sconosciuta</string>
+</resources>

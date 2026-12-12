@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brick_cd_close">Cerrar</string>
+
+    <string name="brick_drag_paddle">Arrastra para mover la paleta</string>
+
+    <string name="brick_game_over">FIN DE LA PARTIDA</string>
+
+    <string name="brick_high">ALTO %1$d</string>
+
+    <string name="brick_high_score">PUNTUACIÓN MÁXIMA %1$d</string>
+
+    <string name="brick_level_complete">¡NIVEL COMPLETADO!</string>
+
+    <string name="brick_next_level">Siguiente nivel</string>
+
+    <string name="brick_play">Reproducir</string>
+
+    <string name="brick_play_random">Reproducir música aleatoria</string>
+
+    <string name="brick_restart">Reiniciar juego</string>
+
+    <string name="brick_score_line">Puntuación: %1$d</string>
+
+    <string name="brick_stat_lives">VIDAS</string>
+
+    <string name="brick_stat_lvl">NIVEL %1$d</string>
+
+    <string name="brick_stat_score">PUNTUACIÓN</string>
+
+    <string name="brick_tap_relaunch">TOCA PARA REINICIAR</string>
+
+    <string name="brick_title">Rompe Ladrillos</string>
+
+    <string name="brick_try_again">¿Intentarlo de nuevo?</string>
+</resources>

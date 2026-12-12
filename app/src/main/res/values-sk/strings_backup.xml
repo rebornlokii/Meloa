@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_app_version">Verzia aplikácie</string>
+
+    <string name="backup_cd_clear_selection">Zrušiť výber</string>
+
+    <string name="backup_cd_select_all">Vybrať všetko</string>
+
+    <string name="backup_confirm_export_pxpl">Exportovať .pxpl</string>
+
+    <string name="backup_created">Vytvorené</string>
+
+    <string name="backup_details">Podrobnosti zálohy</string>
+
+    <string name="backup_device">Zariadenie</string>
+
+    <string name="backup_dialog_creating">Vytvára sa záloha</string>
+
+    <string name="backup_dialog_restoring">Obnovuje sa záloha</string>
+
+    <string name="backup_dialog_supporting_export">Vyberte, čo sa má zahrnúť do zálohy.</string>
+
+    <string name="backup_encrypt_subtitle">Chráňte súbor heslom (AES-256). Pri obnovení ho budete potrebovať.</string>
+
+    <string name="backup_encrypt_title">Zašifrovať zálohu</string>
+
+    <string name="backup_encrypted_prompt_body">Táto záloha je chránená heslom. Ak chcete pokračovať, zadajte ho.</string>
+
+    <string name="backup_encrypted_prompt_title">Zašifrovaná záloha</string>
+
+    <string name="backup_entries_replace_current">Počet položiek: %1$d · Nahradia aktuálne údaje</string>
+
+    <string name="backup_entries_will_replace">Počet položiek: %1$d · Nahradia aktuálne údaje</string>
+
+    <string name="backup_exporting">Exportuje sa</string>
+
+    <string name="backup_history_modules_line">Moduly: %1$d · v%2$s · Schéma v%3$d</string>
+
+    <string name="backup_how_body">Vyberte sekcie, exportujte súbor .pxpl a neskôr ho importujte. Obnovenie nahradí len vybrané sekcie.</string>
+
+    <string name="backup_how_title">Ako funguje zálohovanie</string>
+
+    <string name="backup_importing">Importuje sa</string>
+
+    <string name="backup_invalid_format">Neplatná záloha: %1$s</string>
+
+    <string name="backup_modules_selected">Vybrané moduly: %1$d z %2$d</string>
+
+    <string name="backup_password_confirm_hint">Potvrďte heslo</string>
+
+    <string name="backup_password_hint">Heslo zálohy</string>
+
+    <string name="backup_password_mismatch">Heslá sa nezhodujú.</string>
+
+    <string name="backup_password_too_short">Použite aspoň 4 znaky.</string>
+
+    <string name="backup_progress_preparing_backup">Pripravuje sa záloha</string>
+
+    <string name="backup_progress_preparing_restore">Pripravuje sa obnovenie</string>
+
+    <string name="backup_progress_starting_backup_task">Spúšťa sa zálohovanie.</string>
+
+    <string name="backup_progress_starting_task">Spúšťa sa obnovenie.</string>
+
+    <string name="backup_restore_modules">Obnoviť moduly</string>
+
+    <string name="backup_restore_selected">Obnoviť vybrané</string>
+
+    <string name="backup_restoring">Obnovuje sa</string>
+
+    <string name="backup_schema">Schéma</string>
+
+    <string name="backup_sections_selected_format">Vybrané sekcie: %1$d z %2$d</string>
+
+    <string name="backup_step_format">Krok %1$d z %2$d</string>
+
+    <string name="backup_summary_all">Sú vybrané všetky sekcie.</string>
+
+    <string name="backup_summary_none">Nie sú vybrané žiadne sekcie.</string>
+
+    <string name="backup_summary_partial">Vybrané sekcie: %1$d z %2$d.</string>
+
+    <string name="backup_transfer_in_progress">Prebieha prenos…</string>
+
+    <string name="backup_transfer_progress">Prebieha prenos…</string>
+
+    <string name="backup_unknown">Neznáme</string>
+
+    <string name="backup_unlock">Odomknúť</string>
+
+    <string name="backup_wrong_password">Nesprávne heslo. Skúste to znova.</string>
+
+    <string name="data_exported_successfully">Údaje boli exportované</string>
+
+    <string name="data_restored_successfully">Údaje boli obnovené</string>
+
+    <string name="export_failed_format">Export zlyhal: %1$s</string>
+
+    <string name="import_backup_hint">Vyberte súbor zálohy .pxpl. V nasledujúcom kroku vyberiete sekcie, ktoré sa majú obnoviť.</string>
+
+    <string name="import_backup_toolbar_title">Importovať zálohu</string>
+
+    <string name="import_browse_file">Vyhľadať súbor</string>
+
+    <string name="import_inspecting">Kontroluje sa…</string>
+
+    <string name="import_no_recent_subtitle">Tu sa zobrazia predtým importované zálohy.</string>
+
+    <string name="import_no_recent_title">Žiadne nedávne zálohy</string>
+
+    <string name="import_recent_backups">Nedávne zálohy</string>
+
+    <string name="restore_completed_partial_issues">Obnovenie sa skončilo, no niektoré problémy pretrvávajú.</string>
+
+    <string name="restore_completed_success">Záloha bola obnovená</string>
+
+    <string name="restore_could_not_complete">Obnovenie sa nepodarilo dokončiť: %1$s</string>
+
+    <string name="restore_failed_format">Obnovenie zlyhalo: %1$s</string>
+
+    <string name="restore_partial_unresolved_format">Obnovenie sa skončilo, no niektoré problémy pretrvávajú. Zlyhalo: %1$s</string>
+</resources>

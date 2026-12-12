@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adjust_cover_hint">Nutze Gesten zum Zoomen und Verschieben</string>
+
+    <string name="adjust_cover_title">Cover-Bild anpassen</string>
+
+    <string name="auto_generated_collage">Automatisch generierte Collage</string>
+
+    <string name="background_color">Hintergrundfarbe</string>
+
+    <string name="cd_add_photo">Foto hinzufügen</string>
+
+    <string name="cd_back_or_cancel">Zurück oder Abbrechen</string>
+
+    <string name="change">Ändern</string>
+
+    <string name="corner_radius">Eckenradius</string>
+
+    <string name="create">Erstellen</string>
+
+    <string name="create_playlist_add_songs">Songs hinzufügen</string>
+
+    <string name="create_playlist_creation_mode_manual">Manuell</string>
+
+    <string name="create_playlist_dialog_title">Neue Playlist</string>
+
+    <string name="create_playlist_edit_title">Playlist bearbeiten</string>
+
+    <string name="create_playlist_name_label">Playlist-Name</string>
+
+    <string name="create_playlist_name_placeholder">Meine Playlist</string>
+
+    <string name="create_playlist_subtitle">Wie soll die Playlist erstellt werden?</string>
+
+    <string name="create_playlist_title">Playlist erstellen</string>
+
+    <string name="creation_mode_manual_subtitle">Cover, Icon, Form und Songs selbst wählen.</string>
+
+    <string name="creation_mode_smart">Smart</string>
+
+    <string name="curve">Kurve</string>
+
+    <string name="delete_playlist">Playlist loeschen</string>
+
+    <string name="delete_playlist_confirm_body">Diese Playlist wirklich löschen?</string>
+
+    <string name="delete_playlist_confirm_title">Playlist löschen?</string>
+
+    <plurals name="delete_playlists_confirmation_body">
+        <item quantity="one">%d Playlist wirklich löschen?</item>
+        <item quantity="other">%d Playlists wirklich löschen?</item>
+    </plurals>
+
+    <plurals name="delete_playlists_confirmation_title">
+        <item quantity="one">%d Playlist löschen?</item>
+        <item quantity="other">%d Playlists löschen?</item>
+    </plurals>
+
+    <string name="done">Fertig</string>
+
+    <string name="edit_cover_title">Cover bearbeiten</string>
+
+    <string name="export_playlist">Playlist exportieren</string>
+
+    <plurals name="exported_playlists_message">
+        <item quantity="one">%1$d Playlist nach %2$s exportiert</item>
+        <item quantity="other">%1$d Playlists nach %2$s exportiert</item>
+    </plurals>
+
+    <string name="icon_symbol">Icon-Symbol</string>
+
+    <plurals name="n_songs_added_to_favorites">
+        <item quantity="one">%d Song zu Favoriten hinzugefügt</item>
+        <item quantity="other">%d Songs zu Favoriten hinzugefügt</item>
+    </plurals>
+
+    <plurals name="n_songs_added_to_queue">
+        <item quantity="one">%d Song zur Queue hinzugefügt</item>
+        <item quantity="other">%d Songs zur Queue hinzugefügt</item>
+    </plurals>
+
+    <plurals name="n_songs_removed_from_favorites">
+        <item quantity="one">%d Song aus Favoriten entfernt</item>
+        <item quantity="other">%d Songs aus Favoriten entfernt</item>
+    </plurals>
+
+    <plurals name="n_songs_will_play_next">
+        <item quantity="one">%d Song wird als nächstes gespielt</item>
+        <item quantity="other">%d Songs werden als nächstes gespielt</item>
+    </plurals>
+
+    <string name="new_name">Neuer Name</string>
+
+    <string name="new_playlist">Neue Playlist</string>
+
+    <string name="new_playlist_hint">\"Neue Playlist\" antippen, um zu beginnen.</string>
+
+    <string name="new_smart_playlist">Neue Smart-Playlist</string>
+
+    <string name="next">Weiter</string>
+
+    <string name="no_playlist_created">Noch keine Playlist erstellt.</string>
+
+    <string name="pick_image">Bild auswählen</string>
+
+    <string name="play_it">Abspielen</string>
+
+    <string name="playlist_add_songs">Songs hinzufügen</string>
+
+    <string name="playlist_created_songs_added_toast">Playlist erstellt und Songs hinzugefügt</string>
+
+    <string name="playlist_creation_mode_manual">Manuell</string>
+
+    <string name="playlist_dismissed_message">Playlist geschlossen</string>
+
+    <string name="playlist_edit_action">Playlist bearbeiten</string>
+
+    <string name="playlist_empty_add_hint">\"Songs hinzufügen\" antippen, um zu beginnen.</string>
+
+    <string name="playlist_empty_folder_body">Dieser Ordner enthält keine Songs.</string>
+
+    <string name="playlist_empty_smart_body">Noch passen keine Songs zu dieser Smart-Regel.</string>
+
+    <string name="playlist_empty_title">Diese Playlist ist leer.</string>
+
+    <string name="playlist_export_failed">Export fehlgeschlagen: %1$s</string>
+
+    <string name="playlist_name_label">Playlist-Name</string>
+
+    <string name="playlist_name_placeholder">Mein toller Mix</string>
+
+    <string name="playlist_none_to_export">Keine Playlists zum Exportieren</string>
+
+    <string name="playlist_none_to_share">Keine Playlists zum Teilen</string>
+
+    <string name="playlist_not_found">Playlist nicht gefunden.</string>
+
+    <string name="playlist_options_title">Playlist-Optionen</string>
+
+    <string name="playlist_picker_add_songs_title">%1$d Songs hinzufügen zu…</string>
+
+    <string name="playlist_picker_select_playlists">Playlists auswählen</string>
+
+    <string name="playlist_restored_toast">Playlist wiederhergestellt</string>
+
+    <string name="playlist_saved_toast">Gespeichert</string>
+
+    <string name="playlist_share_chooser_title">Playlists teilen</string>
+
+    <string name="playlist_share_failed">Teilen fehlgeschlagen: %1$s</string>
+
+    <string name="playlist_songs_added_toast">Songs zu Playlists hinzugefügt</string>
+
+    <string name="remove">Entfernen</string>
+
+    <string name="remove_songs">Songs entfernen</string>
+
+    <string name="rename_playlist_dialog_title">Playlist umbenennen</string>
+
+    <string name="reorder_song">Song verschieben</string>
+
+    <string name="reorder_songs">Songs neu anordnen</string>
+
+    <string name="rotation">Rotation</string>
+
+    <string name="save">Speichern</string>
+
+    <string name="save_as_format">Speichern als: %1$s</string>
+
+    <string name="save_as_playlist_name_label">Playlist-Name</string>
+
+    <string name="save_as_playlist_sheet_title">Als Playlist speichern</string>
+
+    <string name="scale">Skalierung</string>
+
+    <string name="search_playlists_hint">Playlists suchen…</string>
+
+    <string name="set_default_transition">Standardübergang festlegen</string>
+
+    <string name="shape_parameters">Formparameter</string>
+
+    <string name="shape_style">Formstil</string>
+
+    <plurals name="sharing_playlists_message">
+        <item quantity="one">%d Playlist wird geteilt</item>
+        <item quantity="other">%d Playlists werden geteilt</item>
+    </plurals>
+
+    <string name="sides">Seiten</string>
+
+    <string name="smart_rule">Smart-Regel</string>
+
+    <string name="smart_rule_forgotten_favorites_subtitle">Lieblingstitel, die du schon länger nicht mehr gespielt hast.</string>
+
+    <string name="smart_rule_forgotten_favorites_title">Vergessene Favoriten</string>
+
+    <string name="smart_rule_new_gems_subtitle">Kürzlich hinzugefügte Titel mit wenig Wiedergaben.</string>
+
+    <string name="smart_rule_new_gems_title">Neue Perlen</string>
+
+    <string name="smart_rule_recently_played_subtitle">Songs, die du zuletzt gehört hast.</string>
+
+    <string name="smart_rule_recently_played_title">Zuletzt gespielt</string>
+
+    <string name="smart_rule_top_played_subtitle">Deine am häufigsten gespielten Titel.</string>
+
+    <string name="smart_rule_top_played_title">Meistgespielt</string>
+
+    <string name="smoothness">Glätte</string>
+
+    <string name="song_picker_action_add">Hinzufügen</string>
+
+    <string name="song_picker_error_load_failed">Fehler beim Laden der Songs</string>
+
+    <string name="song_picker_filter_favorites">Lieblingssongs</string>
+
+    <string name="song_picker_load_more">Mehr laden</string>
+
+    <string name="song_picker_search_label">Songs suchen oder filtern…</string>
+
+    <string name="song_picker_title">Songs hinzufügen</string>
+
+    <string name="sort_songs">Songs sortieren</string>
+
+    <string name="tab_default">Standard</string>
+
+    <string name="tab_icon">Icon</string>
+
+    <string name="tab_image">Bild</string>
+</resources>

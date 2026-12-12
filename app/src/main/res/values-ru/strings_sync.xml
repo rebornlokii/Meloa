@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_rebuild_database_message">Это полностью пересоберёт вашу фонотеку с нуля. Все импортированные тексты, избранное и метаданные будут потеряны. Это действие нельзя отменить.</string>
+
+    <string name="dialog_rebuild_database_title">Пересоздать базу данных?</string>
+
+    <string name="library_background_sync_cache">Очистка кэша обложек альбомов…</string>
+
+    <string name="library_background_sync_cloud">Синхронизация облачных источников…</string>
+
+    <string name="library_background_sync_lyrics">Сканирование текстов песен…</string>
+
+    <string name="rebuild">Пересоздать</string>
+
+    <string name="sync_complete">Синхронизация завершена</string>
+
+    <string name="sync_failed_toast">Не удалось синхронизировать медиатеку. Потяните вниз, чтобы обновить и повторить попытку.</string>
+
+    <string name="sync_files_progress">%1$d из %2$d файлов</string>
+
+    <string name="sync_in_progress">Синхронизация библиотеки…</string>
+
+    <string name="sync_indicator_rebuilding">Пересоздание базы данных</string>
+
+    <string name="sync_pending">Ожидание…</string>
+
+    <string name="sync_percent">%1$d%%</string>
+
+    <string name="sync_phase_cleaning_cache">Очистка кэша обложек</string>
+
+    <string name="sync_phase_completing">Завершение синхронизации</string>
+
+    <string name="sync_phase_preparing">Подготовка синхронизации</string>
+
+    <string name="sync_phase_processing_tracks">Обработка треков</string>
+
+    <string name="sync_phase_reading_mediastore">Чтение MediaStore</string>
+
+    <string name="sync_phase_saving_db">Сохранение в базу данных</string>
+
+    <string name="sync_phase_scanning_lrc">Сканирование файлов текстов песен</string>
+
+    <string name="sync_phase_syncing_cloud">Синхронизация облачных источников</string>
+
+    <string name="sync_preparing_library">Подготовка медиатеки…</string>
+
+    <string name="sync_processing">Обработка файлов…</string>
+
+    <string name="sync_progress_detailed">%1$s • %2$d%% (%3$d/%4$d)</string>
+
+    <string name="sync_progress_indeterminate">%1$s…</string>
+
+    <string name="sync_scanned_count">Просканировано %1$d из %2$d треков</string>
+
+    <string name="sync_scanning">Сканирование музыкальных файлов…</string>
+
+    <string name="syncing_library">Синхронизация библиотеки…</string>
+
+    <string name="toast_rebuilding_database">Пересоздание базы данных…</string>
+</resources>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_path_delimiter">Добавить разделитель</string>
+
+    <string name="cd_add_word_delimiter">Добавить словесный разделитель</string>
+
+    <string name="cd_reset_defaults">Сбросить настройки</string>
+
+    <string name="delimiter_add_title">Добавить разделитель</string>
+
+    <string name="delimiter_defaults_title">Разделители по умолчанию</string>
+
+    <string name="delimiter_hint">Например: / или ;</string>
+
+    <string name="delimiter_label_space">Пробел</string>
+
+    <string name="delimiter_reset_message">Все пользовательские разделители будут удалены и заменены значениями по умолчанию. Это действие нельзя отменить.</string>
+
+    <string name="delimiter_reset_title">Сбросить разделители?</string>
+
+    <string name="delimiter_section_subtitle">Нажмите на разделитель, чтобы удалить его. Требуется как минимум один разделитель.</string>
+
+    <string name="delimiter_section_title">Текущие разделители</string>
+
+    <string name="delimiter_toast_added">Разделитель добавлен</string>
+
+    <string name="delimiter_toast_at_least_one">Требуется хотя бы один разделитель</string>
+
+    <string name="delimiter_toast_invalid">Разделитель уже существует или недопустим</string>
+
+    <string name="delimiter_toast_reset">Разделители сброшены</string>
+
+    <string name="file_explorer_cd_close">Закрыть</string>
+
+    <string name="file_explorer_cd_done">Готово</string>
+
+    <string name="file_explorer_cd_go_root">Перейти в корень</string>
+
+    <string name="file_explorer_cd_navigate_up">Перейти вверх</string>
+
+    <string name="file_explorer_cd_refresh">Обновить</string>
+
+    <string name="file_explorer_done">Готово</string>
+
+    <string name="file_explorer_empty_folders">Подпапок нет</string>
+
+    <string name="file_explorer_hint">Все разрешено по умолчанию. Нажмите на папку, чтобы исключить её из сканирования.</string>
+
+    <string name="file_explorer_loading_all_subfolders">Собираем все папки с музыкой…</string>
+
+    <string name="file_explorer_mode_all_subfolders">Все подпапки</string>
+
+    <string name="file_explorer_mode_folders">Папки</string>
+
+    <string name="folder_state_excluded">Исключена</string>
+
+    <string name="folder_state_included">Включена</string>
+
+    <string name="path_delimiters_toolbar_title">Разделители</string>
+
+    <string name="word_delimiter_add_title">Добавить словесный разделитель</string>
+
+    <string name="word_delimiter_empty">Словесные разделители не настроены</string>
+
+    <string name="word_delimiter_help_body">Словесные разделители определяются без учёта регистра при наличии пробелов с обеих сторон.\n\nОдносимвольные разделители (например, \"x\") требуют пробелов с обеих сторон, чтобы избежать ложных совпадений.\n\nПримеры:\n  \"Drake feat. Rihanna\" -&gt; Drake, Rihanna\n  \"Marshmello x Bastille\" -&gt; Marshmello, Bastille\n  \"A vs. B\" -&gt; A, B</string>
+
+    <string name="word_delimiter_help_title">Как работают словесные разделители</string>
+
+    <string name="word_delimiter_hint">Например: feat. или ft.</string>
+
+    <string name="word_delimiter_reset_message">Все пользовательские словесные разделители будут удалены, а значения по умолчанию восстановлены. Это действие нельзя отменить.</string>
+
+    <string name="word_delimiter_reset_title">Сбросить словесные разделители?</string>
+
+    <string name="word_delimiter_section_subtitle">Эти ключевые слова разделяют исполнителей при наличии пробелов вокруг них. Без учёта регистра. Нажмите для удаления.</string>
+
+    <string name="word_delimiter_section_title">Текущие словесные разделители</string>
+
+    <string name="word_delimiter_toast_added">Словесный разделитель добавлен</string>
+
+    <string name="word_delimiter_toast_invalid">Уже существует или недопустим</string>
+
+    <string name="word_delimiter_toast_reset">Словесные разделители сброшены</string>
+
+    <string name="word_delimiters_screen_title">Словесные разделители</string>
+</resources>

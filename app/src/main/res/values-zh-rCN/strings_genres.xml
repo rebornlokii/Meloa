@@ -1,6 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="library_tab_genres">流派</string>
-    <string name="lib_empty_genres_title">未找到流派</string>
+    <string name="add_custom_genre">添加自定义</string>
+
+    <string name="add_custom_genre_title">添加自定义流派</string>
+
+    <string name="cd_genre_illustration">流派配图</string>
+
+    <string name="genre_label_format">流派：%1$s</string>
+
+    <string name="genre_name_label">流派名称</string>
+
+    <string name="genre_quick_fill">快速填充流派</string>
+
+    <string name="genre_shuffle_label">%1$s 随机播放</string>
+
+    <string name="genre_sort_album">专辑</string>
+
+    <string name="genre_sort_artist">艺术家</string>
+
+    <string name="genre_sort_by">排序依据</string>
+
+    <string name="genre_sort_shuffle">随机播放</string>
+
+    <string name="genre_sort_title">排序并播放</string>
+
+    <string name="genre_sort_title_opt">标题</string>
+
     <string name="lib_empty_genres_subtitle">歌曲标签中的流派会显示在这里。</string>
+
+    <string name="lib_empty_genres_title">未找到流派</string>
+
+    <string name="library_tab_genres">流派</string>
+
+    <string name="nav_error_genre_id_missing">错误：缺少流派ID</string>
+
+    <string name="new_genre">新建流派</string>
+
+    <string name="quick_fill">快速填充</string>
+
+    <string name="quick_fill_choose_genre">选择流派</string>
+
+    <string name="quick_fill_select_songs">选择歌曲</string>
+
+    <string name="search_songs_label">搜索歌曲</string>
+
+    <string name="select_a_genre">选择一个流派</string>
+
+    <string name="select_icon">选择图标</string>
 </resources>

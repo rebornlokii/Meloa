@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brick_cd_close">닫기</string>
+
+    <string name="brick_drag_paddle">드래그하여 패들을 이동하세요</string>
+
+    <string name="brick_game_over">게임 오버</string>
+
+    <string name="brick_high">최고 기록 %1$d</string>
+
+    <string name="brick_high_score">최고 점수 %1$d</string>
+
+    <string name="brick_level_complete">레벨 클리어!</string>
+
+    <string name="brick_next_level">다음 레벨</string>
+
+    <string name="brick_play">재생</string>
+
+    <string name="brick_play_random">무작위 음악 재생</string>
+
+    <string name="brick_restart">게임 재시작</string>
+
+    <string name="brick_score_line">점수: %1$d</string>
+
+    <string name="brick_stat_lives">생명</string>
+
+    <string name="brick_stat_lvl">레벨 %1$d</string>
+
+    <string name="brick_stat_score">점수</string>
+
+    <string name="brick_tap_relaunch">탭하여 다시 시작</string>
+
+    <string name="brick_title">Brick Breaker</string>
+
+    <string name="brick_try_again">다시 시도하시겠습니까?</string>
+</resources>

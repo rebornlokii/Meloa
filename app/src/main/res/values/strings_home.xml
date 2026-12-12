@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="daily_mix_based_on_history">Based on History</string>
+
+    <string name="daily_mix_heading">DAILY MIX</string>
+
+    <string name="daily_mix_queue_name">Daily Mix</string>
+
+    <string name="daily_mix_see_all">Check all of Daily Mix</string>
+
+    <string name="daily_mix_title">Daily Mix</string>
+
+    <string name="date_today">Today</string>
+
+    <string name="date_yesterday">Yesterday</string>
+
+    <string name="home_empty_placeholder_refresh">Refresh</string>
+
+    <string name="home_empty_placeholder_subtitle">Your mix will appear here when Meloa finds songs or syncs a source.</string>
+
+    <string name="home_empty_placeholder_title">No data to show yet</string>
+
+    <string name="home_option_dj_mashup">DJ Mashup</string>
+
+    <string name="home_recently_added_play_cd">Play recently added songs</string>
+
+    <string name="home_recently_added_title">Recently added</string>
+
+    <string name="home_your_mix_queue_name">Your Mix</string>
+
+    <string name="home_your_mix_subtitle">Today\'s Mix for you</string>
+
+    <string name="home_your_mix_title">Your\nMix</string>
+
+    <string name="play_latest">Play latest</string>
+
+    <string name="queue_recently_played">Recently Played</string>
+
+    <string name="recent_empty_subtitle">Change the range or play more songs to fill this timeline.</string>
+
+    <string name="recent_empty_title">No recent plays in %1$s</string>
+
+    <string name="recently_played_section_title">Recently Played</string>
+
+    <string name="recently_played_title">Recently Played</string>
+
+    <plurals name="songs_dot_duration">
+        <item quantity="one">%1$d song • %2$s</item>
+        <item quantity="other">%1$d songs • %2$s</item>
+    </plurals>
+</resources>

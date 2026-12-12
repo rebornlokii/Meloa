@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_app_version">Version de l\'app</string>
+
+    <string name="backup_cd_clear_selection">Effacer la sélection</string>
+
+    <string name="backup_cd_select_all">Tout sélectionner</string>
+
+    <string name="backup_confirm_export_pxpl">Exporter .pxpl</string>
+
+    <string name="backup_created">Créée</string>
+
+    <string name="backup_details">Détails de la sauvegarde</string>
+
+    <string name="backup_device">Appareil</string>
+
+    <string name="backup_dialog_creating">Création de la sauvegarde</string>
+
+    <string name="backup_dialog_restoring">Restauration de la sauvegarde</string>
+
+    <string name="backup_dialog_supporting_export">Choisissez exactement ce que vous voulez inclure dans le paquet de sauvegarde.</string>
+
+    <string name="backup_encrypt_subtitle">Protégez le fichier par un mot de passe (AES-256). Il vous faudra ce mot de passe pour restaurer.</string>
+
+    <string name="backup_encrypt_title">Chiffrer la sauvegarde</string>
+
+    <string name="backup_encrypted_prompt_body">Cette sauvegarde est protégée par un mot de passe. Saisissez-le pour continuer.</string>
+
+    <string name="backup_encrypted_prompt_title">Sauvegarde chiffrée</string>
+
+    <string name="backup_entries_replace_current">%1$d entrées · Remplaceront les données actuelles</string>
+
+    <string name="backup_entries_will_replace">%1$d entrées · Remplaceront les données actuelles</string>
+
+    <string name="backup_exporting">Exportation</string>
+
+    <string name="backup_history_modules_line">%1$d modules · v%2$s · schéma v%3$d</string>
+
+    <string name="backup_how_body">Choisissez les sections, exportez un fichier .pxpl et importez-le plus tard. La restauration remplace uniquement les sections que vous sélectionnez.</string>
+
+    <string name="backup_how_title">Comment fonctionne la sauvegarde</string>
+
+    <string name="backup_importing">Importation</string>
+
+    <string name="backup_invalid_format">Sauvegarde invalide : %1$s</string>
+
+    <string name="backup_manifest_device_line">%1$s %2$s</string>
+
+    <string name="backup_manifest_schema_v">v%1$d</string>
+
+    <string name="backup_modules_selected">%1$d sur %2$d modules sélectionnés</string>
+
+    <string name="backup_password_confirm_hint">Confirmer le mot de passe</string>
+
+    <string name="backup_password_hint">Mot de passe de la sauvegarde</string>
+
+    <string name="backup_password_mismatch">Les mots de passe ne correspondent pas.</string>
+
+    <string name="backup_password_too_short">Utilisez au moins 4 caractères.</string>
+
+    <string name="backup_progress_preparing_backup">Préparation de la sauvegarde</string>
+
+    <string name="backup_progress_preparing_restore">Préparation de la restauration</string>
+
+    <string name="backup_progress_starting_backup_task">Démarrage de la tâche de sauvegarde.</string>
+
+    <string name="backup_progress_starting_task">Démarrage de la tâche de restauration.</string>
+
+    <string name="backup_restore_modules">Restaurer les modules</string>
+
+    <string name="backup_restore_selected">Restaurer la sélection</string>
+
+    <string name="backup_restoring">Restauration</string>
+
+    <string name="backup_schema">Schéma</string>
+
+    <string name="backup_sections_selected_format">%1$d sur %2$d sections sélectionnées</string>
+
+    <string name="backup_step_format">Étape %1$d sur %2$d</string>
+
+    <string name="backup_summary_all">Toutes les sections sélectionnées.</string>
+
+    <string name="backup_summary_none">Aucune section sélectionnée.</string>
+
+    <string name="backup_summary_partial">%1$d sur %2$d sections sélectionnées.</string>
+
+    <string name="backup_transfer_in_progress">Transfert en cours…</string>
+
+    <string name="backup_transfer_progress">Transfert en cours…</string>
+
+    <string name="backup_unknown">Inconnu</string>
+
+    <string name="backup_unlock">Déverrouiller</string>
+
+    <string name="backup_wrong_password">Mot de passe incorrect. Réessayez.</string>
+
+    <string name="data_exported_successfully">Données exportées avec succès</string>
+
+    <string name="data_restored_successfully">Données restaurées avec succès</string>
+
+    <string name="export_failed_format">Export failed: %1$s</string>
+
+    <string name="import_backup_hint">Sélectionnez un fichier de sauvegarde .pxpl à inspecter. Vous choisirez quelles sections restaurer à l\'étape suivante.</string>
+
+    <string name="import_backup_toolbar_title">Importer une sauvegarde</string>
+
+    <string name="import_browse_file">Parcourir les fichiers</string>
+
+    <string name="import_inspecting">Inspection…</string>
+
+    <string name="import_no_recent_subtitle">Les sauvegardes importées précédemment apparaîtront ici.</string>
+
+    <string name="import_no_recent_title">Aucune sauvegarde récente</string>
+
+    <string name="import_recent_backups">Sauvegardes récentes</string>
+
+    <string name="restore_completed_partial_issues">Restauration terminée avec quelques problèmes non résolus.</string>
+
+    <string name="restore_completed_success">Sauvegarde restaurée avec succès</string>
+
+    <string name="restore_could_not_complete">La restauration n\'a pas pu être effectuée : %1$s</string>
+
+    <string name="restore_failed_format">Échec de la restauration : %1$s</string>
+
+    <string name="restore_partial_unresolved_format">Restauration terminée avec des problèmes non résolus. Échec : %1$s</string>
+</resources>

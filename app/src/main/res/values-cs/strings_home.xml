@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="daily_mix_based_on_history">Podle historie poslechu</string>
+
+    <string name="daily_mix_heading">DENNÍ MIX</string>
+
+    <string name="daily_mix_queue_name">Denní mix</string>
+
+    <string name="daily_mix_see_all">Zobrazit celý denní mix</string>
+
+    <string name="daily_mix_title">Denní mix</string>
+
+    <string name="date_today">Dnes</string>
+
+    <string name="date_yesterday">Včera</string>
+
+    <string name="home_empty_placeholder_refresh">Obnovit</string>
+
+    <string name="home_empty_placeholder_subtitle">Váš mix se zobrazí, až Meloa najde skladby nebo synchronizuje některý zdroj.</string>
+
+    <string name="home_empty_placeholder_title">Zatím není co zobrazit</string>
+
+    <string name="home_option_dj_mashup">DJ mix</string>
+
+    <string name="home_recently_added_play_cd">Přehrát nedávno přidané skladby</string>
+
+    <string name="home_recently_added_title">Nedávno přidané</string>
+
+    <string name="home_your_mix_queue_name">Váš mix</string>
+
+    <string name="home_your_mix_subtitle">Dnešní mix pro vás</string>
+
+    <string name="home_your_mix_title">Váš\nmix</string>
+
+    <string name="play_latest">Přehrát nejnovější</string>
+
+    <string name="queue_recently_played">Nedávno přehrané</string>
+
+    <string name="recent_empty_subtitle">Změňte období nebo přehrajte více skladeb, aby se tu zobrazily.</string>
+
+    <string name="recent_empty_title">Žádná nedávná přehrání pro období %1$s</string>
+
+    <string name="recently_played_section_title">Nedávno přehrané</string>
+
+    <string name="recently_played_title">Nedávno přehrané</string>
+
+    <plurals name="songs_dot_duration">
+        <item quantity="one">%1$d skladba • %2$s</item>
+        <item quantity="few">%1$d skladby • %2$s</item>
+        <item quantity="many">%1$d skladby • %2$s</item>
+        <item quantity="other">%1$d skladeb • %2$s</item>
+    </plurals>
+</resources>

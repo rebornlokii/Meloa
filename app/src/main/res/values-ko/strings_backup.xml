@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_app_version">앱 버전</string>
+
+    <string name="backup_cd_clear_selection">선택 해제</string>
+
+    <string name="backup_cd_select_all">모두 선택</string>
+
+    <string name="backup_confirm_export_pxpl">.pxpl 내보내기</string>
+
+    <string name="backup_created">생성일</string>
+
+    <string name="backup_details">백업 상세 정보</string>
+
+    <string name="backup_device">기기</string>
+
+    <string name="backup_dialog_creating">백업 생성 중</string>
+
+    <string name="backup_dialog_restoring">백업 복구 중</string>
+
+    <string name="backup_dialog_supporting_export">백업 패키지에 포함할 항목을 정확히 선택하세요.</string>
+
+    <string name="backup_encrypt_subtitle">비밀번호(AES-256)로 파일을 보호합니다. 복구할 때 이 비밀번호가 필요합니다.</string>
+
+    <string name="backup_encrypt_title">백업 암호화</string>
+
+    <string name="backup_encrypted_prompt_body">이 백업은 비밀번호로 보호되어 있습니다. 계속하려면 비밀번호를 입력하세요.</string>
+
+    <string name="backup_encrypted_prompt_title">암호화된 백업</string>
+
+    <string name="backup_entries_replace_current">%1$d개 항목 · 현재 데이터를 대체합니다</string>
+
+    <string name="backup_entries_will_replace">%1$d개 항목 · 현재 데이터를 대체합니다</string>
+
+    <string name="backup_exporting">내보내는 중</string>
+
+    <string name="backup_history_modules_line">모듈 %1$d개 · v%2$s · 스키마 v%3$d</string>
+
+    <string name="backup_how_body">Choose sections, export a .pxpl file, and import it later. Restore only replaces the sections you select.</string>
+
+    <string name="backup_how_title">백업 작동 방식</string>
+
+    <string name="backup_importing">가져오는 중</string>
+
+    <string name="backup_invalid_format">유효하지 않은 백업: %1$s</string>
+
+    <string name="backup_manifest_device_line">%1$s %2$s</string>
+
+    <string name="backup_manifest_schema_v">v%1$d</string>
+
+    <string name="backup_modules_selected">%2$d개 중 %1$d개 모듈 선택됨</string>
+
+    <string name="backup_password_confirm_hint">비밀번호 확인</string>
+
+    <string name="backup_password_hint">백업 비밀번호</string>
+
+    <string name="backup_password_mismatch">비밀번호가 일치하지 않습니다.</string>
+
+    <string name="backup_password_too_short">최소 4자 이상 입력하세요.</string>
+
+    <string name="backup_progress_preparing_backup">백업 준비 중</string>
+
+    <string name="backup_progress_preparing_restore">복구 준비 중</string>
+
+    <string name="backup_progress_starting_backup_task">백업 작업 시작 중.</string>
+
+    <string name="backup_progress_starting_task">복구 작업 시작 중.</string>
+
+    <string name="backup_restore_modules">모듈 복구</string>
+
+    <string name="backup_restore_selected">선택 항목 복구</string>
+
+    <string name="backup_restoring">복구 중</string>
+
+    <string name="backup_schema">스키마</string>
+
+    <string name="backup_sections_selected_format">%2$d개 중 %1$d개 섹션 선택됨</string>
+
+    <string name="backup_step_format">%2$d단계 중 %1$d단계</string>
+
+    <string name="backup_summary_all">모든 섹션이 선택되었습니다.</string>
+
+    <string name="backup_summary_none">선택된 섹션이 없습니다.</string>
+
+    <string name="backup_summary_partial">%2$d개 중 %1$d개 섹션이 선택되었습니다.</string>
+
+    <string name="backup_transfer_in_progress">전송 중…</string>
+
+    <string name="backup_transfer_progress">전송 중…</string>
+
+    <string name="backup_unknown">알 수 없음</string>
+
+    <string name="backup_unlock">잠금 해제</string>
+
+    <string name="backup_wrong_password">비밀번호가 올바르지 않습니다. 다시 시도해 주세요.</string>
+
+    <string name="data_exported_successfully">데이터를 성공적으로 내보냈습니다</string>
+
+    <string name="data_restored_successfully">데이터가 성공적으로 복구되었습니다</string>
+
+    <string name="export_failed_format">내보내기 실패: %1$s</string>
+
+    <string name="import_backup_hint">검사할 .pxpl 백업 파일을 선택하세요. 다음 단계에서 복구할 섹션을 선택하게 됩니다.</string>
+
+    <string name="import_backup_toolbar_title">백업 가져오기</string>
+
+    <string name="import_browse_file">파일 찾아보기</string>
+
+    <string name="import_inspecting">검사 중…</string>
+
+    <string name="import_no_recent_subtitle">이전에 가져온 백업이 여기에 표시됩니다.</string>
+
+    <string name="import_no_recent_title">최근 백업 없음</string>
+
+    <string name="import_recent_backups">최근 백업</string>
+
+    <string name="restore_completed_partial_issues">미해결된 일부 문제가 있지만 복구가 완료되었습니다.</string>
+
+    <string name="restore_completed_success">백업이 성공적으로 복구되었습니다</string>
+
+    <string name="restore_could_not_complete">복구를 완료할 수 없음: %1$s</string>
+
+    <string name="restore_failed_format">복구 실패: %1$s</string>
+
+    <string name="restore_partial_unresolved_format">미해결 문제가 있는 상태로 복구가 완료되었습니다. 실패: %1$s</string>
+</resources>

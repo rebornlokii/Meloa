@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_cd_configure">Nastaviť</string>
+
+    <string name="artist_ex_1_in">„Interpret1/Interpret2“</string>
+
+    <string name="artist_ex_1_out">Interpret1, Interpret2</string>
+
+    <string name="artist_ex_2_in">„Drake feat. Rihanna“</string>
+
+    <string name="artist_ex_3_in">„Marshmello x Bastille“</string>
+
+    <string name="artist_ex_4_in">„Skladba (ft. B)“ od A</string>
+
+    <string name="artist_ex_5_in">„AC\\DC“</string>
+
+    <string name="artist_ex_5_out">AC/DC (lomka sa zachovala)</string>
+
+    <string name="artist_examples_title">Príklady</string>
+
+    <string name="artist_extract_from_title">Získať mená interpretov z názvu</string>
+
+    <string name="artist_extract_from_title_sub">Rozpoznať feat., ft. a with v názvoch skladieb</string>
+
+    <string name="artist_group_by_album_artist">Zoskupiť podľa interpreta albumu</string>
+
+    <string name="artist_group_by_album_artist_sub">Kartu Interpreti aj albumy zoskupiť podľa interpreta albumu, aby v zozname nepribúdali hosťujúci interpreti a interpreti z kompilácií.</string>
+
+    <string name="artist_info_body">Meloa rozdeľuje mená interpretov v metadátach podľa znakových (/, ;, &amp;) a slovných oddeľovačov (feat., ft., vs., x). Pri slovných oddeľovačoch nezáleží na veľkosti písmen.\n\nMožnosť „Získať mená interpretov z názvu“ hľadá v názvoch skladieb výrazy ako (feat. Interpret).\n\nSpätnou lomkou (\\) možno označiť, že nasledujúci znak sa nemá použiť ako oddeľovač.</string>
+
+    <string name="artist_info_title">Ako sa rozpoznávajú viacerí interpreti</string>
+
+    <string name="artist_item_char_delimiters">Znakové oddeľovače</string>
+
+    <string name="artist_item_char_delimiters_current">Aktuálne: %1$s</string>
+
+    <string name="artist_item_word_delimiters">Slovné oddeľovače</string>
+
+    <string name="artist_rescan">Znova prehľadať</string>
+
+    <string name="artist_rescan_banner_body">Nastavenia interpretov sa zmenili. Znova prehľadajte knižnicu, aby sa zmeny prejavili.</string>
+
+    <string name="artist_rescan_banner_title">Vyžaduje sa nové prehľadanie</string>
+
+    <string name="artist_rescan_scanning">Prehľadáva sa…</string>
+
+    <string name="artist_section_library_org">Usporiadanie knižnice</string>
+
+    <string name="artist_section_multi_parsing">Rozpoznávanie viacerých interpretov</string>
+
+    <string name="artist_word_current_prefix">Aktuálne: %1$s</string>
+
+    <string name="artist_word_none">Žiadne</string>
+
+    <string name="cd_collapse_title">Zbaliť %1$s</string>
+
+    <string name="cd_expand_title">Rozbaliť %1$s</string>
+
+    <string name="cd_open_album_title">Otvoriť album %1$s</string>
+
+    <string name="cd_play_title">Prehrať %1$s</string>
+
+    <string name="change_photo">Zmeniť fotografiu</string>
+
+    <string name="edit_artist_image_cd">Upraviť obrázok interpreta</string>
+
+    <string name="reset_to_default">Obnoviť predvolené</string>
+</resources>

@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adjust_cover_hint">Mükemmel çerçeveyi bulmak için kıstırma ve sürükleme hareketlerini kullanın</string>
+
+    <string name="adjust_cover_title">Kapak resminizi ayarlayın</string>
+
+    <string name="auto_generated_collage">Otomatik oluşturulan kolaj</string>
+
+    <string name="background_color">Arka Plan Rengi</string>
+
+    <string name="cd_add_photo">Fotoğraf Ekle</string>
+
+    <string name="cd_back_or_cancel">Geri veya İptal</string>
+
+    <string name="change">Değiştir</string>
+
+    <string name="corner_radius">Köşe Yarıçapı</string>
+
+    <string name="create">Oluştur</string>
+
+    <string name="create_playlist_add_songs">Şarkı Ekle</string>
+
+    <string name="create_playlist_creation_mode_manual">Manuel</string>
+
+    <string name="create_playlist_dialog_title">Yeni çalma listesi</string>
+
+    <string name="create_playlist_edit_title">Çalma Listesini Düzenle</string>
+
+    <string name="create_playlist_name_label">Çalma listesi adı</string>
+
+    <string name="create_playlist_name_placeholder">Çalma listem</string>
+
+    <string name="create_playlist_subtitle">Oluşturma yöntemini seçin.</string>
+
+    <string name="create_playlist_title">Çalma listesi oluştur</string>
+
+    <string name="creation_mode_manual_subtitle">Kapak görselini, simgeyi, şekli tasarlayın ve şarkıları kendiniz seçin.</string>
+
+    <string name="creation_mode_smart">Akıllı</string>
+
+    <string name="curve">Eğri</string>
+
+    <string name="delete_playlist">Çalma listesini sil</string>
+
+    <string name="delete_playlist_confirm_body">Bu çalma listesini silmek istediğinizden emin misiniz?</string>
+
+    <string name="delete_playlist_confirm_title">Çalma listesi silinsin mi?</string>
+
+    <plurals name="delete_playlists_confirmation_body">
+        <item quantity="one">%d çalma listesini silmek istediğinizden emin misiniz?</item>
+        <item quantity="other">%d çalma listesini silmek istediğinizden emin misiniz?</item>
+    </plurals>
+
+    <plurals name="delete_playlists_confirmation_title">
+        <item quantity="one">%d çalma listesi silinsin mi?</item>
+        <item quantity="other">%d çalma listesi silinsin mi?</item>
+    </plurals>
+
+    <string name="done">Bitti</string>
+
+    <string name="edit_cover_title">Kapağı Düzenle</string>
+
+    <string name="export_playlist">Çalma Listesini Dışa Aktar</string>
+
+    <plurals name="exported_playlists_message">
+        <item quantity="one">%1$d çalma listesi %2$s konumuna dışa aktarıldı</item>
+        <item quantity="other">%1$d çalma listesi %2$s konumuna dışa aktarıldı</item>
+    </plurals>
+
+    <string name="icon_symbol">Simge Sembolü</string>
+
+    <plurals name="n_songs_added_to_favorites">
+        <item quantity="one">%d şarkı favorilere eklendi</item>
+        <item quantity="other">%d şarkı favorilere eklendi</item>
+    </plurals>
+
+    <plurals name="n_songs_added_to_queue">
+        <item quantity="one">%d şarkı sıraya eklendi</item>
+        <item quantity="other">%d şarkı sıraya eklendi</item>
+    </plurals>
+
+    <plurals name="n_songs_removed_from_favorites">
+        <item quantity="one">%d şarkı favorilerden çıkarıldı</item>
+        <item quantity="other">%d şarkı favorilerden çıkarıldı</item>
+    </plurals>
+
+    <plurals name="n_songs_will_play_next">
+        <item quantity="one">Sırada %d şarkı oynatılacak</item>
+        <item quantity="other">Sırada %d şarkı oynatılacak</item>
+    </plurals>
+
+    <string name="new_name">Yeni ad</string>
+
+    <string name="new_playlist">Yeni çalma listesi</string>
+
+    <string name="new_playlist_hint">Başlamak için \'Yeni Çalma Listesi\' düğmesine dokunun.</string>
+
+    <string name="new_smart_playlist">Yeni akıllı çalma listesi</string>
+
+    <string name="next">İleri</string>
+
+    <string name="no_playlist_created">Henüz çalma listesi oluşturulmadı.</string>
+
+    <string name="pick_image">Görsel Seç</string>
+
+    <string name="play_it">Çal</string>
+
+    <string name="playlist_add_songs">Şarkı ekle</string>
+
+    <string name="playlist_created_songs_added_toast">Çalma listesi oluşturuldu ve şarkılar eklendi</string>
+
+    <string name="playlist_creation_mode_manual">Manuel</string>
+
+    <string name="playlist_dismissed_message">Çalma listesi kapatıldı</string>
+
+    <string name="playlist_edit_action">Çalma listesini düzenle</string>
+
+    <string name="playlist_empty_add_hint">Başlamak için \'Şarkı Ekle\' seçeneğine dokunun.</string>
+
+    <string name="playlist_empty_folder_body">Bu klasör şarkı içermiyor.</string>
+
+    <string name="playlist_empty_smart_body">Bu akıllı kurala uyan şarkı henüz yok.</string>
+
+    <string name="playlist_empty_title">Bu çalma listesi boş.</string>
+
+    <string name="playlist_export_failed">Dışa aktarma başarısız oldu: %1$s</string>
+
+    <string name="playlist_name_label">Çalma Listesi Adı</string>
+
+    <string name="playlist_name_placeholder">Harika miksim</string>
+
+    <string name="playlist_none_to_export">Dışa aktarılacak çalma listesi yok</string>
+
+    <string name="playlist_none_to_share">Paylaşılacak çalma listesi yok</string>
+
+    <string name="playlist_not_found">Çalma listesi bulunamadı.</string>
+
+    <string name="playlist_options_title">Çalma listesi seçenekleri</string>
+
+    <string name="playlist_picker_add_songs_title">%1$d şarkıyı şuraya ekle…</string>
+
+    <string name="playlist_picker_select_playlists">Çalma listelerini seç</string>
+
+    <string name="playlist_restored_toast">Çalma listesi geri yüklendi</string>
+
+    <string name="playlist_saved_toast">Kaydedildi</string>
+
+    <string name="playlist_share_chooser_title">Çalma listelerini paylaş</string>
+
+    <string name="playlist_share_failed">Paylaşım başarısız oldu: %1$s</string>
+
+    <string name="playlist_songs_added_toast">Şarkılar çalma listelerine eklendi</string>
+
+    <string name="remove">Kaldır</string>
+
+    <string name="remove_songs">Şarkıları kaldır</string>
+
+    <string name="rename_playlist_dialog_title">Çalma Listesini Yeniden Adlandır</string>
+
+    <string name="reorder_song">Şarkıyı yeniden sırala</string>
+
+    <string name="reorder_songs">Şarkıları yeniden sırala</string>
+
+    <string name="rotation">Döndürme</string>
+
+    <string name="save">Kaydet</string>
+
+    <string name="save_as_format">Farklı kaydet: %1$s</string>
+
+    <string name="save_as_playlist_name_label">Çalma listesi adı</string>
+
+    <string name="save_as_playlist_sheet_title">Çalma listesi olarak kaydet</string>
+
+    <string name="scale">Ölçek</string>
+
+    <string name="search_playlists_hint">Çalma listelerini ara…</string>
+
+    <string name="set_default_transition">Varsayılan geçişi ayarla</string>
+
+    <string name="shape_parameters">Şekil parametreleri</string>
+
+    <string name="shape_style">Şekil Stili</string>
+
+    <plurals name="sharing_playlists_message">
+        <item quantity="one">%d çalma listesi paylaşılıyor</item>
+        <item quantity="other">%d çalma listesi paylaşılıyor</item>
+    </plurals>
+
+    <string name="sides">Kenarlar</string>
+
+    <string name="smart_rule">Akıllı Kural</string>
+
+    <string name="smart_rule_forgotten_favorites_subtitle">Bir süredir çalmadığınız favori parçalar.</string>
+
+    <string name="smart_rule_forgotten_favorites_title">Unutulan Favoriler</string>
+
+    <string name="smart_rule_new_gems_subtitle">Düşük çalma sayısına sahip, yakın zamanda eklenen parçalar.</string>
+
+    <string name="smart_rule_new_gems_title">Yeni Cevherler</string>
+
+    <string name="smart_rule_recently_played_subtitle">En son dinlediğiniz şarkılar.</string>
+
+    <string name="smart_rule_recently_played_title">Son Oynatılanlar</string>
+
+    <string name="smart_rule_top_played_subtitle">En çok çaldığınız parçalar.</string>
+
+    <string name="smart_rule_top_played_title">En Çok Çalınanlar</string>
+
+    <string name="smoothness">Yumuşaklık</string>
+
+    <string name="song_picker_action_add">Ekle</string>
+
+    <string name="song_picker_error_load_failed">Şarkılar yüklenemedi</string>
+
+    <string name="song_picker_filter_favorites">Beğenilenler</string>
+
+    <string name="song_picker_load_more">Daha fazla yükle</string>
+
+    <string name="song_picker_search_label">Şarkı ara veya filtrele…</string>
+
+    <string name="song_picker_title">Şarkı ekle</string>
+
+    <string name="sort_songs">Şarkıları Sırala</string>
+
+    <string name="tab_default">Varsayılan</string>
+
+    <string name="tab_icon">Simge</string>
+
+    <string name="tab_image">Görsel</string>
+</resources>

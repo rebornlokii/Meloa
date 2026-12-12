@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_album_download">Télécharger l\'album</string>
+
+    <string name="cloud_album_remove_downloads">Supprimer les téléchargements</string>
+
+    <string name="cloud_download_action">Télécharger</string>
+
+    <string name="cloud_download_progress">%1$d %%</string>
+
+    <string name="cloud_download_queued">En attente</string>
+
+    <string name="cloud_download_retry">Réessayer</string>
+
+    <string name="cloud_download_selected">Télécharger les titres cloud sélectionnés</string>
+
+    <string name="cloud_download_selected_count">Télécharger %1$d titres cloud</string>
+
+    <plurals name="cloud_download_selected_started">
+        <item quantity="one">Préparation de %1$d titre du cloud pour l\'écoute hors ligne</item>
+        <item quantity="many">Préparation de %1$d titres du cloud pour l\'écoute hors ligne</item>
+        <item quantity="other">Préparation de %1$d titres du cloud pour l\'écoute hors ligne</item>
+    </plurals>
+
+    <string name="cloud_downloading">Téléchargement…</string>
+
+    <string name="cloud_downloads_active_section">En attente et en cours de téléchargement</string>
+
+    <string name="cloud_downloads_completed_section">Terminés</string>
+
+    <string name="cloud_downloads_downloaded_size">Téléchargé · %1$s</string>
+
+    <string name="cloud_downloads_empty_subtitle">Les titres cloud que vous téléchargez apparaîtront ici.</string>
+
+    <string name="cloud_downloads_empty_title">Aucun téléchargement hors ligne</string>
+
+    <string name="cloud_downloads_failed_fallback">Échec du téléchargement</string>
+
+    <string name="cloud_downloads_failed_section">Échoués</string>
+
+    <string name="cloud_downloads_section_count">%1$s · %2$d</string>
+
+    <string name="cloud_downloads_settings_subtitle">Gérer les titres cloud hors ligne et le stockage</string>
+
+    <string name="cloud_downloads_storage_summary">%1$d terminés · %2$d au total</string>
+
+    <string name="cloud_downloads_storage_used">Stockage hors ligne utilisé</string>
+
+    <string name="cloud_downloads_title">Téléchargements</string>
+
+    <string name="cloud_downloads_unknown_track">Piste inconnue</string>
+
+    <string name="cloud_playlist_download">Télécharger la playlist</string>
+
+    <string name="cloud_remove_download">Supprimer le téléchargement</string>
+</resources>

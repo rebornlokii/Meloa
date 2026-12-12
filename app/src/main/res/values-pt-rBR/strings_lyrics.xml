@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="failed_to_fetch_lyrics_from_remote">Não foi possível buscar a letra no servidor remoto</string>
+
+    <string name="failed_to_search_for_lyrics">Não foi possível pesquisar a letra</string>
+
+    <string name="fetch_lyrics_show_options_subtitle">Sempre abrir a seleção de letras em vez de aplicar automaticamente o primeiro resultado</string>
+
+    <string name="fetch_lyrics_show_options_title">Mostrar opções de letras</string>
+
+    <string name="found_n_matches_format">Resultados encontrados: %d</string>
+
+    <string name="loading_lyrics">Carregando letras…</string>
+
+    <string name="local_lrc_already_available">Já foram encontradas letras locais (.lrc). A busca online foi ignorada.</string>
+
+    <string name="lrclib_uri" translatable="false">https://lrclib.net/</string>
+
+    <string name="lyrics">Letras</string>
+
+    <string name="lyrics_already_available">As letras já estão disponíveis. A busca online foi ignorada.</string>
+
+    <string name="lyrics_custom_search_hint">Não foi possível encontrar a letra automaticamente. Você pode editar o título ou o artista e tentar pesquisar manualmente.</string>
+
+    <string name="lyrics_embedded_already_available">Já foram encontradas letras incorporadas ao arquivo. A busca online foi ignorada.</string>
+
+    <string name="lyrics_fetch_timeout">A conexão expirou. Verifique sua conexão com a internet.</string>
+
+    <string name="lyrics_network_error">Erro de rede. Verifique sua conexão com a internet.</string>
+
+    <string name="lyrics_not_found">Letras não encontradas</string>
+
+    <string name="lyrics_provided_by">Letras fornecidas por</string>
+
+    <string name="lyrics_remote_disabled">A busca de letras na internet está desativada nas configurações.</string>
+
+    <string name="lyrics_save_failed">Não foi possível salvar a letra</string>
+
+    <string name="lyrics_saved_successfully">Letra salva com sucesso</string>
+
+    <string name="lyrics_server_error">Erro no servidor (código %d). Tente novamente mais tarde.</string>
+
+    <string name="no_lyrics_to_save">Não há letras disponíveis para salvar</string>
+
+    <string name="reset_imported_lyrics">Redefinir letras importadas</string>
+
+    <string name="save_lyrics_dialog_message">Escolha qual versão deseja salvar:</string>
+
+    <string name="save_lyrics_dialog_title">Salvar letra</string>
+
+    <string name="save_plain_lyrics">Simples (somente texto)</string>
+
+    <string name="save_synced_lyrics">Sincronizadas (com marcações de tempo)</string>
+
+    <string name="search_lyrics_online_prompt">Deseja pesquisar letras na internet?</string>
+
+    <string name="searched_for_x_format">Pesquisa por \"%s\"</string>
+
+    <string name="searching_lyrics">Pesquisando letras…</string>
+</resources>

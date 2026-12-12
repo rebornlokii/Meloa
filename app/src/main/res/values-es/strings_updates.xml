@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_action_allow_installs">Permitir instalaciones</string>
+
+    <string name="updates_action_cancel">Cancelar</string>
+
+    <string name="updates_action_check">Buscar actualizaciones</string>
+
+    <string name="updates_action_check_again">Comprobar de nuevo</string>
+
+    <string name="updates_action_dismiss">Descartar</string>
+
+    <string name="updates_action_install">Descargar e instalar</string>
+
+    <string name="updates_action_open_prompt">Abrir aviso de instalación</string>
+
+    <string name="updates_action_release_notes">Notas de la versión</string>
+
+    <string name="updates_action_switch">Cómo cambiar</string>
+
+    <string name="updates_auto_check_subtitle">Busca actualizaciones una vez al día y te avisa cuando haya una disponible.</string>
+
+    <string name="updates_auto_check_title">Comprobar automáticamente</string>
+
+    <string name="updates_channel_alpha">Alpha</string>
+
+    <string name="updates_channel_alpha_description">Una compilación por cada cambio integrado, publicada en GitHub. Espera algunos fallos.</string>
+
+    <string name="updates_channel_alpha_source">Alpha · GitHub</string>
+
+    <string name="updates_channel_stable">Estable</string>
+
+    <string name="updates_channel_stable_description">Versiones probadas, compiladas y firmadas por github.</string>
+
+    <string name="updates_channel_stable_source">Estable · github</string>
+
+    <string name="updates_channel_title">Canal de lanzamiento</string>
+
+    <string name="updates_error_check">No se pudo conectar con el servidor de actualizaciones. Comprueba tu conexión e inténtalo de nuevo.</string>
+
+    <string name="updates_error_download">Error en la descarga. Inténtalo de nuevo.</string>
+
+    <string name="updates_error_install">Android no pudo instalar la actualización.</string>
+
+    <string name="updates_error_invalid_apk">El archivo descargado no es una actualización de esta app.</string>
+
+    <string name="updates_error_not_newer">La compilación descargada no es más reciente que la instalada.</string>
+
+    <string name="updates_error_nothing_published">Todavía no se ha publicado ninguna compilación para este dispositivo en este canal.</string>
+
+    <string name="updates_installed_version">Instalada: %1$s</string>
+
+    <string name="updates_notification_channel">Actualizaciones de la app</string>
+
+    <string name="updates_notification_confirm_text">Toca para confirmar la instalación.</string>
+
+    <string name="updates_notification_confirm_title">Termina de actualizar Meloa</string>
+
+    <string name="updates_notification_text">Meloa %1$s está listo para instalarse.</string>
+
+    <string name="updates_notification_title">Actualización disponible</string>
+
+    <string name="updates_status_available">La versión %1$s está disponible.</string>
+
+    <string name="updates_status_checking">Buscando actualizaciones…</string>
+
+    <string name="updates_status_confirm">Confirma la instalación de %1$s en el aviso del sistema.</string>
+
+    <string name="updates_status_downloading">Descargando %1$s…</string>
+
+    <string name="updates_status_downloading_progress">Descargando %1$s… %2$d%%</string>
+
+    <string name="updates_status_idle">Comprueba si hay una compilación más reciente disponible.</string>
+
+    <string name="updates_status_installing">Instalando %1$s…</string>
+
+    <string name="updates_status_permission">Permite que Meloa instale aplicaciones para terminar de actualizar a %1$s.</string>
+
+    <string name="updates_status_reinstall">La versión %1$s está en el canal %2$s. Para cambiar de canal es necesario reinstalar la app.</string>
+
+    <string name="updates_status_reinstall_signature">La versión %1$s no se puede instalar sobre esta compilación: está firmada con otra clave o usa un nombre de paquete distinto (por ejemplo, una compilación de depuración).</string>
+
+    <string name="updates_status_up_to_date">Tienes la última compilación %1$s.</string>
+
+    <string name="updates_switch_action_backup">Crear copia</string>
+
+    <string name="updates_switch_action_close">Cerrar</string>
+
+    <string name="updates_switch_action_download">Descargar APK</string>
+
+    <string name="updates_switch_action_open_github">Abrir página de github</string>
+
+    <string name="updates_switch_action_uninstall">Desinstalar</string>
+
+    <string name="updates_switch_dialog_body">Las compilaciones estables vienen de github y las alpha de GitHub. Están firmadas con claves distintas, por lo que Android no puede actualizar una con la otra. Al desinstalar se borran los datos de la app, así que haz antes una copia de seguridad.</string>
+
+    <string name="updates_switch_dialog_title">Se requiere reinstalar</string>
+
+    <string name="updates_switch_step_backup">1. Crea una copia de seguridad y guarda el archivo fuera de la app.</string>
+
+    <string name="updates_switch_step_download_alpha">2. Descarga el APK %1$s.</string>
+
+    <string name="updates_switch_step_download_stable">2. Instala github si no lo tienes y abre Meloa desde allí.</string>
+
+    <string name="updates_switch_step_uninstall">3. Desinstala esta app, instala la nueva compilación y restaura tu copia de seguridad.</string>
+
+    <string name="updates_title">Actualizaciones</string>
+</resources>

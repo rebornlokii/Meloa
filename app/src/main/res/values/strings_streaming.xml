@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_logout">Log out</string>
+
+    <string name="cd_sync">Sync</string>
+
+    <string name="dash_action_disconnect">Disconnect</string>
+
+    <string name="dash_action_sync">Sync</string>
+
+    <string name="dash_action_sync_library">Sync library</string>
+
+    <string name="dash_jellyfin_sync_favorites_failed">Could not sync favourites with Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_subtitle">Two-way sync liked songs with Jellyfin favourites</string>
+
+    <string name="dash_jellyfin_sync_favorites_synced">Favourites synced with Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_title">Sync favourites</string>
+
+    <string name="dash_last_synced_format">Last synced: %1$s</string>
+
+    <string name="dash_libraries_all">All libraries</string>
+
+    <string name="dash_libraries_all_subtitle">Include every library exposed by this server</string>
+
+    <string name="dash_libraries_change">Change</string>
+
+    <string name="dash_libraries_folder_subtitle">Include this library in the next library sync</string>
+
+    <string name="dash_libraries_load_failed">Could not load libraries; sync uses all</string>
+
+    <string name="dash_libraries_more_count">+%1$d more</string>
+
+    <string name="dash_libraries_not_music">Not a music library</string>
+
+    <string name="dash_libraries_selected_count">%1$d of %2$d selected</string>
+
+    <string name="dash_libraries_sheet_subtitle">Choose which server libraries are included when syncing the main library.</string>
+
+    <string name="dash_libraries_sync_needed">Sync library to apply changes</string>
+
+    <string name="dash_libraries_title">Libraries</string>
+
+    <string name="dash_library_playlist_title">Library</string>
+
+    <string name="dash_playlists_empty_hint_jellyfin">Tap sync to fetch your Jellyfin playlists</string>
+
+    <string name="dash_playlists_empty_hint_subsonic">Tap sync to fetch your playlists</string>
+
+    <string name="dash_playlists_empty_title">No playlists synced yet</string>
+
+    <string name="dash_playlists_synced_count">%1$d playlists synced</string>
+
+    <string name="dash_quick_actions">Quick actions</string>
+
+    <string name="dash_quick_actions_jellyfin_subtitle">Manage your Jellyfin server connection.</string>
+
+    <string name="dash_quick_actions_subsonic_subtitle">Manage Navidrome, Airsonic and other Subsonic-compatible servers.</string>
+
+    <string name="dash_song_count">%1$d songs</string>
+
+    <string name="dash_status_fetching_albums">Fetching album list…</string>
+
+    <string name="dash_status_fetching_playlists">Fetching playlists…</string>
+
+    <string name="dash_status_fetching_songs_from_format">Fetching songs from %1$s…</string>
+
+    <string name="dash_status_library_sync_complete">Library sync complete</string>
+
+    <string name="dash_status_no_songs_found">No library songs found</string>
+
+    <string name="dash_status_saving_songs_format">Saving %1$d songs to database…</string>
+
+    <string name="dash_status_sync_complete">Sync complete</string>
+
+    <string name="dash_status_syncing">Syncing</string>
+
+    <string name="dash_status_syncing_library">Syncing library…</string>
+
+    <string name="dash_status_syncing_playlist_format">Syncing playlist: %1$s</string>
+
+    <string name="dash_status_updating_local">Updating local library…</string>
+
+    <string name="dash_title_playlists">Playlists</string>
+
+    <string name="error_share_song_format">Could not share song: %1$s</string>
+
+    <string name="screen_subsonic_dashboard_title">Subsonic</string>
+
+    <string name="streaming_subtitle">Stream music from your cloud accounts</string>
+
+    <string name="streaming_title">Cloud Streaming</string>
+
+    <string name="toast_added_to_queue">Added to queue</string>
+
+    <string name="toast_playing_next">Playing next</string>
+
+    <string name="toast_playlist_created">Playlist created successfully</string>
+</resources>

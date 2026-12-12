@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transition_active_status">Aktiv status</string>
+
+    <string name="transition_curves_subtitle">Finjuster lydstigningen</string>
+
+    <string name="transition_curves_title">Volumkurver</string>
+
+    <string name="transition_custom_override_body">Aktiver for å angi spesifikke regler for denne spillelisten.</string>
+
+    <string name="transition_custom_override_title">Egendefinert overstyring</string>
+
+    <string name="transition_duration_subtitle_format">%1$ds total overlapp</string>
+
+    <string name="transition_duration_title">Overgangsvarighet</string>
+
+    <string name="transition_fade_in">Fade In</string>
+
+    <string name="transition_fade_out">Fade Out</string>
+
+    <string name="transition_intro_global">Denne konfigurasjonen gjelder for alle avspillingskilder med mindre den overstyres.</string>
+
+    <string name="transition_intro_playlist">Konfigurer standardatferd for denne spesifikke spillelisten.</string>
+
+    <string name="transition_mode_crossfade">Crossfade</string>
+
+    <string name="transition_mode_none">Ingen</string>
+
+    <string name="transition_overlap_explanation_format">Spor vil overlappe i %1$ds</string>
+
+    <string name="transition_reset_cd">Tilbakestill</string>
+
+    <string name="transition_save_cd">Lagre</string>
+
+    <string name="transition_snackbar_saved">Endringer lagret</string>
+
+    <string name="transition_snackbar_using_global">Bruker globale standardverdier</string>
+
+    <string name="transition_status_custom_override">Egendefinert overstyring</string>
+
+    <string name="transition_status_following_global">Følger global</string>
+
+    <string name="transition_status_global_default">Global standard</string>
+
+    <string name="transition_status_playlist_default">Spilleliste-standard</string>
+
+    <string name="transition_style_subtitle">Hvordan spor tones inn i hverandre</string>
+
+    <string name="transition_style_title">Overgangsstil</string>
+
+    <string name="transition_title_global">Globale overganger</string>
+
+    <string name="transition_title_playlist_rules">Spillelisteregler</string>
+
+    <string name="transition_visualizer_current">Gjeldende sang</string>
+
+    <string name="transition_visualizer_next">Neste sang</string>
+</resources>

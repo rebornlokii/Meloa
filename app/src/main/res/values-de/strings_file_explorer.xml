@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_path_delimiter">Trennzeichen hinzufügen</string>
+
+    <string name="cd_add_word_delimiter">Wort-Trennzeichen hinzufügen</string>
+
+    <string name="cd_reset_defaults">Standardwerte wiederherstellen</string>
+
+    <string name="delimiter_add_title">Neues Trennzeichen hinzufügen</string>
+
+    <string name="delimiter_defaults_title">Standard-Trennzeichen</string>
+
+    <string name="delimiter_hint">z. B. / oder ;</string>
+
+    <string name="delimiter_label_space">Leerzeichen</string>
+
+    <string name="delimiter_reset_message">Dadurch werden alle deine benutzerdefinierten Trennzeichen gelöscht und die Standards wiederhergestellt. Diese Aktion kann nicht rückgängig gemacht werden.</string>
+
+    <string name="delimiter_reset_title">Trennzeichen zurücksetzen?</string>
+
+    <string name="delimiter_section_subtitle">Tippe auf ein Trennzeichen, um es zu entfernen. Mindestens ein Trennzeichen ist erforderlich.</string>
+
+    <string name="delimiter_section_title">Aktuelle Trennzeichen</string>
+
+    <string name="delimiter_toast_added">Trennzeichen hinzugefügt</string>
+
+    <string name="delimiter_toast_at_least_one">Mindestens ein Trennzeichen ist erforderlich</string>
+
+    <string name="delimiter_toast_invalid">Trennzeichen bereits vorhanden oder ungültig</string>
+
+    <string name="delimiter_toast_reset">Trennzeichen auf Standard zurückgesetzt</string>
+
+    <string name="file_explorer_cd_close">Schließen</string>
+
+    <string name="file_explorer_cd_done">Fertig</string>
+
+    <string name="file_explorer_cd_go_root">Zum Stammverzeichnis gehen</string>
+
+    <string name="file_explorer_cd_navigate_up">Nach oben navigieren</string>
+
+    <string name="file_explorer_cd_refresh">Aktualisieren</string>
+
+    <string name="file_explorer_done">Fertig</string>
+
+    <string name="file_explorer_empty_folders">Keine Unterordner vorhanden</string>
+
+    <string name="file_explorer_hint">Standardmäßig sind alle Ordner erlaubt. Ordner antippen, um sie vom Scan auszuschließen.</string>
+
+    <string name="file_explorer_loading_all_subfolders">Alle Musikordner werden gesammelt…</string>
+
+    <string name="file_explorer_mode_all_subfolders">Alle Unterordner</string>
+
+    <string name="file_explorer_mode_folders">Ordner</string>
+
+    <string name="folder_state_excluded">Ausgeschlossen</string>
+
+    <string name="folder_state_included">Eingeschlossen</string>
+
+    <string name="path_delimiters_toolbar_title">Trennzeichen</string>
+
+    <string name="word_delimiter_add_title">Neues Wort-Trennzeichen hinzufügen</string>
+
+    <string name="word_delimiter_empty">Keine Wort-Trennzeichen konfiguriert</string>
+
+    <string name="word_delimiter_help_body">Wort-Trennzeichen werden mit Leerzeichen umgeben und ohne Rücksicht auf Groß-/Kleinschreibung gefunden.\n\nEinzelzeichen (wie \"x\") benötigen Leerzeichen auf beiden Seiten, um Fehlzuordnungen zu vermeiden.\n\nBeispiele:\n  \"Drake feat. Rihanna\" -&gt; Drake, Rihanna\n  \"Marshmello x Bastille\" -&gt; Marshmello, Bastille\n  \"A vs. B\" -&gt; A, B</string>
+
+    <string name="word_delimiter_help_title">Wie Wort-Trennzeichen funktionieren</string>
+
+    <string name="word_delimiter_hint">z. B. feat. oder ft.</string>
+
+    <string name="word_delimiter_reset_message">Dadurch werden alle deine benutzerdefinierten Wort-Trennzeichen gelöscht und die Standardwerte wiederhergestellt. Diese Aktion kann nicht rückgängig gemacht werden.</string>
+
+    <string name="word_delimiter_reset_title">Wort-Trennzeichen zurücksetzen?</string>
+
+    <string name="word_delimiter_section_subtitle">Diese Schlüsselwörter trennen Künstlernamen, wenn sie von Leerzeichen umgeben sind. Groß-/Kleinschreibung ignoriert. Tippe zum Entfernen.</string>
+
+    <string name="word_delimiter_section_title">Aktuelle Wort-Trennzeichen</string>
+
+    <string name="word_delimiter_toast_added">Wort-Trennzeichen hinzugefügt</string>
+
+    <string name="word_delimiter_toast_invalid">Bereits vorhanden oder ungültig</string>
+
+    <string name="word_delimiter_toast_reset">Wort-Trennzeichen zurückgesetzt</string>
+
+    <string name="word_delimiters_screen_title">Wort-Trennzeichen</string>
+</resources>

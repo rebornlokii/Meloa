@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts_available_services">Layanan yang tersedia</string>
+
+    <string name="accounts_connect_service">Hubungkan %1$s</string>
+
+    <string name="accounts_linked_services">Layanan Tertaut</string>
+
+    <string name="accounts_listenbrainz_connect">Hubungkan</string>
+
+    <string name="accounts_listenbrainz_connect_failed">Tidak dapat terhubung. Periksa token dan URL server Anda, lalu coba lagi.</string>
+
+    <string name="accounts_listenbrainz_custom_server">Scrobble ke %1$s</string>
+
+    <string name="accounts_listenbrainz_get_token">Buka listenbrainz.org</string>
+
+    <string name="accounts_listenbrainz_invalid_url">Masukkan URL server yang valid, misalnya https://maloja.example.com/apis/listenbrainz</string>
+
+    <string name="accounts_listenbrainz_needs_reauth">Token Anda sudah tidak valid — hubungkan kembali untuk melanjutkan scrobble. Riwayat dengar yang mengantre tetap disimpan.</string>
+
+    <string name="accounts_listenbrainz_now_playing_format">%1$s — %2$s</string>
+
+    <string name="accounts_listenbrainz_now_playing_idle">Tidak ada yang sedang diputar</string>
+
+    <string name="accounts_listenbrainz_now_playing_label">Sedang di-scrobble</string>
+
+    <string name="accounts_listenbrainz_reconnect">Hubungkan kembali</string>
+
+    <string name="accounts_listenbrainz_scrobble_jellyfin">Scrobble streaming Jellyfin</string>
+
+    <string name="accounts_listenbrainz_scrobble_local">Scrobble file lokal</string>
+
+    <string name="accounts_listenbrainz_scrobble_navidrome">Scrobble streaming Subsonic</string>
+
+    <string name="accounts_listenbrainz_server_hint">URL server (opsional)</string>
+
+    <string name="accounts_listenbrainz_server_supporting">Biarkan kosong untuk listenbrainz.org. Berfungsi dengan server mandiri yang mendukung API ListenBrainz, seperti Maloja.</string>
+
+    <string name="accounts_listenbrainz_stat_listens">Total riwayat dengar</string>
+
+    <string name="accounts_listenbrainz_stat_queued">Dalam antrean</string>
+
+    <string name="accounts_listenbrainz_title">ListenBrainz</string>
+
+    <string name="accounts_listenbrainz_toggle_hint">Jika server Anda sudah mengirim scrobble ke ListenBrainz, matikan sumber itu di sini agar riwayat dengar tidak terhitung dua kali.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_body">Tempelkan token pengguna Anda untuk mengirim riwayat dengar ke ListenBrainz. Token dapat ditemukan di pengaturan Anda pada listenbrainz.org.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_title">Hubungkan ListenBrainz</string>
+
+    <string name="accounts_listenbrainz_token_hint">Token pengguna</string>
+
+    <string name="accounts_logging_out">Keluar…</string>
+
+    <string name="accounts_no_linked_body">Hubungkan penyedia untuk mengelolanya dari layar ini.</string>
+
+    <string name="accounts_no_linked_title">Belum ada akun tertaut</string>
+
+    <string name="accounts_open_service">Buka Layanan</string>
+
+    <string name="accounts_status_connected">Terhubung</string>
+
+    <string name="accounts_unable_open_screen">Tidak dapat membuka layar ini sekarang.</string>
+</resources>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_album_download">Descargar álbum</string>
+
+    <string name="cloud_album_remove_downloads">Quitar descargas</string>
+
+    <string name="cloud_download_action">Descargar</string>
+
+    <string name="cloud_download_progress">%1$d%%</string>
+
+    <string name="cloud_download_queued">En cola</string>
+
+    <string name="cloud_download_retry">Reintentar</string>
+
+    <string name="cloud_download_selected">Descargar las pistas de la nube seleccionadas</string>
+
+    <string name="cloud_download_selected_count">Descargar %1$d pistas de la nube</string>
+
+    <plurals name="cloud_download_selected_started">
+        <item quantity="one">Preparando %1$d canción de la nube para escuchar sin conexión</item>
+        <item quantity="many">Preparando %1$d canciones de la nube para escuchar sin conexión</item>
+        <item quantity="other">Preparando %1$d canciones de la nube para escuchar sin conexión</item>
+    </plurals>
+
+    <string name="cloud_downloading">Descargando…</string>
+
+    <string name="cloud_downloads_active_section">En cola y descargando</string>
+
+    <string name="cloud_downloads_completed_section">Completadas</string>
+
+    <string name="cloud_downloads_downloaded_size">Descargada · %1$s</string>
+
+    <string name="cloud_downloads_empty_subtitle">Las pistas de la nube que descargues aparecerán aquí.</string>
+
+    <string name="cloud_downloads_empty_title">No hay descargas sin conexión</string>
+
+    <string name="cloud_downloads_failed_fallback">Error en la descarga</string>
+
+    <string name="cloud_downloads_failed_section">Fallidas</string>
+
+    <string name="cloud_downloads_section_count">%1$s · %2$d</string>
+
+    <string name="cloud_downloads_settings_subtitle">Gestiona las pistas de la nube sin conexión y el almacenamiento</string>
+
+    <string name="cloud_downloads_storage_summary">%1$d completadas · %2$d en total</string>
+
+    <string name="cloud_downloads_storage_used">Almacenamiento sin conexión usado</string>
+
+    <string name="cloud_downloads_title">Descargas</string>
+
+    <string name="cloud_downloads_unknown_track">Pista desconocida</string>
+
+    <string name="cloud_playlist_download">Descargar lista de reproducción</string>
+
+    <string name="cloud_remove_download">Quitar descarga</string>
+</resources>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accuracy_current">Saat ini</string>
+
+    <string name="accuracy_more_accurate">Lebih akurat</string>
+
+    <string name="accuracy_summary_balanced">%1$d • Seimbang</string>
+
+    <string name="accuracy_summary_current">0 • Saat ini</string>
+
+    <string name="accuracy_summary_precise">%1$d • Presisi</string>
+
+    <string name="accuracy_summary_subtle">%1$d • Halus</string>
+
+    <string name="apply">Terapkan</string>
+
+    <string name="collage_pattern_arrow_fanfare">Parade Panah</string>
+
+    <string name="collage_pattern_cosmic_swirl">Pusaran Kosmik</string>
+
+    <string name="collage_pattern_heart_garden">Taman Hati</string>
+
+    <string name="collage_pattern_honeycomb_groove">Irama Sarang Lebah</string>
+
+    <string name="collage_pattern_pixel_cookie">Kue Piksel</string>
+
+    <string name="collage_pattern_pixel_mosaic">Mozaik Piksel</string>
+
+    <string name="collage_pattern_soft_orbit">Orbit Lembut</string>
+
+    <string name="collage_pattern_stardust_scatter">Taburan Debu Bintang</string>
+
+    <string name="collage_pattern_sunny_bloom">Mekar Cerah</string>
+
+    <string name="collage_pattern_vinyl_stack">Tumpukan Vinil</string>
+
+    <string name="color_accuracy_subtitle">0 mempertahankan penyetelan saat ini. Nilai yang lebih tinggi tetap lebih dekat dengan rona dominan seni album.</string>
+
+    <string name="color_accuracy_title">Akurasi warna</string>
+
+    <string name="colors_title">Warna</string>
+
+    <string name="corner_dp_format">%1$d dp</string>
+
+    <string name="corner_radius_label">Radius Sudut</string>
+
+    <string name="dialog_palette_progress_format">%1$d dari %2$d selesai</string>
+
+    <string name="dialog_palette_regenerate_failed">Tidak dapat meregenerasi palet untuk %1$s</string>
+
+    <string name="dialog_palette_regenerated">Palet diregenerasi untuk %1$s</string>
+
+    <string name="dialog_regenerate_palettes_confirm_body">Ini akan membersihkan data tema yang dicache dan membangun kembali semua gaya palet untuk %1$d sampul album unik.</string>
+
+    <string name="dialog_regenerate_palettes_progress_body">Membangun kembali varian palet yang dicache untuk %1$d sampul album unik. Ini mungkin memakan waktu lama pada pustaka besar.</string>
+
+    <string name="dialog_regenerate_palettes_title">Regenerasi semua palet album?</string>
+
+    <string name="dialog_regenerating_palettes_title">Meregenerasi palet album…</string>
+
+    <string name="navbar_adjust_subtitle">Cocokkan sudut bentuk navbar dengan sudut fisik perangkat Anda untuk tampilan yang mulus.</string>
+
+    <string name="navbar_adjust_title">Sesuaikan Radius Sudut</string>
+
+    <string name="navigation_rail_collapse">Ciutkan navigasi</string>
+
+    <string name="navigation_rail_expand">Luaskan navigasi</string>
+
+    <string name="palette_force_regenerate_subtitle">Pilih lagu untuk membersihkan data tema yang dicache dan meregenerasi semua gaya palet dari sampul album.</string>
+
+    <string name="palette_force_regenerate_title">Paksa Regenerasi Palet Album</string>
+
+    <string name="palette_label_expressive">Expressive</string>
+
+    <string name="palette_label_fruit_salad">Fruit Salad</string>
+
+    <string name="palette_label_tonal_spot">Tonal Spot</string>
+
+    <string name="palette_label_vibrant">Vibrant</string>
+
+    <string name="palette_regenerating_progress">Meregenerasi palet…</string>
+
+    <string name="palette_style_expressive_desc">Pergeseran rona dan kontras yang berani.</string>
+
+    <string name="palette_style_fruit_salad_desc">Aksen rotasi yang menyenangkan.</string>
+
+    <string name="palette_style_heading">Gaya palet</string>
+
+    <string name="palette_style_subtitle">Pilih warna album untuk UI pemutar.</string>
+
+    <string name="palette_style_tonal_spot_desc">Seimbang dan tenang.</string>
+
+    <string name="palette_style_vibrant_desc">Aksen saturasi tinggi.</string>
+
+    <string name="toast_regenerated_palettes_all">Berhasil meregenerasi %1$d palet sampul album</string>
+
+    <string name="toast_regenerated_palettes_partial">Meregenerasi %1$d dari %2$d palet sampul album</string>
+</resources>

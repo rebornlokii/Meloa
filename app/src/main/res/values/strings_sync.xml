@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_rebuild_database_message">This will rebuild local files from MediaStore and remove local imported lyrics, favorites, and custom metadata for those songs. Navidrome and Jellyfin songs are preserved. This action cannot be undone.</string>
+
+    <string name="dialog_rebuild_database_title">Rebuild database?</string>
+
+    <string name="library_background_sync_cache">Cleaning album art cache…</string>
+
+    <string name="library_background_sync_cloud">Syncing cloud sources…</string>
+
+    <string name="library_background_sync_lyrics">Scanning lyrics…</string>
+
+    <string name="rebuild">Rebuild</string>
+
+    <string name="sync_complete">Sync complete</string>
+
+    <string name="sync_failed_toast">Library sync failed. Pull down to refresh and try again.</string>
+
+    <string name="sync_files_progress">%1$d of %2$d files</string>
+
+    <string name="sync_in_progress">Syncing library…</string>
+
+    <string name="sync_indicator_rebuilding">Rebuilding database</string>
+
+    <string name="sync_pending">Waiting…</string>
+
+    <string name="sync_percent">%1$d%%</string>
+
+    <string name="sync_phase_cleaning_cache">Cleaning album art cache</string>
+
+    <string name="sync_phase_completing">Completing sync</string>
+
+    <string name="sync_phase_preparing">Preparing sync</string>
+
+    <string name="sync_phase_processing_tracks">Processing tracks</string>
+
+    <string name="sync_phase_reading_mediastore">Reading MediaStore</string>
+
+    <string name="sync_phase_saving_db">Saving to database</string>
+
+    <string name="sync_phase_scanning_lrc">Scanning lyrics files</string>
+
+    <string name="sync_phase_syncing_cloud">Syncing cloud sources</string>
+
+    <string name="sync_preparing_library">Preparing your library…</string>
+
+    <string name="sync_processing">Processing files…</string>
+
+    <string name="sync_progress_detailed">%1$s • %2$d%% (%3$d/%4$d)</string>
+
+    <string name="sync_progress_indeterminate">%1$s…</string>
+
+    <string name="sync_scanned_count">Scanned %1$d of %2$d songs</string>
+
+    <string name="sync_scanning">Scanning music files…</string>
+
+    <string name="syncing_library">Syncing library…</string>
+
+    <string name="toast_rebuilding_database">Rebuilding database…</string>
+</resources>

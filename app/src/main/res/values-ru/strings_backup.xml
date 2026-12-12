@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_app_version">Версия приложения</string>
+
+    <string name="backup_cd_clear_selection">Сбросить выбор</string>
+
+    <string name="backup_cd_select_all">Выбрать всё</string>
+
+    <string name="backup_confirm_export_pxpl">Экспорт .pxpl</string>
+
+    <string name="backup_created">Создано</string>
+
+    <string name="backup_details">Сведения о резервной копии</string>
+
+    <string name="backup_device">Устройство</string>
+
+    <string name="backup_dialog_creating">Создание резервной копии</string>
+
+    <string name="backup_dialog_restoring">Восстановление резервной копии</string>
+
+    <string name="backup_dialog_supporting_export">Выберите, какие данные нужно включить в резервную копию.</string>
+
+    <string name="backup_encrypt_subtitle">Защитите файл паролем (AES-256). Он понадобится для восстановления.</string>
+
+    <string name="backup_encrypt_title">Шифровать резервную копию</string>
+
+    <string name="backup_encrypted_prompt_body">Эта резервная копия защищена паролем. Введите его, чтобы продолжить.</string>
+
+    <string name="backup_encrypted_prompt_title">Зашифрованная резервная копия</string>
+
+    <string name="backup_entries_replace_current">%1$d записей · Текущие данные будут заменены</string>
+
+    <string name="backup_entries_will_replace">%1$d записей · Текущие данные будут заменены</string>
+
+    <string name="backup_exporting">Экспорт</string>
+
+    <string name="backup_history_modules_line">%1$d модулей · v%2$s · схема v%3$d</string>
+
+    <string name="backup_how_body">Выберите разделы, экспортируйте файл .pxpl и при необходимости импортируйте его позже. При восстановлении будут заменены только выбранные разделы.</string>
+
+    <string name="backup_how_title">Как работает резервное копирование</string>
+
+    <string name="backup_importing">Импорт</string>
+
+    <string name="backup_invalid_format">Недопустимая резервная копия: %1$s</string>
+
+    <string name="backup_manifest_device_line">%1$s %2$s</string>
+
+    <string name="backup_manifest_schema_v">v%1$d</string>
+
+    <string name="backup_modules_selected">Выбрано модулей: %1$d из %2$d</string>
+
+    <string name="backup_password_confirm_hint">Подтвердите пароль</string>
+
+    <string name="backup_password_hint">Пароль резервной копии</string>
+
+    <string name="backup_password_mismatch">Пароли не совпадают.</string>
+
+    <string name="backup_password_too_short">Используйте не менее 4 символов.</string>
+
+    <string name="backup_progress_preparing_backup">Подготовка резервной копии</string>
+
+    <string name="backup_progress_preparing_restore">Подготовка восстановления</string>
+
+    <string name="backup_progress_starting_backup_task">Запуск задачи резервного копирования.</string>
+
+    <string name="backup_progress_starting_task">Запуск задачи восстановления.</string>
+
+    <string name="backup_restore_modules">Модули восстановления</string>
+
+    <string name="backup_restore_selected">Восстановить выбранное</string>
+
+    <string name="backup_restoring">Восстановление</string>
+
+    <string name="backup_schema">Схема</string>
+
+    <string name="backup_sections_selected_format">Выбрано разделов: %1$d из %2$d</string>
+
+    <string name="backup_step_format">Шаг %1$d из %2$d</string>
+
+    <string name="backup_summary_all">Выбраны все разделы.</string>
+
+    <string name="backup_summary_none">Разделы не выбраны.</string>
+
+    <string name="backup_summary_partial">Выбрано разделов: %1$d из %2$d.</string>
+
+    <string name="backup_transfer_in_progress">Выполняется передача…</string>
+
+    <string name="backup_transfer_progress">Выполняется передача…</string>
+
+    <string name="backup_unknown">Неизвестно</string>
+
+    <string name="backup_unlock">Разблокировать</string>
+
+    <string name="backup_wrong_password">Неверный пароль. Повторите попытку.</string>
+
+    <string name="data_exported_successfully">Данные успешно экспортированы</string>
+
+    <string name="data_restored_successfully">Данные успешно восстановлены</string>
+
+    <string name="export_failed_format">Ошибка экспорта: %1$s</string>
+
+    <string name="import_backup_hint">Выберите файл резервной копии .pxpl для проверки. На следующем шаге вы сможете выбрать разделы для восстановления.</string>
+
+    <string name="import_backup_toolbar_title">Импорт резервной копии</string>
+
+    <string name="import_browse_file">Выбрать файл</string>
+
+    <string name="import_inspecting">Проверка…</string>
+
+    <string name="import_no_recent_subtitle">Здесь будут отображаться ранее импортированные резервные копии.</string>
+
+    <string name="import_no_recent_title">Нет недавних резервных копий</string>
+
+    <string name="import_recent_backups">Недавние резервные копии</string>
+
+    <string name="restore_completed_partial_issues">Восстановление завершено с некоторыми нерешёнными проблемами.</string>
+
+    <string name="restore_completed_success">Резервная копия успешно восстановлена</string>
+
+    <string name="restore_could_not_complete">Не удалось завершить восстановление: %1$s</string>
+
+    <string name="restore_failed_format">Ошибка восстановления: %1$s</string>
+
+    <string name="restore_partial_unresolved_format">Восстановление завершено с нерешёнными проблемами. Ошибка: %1$s</string>
+</resources>

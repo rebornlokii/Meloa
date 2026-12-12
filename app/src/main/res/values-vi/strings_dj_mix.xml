@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="loading">Đang tải…</string>
+
+    <string name="mashup_artist_placeholder">…</string>
+
+    <string name="mashup_cd_play_pause">Phát hoặc Tạm dừng</string>
+
+    <string name="mashup_crossfader">Bộ trộn chéo (Crossfader)</string>
+
+    <string name="mashup_deck_1">Bàn xoay 1</string>
+
+    <string name="mashup_deck_2">Bàn xoay 2</string>
+
+    <string name="mashup_deck_n">Bàn xoay %1$d</string>
+
+    <string name="mashup_load_song_cd">Tải bài hát</string>
+
+    <string name="mashup_no_song_loaded">Chưa tải bài hát</string>
+
+    <string name="mashup_select_song_title">Chọn một bài hát</string>
+
+    <string name="mashup_speed">Tốc độ</string>
+
+    <string name="mashup_speed_multiplier">x%1$.2f</string>
+
+    <string name="mashup_stem_separation_unavailable">Tính năng tách track/stem hiện chưa khả dụng.</string>
+
+    <string name="mashup_title">Không gian DJ</string>
+
+    <string name="mashup_volume">Âm lượng</string>
+</resources>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_hidden">Gizli</string>
+
+    <string name="cd_reset_presets_default">Varsayılana sıfırla</string>
+
+    <string name="cd_visible">Görünür</string>
+
+    <string name="eq_band_bass">Bas</string>
+
+    <string name="eq_band_bass_low">Bas / Düşük</string>
+
+    <string name="eq_band_high_mids">Yüksek Midler</string>
+
+    <string name="eq_band_low_mids">Düşük Midler</string>
+
+    <string name="eq_band_mid_high">Mid / Yüksek</string>
+
+    <string name="eq_band_treble">Tiz</string>
+
+    <string name="eq_bass_boost">Bas Güçlendirme</string>
+
+    <string name="eq_change_view_mode_cd">Görünüm modunu değiştir</string>
+
+    <string name="eq_custom_preset_cd">Özel ön ayar</string>
+
+    <string name="eq_disable_cd">Ekolayzeri devre dışı bırak</string>
+
+    <string name="eq_edit_presets_cd">Ön ayarları düzenle</string>
+
+    <string name="eq_edit_tab_title">Düzenle</string>
+
+    <string name="eq_effect_not_supported">Desteklenmiyor</string>
+
+    <string name="eq_effect_not_supported_device">Bu cihazda desteklenmiyor</string>
+
+    <string name="eq_enable_cd">Ekolayzeri etkinleştir</string>
+
+    <string name="eq_frequency_response">Frekans Tepkisi</string>
+
+    <string name="eq_loudness">Ses Yüksekliği</string>
+
+    <string name="eq_page_n">Sayfa %1$d</string>
+
+    <string name="eq_presets_cd">Ön ayarlar</string>
+
+    <string name="eq_unit_hz">Hz</string>
+
+    <string name="eq_virtualizer">Sanallaştırıcı</string>
+
+    <string name="eq_volume">Ses</string>
+
+    <string name="equalizer_action_save_new">Yeni olarak kaydet</string>
+
+    <string name="equalizer_preset_name_label">Ön ayar adı</string>
+
+    <string name="equalizer_rename_preset_title">Ön ayarı yeniden adlandır</string>
+
+    <string name="equalizer_save_custom_preset_body">Özel ekolayzer ön ayarınız için bir ad girin.</string>
+
+    <string name="equalizer_save_custom_preset_title">Özel ön ayarı kaydet</string>
+
+    <string name="error_name_empty">Ad boş bırakılamaz</string>
+
+    <string name="manage_presets_title">Ön ayarları yönet</string>
+
+    <string name="presets_cd_delete">Sil</string>
+
+    <string name="presets_cd_pin">Sabitle</string>
+
+    <string name="presets_cd_rename">Yeniden adlandır</string>
+
+    <string name="presets_cd_unpin">Sabitlemeyi kaldır</string>
+
+    <string name="presets_drag_hint">Yeniden sıralamak için sürükleyin • Göstermek veya gizlemek için göze dokunun</string>
+
+    <string name="presets_empty">Henüz özel ön ayar kaydedilmedi.</string>
+
+    <string name="presets_saved_title">Kaydedilen Ön Ayarlar</string>
+
+    <string name="reset_presets_message">Bu işlem, varsayılan ön ayar sırasını ve görünürlüğünü geri yükleyecektir. Devam edilsin mi?</string>
+
+    <string name="reset_presets_title">Ön ayarları sıfırla</string>
+</resources>

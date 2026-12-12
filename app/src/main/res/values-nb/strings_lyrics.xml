@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_lyrics_align_center">Midtstill tekst</string>
+
+    <string name="cd_lyrics_align_left">Venstrejuster tekst</string>
+
+    <string name="cd_lyrics_align_right">Høyrejuster tekst</string>
+
+    <string name="cd_refresh_lyrics">Oppdater sangtekster</string>
+
+    <string name="exp_blur_strength">Uskarphetsintensitet</string>
+
+    <string name="exp_blur_strength_subtitle">Juster intensiteten på uskarphetseffekten.</string>
+
+    <string name="exp_blur_strength_value">%1$.1fx</string>
+
+    <string name="exp_lyric_blur_subtitle">Bruker en dybdeskarphet-uskarphet på inaktive sangtekster.</string>
+
+    <string name="exp_lyric_blur_title">Uskarphet for sangtekst</string>
+
+    <string name="failed_to_fetch_lyrics_from_remote">Kunne ikke hente sangtekster fra serveren</string>
+
+    <string name="failed_to_search_for_lyrics">Kunne ikke søke etter sangtekster</string>
+
+    <string name="fetch_lyrics_show_options_subtitle">Åpne alltid velgeren i stedet for å bruke første treff automatisk</string>
+
+    <string name="fetch_lyrics_show_options_title">Vis alternativer for sangtekst</string>
+
+    <string name="found_n_matches_format">Fant %d treff</string>
+
+    <string name="loading_lyrics">Laster sangtekster…</string>
+
+    <string name="local_lrc_already_available">Lokale (.lrc) sangtekster allerede funnet. Hoppet over netthenting.</string>
+
+    <string name="lyrics">Sangtekster</string>
+
+    <string name="lyrics_already_available">Sangtekster allerede tilgjengelig. Hoppet over netthenting.</string>
+
+    <string name="lyrics_background_vocals_subtitle">Vis bakgrunnsvokal med mindre tekst under hovedlinjen</string>
+
+    <string name="lyrics_background_vocals_title">Bakgrunnsvokal</string>
+
+    <string name="lyrics_cd_options">Alternativer for tekst</string>
+
+    <string name="lyrics_copied">Sangteksten er kopiert til utklippstavlen</string>
+
+    <string name="lyrics_copy_line_action">Kopier linje</string>
+
+    <string name="lyrics_custom_search_hint">Vi fant ikke sangtekster automatisk. Du kan redigere tittel eller artist og prøve å søke manuelt.</string>
+
+    <string name="lyrics_duet_layout_subtitle">Plasser hver sanger på sin egen side når sangteksten markerer stemmer (v1:, v2:)</string>
+
+    <string name="lyrics_duet_layout_title">Duettoppsett</string>
+
+    <string name="lyrics_embedded_already_available">Innebygde sangtekster allerede funnet. Hoppet over netthenting.</string>
+
+    <string name="lyrics_fetch_timeout">Tilkoblingen ble tidsavbrutt. Vennligst sjekk internettforbindelsen din.</string>
+
+    <string name="lyrics_highlight_style_classic">Umiddelbar</string>
+
+    <string name="lyrics_highlight_style_classic_desc">Hver stavelse lyser opp i det den begynner</string>
+
+    <string name="lyrics_highlight_style_fade">Ton inn</string>
+
+    <string name="lyrics_highlight_style_fade_desc">Hver stavelse tones inn mens den synges</string>
+
+    <string name="lyrics_highlight_style_subtitle">Hvordan ord-synkroniserte sangtekster lyser opp mens de synges</string>
+
+    <string name="lyrics_highlight_style_title">Ordmarkering</string>
+
+    <string name="lyrics_highlight_style_wipe">Glidende fargeovergang</string>
+
+    <string name="lyrics_highlight_style_wipe_desc">En myk kant glir over hvert ord mens det synges</string>
+
+    <string name="lyrics_line_copied">Linjen er kopiert til utklippstavlen</string>
+
+    <string name="lyrics_mode_static">Statisk</string>
+
+    <string name="lyrics_mode_synced">Synkronisert</string>
+
+    <string name="lyrics_more_adjust_sync">Juster synkronisering</string>
+
+    <string name="lyrics_more_alignment">Justering</string>
+
+    <string name="lyrics_more_appearance">Utseende</string>
+
+    <string name="lyrics_more_controls">Kontroller</string>
+
+    <string name="lyrics_more_copy_lyrics">Kopier sangtekst</string>
+
+    <string name="lyrics_more_dialog_reset_message">Er du sikker på at du vil nullstille sangteksten for denne sangen?</string>
+
+    <string name="lyrics_more_dialog_reset_title">Nullstill sangtekst?</string>
+
+    <string name="lyrics_more_disable_immersive_once">Deaktiver immersiv modus (én gang)</string>
+
+    <string name="lyrics_more_hide_sync_controls">Skjul synkroniseringskontroller</string>
+
+    <string name="lyrics_more_keep_screen_on">Hold skjermen på</string>
+
+    <string name="lyrics_more_show_romanization">Vis romanisering</string>
+
+    <string name="lyrics_more_show_translations">Vis oversettelser</string>
+
+    <string name="lyrics_network_error">Nettverksfeil. Vennligst sjekk internettforbindelsen din.</string>
+
+    <string name="lyrics_not_found">Sangtekster ikke funnet</string>
+
+    <string name="lyrics_offset_minus_half">−.5</string>
+
+    <string name="lyrics_offset_minus_point_one">−.1</string>
+
+    <string name="lyrics_offset_plus_half">+.5</string>
+
+    <string name="lyrics_offset_plus_point_one">+.1</string>
+
+    <string name="lyrics_offset_seconds_fmt">%1$+.1fs</string>
+
+    <string name="lyrics_offset_zero">0s</string>
+
+    <string name="lyrics_provided_by">Sangtekster levert av</string>
+
+    <string name="lyrics_remote_disabled">Sangtekster fra nett er slått av i innstillingene.</string>
+
+    <string name="lyrics_save_failed">Kunne ikke lagre sangtekster</string>
+
+    <string name="lyrics_saved_successfully">Sangtekster lagret</string>
+
+    <string name="lyrics_server_error">Serverfeil (kode %d). Vennligst prøv igjen senere.</string>
+
+    <string name="lyrics_synced_badge">SYNKRONISERT</string>
+
+    <string name="no_lyrics_to_save">Ingen sangtekster tilgjengelig å lagre</string>
+
+    <string name="refresh_lyrics_processing">Behandler %1$d av %2$d sanger</string>
+
+    <string name="refresh_lyrics_subtitle">Hent sangtekster automatisk for alle sanger med lrclib.</string>
+
+    <string name="refresh_lyrics_title">Oppdater sangtekster</string>
+
+    <string name="reset_imported_lyrics">Nullstill importerte sangtekster</string>
+
+    <string name="save_lyrics_dialog_message">Velg versjon som skal lagres:</string>
+
+    <string name="save_lyrics_dialog_title">Lagre sangtekster</string>
+
+    <string name="save_plain_lyrics">Vanlig (kun tekst)</string>
+
+    <string name="save_synced_lyrics">Synkronisert (med tidsstempler)</string>
+
+    <string name="search_lyrics_online_prompt">Vil du søke etter sangtekster på nettet?</string>
+
+    <string name="searched_for_x_format">Søkte etter \"%s\"</string>
+
+    <string name="searching_lyrics">Søker etter sangtekster…</string>
+
+    <string name="song_field_artist_optional">Artist (valgfritt)</string>
+</resources>

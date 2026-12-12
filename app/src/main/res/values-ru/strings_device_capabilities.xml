@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_capabilities_advanced_diagnostics_description">По умолчанию отключено. Записывает короткую историю лагов для отладки бета-версии.</string>
+
+    <string name="device_capabilities_advanced_diagnostics_expires">Активно до %1$s</string>
+
+    <string name="device_capabilities_advanced_diagnostics_mark_lag">Отметить лаг сейчас</string>
+
+    <string name="device_capabilities_advanced_diagnostics_marked">Момент лага отмечен</string>
+
+    <string name="device_capabilities_advanced_diagnostics_title">Расширенная диагностика производительности</string>
+
+    <string name="device_capabilities_buffer_frames">%1$d кадров в буфере</string>
+
+    <string name="device_capabilities_finding_clear_body">Треки в вашей медиатеке соответствуют декодерам, доступным на этом устройстве Android.</string>
+
+    <string name="device_capabilities_finding_clear_title">Серьёзных проблем совместимости не обнаружено</string>
+
+    <string name="device_capabilities_finding_resample_body">В медиатеке есть треки с частотой до %1$d Гц, что выше текущей частоты вывода.</string>
+
+    <string name="device_capabilities_finding_resample_title">%1$d локальных треков могут подвергаться ресемплингу</string>
+
+    <string name="device_capabilities_finding_unknown_body">Полное повторное сканирование медиатеки может заполнить отсутствующие данные MIME-типа, битрейта и частоты дискретизации.</string>
+
+    <string name="device_capabilities_finding_unknown_title">%1$d треков имеют неизвестные метаданные</string>
+
+    <string name="device_capabilities_finding_unsupported_body">Форматы для проверки: %1$s.</string>
+
+    <string name="device_capabilities_finding_unsupported_title">%1$d треков могут не декодироваться штатно</string>
+
+    <string name="device_capabilities_findings_title">Результаты проверки совместимости</string>
+
+    <string name="device_capabilities_format_hardware">Аппаратный декодер</string>
+
+    <string name="device_capabilities_format_library_count">%1$d в медиатеке</string>
+
+    <string name="device_capabilities_format_offload">Offload</string>
+
+    <string name="device_capabilities_format_software">Программный декодер</string>
+
+    <string name="device_capabilities_format_unsupported">Декодер не найден</string>
+
+    <string name="device_capabilities_formats_supported_count">%1$d поддерживаемых треков</string>
+
+    <string name="device_capabilities_formats_title">Совместимость форматов</string>
+
+    <string name="device_capabilities_formats_unknown_count">%1$d неизвестных форматов</string>
+
+    <string name="device_capabilities_hifi_pcm_float">Hi-Fi PCM Float</string>
+
+    <string name="device_capabilities_hifi_pcm_float_supporting">32-битный тракт вывода с плавающей точкой</string>
+
+    <string name="device_capabilities_memory_available_of">доступно из %1$s</string>
+
+    <string name="device_capabilities_memory_title">Память</string>
+
+    <string name="device_capabilities_metric_formats">Форматы</string>
+
+    <string name="device_capabilities_metric_hw_decoders">Аппаратные декодеры</string>
+
+    <string name="device_capabilities_metric_local_music">Локальные треки</string>
+
+    <string name="device_capabilities_more_count">ещё %1$d</string>
+
+    <string name="device_capabilities_no">Нет</string>
+
+    <string name="device_capabilities_offload_empty">Ни один сжатый формат не сообщил о поддержке аппаратного offload.</string>
+
+    <string name="device_capabilities_offload_title">Форматы с поддержкой offload</string>
+
+    <string name="device_capabilities_output_bluetooth">Bluetooth-аудио</string>
+
+    <string name="device_capabilities_output_builtin">Встроенный вывод</string>
+
+    <string name="device_capabilities_output_digital">Цифровой вывод</string>
+
+    <string name="device_capabilities_output_other">Другой вывод</string>
+
+    <string name="device_capabilities_output_usb">USB-аудио</string>
+
+    <string name="device_capabilities_output_wired">Проводное аудио</string>
+
+    <string name="device_capabilities_outputs_empty">Android не сообщил ни одного маршрута вывода.</string>
+
+    <string name="device_capabilities_outputs_title">Обнаруженные устройства вывода</string>
+
+    <string name="device_capabilities_playback_path_title">Путь воспроизведения</string>
+
+    <string name="device_capabilities_ready_title">Готово к воспроизведению</string>
+
+    <string name="device_capabilities_renderers_count">%1$s рендереров</string>
+
+    <string name="device_capabilities_report_copied">Отчёт скопирован в буфер обмена</string>
+
+    <string name="device_capabilities_report_copy">Копировать</string>
+
+    <string name="device_capabilities_report_description">Создайте диагностический отчёт для отправки, чтобы помочь нам выявить проблемы с воспроизведением или медленным сканированием. Отчёт содержит только данные об устройстве, медиатеке и времени выполнения — без путей к файлам, названий треков и исполнителей.</string>
+
+    <string name="device_capabilities_report_generate">Создать отчёт</string>
+
+    <string name="device_capabilities_report_regenerate">Пересоздать</string>
+
+    <string name="device_capabilities_report_share">Поделиться</string>
+
+    <string name="device_capabilities_report_share_title">Отчёт о производительности Meloa</string>
+
+    <string name="device_capabilities_report_title">Отчёт о производительности</string>
+
+    <string name="device_capabilities_review_title">Требуется проверка воспроизведения</string>
+
+    <string name="device_capabilities_storage_available">Доступно</string>
+
+    <string name="device_capabilities_storage_cloud_count">%1$d облачных треков</string>
+
+    <string name="device_capabilities_storage_device_used">Использовано на устройстве</string>
+
+    <string name="device_capabilities_storage_less_than_one_percent">&lt;1%</string>
+
+    <string name="device_capabilities_storage_music_count">%1$d локальных треков</string>
+
+    <string name="device_capabilities_storage_music_footprint">Занято музыкой</string>
+
+    <string name="device_capabilities_storage_music_size">Размер музыки</string>
+
+    <string name="device_capabilities_storage_percent">%1$d%%</string>
+
+    <string name="device_capabilities_storage_title">Локальное хранилище музыки</string>
+
+    <string name="device_capabilities_storage_total">Всего %1$s</string>
+
+    <string name="device_capabilities_storage_unavailable_count">%1$d файлов недоступно для чтения</string>
+
+    <string name="device_capabilities_unknown_short">--</string>
+
+    <string name="device_capabilities_yes">Да</string>
+
+    <string name="device_info_title">Информация об устройстве</string>
+
+    <string name="device_key_android_version">Версия Android</string>
+
+    <string name="device_key_brand">Бренд</string>
+
+    <string name="device_key_device">Устройство</string>
+
+    <string name="device_key_hardware">Аппаратная платформа</string>
+
+    <string name="device_key_manufacturer">Производитель</string>
+
+    <string name="device_key_model">Модель</string>
+
+    <string name="device_key_sdk_version">Версия SDK</string>
+
+    <string name="device_label_low_latency">Поддержка низкой задержки</string>
+
+    <string name="device_label_pro_audio">Поддержка Pro Audio</string>
+
+    <string name="device_label_sample_rate">Частота дискретизации</string>
+
+    <string name="device_section_exoplayer">Движок ExoPlayer</string>
+
+    <string name="device_value_hz">%1$d Гц</string>
+</resources>

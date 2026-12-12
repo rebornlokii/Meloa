@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transition_active_status">Stato attivo</string>
+
+    <string name="transition_curves_subtitle">Regola fine la pendenza audio</string>
+
+    <string name="transition_curves_title">Curve di volume</string>
+
+    <string name="transition_custom_override_body">Abilita per impostare regole specifiche per questa playlist.</string>
+
+    <string name="transition_custom_override_title">Sovrascrittura personalizzata</string>
+
+    <string name="transition_duration_subtitle_format">%1$ds sovrapposizione totale</string>
+
+    <string name="transition_duration_title">Durata transizione</string>
+
+    <string name="transition_fade_in">Dissolvenza in entrata</string>
+
+    <string name="transition_fade_out">Dissolvenza in uscita</string>
+
+    <string name="transition_intro_global">Questa configurazione si applica a tutte le sorgenti di riproduzione a meno che non venga sovrascritta.</string>
+
+    <string name="transition_intro_playlist">Configura il comportamento predefinito per questa playlist specifica.</string>
+
+    <string name="transition_mode_crossfade">Crossfade</string>
+
+    <string name="transition_mode_none">Nessuna</string>
+
+    <string name="transition_overlap_explanation_format">I brani si sovrapporranno per %1$ds</string>
+
+    <string name="transition_reset_cd">Reimposta</string>
+
+    <string name="transition_save_cd">Salva</string>
+
+    <string name="transition_snackbar_saved">Modifiche salvate correttamente</string>
+
+    <string name="transition_snackbar_using_global">Uso impostazioni predefinite globali</string>
+
+    <string name="transition_status_custom_override">Sovrascrittura personalizzata</string>
+
+    <string name="transition_status_following_global">Segue globale</string>
+
+    <string name="transition_status_global_default">Predefinito globale</string>
+
+    <string name="transition_status_playlist_default">Predefinito playlist</string>
+
+    <string name="transition_style_subtitle">Come i brani si fondono insieme</string>
+
+    <string name="transition_style_title">Stile transizione</string>
+
+    <string name="transition_title_global">Transizioni globali</string>
+
+    <string name="transition_title_playlist_rules">Regole playlist</string>
+
+    <string name="transition_visualizer_current">Brano attuale</string>
+
+    <string name="transition_visualizer_next">Brano successivo</string>
+</resources>

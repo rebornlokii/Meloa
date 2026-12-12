@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_lyrics_align_center">Выровнять текст по центру</string>
+
+    <string name="cd_lyrics_align_left">Выровнять текст по левому краю</string>
+
+    <string name="cd_lyrics_align_right">Выровнять текст по правому краю</string>
+
+    <string name="cd_refresh_lyrics">Обновить тексты</string>
+
+    <string name="exp_blur_strength">Сила размытия</string>
+
+    <string name="exp_blur_strength_subtitle">Настройте интенсивность эффекта размытия.</string>
+
+    <string name="exp_blur_strength_value">%1$.1fx</string>
+
+    <string name="exp_lyric_blur_subtitle">Применяет эффект глубины резкости к неактивным строкам текста.</string>
+
+    <string name="exp_lyric_blur_title">Эффект размытия текста</string>
+
+    <string name="failed_to_fetch_lyrics_from_remote">Не удалось загрузить текст песни из сети</string>
+
+    <string name="failed_to_search_for_lyrics">Не удалось найти текст песни</string>
+
+    <string name="fetch_lyrics_show_options_subtitle">Всегда открывать список вариантов вместо автоматического выбора первого совпадения</string>
+
+    <string name="fetch_lyrics_show_options_title">Показывать варианты текста</string>
+
+    <string name="found_n_matches_format">Найдено совпадений: %d</string>
+
+    <string name="loading_lyrics">Загрузка текста песни…</string>
+
+    <string name="local_lrc_already_available">Локальный файл текста (.lrc) уже найден. Онлайн-поиск пропущен.</string>
+
+    <string name="lyrics">Текст песни</string>
+
+    <string name="lyrics_already_available">Текст песни уже доступен. Онлайн-поиск пропущен.</string>
+
+    <string name="lyrics_background_vocals_subtitle">Показывать бэк-вокал мелким шрифтом под основной строкой</string>
+
+    <string name="lyrics_background_vocals_title">Бэк-вокал</string>
+
+    <string name="lyrics_cd_options">Параметры текста песни</string>
+
+    <string name="lyrics_copied">Текст песни скопирован в буфер обмена</string>
+
+    <string name="lyrics_copy_line_action">Копировать строку</string>
+
+    <string name="lyrics_custom_search_hint">Не удалось автоматически найти текст песни. Вы можете изменить название трека или исполнителя и выполнить поиск вручную.</string>
+
+    <string name="lyrics_duet_layout_subtitle">Размещать исполнителей по разные стороны, если в тексте отмечены голоса (v1:, v2:)</string>
+
+    <string name="lyrics_duet_layout_title">Режим дуэта</string>
+
+    <string name="lyrics_embedded_already_available">Встроенный текст песни уже найден. Онлайн-поиск пропущен.</string>
+
+    <string name="lyrics_fetch_timeout">Время ожидания истекло. Проверьте подключение к интернету.</string>
+
+    <string name="lyrics_highlight_style_classic">Мгновенно</string>
+
+    <string name="lyrics_highlight_style_classic_desc">Каждый слог загорается сразу, как только начинается</string>
+
+    <string name="lyrics_highlight_style_fade">Проявление</string>
+
+    <string name="lyrics_highlight_style_fade_desc">Каждый слог плавно проявляется, пока он звучит</string>
+
+    <string name="lyrics_highlight_style_subtitle">Как подсвечивается текст с пословной синхронизацией во время пения</string>
+
+    <string name="lyrics_highlight_style_title">Подсветка слов</string>
+
+    <string name="lyrics_highlight_style_wipe">Градиентная волна</string>
+
+    <string name="lyrics_highlight_style_wipe_desc">Мягкая граница плавно проходит по каждому слову, пока оно звучит</string>
+
+    <string name="lyrics_line_copied">Строка скопирована в буфер обмена</string>
+
+    <string name="lyrics_mode_static">Статический</string>
+
+    <string name="lyrics_mode_synced">Синхронизированный</string>
+
+    <string name="lyrics_more_adjust_sync">Настроить синхронизацию</string>
+
+    <string name="lyrics_more_alignment">Выравнивание</string>
+
+    <string name="lyrics_more_appearance">Внешний вид</string>
+
+    <string name="lyrics_more_controls">Управление</string>
+
+    <string name="lyrics_more_copy_lyrics">Копировать текст песни</string>
+
+    <string name="lyrics_more_dialog_reset_message">Вы уверены, что хотите сбросить текст песни для этого трека?</string>
+
+    <string name="lyrics_more_dialog_reset_title">Сбросить текст песни?</string>
+
+    <string name="lyrics_more_disable_immersive_once">Отключить иммерсивный режим (один раз)</string>
+
+    <string name="lyrics_more_hide_sync_controls">Скрыть элементы синхронизации</string>
+
+    <string name="lyrics_more_keep_screen_on">Не выключать экран</string>
+
+    <string name="lyrics_more_show_romanization">Показать романизацию</string>
+
+    <string name="lyrics_more_show_translations">Показать переводы</string>
+
+    <string name="lyrics_network_error">Ошибка сети. Проверьте подключение к интернету.</string>
+
+    <string name="lyrics_not_found">Текст песни не найден</string>
+
+    <string name="lyrics_offset_minus_half">−.5</string>
+
+    <string name="lyrics_offset_minus_point_one">−.1</string>
+
+    <string name="lyrics_offset_plus_half">+.5</string>
+
+    <string name="lyrics_offset_plus_point_one">+.1</string>
+
+    <string name="lyrics_offset_seconds_fmt">%1$+.1fс</string>
+
+    <string name="lyrics_offset_zero">0с</string>
+
+    <string name="lyrics_provided_by">Текст предоставлен</string>
+
+    <string name="lyrics_remote_disabled">Онлайн-поиск текстов отключён в настройках.</string>
+
+    <string name="lyrics_save_failed">Не удалось сохранить текст песни</string>
+
+    <string name="lyrics_saved_successfully">Текст песни успешно сохранён</string>
+
+    <string name="lyrics_server_error">Ошибка сервера (код %d). Повторите попытку позже.</string>
+
+    <string name="lyrics_synced_badge">СИНХР.</string>
+
+    <string name="no_lyrics_to_save">Нет текста песни для сохранения</string>
+
+    <string name="refresh_lyrics_processing">Обработка: %1$d из %2$d песен</string>
+
+    <string name="refresh_lyrics_subtitle">Автоматически получить тексты для всех песен через lrclib.</string>
+
+    <string name="refresh_lyrics_title">Обновить тексты песен</string>
+
+    <string name="reset_imported_lyrics">Сбросить импортированный текст</string>
+
+    <string name="save_lyrics_dialog_message">Выберите версию для сохранения:</string>
+
+    <string name="save_lyrics_dialog_title">Сохранить текст песни</string>
+
+    <string name="save_plain_lyrics">Обычный текст</string>
+
+    <string name="save_synced_lyrics">Синхронизированный (с таймкодами)</string>
+
+    <string name="search_lyrics_online_prompt">Хотите выполнить поиск текста песни в интернете?</string>
+
+    <string name="searched_for_x_format">Искали \"%s\"</string>
+
+    <string name="searching_lyrics">Поиск текста песни…</string>
+
+    <string name="song_field_artist_optional">Исполнитель (необязательно)</string>
+</resources>

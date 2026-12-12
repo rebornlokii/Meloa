@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_contributions_format">%1$d вклад.</string>
+
+    <string name="about_licenses_sheet_subtitle">Стороннее ПО, шрифты и данные, входящие в состав приложения.</string>
+
+    <string name="about_licenses_subtitle">Библиотеки с открытым исходным кодом, шрифты и встроенные данные</string>
+
+    <string name="about_licenses_title">Лицензии и авторство</string>
+
+    <string name="about_link_fdroid_subtitle">Доступно в каталоге F-Droid</string>
+
+    <string name="about_link_fdroid_title">F-Droid</string>
+
+    <string name="about_link_source_title">Исходный код</string>
+
+    <string name="about_maintainer_subtitle">Сопровождение FOSS-версии и оригинальной (не-FOSS) версии.</string>
+
+    <string name="about_maintainer_title">Сопровождающие</string>
+
+    <string name="about_project_subtitle">Исходный код, выпуски и точки входа в сообщество.</string>
+
+    <string name="about_project_title">Проект</string>
+
+    <string name="about_signal_community_first">Ориентирован на сообщество</string>
+
+    <string name="about_signal_material3">Material 3 Expressive</string>
+
+    <string name="about_signal_open_source">Открытый исходный код</string>
+
+    <string name="about_support_body">Помогите поддерживать, проверять и тестировать FOSS-версию на реальных Android-устройствах.</string>
+
+    <string name="about_support_chip_ci">CI и выпуски</string>
+
+    <string name="about_support_chip_foss">Сопровождение FOSS</string>
+
+    <string name="about_support_chip_streaming">Музыка на своём сервере</string>
+
+    <string name="about_support_cta">Поддержать на GitHub</string>
+
+    <string name="about_support_eyebrow">GitHub Sponsors</string>
+
+    <string name="about_support_title">Поддержите Meloa</string>
+
+    <string name="about_tagline">Локальная музыка, стриминг со своего сервера и Material 3 в одном FOSS-плеере.</string>
+
+    <string name="about_version_format">Версия v%1$s</string>
+
+    <string name="cd_about_open_link">Открыть %1$s</string>
+
+    <string name="cd_contributor_avatar">Аватар %1$s</string>
+
+    <string name="cd_contributor_icon">Значок %1$s</string>
+
+    <string name="cd_open_github_profile">Открыть профиль GitHub</string>
+
+    <string name="cd_open_telegram_profile">Открыть профиль Telegram</string>
+
+    <string name="licenses_cd_clear_search">Очистить поиск</string>
+
+    <string name="licenses_cd_close">Закрыть</string>
+
+    <string name="licenses_cd_copy">Копировать текст лицензии</string>
+
+    <string name="licenses_detail_license">Лицензия</string>
+
+    <string name="licenses_detail_section">Раздел</string>
+
+    <string name="licenses_detail_source">Источник</string>
+
+    <string name="licenses_empty_results">Нет лицензий по запросу «%1$s»</string>
+
+    <string name="licenses_search_placeholder">Поиск библиотек или лицензий…</string>
+
+    <string name="licenses_tab_all">Все</string>
+
+    <string name="licenses_tab_contributors">Участники</string>
+
+    <string name="licenses_tab_data">Данные</string>
+
+    <string name="licenses_tab_fonts">Шрифты</string>
+
+    <string name="licenses_tab_libraries">Библиотеки</string>
+
+    <string name="licenses_tab_raw_notice">Текст уведомления</string>
+
+    <string name="licenses_toast_copied">Текст лицензии скопирован в буфер обмена</string>
+
+    <string name="screen_about">О приложении</string>
+</resources>

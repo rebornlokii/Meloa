@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beta_sheet_avoid_1">\"Çalışmıyor\" gibi genel raporlar.</string>
+
+    <string name="beta_sheet_avoid_2">Tek bir sorun içinde birden fazla ilgisiz problem.</string>
+
+    <string name="beta_sheet_avoid_3">Kişisel veri içeren düzenlenmemiş günlükler veya ekran görüntüleri.</string>
+
+    <string name="beta_sheet_avoid_title">Lütfen kaçının</string>
+
+    <string name="beta_sheet_before_1">Tekrarlamamak için mevcut açık ve kapalı sorunları arayın.</string>
+
+    <string name="beta_sheet_before_2">En son Meloa sürümüne güncelleyin ve sorunun hâlâ devam ettiğini doğrulayın.</string>
+
+    <string name="beta_sheet_before_3">Uygulamayı yeniden başlatın ve sorunun devam ettiğini onaylayın.</string>
+
+    <string name="beta_sheet_before_4">Yeniden oluşturmaya çalışın ve tam adımları not alın.</string>
+
+    <string name="beta_sheet_before_title">Sorun açmadan önce</string>
+
+    <string name="beta_sheet_bug_actual">Mevcut davranış:</string>
+
+    <string name="beta_sheet_bug_expected">Beklenen davranış:</string>
+
+    <string name="beta_sheet_bug_frequency">Ne sıklıkla oluyor? Her zaman / Bazen / Nadiren.</string>
+
+    <string name="beta_sheet_bug_logs">Günlükler / yığın izi: varsa.</string>
+
+    <string name="beta_sheet_bug_screenshot">Ekran görüntüsü / video: varsa.</string>
+
+    <string name="beta_sheet_bug_steps">Oynatma/yeniden oluşturma adımları: 1. 2. 3.</string>
+
+    <string name="beta_sheet_bug_summary">Kısa özet:</string>
+
+    <string name="beta_sheet_bug_summary_text">Bir şey yanlış davrandığında veya çöktüğünde bu alanları kopyalayın.</string>
+
+    <string name="beta_sheet_bug_template_title">Hata Raporu</string>
+
+    <string name="beta_sheet_bug_title">Hata raporu</string>
+
+    <string name="beta_sheet_env_android">Android sürümü:</string>
+
+    <string name="beta_sheet_env_device">Cihaz modeli:</string>
+
+    <string name="beta_sheet_env_extra">Ek bağlam: SD kart kullanımı, özel ayarlar, izinler vb.</string>
+
+    <string name="beta_sheet_env_source">Kurulum kaynağı: GitHub sürümü, hata ayıklama yapısı, gecelik yapı vb.</string>
+
+    <string name="beta_sheet_env_title">Ortam</string>
+
+    <string name="beta_sheet_env_version">Meloa sürümü:</string>
+
+    <string name="beta_sheet_expect_1">Beklenmedik hatalar, çökmeler veya tamamlanmamış özellikler olabilir.</string>
+
+    <string name="beta_sheet_expect_2">Bazı özellikler önceden haber verilmeksizin değişebilir veya kaldırılabilir.</string>
+
+    <string name="beta_sheet_expect_3">Beta yapıları resmi sürümlerden daha kararsız olabilir.</string>
+
+    <string name="beta_sheet_expect_4">Bilinen bir sorunu bildirmeden önce her zaman güncellemeleri kontrol edin.</string>
+
+    <string name="beta_sheet_expect_summary">Beta yapılarının test sırasında neleri değiştirebileceği, bozabileceği veya iyileştirebileceği.</string>
+
+    <string name="beta_sheet_expect_title">Ne beklemeli</string>
+
+    <string name="beta_sheet_feature_alternatives">Değerlendirilen alternatifler: Başka yaklaşımlar?</string>
+
+    <string name="beta_sheet_feature_mockup">Varsa taslak veya referans görsel.</string>
+
+    <string name="beta_sheet_feature_problem">Problem tanımı: Hangi sorunu çözmeye çalışıyorsunuz?</string>
+
+    <string name="beta_sheet_feature_scope">Kapsam: Hangi ekranlar veya akışlar etkileniyor?</string>
+
+    <string name="beta_sheet_feature_solution">Önerilen çözüm: Nasıl çalışmalı?</string>
+
+    <string name="beta_sheet_feature_summary">Yeni bir özellik veya iyileştirme istediğinizde bu alanları kopyalayın.</string>
+
+    <string name="beta_sheet_feature_title">Özellik isteği</string>
+
+    <string name="beta_sheet_github_body">Önce arayın, ardından hatalar, çökmeler, istekler veya sorular için odaklanmış bir rapor açın.</string>
+
+    <string name="beta_sheet_github_title">GitHub sorun kısayolu</string>
+
+    <string name="beta_sheet_issue_type_bug">Hata raporu: Bir şey yanlış davranıyor.</string>
+
+    <string name="beta_sheet_issue_type_feature">Özellik isteği: Yeni bir özellik veya iyileştirme ekle.</string>
+
+    <string name="beta_sheet_issue_type_question">Soru: Etkinse Tartışmalar\'ı kullanın veya soru etiketiyle bir sorun açın.</string>
+
+    <string name="beta_sheet_issue_type_title">Hangi sorun türü?</string>
+
+    <string name="beta_sheet_nightly_access">Mevcutsa deponun GitHub Actions iş akışı artifacts bölümünden erişin.</string>
+
+    <string name="beta_sheet_nightly_body">Gecelik yapılar en son commit\'ten oluşturulur ve tamamlanmamış değişiklikler, geçici hatalar veya gerilimler içerebilir. Resmi sürümlerden daha deneyseldir.</string>
+
+    <string name="beta_sheet_nightly_report_body">Gecelik bir yapıdan sorun bildirirken, bunun resmi sürümde değil gecelik bir yapıda gerçekleştiğini her zaman belirtin. Mümkünse yapı tarihi, iş akışı çalıştırma adı veya numarası ya da commit SHA ekleyin. Aynı sorunun en son resmi sürümde de oluşup oluşmadığını da kontrol edin.</string>
+
+    <string name="beta_sheet_nightly_report_title">Gecelik sorunları bildirme</string>
+
+    <string name="beta_sheet_nightly_summary">Geceliklerin sürümlerden farkı ve bozulduğunda ne eklenmeli.</string>
+
+    <string name="beta_sheet_nightly_title">Gecelik yapılar</string>
+
+    <string name="beta_sheet_open_issues">Mevcut sorunları aç</string>
+
+    <string name="beta_sheet_privacy_body">Günlük, ekran görüntüsü veya video paylaşmadan önce kişisel veya özel bilgileri kaldırın.</string>
+
+    <string name="beta_sheet_privacy_title">Gizlilik notu</string>
+
+    <string name="beta_sheet_quality_summary">Raporu önceliklendirmesi kolay ve paylaşmaya güvenli yapın.</string>
+
+    <string name="beta_sheet_quality_title">Başlıklar, gizlilik ve kapsam</string>
+
+    <string name="beta_sheet_report_bug">Sorun veya çökme bildir</string>
+
+    <string name="beta_sheet_report_summary">Yeni bir sorun açmadan önce hızlı kontrol listesi.</string>
+
+    <string name="beta_sheet_report_title">Nasıl bildirilir</string>
+
+    <string name="beta_sheet_title_example_1">Ekolayzer: Ön ayar sekmeleri değiştirilirken gösterge kayıyor</string>
+
+    <string name="beta_sheet_title_example_2">Arama: Boş sorgu için geçmiş listesi görünmüyor</string>
+
+    <string name="beta_sheet_title_example_3">Özellik: \"Son Eklenenler\" çalma listesi sıralama seçeneği ekle</string>
+
+    <string name="beta_sheet_title_examples_title">İyi sorun başlıkları</string>
+
+    <string name="beta_sheet_welcome_body">Hata, çökme veya deneysel özellikler içerebilecek bir beta yapısı kullanıyorsunuz. Sorunları bildirerek geliştirmemize yardımcı olun.</string>
+
+    <string name="beta_sheet_welcome_body_stable">Kararlı sürüm yapısını kullanıyorsunuz. Nelerin yeni olduğunu görmek için değişiklik günlüğüne bakın ve düzgün çalışmayan her şeyi bildirin.</string>
+
+    <string name="beta_sheet_welcome_title">Hoş geldiniz: Meloa %1$s</string>
+</resources>

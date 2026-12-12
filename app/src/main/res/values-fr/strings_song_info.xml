@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_to_favorites">Ajouter aux favoris</string>
+
+    <string name="cd_album_icon">Album</string>
+
+    <string name="cd_artist_icon">Artiste</string>
+
+    <string name="cd_audio_format_icon">Format audio</string>
+
+    <string name="cd_choose_song_tone">Choisissez comment utiliser cette chanson comme son système</string>
+
+    <string name="cd_details_tab">Détails</string>
+
+    <string name="cd_disc_number_icon">Numéro de disque</string>
+
+    <string name="cd_duration_icon">Durée</string>
+
+    <string name="cd_edit_song_metadata">Modifier les métadonnées de la chanson</string>
+
+    <string name="cd_file_icon">Fichier</string>
+
+    <string name="cd_genre_icon">Genre</string>
+
+    <string name="cd_info_icon">Information</string>
+
+    <string name="cd_provider_icon">Fournisseur</string>
+
+    <string name="cd_remove_from_favorites">Retirer des favoris</string>
+
+    <string name="cd_replaygain_album">ReplayGain album</string>
+
+    <string name="cd_replaygain_track">ReplayGain piste</string>
+
+    <string name="cd_show_metadata_info">Afficher les informations</string>
+
+    <string name="cd_song_title_icon">Titre</string>
+
+    <string name="cd_track_number_icon">Numéro de piste</string>
+
+    <string name="edit_song_add_custom_field">Ajouter un champ de métadonnées</string>
+
+    <string name="edit_song_apply_cover_art">Appliquer la pochette</string>
+
+    <string name="edit_song_change_cover_art">Changer la pochette</string>
+
+    <string name="edit_song_cover_art_heading">Pochette</string>
+
+    <string name="edit_song_cover_art_hint">Sélectionnez une image carrée et ajustez-la pour que votre pochette soit superbe dans toute l\'application.</string>
+
+    <string name="edit_song_crop_dialog_hint">Pincez et glissez pour trouver le cadrage parfait.</string>
+
+    <string name="edit_song_crop_dialog_title">Ajuster votre pochette</string>
+
+    <string name="edit_song_custom_field_name">Nom du champ</string>
+
+    <string name="edit_song_custom_field_value">Valeur</string>
+
+    <string name="edit_song_custom_metadata_description">Définissez une note de 0 à 5 ou ajoutez des champs de texte tels que MOOD, COMMENT, YEAR ou BPM.</string>
+
+    <string name="edit_song_custom_metadata_formats">La note et les champs personnalisés peuvent être écrits dans les fichiers MP3, WAV, AIFF, FLAC, OGG, Opus, M4A, M4B et MP4.</string>
+
+    <string name="edit_song_custom_metadata_heading">Métadonnées facultatives</string>
+
+    <string name="edit_song_custom_metadata_invalid">Vérifiez les champs de métadonnées facultatifs.</string>
+
+    <string name="edit_song_delete_cover_art">Supprimer la pochette</string>
+
+    <string name="edit_song_got_it">Compris</string>
+
+    <string name="edit_song_info_dialog_body">L\'édition des métadonnées d\'une chanson peut affecter la façon dont elle est affichée et organisée dans votre bibliothèque. Les changements sont permanents et peuvent être irréversibles.</string>
+
+    <string name="edit_song_info_dialog_title">Édition des métadonnées de la chanson</string>
+
+    <string name="edit_song_rating">Note (0–5)</string>
+
+    <string name="edit_song_rating_not_set">Non définie</string>
+
+    <string name="edit_song_remove_custom_field">Supprimer le champ</string>
+
+    <string name="edit_song_toolbar_title">Modifier la chanson</string>
+
+    <string name="edit_song_unable_to_load_image">Impossible de charger l\'image sélectionnée</string>
+
+    <string name="placeholder_replaygain_album_example">-8.20</string>
+
+    <string name="placeholder_replaygain_track_example">-6.50</string>
+
+    <string name="song_field_album">Album</string>
+
+    <string name="song_field_album_artist">Artiste de l\'album</string>
+
+    <string name="song_field_artist">Artiste</string>
+
+    <string name="song_field_composer">Compositeur</string>
+
+    <string name="song_field_disc_number">Numéro de disque</string>
+
+    <string name="song_field_genre">Genre</string>
+
+    <string name="song_field_replaygain_album_db">ReplayGain album (dB)</string>
+
+    <string name="song_field_replaygain_track_db">ReplayGain piste (dB)</string>
+
+    <string name="song_field_title">Titre</string>
+
+    <string name="song_field_track_number">Numéro de piste</string>
+
+    <string name="song_info_choose_tone">Définir comme sonnerie/alarme</string>
+
+    <string name="song_info_label_duration">Durée</string>
+
+    <string name="song_info_label_path">Chemin</string>
+
+    <string name="song_info_label_provider">Fournisseur</string>
+
+    <string name="song_info_label_song_metadata">Infos chanson</string>
+
+    <string name="song_info_ringtone_failed">Impossible de définir la sonnerie : %1$s</string>
+
+    <string name="song_info_ringtone_local_only">Seules les chansons locales peuvent être utilisées comme sonneries.</string>
+
+    <string name="song_info_ringtone_missing_file">Impossible de préparer ce fichier audio pour la sonnerie.</string>
+
+    <string name="song_info_ringtone_permission_missing">La modification des paramètres système n\'a pas été activée.</string>
+
+    <string name="song_info_ringtone_permission_prompt">Activez l\'option Modifier les paramètres système, puis revenez dans Meloa pour terminer automatiquement.</string>
+
+    <string name="song_info_set_as_short">Définir comme</string>
+
+    <string name="song_info_share_chooser_title">Partager le fichier de la chanson via</string>
+
+    <string name="song_info_tab_details">Détails</string>
+
+    <string name="song_info_tab_info_badge">INFOS</string>
+
+    <string name="song_info_tab_options">Options</string>
+
+    <string name="song_info_tab_options_badge">OPTIONS</string>
+
+    <string name="song_info_tone_alarm_label">son d\'alarme</string>
+
+    <string name="song_info_tone_alarm_subtitle">Alarmes d\'horloge</string>
+
+    <string name="song_info_tone_alarm_title">Son d\'alarme</string>
+
+    <string name="song_info_tone_confirm_action">Définir le son</string>
+
+    <string name="song_info_tone_confirm_body">Définir « %1$s » comme votre %2$s ?</string>
+
+    <string name="song_info_tone_confirm_title">Confirmer le changement de son</string>
+
+    <string name="song_info_tone_notification_label">son de notification</string>
+
+    <string name="song_info_tone_notification_subtitle">Messages et alertes d\'application</string>
+
+    <string name="song_info_tone_notification_title">Son de notification</string>
+
+    <string name="song_info_tone_picker_body">Choisissez où Meloa doit installer ce son.</string>
+
+    <string name="song_info_tone_picker_title">Utiliser cette chanson comme</string>
+
+    <string name="song_info_tone_ringtone_label">sonnerie</string>
+
+    <string name="song_info_tone_ringtone_subtitle">Appels entrants</string>
+
+    <string name="song_info_tone_ringtone_title">Sonnerie du téléphone</string>
+
+    <string name="song_info_tone_success">« %1$s » a été défini comme votre %2$s</string>
+</resources>

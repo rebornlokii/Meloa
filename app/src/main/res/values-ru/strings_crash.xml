@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_report_clipboard_label">Журнал сбоя</string>
+
+    <string name="crash_report_date_line">Дата: %1$s</string>
+
+    <string name="crash_report_error_label">Ошибка:</string>
+
+    <string name="crash_report_share_chooser">Поделиться отчётом о сбое</string>
+
+    <string name="crash_report_share_subject">Отчёт о сбое Meloa</string>
+
+    <string name="crash_report_stack_preview_label">Стек вызовов (предпросмотр):</string>
+
+    <string name="crash_report_subtitle">Во время прошлого сеанса приложение аварийно завершилось. Помогите нам исправить проблему, отправив отчёт о сбое.</string>
+
+    <string name="crash_report_title">Упс! Что-то пошло не так</string>
+
+    <string name="toast_crash_log_copied">Журнал сбоя скопирован в буфер обмена</string>
+</resources>

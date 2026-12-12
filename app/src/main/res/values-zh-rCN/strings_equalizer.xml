@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_hidden">隐藏</string>
+
+    <string name="cd_reset_presets_default">恢复默认</string>
+
+    <string name="cd_visible">显示</string>
+
+    <string name="eq_band_bass">低音</string>
+
+    <string name="eq_band_bass_low">低音 / 低频</string>
+
+    <string name="eq_band_high_mids">中高音</string>
+
+    <string name="eq_band_low_mids">中低音</string>
+
+    <string name="eq_band_mid_high">中频 / 高频</string>
+
+    <string name="eq_band_treble">高音</string>
+
+    <string name="eq_bass_boost">低音增强</string>
+
+    <string name="eq_change_view_mode_cd">切换视图模式</string>
+
+    <string name="eq_custom_preset_cd">自定义预设</string>
+
+    <string name="eq_disable_cd">关闭均衡器</string>
+
+    <string name="eq_edit_presets_cd">编辑预设</string>
+
+    <string name="eq_edit_tab_title">编辑</string>
+
+    <string name="eq_effect_not_supported">不支持</string>
+
+    <string name="eq_effect_not_supported_device">此设备不支持</string>
+
+    <string name="eq_enable_cd">开启均衡器</string>
+
+    <string name="eq_frequency_response">频率响应</string>
+
+    <string name="eq_loudness">响度补偿</string>
+
+    <string name="eq_page_n">第 %1$d 页</string>
+
+    <string name="eq_presets_cd">预设</string>
+
+    <string name="eq_unit_hz">赫兹</string>
+
+    <string name="eq_virtualizer">虚拟环绕</string>
+
+    <string name="eq_volume">音量</string>
+
+    <string name="equalizer_action_save_new">另存为新预设</string>
+
+    <string name="equalizer_preset_name_label">预设名称</string>
+
+    <string name="equalizer_rename_preset_title">重命名预设</string>
+
+    <string name="equalizer_save_custom_preset_body">为你的均衡器预设设置名称。</string>
+
+    <string name="equalizer_save_custom_preset_title">保存自定义预设</string>
+
+    <string name="error_name_empty">名称不能为空</string>
+
+    <string name="manage_presets_title">管理预设</string>
+
+    <string name="presets_cd_delete">删除</string>
+
+    <string name="presets_cd_pin">置顶</string>
+
+    <string name="presets_cd_rename">重命名</string>
+
+    <string name="presets_cd_unpin">取消置顶</string>
+
+    <string name="presets_drag_hint">拖拽调整顺序 • 点击眼睛图标显示或隐藏</string>
+
+    <string name="presets_empty">暂无保存的自定义预设。</string>
+
+    <string name="presets_saved_title">已保存预设</string>
+
+    <string name="reset_presets_message">将会恢复预设的原始顺序与显示状态，是否继续？</string>
+
+    <string name="reset_presets_title">重置预设</string>
+</resources>

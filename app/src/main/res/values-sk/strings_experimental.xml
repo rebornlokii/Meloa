@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_art_quality_high_line">Vysoké (800 px) – najlepšia kvalita</string>
+
+    <string name="album_art_quality_low_line">Nízke (256 px) – vyšší výkon</string>
+
+    <string name="album_art_quality_medium_line">Stredné (512 px) – vyvážené</string>
+
+    <string name="album_art_quality_original_line">Pôvodné – najvyššia kvalita</string>
+
+    <string name="exp_album_art_resolution">Rozlíšenie obalov albumov</string>
+
+    <string name="exp_album_carousel_subtitle">Zobraziť obal a karusel až po rozbalení panela.</string>
+
+    <string name="exp_album_carousel_title">Karusel albumov</string>
+
+    <string name="exp_animated_lyrics_subtitle">Používa pružné animácie a vizuálne efekty textov skladieb. Na slabších zariadeniach sa animácie môžu trhať.</string>
+
+    <string name="exp_animated_lyrics_title">Animované texty skladieb (výkonné zariadenia)</string>
+
+    <string name="exp_apply_on_close_subtitle">Pri zbaľovaní sa po dosiahnutí prahovej hodnoty znova zobrazia zástupné prvky.</string>
+
+    <string name="exp_apply_on_close_title">Použiť aj pri zatváraní prehrávača</string>
+
+    <string name="exp_close_threshold_subtitle">Do akej miery sa musí panel zbaliť, kým ho vyplnia zástupné prvky.</string>
+
+    <string name="exp_close_threshold_title">Prah zbalenia</string>
+
+    <string name="exp_content_appears_at">Obsah sa zobrazí pri rozbalení na %1$d %%</string>
+
+    <string name="exp_delay_all_active_hint">Odkladá sa zobrazenie všetkých prvkov. Ak ich chcete nastaviť jednotlivo, vypnite možnosť Odložiť všetko.</string>
+
+    <string name="exp_delay_everything_subtitle">Obsah prehrávača sa zobrazí až po úplnom rozbalení panela.</string>
+
+    <string name="exp_delay_everything_title">Odložiť všetko</string>
+
+    <string name="exp_drag_release_bypass">Režim Ukončenie ťahania nepoužíva prahové hodnoty ani nastavenia zatvárania. Obsah sa prepne až po ukončení gesta ťahania panela.</string>
+
+    <string name="exp_drag_release_subtitle">Prepne obsah až po ukončení gesta.</string>
+
+    <string name="exp_drag_release_title">Ukončenie ťahania</string>
+
+    <string name="exp_expand_threshold_subtitle">Do akej miery sa musí panel rozbaliť, kým sa odložené prvky zobrazia.</string>
+
+    <string name="exp_expand_threshold_title">Prah rozbalenia</string>
+
+    <string name="exp_placeholders_after_collapse">Zástupné prvky sa zobrazia pri zbalení na %1$d %%</string>
+
+    <string name="exp_playback_controls_subtitle">Odložiť zobrazenie ovládania prehrávania, posunu a obľúbených.</string>
+
+    <string name="exp_playback_controls_title">Ovládanie prehrávania</string>
+
+    <string name="exp_player_ui_tweaks_section">Načítanie rozhrania prehrávača</string>
+
+    <string name="exp_progress_bar_subtitle">Zobraziť časovú os a časové údaje až po rozbalení panela.</string>
+
+    <string name="exp_progress_bar_title">Ukazovateľ priebehu</string>
+
+    <string name="exp_screen_title">Experimentálne funkcie</string>
+
+    <string name="exp_song_metadata_subtitle">Odložiť zobrazenie názvu, interpreta a ovládania textu a frontu.</string>
+
+    <string name="exp_song_metadata_title">Metadáta skladby</string>
+
+    <string name="exp_step1_delay_header">Krok 1 · Vyberte, čo sa má načítať neskôr</string>
+
+    <string name="exp_step2_placeholders_header">Krok 2 · Nastavte správanie zástupných prvkov</string>
+
+    <string name="exp_step3_trigger_header">Krok 3 · Vyberte, kedy sa má zobraziť skutočný obsah</string>
+
+    <string name="exp_threshold_subtitle">Podľa percenta rozbalenia.</string>
+
+    <string name="exp_threshold_title">Prahová hodnota</string>
+
+    <string name="exp_transparent_placeholders_subtitle">Zástupné prvky si ponechajú miesto v rozložení, ale nebudú viditeľné.</string>
+
+    <string name="exp_transparent_placeholders_title">Spriehľadniť zástupné prvky</string>
+
+    <string name="exp_trigger_mode_locked">Ak chcete vybrať režim zobrazenia, povoľte odloženie aspoň jedného prvku.</string>
+
+    <string name="exp_trigger_mode_unlocked">Vyberte jeden režim. Pri prahovej hodnote použite posuvníky. V režime Ukončenie ťahania sa čaká, kým panel pustíte.</string>
+
+    <string name="exp_use_placeholders_subtitle">Do rozbalenia panela ponechať na mieste odložených prvkov jednoduché zástupné prvky, aby sa rozloženie nemenilo.</string>
+
+    <string name="exp_use_placeholders_title">Použiť zástupné prvky pri odložení</string>
+
+    <string name="exp_visual_quality">Kvalita zobrazenia</string>
+
+    <string name="experimental_cd_selected">Vybrané</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="musicbrainz_applied">MusicBrainz-IDs gespeichert. Fehlendes Jahr und Platzhalternamen wurden ergänzt.</string>
+
+    <string name="musicbrainz_choose_match">MusicBrainz-Treffer auswählen</string>
+
+    <string name="musicbrainz_lookup">Auf MusicBrainz suchen</string>
+
+    <string name="musicbrainz_lookup_failed">MusicBrainz-Abfrage fehlgeschlagen</string>
+
+    <string name="musicbrainz_match_score">Übereinstimmung: %1$d %%</string>
+
+    <string name="musicbrainz_no_results">Keine passenden Aufnahmen gefunden.</string>
+
+    <string name="musicbrainz_save_failed_fallback">MusicBrainz-Metadaten konnten nicht gespeichert werden</string>
+
+    <string name="musicbrainz_search_failed_fallback">MusicBrainz-Suche fehlgeschlagen</string>
+
+    <string name="musicbrainz_searching">Suche nach passenden Aufnahmen…</string>
+</resources>

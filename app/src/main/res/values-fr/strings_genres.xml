@@ -1,6 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="library_tab_genres">Genres</string>
-    <string name="lib_empty_genres_title">Aucun genre trouvé</string>
+    <string name="add_custom_genre">Ajouter personnalisé</string>
+
+    <string name="add_custom_genre_title">Ajouter un genre personnalisé</string>
+
+    <string name="cd_genre_illustration">Illustration du genre</string>
+
+    <string name="genre_label_format">Genre : %1$s</string>
+
+    <string name="genre_name_label">Nom du genre</string>
+
+    <string name="genre_quick_fill">Remplissage rapide du genre</string>
+
+    <string name="genre_shuffle_label">%1$s en aléatoire</string>
+
+    <string name="genre_sort_album">Album</string>
+
+    <string name="genre_sort_artist">Artiste</string>
+
+    <string name="genre_sort_by">Trier par</string>
+
+    <string name="genre_sort_shuffle">Aléatoire</string>
+
+    <string name="genre_sort_title">Trier &amp; Lire</string>
+
+    <string name="genre_sort_title_opt">Titre</string>
+
     <string name="lib_empty_genres_subtitle">Les genres issus des tags de vos titres apparaîtront ici.</string>
+
+    <string name="lib_empty_genres_title">Aucun genre trouvé</string>
+
+    <string name="library_tab_genres">Genres</string>
+
+    <string name="nav_error_genre_id_missing">Erreur : ID de genre manquant</string>
+
+    <string name="new_genre">Nouveau genre</string>
+
+    <string name="quick_fill">Remplissage rapide</string>
+
+    <string name="quick_fill_choose_genre">Choisir le genre</string>
+
+    <string name="quick_fill_select_songs">Sélectionner des chansons</string>
+
+    <string name="search_songs_label">Rechercher des chansons</string>
+
+    <string name="select_a_genre">Sélectionner un genre</string>
+
+    <string name="select_icon">Sélectionner l\'icône</string>
 </resources>

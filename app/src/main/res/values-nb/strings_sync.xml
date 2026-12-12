@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_rebuild_database_message">Dette vil gjenoppbygge musikkbiblioteket ditt helt fra bunnen av. Alle importerte sangtekster, favoritter og egendefinerte metadata vil gå tapt. Denne handlingen kan ikke angres.</string>
+
+    <string name="dialog_rebuild_database_title">Gjenoppbygg database?</string>
+
+    <string name="library_background_sync_cache">Rydder albumkunst-cache…</string>
+
+    <string name="library_background_sync_cloud">Synkroniserer skykilder…</string>
+
+    <string name="library_background_sync_lyrics">Skanner sangtekster…</string>
+
+    <string name="rebuild">Gjenoppbygg</string>
+
+    <string name="sync_complete">Synkronisering fullført</string>
+
+    <string name="sync_failed_toast">Biblioteksynkronisering mislyktes. Dra ned for å oppdatere og prøv igjen.</string>
+
+    <string name="sync_files_progress">%1$d av %2$d filer</string>
+
+    <string name="sync_in_progress">Synkroniserer bibliotek…</string>
+
+    <string name="sync_indicator_rebuilding">Gjenoppbygger database</string>
+
+    <string name="sync_pending">Venter…</string>
+
+    <string name="sync_percent">%1$d%%</string>
+
+    <string name="sync_phase_cleaning_cache">Rydder albumkunst-cache</string>
+
+    <string name="sync_phase_completing">Fullfører synkronisering</string>
+
+    <string name="sync_phase_preparing">Forbereder synkronisering</string>
+
+    <string name="sync_phase_processing_tracks">Behandler spor</string>
+
+    <string name="sync_phase_reading_mediastore">Leser MediaStore</string>
+
+    <string name="sync_phase_saving_db">Lagrer til database</string>
+
+    <string name="sync_phase_scanning_lrc">Skanner sangtekstfiler</string>
+
+    <string name="sync_phase_syncing_cloud">Synkroniserer skykilder</string>
+
+    <string name="sync_preparing_library">Forbereder biblioteket ditt…</string>
+
+    <string name="sync_processing">Behandler filer…</string>
+
+    <string name="sync_progress_detailed">%1$s • %2$d%% (%3$d/%4$d)</string>
+
+    <string name="sync_progress_indeterminate">%1$s…</string>
+
+    <string name="sync_scanned_count">Skannet %1$d av %2$d sanger</string>
+
+    <string name="sync_scanning">Skanner musikkfiler…</string>
+
+    <string name="syncing_library">Synkroniserer bibliotek…</string>
+
+    <string name="toast_rebuilding_database">Gjenoppbygger database…</string>
+</resources>

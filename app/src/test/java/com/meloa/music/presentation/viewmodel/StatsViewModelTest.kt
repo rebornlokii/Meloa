@@ -60,7 +60,7 @@ class StatsViewModelTest {
         mockk(relaxed = true) {
             every { filesDir } returns createTempDirectory("stats-view-model-test-").toFile()
             every {
-                getString(R.string.presentation_batch_g_stats_week_label, *anyVararg())
+                getString(R.string.stats_week_label, *anyVararg())
             } returns "Week"
         }
     )

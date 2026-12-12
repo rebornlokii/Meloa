@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_app_version">应用版本</string>
+
+    <string name="backup_cd_clear_selection">清空选择</string>
+
+    <string name="backup_cd_select_all">全选</string>
+
+    <string name="backup_confirm_export_pxpl">导出 .pxpl</string>
+
+    <string name="backup_created">创建时间</string>
+
+    <string name="backup_details">备份详情</string>
+
+    <string name="backup_device">设备</string>
+
+    <string name="backup_dialog_creating">正在创建备份</string>
+
+    <string name="backup_dialog_restoring">正在恢复备份</string>
+
+    <string name="backup_dialog_supporting_export">勾选需要打包进备份文件的内容</string>
+
+    <string name="backup_encrypt_subtitle">使用密码保护备份文件（AES-256），恢复时需要输入该密码</string>
+
+    <string name="backup_encrypt_title">加密备份</string>
+
+    <string name="backup_encrypted_prompt_body">此备份受密码保护，请输入密码以继续</string>
+
+    <string name="backup_encrypted_prompt_title">加密备份</string>
+
+    <string name="backup_entries_replace_current">%1$d 条数据 · 将会覆盖当前数据</string>
+
+    <string name="backup_entries_will_replace">共%1$d条数据 · 将覆盖当前内容</string>
+
+    <string name="backup_exporting">正在导出</string>
+
+    <string name="backup_history_modules_line">%1$d个模块 · 版本v%2$s · 数据库架构v%3$d</string>
+
+    <string name="backup_how_body">勾选需要备份模块，导出.pxpl文件；恢复只会覆盖你选中的模块。</string>
+
+    <string name="backup_how_title">备份工作说明</string>
+
+    <string name="backup_importing">正在导入</string>
+
+    <string name="backup_invalid_format">备份文件无效：%1$s</string>
+
+    <string name="backup_manifest_device_line">%1$s %2$s</string>
+
+    <string name="backup_manifest_schema_v">版本 %1$d</string>
+
+    <string name="backup_modules_selected">已选择 %1$d / %2$d 个模块</string>
+
+    <string name="backup_password_confirm_hint">确认密码</string>
+
+    <string name="backup_password_hint">备份密码</string>
+
+    <string name="backup_password_mismatch">两次输入的密码不一致</string>
+
+    <string name="backup_password_too_short">请至少输入 4 个字符</string>
+
+    <string name="backup_progress_preparing_backup">正在准备备份</string>
+
+    <string name="backup_progress_preparing_restore">正在准备恢复</string>
+
+    <string name="backup_progress_starting_backup_task">开始备份任务</string>
+
+    <string name="backup_progress_starting_task">开始恢复任务</string>
+
+    <string name="backup_restore_modules">恢复模块</string>
+
+    <string name="backup_restore_selected">恢复选中项</string>
+
+    <string name="backup_restoring">正在恢复</string>
+
+    <string name="backup_schema">数据架构版本</string>
+
+    <string name="backup_sections_selected_format">已选择 %1$d / %2$d 模块</string>
+
+    <string name="backup_step_format">步骤 %1$d / %2$d</string>
+
+    <string name="backup_summary_all">已选择全部模块</string>
+
+    <string name="backup_summary_none">未选择任何备份模块</string>
+
+    <string name="backup_summary_partial">已选择 %1$d / %2$d 个模块</string>
+
+    <string name="backup_transfer_in_progress">正在处理…</string>
+
+    <string name="backup_transfer_progress">正在传输数据…</string>
+
+    <string name="backup_unknown">未知</string>
+
+    <string name="backup_unlock">解锁</string>
+
+    <string name="backup_wrong_password">密码错误，请重试</string>
+
+    <string name="data_exported_successfully">数据导出成功</string>
+
+    <string name="data_restored_successfully">数据恢复成功</string>
+
+    <string name="export_failed_format">导出失败：%1$s</string>
+
+    <string name="import_backup_hint">选择 .pxpl 备份文件，下一步选择需要恢复的模块</string>
+
+    <string name="import_backup_toolbar_title">导入备份</string>
+
+    <string name="import_browse_file">浏览文件</string>
+
+    <string name="import_inspecting">正在校验文件…</string>
+
+    <string name="import_no_recent_subtitle">曾经导入过的备份会展示在这里</string>
+
+    <string name="import_no_recent_title">无历史备份</string>
+
+    <string name="import_recent_backups">最近备份</string>
+
+    <string name="restore_completed_partial_issues">恢复完成，但存在部分未解决问题</string>
+
+    <string name="restore_completed_success">备份恢复成功</string>
+
+    <string name="restore_could_not_complete">无法完成恢复：%1$s</string>
+
+    <string name="restore_failed_format">恢复失败：%1$s</string>
+
+    <string name="restore_partial_unresolved_format">恢复完成，部分项目处理失败：%1$s</string>
+</resources>

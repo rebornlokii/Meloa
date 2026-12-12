@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_app_name" translatable="false">Meloa Music</string>
+
+    <string name="about_contributions_format">%1$d contrib.</string>
+
+    <string name="about_licenses_sheet_subtitle">Third-party software, fonts and data bundled with this app.</string>
+
+    <string name="about_licenses_subtitle">Open-source libraries, fonts and bundled data</string>
+
+    <string name="about_licenses_title">Licenses &amp; attribution</string>
+
+    <string name="about_link_github_subtitle">Available on the github catalog</string>
+
+    <string name="about_link_github_title">github</string>
+
+    <string name="about_link_source_subtitle" translatable="false">github.com/rebornlokii/Meloa</string>
+
+    <string name="about_link_source_title">Source code</string>
+
+    <string name="about_maintainer_subtitle">Maintainers and original authors.</string>
+
+    <string name="about_maintainer_title">Credits</string>
+
+    <string name="about_project_subtitle">Source and community entry points.</string>
+
+    <string name="about_project_title">Project</string>
+
+    <string name="about_signal_community_first">Community-first</string>
+
+    <string name="about_signal_material3">Material 3 expressive</string>
+
+    <string name="about_signal_open_source">Open source</string>
+
+    <string name="about_tagline">Local-first music, self-hosted streaming, and Material 3 craft in one FOSS player.</string>
+
+    <string name="about_version_format">Version v%1$s</string>
+
+    <string name="cd_about_open_link">Open %1$s</string>
+
+    <string name="cd_contributor_avatar">Avatar of %1$s</string>
+
+    <string name="cd_contributor_icon">Icon of %1$s</string>
+
+    <string name="cd_open_github_profile">Open GitHub profile</string>
+
+    <string name="cd_open_telegram_profile">Open Telegram profile</string>
+
+    <string name="licenses_cd_clear_search">Clear search</string>
+
+    <string name="licenses_cd_close">Close</string>
+
+    <string name="licenses_cd_copy">Copy license text</string>
+
+    <string name="licenses_detail_license">License</string>
+
+    <string name="licenses_detail_section">Section</string>
+
+    <string name="licenses_detail_source">Source</string>
+
+    <string name="licenses_empty_results">No licenses match \"%1$s\"</string>
+
+    <string name="licenses_search_placeholder">Search libraries or licenses…</string>
+
+    <string name="licenses_tab_all">All</string>
+
+    <string name="licenses_tab_contributors">Contributors</string>
+
+    <string name="licenses_tab_data">Data</string>
+
+    <string name="licenses_tab_fonts">Fonts</string>
+
+    <string name="licenses_tab_libraries">Libraries</string>
+
+    <string name="licenses_tab_raw_notice">Raw notice</string>
+
+    <string name="licenses_toast_copied">License text copied to clipboard</string>
+
+    <string name="screen_about">About</string>
+</resources>

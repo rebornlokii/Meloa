@@ -95,7 +95,7 @@ class RecentlyPlayedSectionTest {
     fun pillExposesMoreOptionsLongClickActionToAccessibility() {
         setSection()
         val label = InstrumentationRegistry.getInstrumentation().targetContext
-            .getString(R.string.presentation_batch_b_more_options)
+            .getString(R.string.more_options)
 
         composeRule.onNodeWithText(songs[0].title).assert(
             SemanticsMatcher("has long click labelled '$label'") { node ->

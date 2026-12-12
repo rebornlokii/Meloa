@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_hidden">مخفي</string>
+
+    <string name="cd_reset_presets_default">إعادة تعيين للوضع الافتراضي</string>
+
+    <string name="cd_visible">مرئي</string>
+
+    <string name="eq_band_bass">الباس (الترددات المنخفضة)</string>
+
+    <string name="eq_band_bass_low">الباس / منخفض</string>
+
+    <string name="eq_band_high_mids">الترددات المتوسطة المرتفعة</string>
+
+    <string name="eq_band_low_mids">الترددات المتوسطة المنخفضة</string>
+
+    <string name="eq_band_mid_high">متوسط / مرتفع</string>
+
+    <string name="eq_band_treble">التريبل (الترددات الحادة)</string>
+
+    <string name="eq_bass_boost">تضخيم الباس (Bass Boost)</string>
+
+    <string name="eq_change_view_mode_cd">تغيير وضع العرض</string>
+
+    <string name="eq_custom_preset_cd">إعداد مخصص</string>
+
+    <string name="eq_disable_cd">تعطيل موازن الصوت</string>
+
+    <string name="eq_edit_presets_cd">تعديل الإعدادات المسبقة</string>
+
+    <string name="eq_edit_tab_title">تعديل</string>
+
+    <string name="eq_effect_not_supported">غير مدعوم</string>
+
+    <string name="eq_effect_not_supported_device">غير مدعوم على هذا الجهاز</string>
+
+    <string name="eq_enable_cd">تمكين موازن الصوت</string>
+
+    <string name="eq_frequency_response">الاستجابة الترددية</string>
+
+    <string name="eq_loudness">جهارة الصوت (Loudness)</string>
+
+    <string name="eq_page_n">صفحة %1$d</string>
+
+    <string name="eq_presets_cd">الإعدادات المسبقة</string>
+
+    <string name="eq_unit_hz">هرتز</string>
+
+    <string name="eq_virtualizer">المحاكي المحيطي (Virtualizer)</string>
+
+    <string name="eq_volume">مستوى الصوت</string>
+
+    <string name="equalizer_action_save_new">حفظ كجديد</string>
+
+    <string name="equalizer_preset_name_label">اسم الإعداد المسبق</string>
+
+    <string name="equalizer_rename_preset_title">إعادة تسمية الإعداد المسبق</string>
+
+    <string name="equalizer_save_custom_preset_body">أدخل اسماً لإعداد موازن الصوت المخصص الجديد.</string>
+
+    <string name="equalizer_save_custom_preset_title">حفظ موازن مخصص</string>
+
+    <string name="error_name_empty">لا يمكن أن يكون الاسم فارغاً</string>
+
+    <string name="manage_presets_title">إدارة الإعدادات المسبقة</string>
+
+    <string name="presets_cd_delete">حذف</string>
+
+    <string name="presets_cd_pin">تثبيت</string>
+
+    <string name="presets_cd_rename">إعادة تسمية</string>
+
+    <string name="presets_cd_unpin">إلغاء التثبيت</string>
+
+    <string name="presets_drag_hint">اسحب لإعادة الترتيب • انقر على أيقونة العين للإظهار أو الإخفاء</string>
+
+    <string name="presets_empty">لم يتم حفظ تفضيلات مخصصة بعد.</string>
+
+    <string name="presets_saved_title">التفضيلات المسبقة المحفوظة</string>
+
+    <string name="reset_presets_message">سيؤدي هذا إلى استعادة الترتيب الافتراضي وظهور الإعدادات المسبقة. هل تريد المتابعة؟</string>
+
+    <string name="reset_presets_title">إعادة تعيين الإعدادات المسبقة</string>
+</resources>

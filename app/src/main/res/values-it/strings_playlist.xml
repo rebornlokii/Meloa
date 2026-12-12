@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adjust_cover_hint">Usa i gesti di pizzico e trascinamento per trovare l\'inquadratura perfetta.</string>
+
+    <string name="adjust_cover_title">Regola la tua copertina</string>
+
+    <string name="auto_generated_collage">Collage auto-generato</string>
+
+    <string name="background_color">Colore sfondo</string>
+
+    <string name="cd_add_photo">Aggiungi foto</string>
+
+    <string name="cd_back_or_cancel">Indietro o annulla</string>
+
+    <string name="change">Cambia</string>
+
+    <string name="corner_radius">Raggio angoli</string>
+
+    <string name="create">Crea</string>
+
+    <string name="create_playlist_add_songs">Aggiungi brani</string>
+
+    <string name="create_playlist_creation_mode_manual">Manuale</string>
+
+    <string name="create_playlist_dialog_title">Nuova playlist</string>
+
+    <string name="create_playlist_edit_title">Modifica playlist</string>
+
+    <string name="create_playlist_name_label">Nome playlist</string>
+
+    <string name="create_playlist_name_placeholder">La mia playlist</string>
+
+    <string name="create_playlist_subtitle">Scegli il flusso di creazione.</string>
+
+    <string name="create_playlist_title">Crea playlist</string>
+
+    <string name="creation_mode_manual_subtitle">Progetta copertina, icona, forma e seleziona i brani da solo.</string>
+
+    <string name="creation_mode_smart">Smart</string>
+
+    <string name="curve">Curva</string>
+
+    <string name="delete_playlist">Elimina playlist</string>
+
+    <string name="delete_playlist_confirm_body">Sei sicuro di voler eliminare questa playlist?</string>
+
+    <string name="delete_playlist_confirm_title">Eliminare playlist?</string>
+
+    <plurals name="delete_playlists_confirmation_body">
+        <item quantity="one">Sei sicuro di voler eliminare %d playlist?</item>
+        <item quantity="many">Sei sicuro di voler eliminare %d playlist?</item>
+        <item quantity="other">Sei sicuro di voler eliminare %d playlist?</item>
+    </plurals>
+
+    <plurals name="delete_playlists_confirmation_title">
+        <item quantity="one">Eliminare %d playlist?</item>
+        <item quantity="many">Eliminare %d playlist?</item>
+        <item quantity="other">Eliminare %d playlist?</item>
+    </plurals>
+
+    <string name="done">Fatto</string>
+
+    <string name="edit_cover_title">Modifica copertina</string>
+
+    <string name="export_playlist">Esporta playlist</string>
+
+    <plurals name="exported_playlists_message">
+        <item quantity="one">Esportata %1$d playlist in %2$s</item>
+        <item quantity="other">Esportate %1$d playlist in %2$s</item>
+    </plurals>
+
+    <string name="icon_symbol">Simbolo icona</string>
+
+    <plurals name="n_songs_added_to_favorites">
+        <item quantity="one">%d brano aggiunto ai preferiti</item>
+        <item quantity="other">%d brani aggiunti ai preferiti</item>
+    </plurals>
+
+    <plurals name="n_songs_added_to_queue">
+        <item quantity="one">%d brano aggiunto alla coda</item>
+        <item quantity="other">%d brani aggiunti alla coda</item>
+    </plurals>
+
+    <plurals name="n_songs_removed_from_favorites">
+        <item quantity="one">%d brano rimosso dai preferiti</item>
+        <item quantity="other">%d brani rimossi dai preferiti</item>
+    </plurals>
+
+    <plurals name="n_songs_will_play_next">
+        <item quantity="one">%d brano sarà riprodotto dopo</item>
+        <item quantity="other">%d brani saranno riprodotti dopo</item>
+    </plurals>
+
+    <string name="new_name">Nuovo nome</string>
+
+    <string name="new_playlist">Nuova playlist</string>
+
+    <string name="new_playlist_hint">Tocca il pulsante \'Nuova playlist\' per iniziare.</string>
+
+    <string name="new_smart_playlist">Nuova playlist smart</string>
+
+    <string name="next">Avanti</string>
+
+    <string name="no_playlist_created">Nessuna playlist creata.</string>
+
+    <string name="pick_image">Seleziona immagine</string>
+
+    <string name="play_it">Riproduci</string>
+
+    <string name="playlist_add_songs">Aggiungi brani</string>
+
+    <string name="playlist_created_songs_added_toast">Playlist creata e brani aggiunti</string>
+
+    <string name="playlist_creation_mode_manual">Manuale</string>
+
+    <string name="playlist_dismissed_message">Playlist rimossa</string>
+
+    <string name="playlist_edit_action">Modifica playlist</string>
+
+    <string name="playlist_empty_add_hint">Tocca su \'Aggiungi brani\' per iniziare.</string>
+
+    <string name="playlist_empty_folder_body">Questa cartella non contiene brani.</string>
+
+    <string name="playlist_empty_smart_body">Nessun brano corrisponde ancora a questa regola smart.</string>
+
+    <string name="playlist_empty_title">Questa playlist è vuota.</string>
+
+    <string name="playlist_export_failed">Esportazione non riuscita: %1$s</string>
+
+    <string name="playlist_name_label">Nome playlist</string>
+
+    <string name="playlist_name_placeholder">La mia fantastica mix</string>
+
+    <string name="playlist_none_to_export">Nessuna playlist da esportare</string>
+
+    <string name="playlist_none_to_share">Nessuna playlist da condividere</string>
+
+    <string name="playlist_not_found">Playlist non trovata.</string>
+
+    <string name="playlist_options_title">Opzioni playlist</string>
+
+    <string name="playlist_picker_add_songs_title">Aggiungi %1$d brani a…</string>
+
+    <string name="playlist_picker_select_playlists">Seleziona playlist</string>
+
+    <string name="playlist_restored_toast">Playlist ripristinata</string>
+
+    <string name="playlist_saved_toast">Salvata</string>
+
+    <string name="playlist_share_chooser_title">Condividi playlist</string>
+
+    <string name="playlist_share_failed">Condivisione non riuscita: %1$s</string>
+
+    <string name="playlist_songs_added_toast">Brani aggiunti alle playlist</string>
+
+    <string name="remove">Rimuovi</string>
+
+    <string name="remove_songs">Rimuovi brani</string>
+
+    <string name="rename_playlist_dialog_title">Rinomina playlist</string>
+
+    <string name="reorder_song">Riordina brano</string>
+
+    <string name="reorder_songs">Riordina brani</string>
+
+    <string name="rotation">Rotazione</string>
+
+    <string name="save">Salva</string>
+
+    <string name="save_as_format">Salva come: %1$s</string>
+
+    <string name="save_as_playlist_name_label">Nome playlist</string>
+
+    <string name="save_as_playlist_sheet_title">Salva come playlist</string>
+
+    <string name="scale">Scala</string>
+
+    <string name="search_playlists_hint">Cerca playlist…</string>
+
+    <string name="set_default_transition">Imposta transizione predefinita</string>
+
+    <string name="shape_parameters">Parametri forma</string>
+
+    <string name="shape_style">Stile forma</string>
+
+    <plurals name="sharing_playlists_message">
+        <item quantity="one">Condivisione di %d playlist in corso</item>
+        <item quantity="other">Condivisione di %d playlist in corso</item>
+    </plurals>
+
+    <string name="sides">Lati</string>
+
+    <string name="smart_rule">Regola smart</string>
+
+    <string name="smart_rule_forgotten_favorites_subtitle">Brani preferiti che non ascolti da un po\'.</string>
+
+    <string name="smart_rule_forgotten_favorites_title">Preferiti dimenticati</string>
+
+    <string name="smart_rule_new_gems_subtitle">Brani aggiunti di recente con pochi ascolti.</string>
+
+    <string name="smart_rule_new_gems_title">Nuove gemme</string>
+
+    <string name="smart_rule_recently_played_subtitle">Brani che hai ascoltato più recentemente.</string>
+
+    <string name="smart_rule_recently_played_title">Riprodotte di recente</string>
+
+    <string name="smart_rule_top_played_subtitle">I tuoi brani più riprodotti.</string>
+
+    <string name="smart_rule_top_played_title">Più ascoltati</string>
+
+    <string name="smoothness">Morbidezza</string>
+
+    <string name="song_picker_action_add">Aggiungi</string>
+
+    <string name="song_picker_error_load_failed">Impossibile caricare i brani</string>
+
+    <string name="song_picker_filter_favorites">Preferiti</string>
+
+    <string name="song_picker_load_more">Carica altro</string>
+
+    <string name="song_picker_search_label">Cerca o filtra brani…</string>
+
+    <string name="song_picker_title">Aggiungi brani</string>
+
+    <string name="sort_songs">Ordina brani</string>
+
+    <string name="tab_default">Predefinito</string>
+
+    <string name="tab_icon">Icona</string>
+
+    <string name="tab_image">Immagine</string>
+</resources>

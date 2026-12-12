@@ -429,7 +429,7 @@ private fun ExpressiveHeader(
         ExpressiveHeaderButton(
             shape = CircleShape,
             containerColor = containerColor,
-            actionDescription = stringResource(R.string.presentation_batch_g_player_cd_collapse),
+            actionDescription = stringResource(R.string.player_cd_collapse),
             onClick = onCollapse
         ) {
             Icon(
@@ -462,7 +462,7 @@ private fun ExpressiveHeader(
             ExpressiveHeaderButton(
                 shape = RoundedCornerShape(topStart = 8.dp, bottomStart = 8.dp, topEnd = 22.dp, bottomEnd = 22.dp),
                 containerColor = containerColor,
-                actionDescription = stringResource(R.string.presentation_batch_g_player_cd_queue),
+                actionDescription = stringResource(R.string.player_cd_queue),
                 onClick = onQueueClick
             ) {
                 Icon(

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_art_quality_high_line">High (800px) - Best quality</string>
+
+    <string name="album_art_quality_low_line">Low (256px) - Better performance</string>
+
+    <string name="album_art_quality_medium_line">Medium (512px) - Balanced</string>
+
+    <string name="album_art_quality_original_line">Original - Maximum quality</string>
+
+    <string name="exp_album_art_resolution">Album Art Resolution</string>
+
+    <string name="exp_album_carousel_subtitle">Delay album art and carousel until the sheet is expanded.</string>
+
+    <string name="exp_album_carousel_title">Album carousel</string>
+
+    <string name="exp_animated_lyrics_subtitle">Uses spring animations and visual effects for lyrics. May cause frame drops on low-end devices.</string>
+
+    <string name="exp_animated_lyrics_title">Animated Lyrics (High-end devices)</string>
+
+    <string name="exp_apply_on_close_subtitle">Use close threshold to switch back to placeholders while collapsing.</string>
+
+    <string name="exp_apply_on_close_title">Also apply on player close</string>
+
+    <string name="exp_close_threshold_subtitle">How much collapse is required before placeholders take over again.</string>
+
+    <string name="exp_close_threshold_title">Close threshold</string>
+
+    <string name="exp_content_appears_at">Content appears at %1$d%% expansion</string>
+
+    <string name="exp_delay_all_active_hint">All delayed components are active. Disable \"Delay everything\" to customize each part.</string>
+
+    <string name="exp_delay_everything_subtitle">Hold the full player content until the sheet background is fully expanded.</string>
+
+    <string name="exp_delay_everything_title">Delay everything</string>
+
+    <string name="exp_drag_release_bypass">Drag release mode bypasses thresholds and close behavior. The swap happens only when the sheet drag gesture ends.</string>
+
+    <string name="exp_drag_release_subtitle">Switches only after gesture release.</string>
+
+    <string name="exp_drag_release_title">Drag release</string>
+
+    <string name="exp_expand_threshold_subtitle">How expanded the sheet must be before delayed components become visible.</string>
+
+    <string name="exp_expand_threshold_title">Expand threshold</string>
+
+    <string name="exp_placeholders_after_collapse">Placeholders appear after %1$d%% collapse</string>
+
+    <string name="exp_playback_controls_subtitle">Delay play/pause, seek, and favorite controls.</string>
+
+    <string name="exp_playback_controls_title">Playback controls</string>
+
+    <string name="exp_player_ui_tweaks_section">PlayerUI loading tweaks</string>
+
+    <string name="exp_progress_bar_subtitle">Delay the timeline and time labels until expansion completes.</string>
+
+    <string name="exp_progress_bar_title">Progress bar</string>
+
+    <string name="exp_screen_title">Experimental</string>
+
+    <string name="exp_song_metadata_subtitle">Delay title, artist, and lyrics/queue actions.</string>
+
+    <string name="exp_song_metadata_title">Song metadata</string>
+
+    <string name="exp_step1_delay_header">Step 1 · Choose what to delay</string>
+
+    <string name="exp_step2_placeholders_header">Step 2 · Configure placeholder behavior</string>
+
+    <string name="exp_step3_trigger_header">Step 3 · Choose when placeholders switch to real content</string>
+
+    <string name="exp_threshold_subtitle">Uses expansion percentage.</string>
+
+    <string name="exp_threshold_title">Threshold</string>
+
+    <string name="exp_transparent_placeholders_subtitle">Placeholders keep their layout space but become invisible.</string>
+
+    <string name="exp_transparent_placeholders_title">Make placeholders transparent</string>
+
+    <string name="exp_trigger_mode_locked">Enable at least one delayed component to unlock trigger mode.</string>
+
+    <string name="exp_trigger_mode_unlocked">Select one mode. Threshold mode uses sliders; Drag release mode waits until you release the sheet gesture.</string>
+
+    <string name="exp_use_placeholders_subtitle">Keep layout stable by rendering lightweight placeholders while components wait for expansion.</string>
+
+    <string name="exp_use_placeholders_title">Use placeholders for delayed items</string>
+
+    <string name="exp_visual_quality">Visual Quality</string>
+
+    <string name="experimental_cd_selected">Selected</string>
+</resources>

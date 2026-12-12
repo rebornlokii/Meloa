@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_invalid_format">Backup inválido: %1$s</string>
+
+    <string name="backup_manifest_device_line">%1$s %2$s</string>
+
+    <string name="backup_manifest_schema_v">v%1$d</string>
+
+    <string name="backup_progress_preparing_backup">Preparando o backup</string>
+
+    <string name="backup_progress_preparing_restore">Preparando a restauração</string>
+
+    <string name="backup_progress_starting_backup_task">Iniciando a tarefa de backup.</string>
+
+    <string name="backup_progress_starting_task">Iniciando a tarefa de restauração.</string>
+
+    <string name="data_exported_successfully">Dados exportados com sucesso</string>
+
+    <string name="data_restored_successfully">Dados restaurados com sucesso</string>
+
+    <string name="export_failed_format">Falha ao exportar: %1$s</string>
+
+    <string name="restore_completed_partial_issues">Restauração concluída com alguns problemas não resolvidos.</string>
+
+    <string name="restore_completed_success">Backup restaurado com sucesso</string>
+
+    <string name="restore_could_not_complete">Não foi possível concluir a restauração: %1$s</string>
+
+    <string name="restore_failed_format">Falha ao restaurar: %1$s</string>
+
+    <string name="restore_partial_unresolved_format">Restauração concluída com problemas não resolvidos. Falhas: %1$s</string>
+</resources>

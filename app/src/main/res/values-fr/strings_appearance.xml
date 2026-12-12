@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accuracy_current">Actuel</string>
+
+    <string name="accuracy_more_accurate">Plus fidèle</string>
+
+    <string name="accuracy_summary_balanced">%1$d • Équilibré</string>
+
+    <string name="accuracy_summary_current">0 • Actuel</string>
+
+    <string name="accuracy_summary_precise">%1$d • Précis</string>
+
+    <string name="accuracy_summary_subtle">%1$d • Subtil</string>
+
+    <string name="apply">Appliquer</string>
+
+    <string name="collage_pattern_arrow_fanfare">Fanfare de flèches</string>
+
+    <string name="collage_pattern_cosmic_swirl">Tourbillon cosmique</string>
+
+    <string name="collage_pattern_heart_garden">Jardin de cœurs</string>
+
+    <string name="collage_pattern_honeycomb_groove">Groove en nid d\'abeille</string>
+
+    <string name="collage_pattern_pixel_cookie">Cookie pixelisé</string>
+
+    <string name="collage_pattern_pixel_mosaic">Mosaïque de pixels</string>
+
+    <string name="collage_pattern_soft_orbit">Orbite douce</string>
+
+    <string name="collage_pattern_stardust_scatter">Pluie de poussière d\'étoiles</string>
+
+    <string name="collage_pattern_sunny_bloom">Floraison ensoleillée</string>
+
+    <string name="collage_pattern_vinyl_stack">Pile de vinyles</string>
+
+    <string name="color_accuracy_subtitle">0 conserve le réglage actuel. Les valeurs plus élevées restent plus proches de la teinte dominante de la pochette.</string>
+
+    <string name="color_accuracy_title">Fidélité des couleurs</string>
+
+    <string name="colors_title">Couleurs</string>
+
+    <string name="corner_dp_format">%1$d dp</string>
+
+    <string name="corner_radius_label">Rayon des coins</string>
+
+    <string name="dialog_palette_progress_format">%1$d sur %2$d terminés</string>
+
+    <string name="dialog_palette_regenerate_failed">Impossible de régénérer la palette pour %1$s</string>
+
+    <string name="dialog_palette_regenerated">Palette régénérée pour %1$s</string>
+
+    <string name="dialog_regenerate_palettes_confirm_body">Cela effacera les données de thème en cache et reconstruira tous les styles de palettes pour %1$d pochettes d\'albums uniques.</string>
+
+    <string name="dialog_regenerate_palettes_progress_body">Reconstruction des variantes de palettes pour %1$d pochettes d\'albums uniques. Cela peut prendre un certain temps sur les grandes bibliothèques.</string>
+
+    <string name="dialog_regenerate_palettes_title">Régénérer toutes les palettes d\'albums ?</string>
+
+    <string name="dialog_regenerating_palettes_title">Régénération des palettes d\'albums…</string>
+
+    <string name="navbar_adjust_subtitle">Faites correspondre les angles de la barre de navigation avec les angles physiques de votre appareil pour un rendu uniforme.</string>
+
+    <string name="navbar_adjust_title">Ajuster le rayon des angles</string>
+
+    <string name="navigation_rail_collapse">Réduire la navigation</string>
+
+    <string name="navigation_rail_expand">Développer la navigation</string>
+
+    <string name="palette_force_regenerate_subtitle">Sélectionnez une chanson pour effacer les données de thème en cache et régénérer tous les styles de palette à partir de la pochette.</string>
+
+    <string name="palette_force_regenerate_title">Forcer la régénération de la palette</string>
+
+    <string name="palette_label_expressive">Expressif</string>
+
+    <string name="palette_label_fruit_salad">Fruit Salad</string>
+
+    <string name="palette_label_tonal_spot">Tonal Spot</string>
+
+    <string name="palette_label_vibrant">Vibrant</string>
+
+    <string name="palette_regenerating_progress">Régénération de la palette…</string>
+
+    <string name="palette_style_expressive_desc">Changements de teinte audacieux et contraste.</string>
+
+    <string name="palette_style_fruit_salad_desc">Accents rotatifs ludiques.</string>
+
+    <string name="palette_style_heading">Style de palette</string>
+
+    <string name="palette_style_subtitle">Choisissez les couleurs d\'album pour l\'interface du lecteur.</string>
+
+    <string name="palette_style_tonal_spot_desc">Équilibré et calme.</string>
+
+    <string name="palette_style_vibrant_desc">Accents de forte saturation.</string>
+
+    <string name="toast_regenerated_palettes_all">%1$d palettes de pochettes régénérées</string>
+
+    <string name="toast_regenerated_palettes_partial">%1$d sur %2$d palettes de pochettes régénérées</string>
+</resources>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_path_delimiter">Add delimiter</string>
+
+    <string name="cd_add_word_delimiter">Add word delimiter</string>
+
+    <string name="cd_reset_defaults">Reset defaults</string>
+
+    <string name="delimiter_add_title">Add New Delimiter</string>
+
+    <string name="delimiter_defaults_title">Default Delimiters</string>
+
+    <string name="delimiter_hint">e.g., / or ;</string>
+
+    <string name="delimiter_label_space">Space</string>
+
+    <string name="delimiter_reset_message">This will clear all your custom delimiters and restore the defaults. This action cannot be undone.</string>
+
+    <string name="delimiter_reset_title">Reset Delimiters?</string>
+
+    <string name="delimiter_section_subtitle">Tap a delimiter to remove it. At least one delimiter is required.</string>
+
+    <string name="delimiter_section_title">Current Delimiters</string>
+
+    <string name="delimiter_toast_added">Delimiter added</string>
+
+    <string name="delimiter_toast_at_least_one">At least one delimiter is required</string>
+
+    <string name="delimiter_toast_invalid">Delimiter already exists or is invalid</string>
+
+    <string name="delimiter_toast_reset">Delimiters reset to defaults</string>
+
+    <string name="file_explorer_cd_close">Close</string>
+
+    <string name="file_explorer_cd_done">Done</string>
+
+    <string name="file_explorer_cd_go_root">Go to root</string>
+
+    <string name="file_explorer_cd_navigate_up">Navigate up</string>
+
+    <string name="file_explorer_cd_refresh">Refresh</string>
+
+    <string name="file_explorer_done">Done</string>
+
+    <string name="file_explorer_empty_folders">No subfolders here</string>
+
+    <string name="file_explorer_hint">Everything is included by default. Exclude a folder to skip it, or open an excluded folder and include a child folder as an override.</string>
+
+    <string name="file_explorer_loading_all_subfolders">Collecting every music folder…</string>
+
+    <string name="file_explorer_mode_all_subfolders">All subfolders</string>
+
+    <string name="file_explorer_mode_folders">Folders</string>
+
+    <string name="folder_state_excluded">Excluded</string>
+
+    <string name="folder_state_included">Included</string>
+
+    <string name="path_delimiters_toolbar_title">Delimiters</string>
+
+    <string name="word_delimiter_add_title">Add New Word Delimiter</string>
+
+    <string name="word_delimiter_empty">No word delimiters configured</string>
+
+    <string name="word_delimiter_help_body">Word delimiters are matched case-insensitively with spaces around them.\n\nSingle-character delimiters (like \"x\") require spaces on both sides to avoid false matches.\n\nExamples:\n  \"Drake feat. Rihanna\" -&gt; Drake, Rihanna\n  \"Marshmello x Bastille\" -&gt; Marshmello, Bastille\n  \"A vs. B\" -&gt; A, B</string>
+
+    <string name="word_delimiter_help_title">How Word Delimiters Work</string>
+
+    <string name="word_delimiter_hint">e.g., feat. or ft.</string>
+
+    <string name="word_delimiter_reset_message">This will clear all your custom word delimiters and restore the default keywords. This action cannot be undone.</string>
+
+    <string name="word_delimiter_reset_title">Reset Word Delimiters?</string>
+
+    <string name="word_delimiter_section_subtitle">These keywords split artist names when surrounded by spaces. Matched case-insensitively. Tap to remove.</string>
+
+    <string name="word_delimiter_section_title">Current Word Delimiters</string>
+
+    <string name="word_delimiter_toast_added">Word delimiter added</string>
+
+    <string name="word_delimiter_toast_invalid">Already exists or is invalid</string>
+
+    <string name="word_delimiter_toast_reset">Word delimiters reset to defaults</string>
+
+    <string name="word_delimiters_screen_title">Word Delimiters</string>
+</resources>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_action_allow_installs">Разрешить установку</string>
+
+    <string name="updates_action_cancel">Отмена</string>
+
+    <string name="updates_action_check">Проверить обновления</string>
+
+    <string name="updates_action_check_again">Проверить снова</string>
+
+    <string name="updates_action_dismiss">Закрыть</string>
+
+    <string name="updates_action_install">Скачать и установить</string>
+
+    <string name="updates_action_open_prompt">Открыть окно установки</string>
+
+    <string name="updates_action_release_notes">Примечания к выпуску</string>
+
+    <string name="updates_action_switch">Как переключиться</string>
+
+    <string name="updates_auto_check_subtitle">Искать обновления раз в день и уведомлять, когда появится новая версия.</string>
+
+    <string name="updates_auto_check_title">Проверять автоматически</string>
+
+    <string name="updates_channel_alpha">Альфа</string>
+
+    <string name="updates_channel_alpha_description">Сборка для каждого принятого изменения, публикуется на GitHub. Возможны шероховатости.</string>
+
+    <string name="updates_channel_alpha_source">Альфа · GitHub</string>
+
+    <string name="updates_channel_stable">Стабильный</string>
+
+    <string name="updates_channel_stable_description">Проверенные выпуски, собранные и подписанные github.</string>
+
+    <string name="updates_channel_stable_source">Стабильный · github</string>
+
+    <string name="updates_channel_title">Канал выпуска</string>
+
+    <string name="updates_error_check">Не удалось связаться с сервером обновлений. Проверьте подключение и повторите попытку.</string>
+
+    <string name="updates_error_download">Не удалось скачать файл. Повторите попытку.</string>
+
+    <string name="updates_error_install">Android не удалось установить обновление.</string>
+
+    <string name="updates_error_invalid_apk">Скачанный файл не является обновлением для этого приложения.</string>
+
+    <string name="updates_error_not_newer">Скачанная сборка не новее установленной.</string>
+
+    <string name="updates_error_nothing_published">Для этого устройства в этом канале пока нет опубликованной сборки.</string>
+
+    <string name="updates_installed_version">Установлена: %1$s</string>
+
+    <string name="updates_notification_channel">Обновления приложения</string>
+
+    <string name="updates_notification_confirm_text">Нажмите, чтобы подтвердить установку.</string>
+
+    <string name="updates_notification_confirm_title">Завершите обновление Meloa</string>
+
+    <string name="updates_notification_text">Meloa %1$s готов к установке.</string>
+
+    <string name="updates_notification_title">Доступно обновление</string>
+
+    <string name="updates_status_available">Доступна версия %1$s.</string>
+
+    <string name="updates_status_checking">Проверка обновлений…</string>
+
+    <string name="updates_status_confirm">Подтвердите установку %1$s в системном окне.</string>
+
+    <string name="updates_status_downloading">Скачивание %1$s…</string>
+
+    <string name="updates_status_downloading_progress">Скачивание %1$s… %2$d%%</string>
+
+    <string name="updates_status_idle">Проверьте, доступна ли более новая сборка.</string>
+
+    <string name="updates_status_installing">Установка %1$s…</string>
+
+    <string name="updates_status_permission">Разрешите Meloa устанавливать приложения, чтобы завершить обновление до %1$s.</string>
+
+    <string name="updates_status_reinstall">Версия %1$s находится в канале «%2$s». Для смены канала нужно переустановить приложение.</string>
+
+    <string name="updates_status_reinstall_signature">Версию %1$s нельзя установить поверх этой сборки: она подписана другим ключом или имеет другое имя пакета (например, это отладочная сборка).</string>
+
+    <string name="updates_status_up_to_date">У вас установлена последняя сборка. Канал: %1$s.</string>
+
+    <string name="updates_switch_action_backup">Создать копию</string>
+
+    <string name="updates_switch_action_close">Закрыть</string>
+
+    <string name="updates_switch_action_download">Скачать APK</string>
+
+    <string name="updates_switch_action_open_github">Открыть страницу github</string>
+
+    <string name="updates_switch_action_uninstall">Удалить</string>
+
+    <string name="updates_switch_dialog_body">Стабильные сборки выходят в github, а альфа-сборки — на GitHub. Они подписаны разными ключами, поэтому Android не может обновить одну сборку другой. При удалении данные приложения стираются, поэтому сначала создайте резервную копию.</string>
+
+    <string name="updates_switch_dialog_title">Требуется переустановка</string>
+
+    <string name="updates_switch_step_backup">1. Создайте резервную копию и сохраните файл вне приложения.</string>
+
+    <string name="updates_switch_step_download_alpha">2. Скачайте APK версии %1$s.</string>
+
+    <string name="updates_switch_step_download_stable">2. Установите github, если его нет, и откройте в нём Meloa.</string>
+
+    <string name="updates_switch_step_uninstall">3. Удалите это приложение, установите новую сборку и восстановите резервную копию.</string>
+
+    <string name="updates_title">Обновления</string>
+</resources>

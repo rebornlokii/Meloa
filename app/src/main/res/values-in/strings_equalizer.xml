@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_hidden">Tersembunyi</string>
+
+    <string name="cd_reset_presets_default">Reset ke default</string>
+
+    <string name="cd_visible">Terlihat</string>
+
+    <string name="eq_band_bass">Bass</string>
+
+    <string name="eq_band_bass_low">Bass / Low</string>
+
+    <string name="eq_band_high_mids">High Mids</string>
+
+    <string name="eq_band_low_mids">Low Mids</string>
+
+    <string name="eq_band_mid_high">Mid / High</string>
+
+    <string name="eq_band_treble">Treble</string>
+
+    <string name="eq_bass_boost">Bass Boost</string>
+
+    <string name="eq_change_view_mode_cd">Ubah mode tampilan</string>
+
+    <string name="eq_custom_preset_cd">Preset kustom</string>
+
+    <string name="eq_disable_cd">Nonaktifkan equalizer</string>
+
+    <string name="eq_edit_presets_cd">Edit preset</string>
+
+    <string name="eq_edit_tab_title">Edit</string>
+
+    <string name="eq_effect_not_supported">Tidak didukung</string>
+
+    <string name="eq_effect_not_supported_device">Tidak didukung di perangkat ini</string>
+
+    <string name="eq_enable_cd">Aktifkan equalizer</string>
+
+    <string name="eq_frequency_response">Respons Frekuensi</string>
+
+    <string name="eq_loudness">Loudness</string>
+
+    <string name="eq_page_n">Halaman %1$d</string>
+
+    <string name="eq_presets_cd">Preset</string>
+
+    <string name="eq_unit_hz">Hz</string>
+
+    <string name="eq_virtualizer">Virtualizer</string>
+
+    <string name="eq_volume">Volume</string>
+
+    <string name="equalizer_action_save_new">Simpan baru</string>
+
+    <string name="equalizer_preset_name_label">Nama preset</string>
+
+    <string name="equalizer_rename_preset_title">Ubah nama preset</string>
+
+    <string name="equalizer_save_custom_preset_body">Masukkan nama untuk preset equalizer kustom.</string>
+
+    <string name="equalizer_save_custom_preset_title">Simpan preset kustom</string>
+
+    <string name="error_name_empty">Nama tidak boleh kosong</string>
+
+    <string name="manage_presets_title">Kelola preset</string>
+
+    <string name="presets_cd_delete">Hapus</string>
+
+    <string name="presets_cd_pin">Pin</string>
+
+    <string name="presets_cd_rename">Ubah Nama</string>
+
+    <string name="presets_cd_unpin">Batal Pin</string>
+
+    <string name="presets_drag_hint">Tarik untuk mengurutkan ulang • Ketuk ikon mata untuk menampilkan atau menyembunyikan</string>
+
+    <string name="presets_empty">Belum ada preset kustom yang disimpan.</string>
+
+    <string name="presets_saved_title">Preset Tersimpan</string>
+
+    <string name="reset_presets_message">Ini akan memulihkan urutan dan visibilitas preset default. Lanjutkan?</string>
+
+    <string name="reset_presets_title">Reset preset</string>
+</resources>

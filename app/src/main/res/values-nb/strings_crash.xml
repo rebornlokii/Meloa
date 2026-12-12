@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_report_clipboard_label">Krasj-logg</string>
+
+    <string name="crash_report_date_line">Dato: %1$s</string>
+
+    <string name="crash_report_error_label">Feil:</string>
+
+    <string name="crash_report_share_chooser">Del krasjrapport</string>
+
+    <string name="crash_report_share_subject">Krasjrapport for Meloa</string>
+
+    <string name="crash_report_stack_preview_label">Stack trace (forhåndsvisning):</string>
+
+    <string name="crash_report_subtitle">Appen krasjet i forrige økt. Hjelp oss ved å dele krasjrapporten.</string>
+
+    <string name="crash_report_title">Beklager, noe gikk galt</string>
+
+    <string name="toast_crash_log_copied">Krasj-logg kopiert til utklippstavlen</string>
+</resources>

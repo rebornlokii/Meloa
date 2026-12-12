@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="stats_active_days_count">
+        <item quantity="zero">%d يوم نشط</item>
+        <item quantity="one">%d يوم نشط</item>
+        <item quantity="two">%d يوم نشط</item>
+        <item quantity="few">%d أيام نشطة</item>
+        <item quantity="many">%d يوماً نشطاً</item>
+        <item quantity="other">%d يوم نشط</item>
+    </plurals>
+
+    <plurals name="stats_artists_count">
+        <item quantity="zero">%d فنان</item>
+        <item quantity="one">%d فنان</item>
+        <item quantity="two">%d فنان</item>
+        <item quantity="few">%d فنانين</item>
+        <item quantity="many">%d فناناً</item>
+        <item quantity="other">%d فنان</item>
+    </plurals>
+
+    <string name="stats_avatar_placeholder">\?</string>
+
+    <string name="stats_avg_plays_per_track">معدل التشغيل/المسار</string>
+
+    <string name="stats_cd_refresh">تحديث إحصائيات الاستماع</string>
+
+    <plurals name="stats_days_count">
+        <item quantity="zero">%d يوم</item>
+        <item quantity="one">%d يوم</item>
+        <item quantity="two">%d يوم</item>
+        <item quantity="few">%d أيام</item>
+        <item quantity="many">%d يوماً</item>
+        <item quantity="other">%d يوم</item>
+    </plurals>
+
+    <string name="stats_em_dash">—</string>
+
+    <string name="stats_empty_no_albums_subtitle">الألبومات التي تعيد الاستماع إليها كثيراً ستظهر هنا.</string>
+
+    <string name="stats_empty_no_albums_title">لا توجد ألبومات بارزة</string>
+
+    <string name="stats_empty_no_artists_subtitle">استمر في الاستماع وسيظهر فنانوك المفضلون هنا.</string>
+
+    <string name="stats_empty_no_artists_title">لا يوجد فنانون بارزون</string>
+
+    <string name="stats_empty_no_category_subtitle">اضغط على زر التشغيل لإظهار أهم فئات الاستماع لديك</string>
+
+    <string name="stats_empty_no_category_title">لا توجد بيانات فئات بعد</string>
+
+    <string name="stats_empty_no_concentration_subtitle">قم بتشغيل المزيد من المسارات لترى مدى تركيز استماعك.</string>
+
+    <string name="stats_empty_no_concentration_title">لا توجد بيانات تركيز بعد</string>
+
+    <string name="stats_empty_no_timeline_subtitle">اضغط على زر التشغيل لبدء بناء خطك الزمني للاستماع</string>
+
+    <string name="stats_empty_no_timeline_title">لا توجد بيانات استماع بعد</string>
+
+    <string name="stats_empty_no_tracks_subtitle">استمع إلى مفضلاتك لرؤيتها مميزة هنا.</string>
+
+    <string name="stats_empty_no_tracks_title">لا توجد مسارات بارزة</string>
+
+    <string name="stats_grouped_4h">مجمعة في شرائح مدتها 4 ساعات</string>
+
+    <string name="stats_grouped_by_month">مجمعة حسب الشهر</string>
+
+    <string name="stats_grouped_by_year">مجمعة حسب السنة</string>
+
+    <string name="stats_grouped_dow">مجمعة حسب أيام الأسبوع</string>
+
+    <string name="stats_grouped_week_of_month">مجمعة حسب أسبوع الشهر</string>
+
+    <string name="stats_habit_avg_session">معدل الجلسة</string>
+
+    <string name="stats_habit_longest_session">أطول جلسة</string>
+
+    <string name="stats_habit_longest_streak">أطول سلسلة متتالية</string>
+
+    <string name="stats_habit_most_active_day">اليوم الأكثر نشاطاً</string>
+
+    <string name="stats_habit_no_playback_yet">لم يتم التشغيل بعد</string>
+
+    <string name="stats_habit_sessions_per_day">جلسة/يوم</string>
+
+    <string name="stats_heavy_rotation_subtitle">ما ظللت تعود إليه خلال هذه الفترة.</string>
+
+    <string name="stats_hero_listening">الاستماع</string>
+
+    <string name="stats_hero_per_day">%1$s / يوم</string>
+
+    <string name="stats_hero_plays">مرات التشغيل</string>
+
+    <string name="stats_n_plays">%1$d تشغيل</string>
+
+    <string name="stats_overview_avg_per_day">المعدل يومياً</string>
+
+    <string name="stats_overview_title">إحصائيات الاستماع</string>
+
+    <string name="stats_overview_top_track">المسار الأعلى</string>
+
+    <string name="stats_overview_top_track_line">%1$s • %2$d تشغيل</string>
+
+    <string name="stats_overview_total_plays">إجمالي التشغيل</string>
+
+    <string name="stats_peak_segment">شريحة الذروة</string>
+
+    <string name="stats_percent">%1$d%%</string>
+
+    <plurals name="stats_plays_count">
+        <item quantity="zero">%d مرة تشغيل</item>
+        <item quantity="one">%d مرة تشغيل</item>
+        <item quantity="two">%d مرة تشغيل</item>
+        <item quantity="few">%d مرات تشغيل</item>
+        <item quantity="many">%d مرة تشغيل</item>
+        <item quantity="other">%d مرة تشغيل</item>
+    </plurals>
+
+    <string name="stats_range_all_time">كل الأوقات</string>
+
+    <string name="stats_range_month_to_date">الشهر الحالي</string>
+
+    <string name="stats_range_today">اليوم</string>
+
+    <string name="stats_range_week_to_date">الأسبوع الحالي</string>
+
+    <string name="stats_range_year_to_date">السنة الحالية</string>
+
+    <string name="stats_rhythm_all_time">التطور على مر الوقت</string>
+
+    <string name="stats_rhythm_daily">الإيقاع اليومي</string>
+
+    <string name="stats_rhythm_monthly">الإيقاع الشهري</string>
+
+    <string name="stats_rhythm_weekly">الإيقاع الأسبوعي</string>
+
+    <string name="stats_rhythm_year">نظرة عامة على السنة</string>
+
+    <string name="stats_section_heavy_rotation">الأكثر تكراراً</string>
+
+    <string name="stats_section_listening_habits">عادات الاستماع</string>
+
+    <string name="stats_section_listening_timeline">الخط الزمني للاستماع</string>
+
+    <string name="stats_section_listening_variety">تنوع الاستماع</string>
+
+    <plurals name="stats_sessions_count">
+        <item quantity="zero">%d جلسة</item>
+        <item quantity="one">%d جلسة</item>
+        <item quantity="two">%d جلسة</item>
+        <item quantity="few">%d جلسات</item>
+        <item quantity="many">%d جلسة</item>
+        <item quantity="other">%d جلسة</item>
+    </plurals>
+
+    <string name="stats_slice_others">الأخرى</string>
+
+    <string name="stats_slice_top_1">الأعلى 1</string>
+
+    <string name="stats_slice_top_2_3">الأعلى 2-3</string>
+
+    <string name="stats_tab_albums">الألبومات</string>
+
+    <string name="stats_tab_artists">الفنانون</string>
+
+    <string name="stats_tab_genres">الأنواع</string>
+
+    <string name="stats_tab_tracks">المسارات</string>
+
+    <string name="stats_timeline_metric_avg_session">معدل الجلسة</string>
+
+    <string name="stats_timeline_metric_avg_session_desc">متوسط مدة الاستماع لكل شريحة زمنية.</string>
+
+    <string name="stats_timeline_metric_listening_time">وقت الاستماع</string>
+
+    <string name="stats_timeline_metric_listening_time_desc">إجمالي وقت الاستماع الذي تم تسجيله في النطاق المحدد.</string>
+
+    <string name="stats_timeline_metric_play_count">عدد مرات التشغيل</string>
+
+    <string name="stats_timeline_metric_play_count_desc">عدد الجلسات التي أكملتها لكل شريحة زمنية.</string>
+
+    <string name="stats_timeline_support_all">تختصر الأشرطة السنوية كامل تاريخ الاستماع الخاص بك.</string>
+
+    <string name="stats_timeline_support_day">مقسمة إلى فترات مدتها 4 ساعات للكشف عن إيقاعك اليومي.</string>
+
+    <string name="stats_timeline_support_month">توضح الأشرطة الأسبوعية اتجاهات الشهر وتطورها.</string>
+
+    <string name="stats_timeline_support_week">تسهل الأشرطة اليومية مقارنة عادات الاستماع من أسبوع لآخر.</string>
+
+    <string name="stats_timeline_support_year">تظهر الأشرطة الشهرية التغيرات الموسمية على مدار السنة.</string>
+
+    <string name="stats_title">إحصائيات الاستماع</string>
+
+    <string name="stats_top_pick">الاختيار الأول</string>
+
+    <string name="stats_top_three_share_label">حصة أعلى 3</string>
+
+    <string name="stats_track_concentration_subtitle">كيفية توزيع وقت استماعك على المسارات الأعلى لديك.</string>
+
+    <plurals name="stats_tracks_count">
+        <item quantity="zero">%d مسار</item>
+        <item quantity="one">%d مسار</item>
+        <item quantity="two">%d مسار</item>
+        <item quantity="few">%d مسارات</item>
+        <item quantity="many">%d مساراً</item>
+        <item quantity="other">%d مسار</item>
+    </plurals>
+
+    <string name="stats_week_label">الأسبوع %1$d</string>
+</resources>

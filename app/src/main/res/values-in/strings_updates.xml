@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_action_allow_installs">Izinkan instalasi</string>
+
+    <string name="updates_action_cancel">Batal</string>
+
+    <string name="updates_action_check">Periksa pembaruan</string>
+
+    <string name="updates_action_check_again">Periksa lagi</string>
+
+    <string name="updates_action_dismiss">Abaikan</string>
+
+    <string name="updates_action_install">Unduh dan instal</string>
+
+    <string name="updates_action_open_prompt">Buka dialog instalasi</string>
+
+    <string name="updates_action_release_notes">Catatan rilis</string>
+
+    <string name="updates_action_switch">Cara berpindah</string>
+
+    <string name="updates_auto_check_subtitle">Cari pembaruan sekali sehari dan beri tahu Anda saat ada yang tersedia.</string>
+
+    <string name="updates_auto_check_title">Periksa otomatis</string>
+
+    <string name="updates_channel_alpha">Alpha</string>
+
+    <string name="updates_channel_alpha_description">Build untuk setiap perubahan yang digabungkan, dipublikasikan di GitHub. Siap-siap menemui bagian yang belum mulus.</string>
+
+    <string name="updates_channel_alpha_source">Alpha · GitHub</string>
+
+    <string name="updates_channel_stable">Stabil</string>
+
+    <string name="updates_channel_stable_description">Rilis yang sudah diuji, dibangun dan ditandatangani oleh github.</string>
+
+    <string name="updates_channel_stable_source">Stabil · github</string>
+
+    <string name="updates_channel_title">Saluran rilis</string>
+
+    <string name="updates_error_check">Tidak dapat menjangkau server pembaruan. Periksa koneksi Anda dan coba lagi.</string>
+
+    <string name="updates_error_download">Unduhan gagal. Coba lagi.</string>
+
+    <string name="updates_error_install">Android tidak dapat menginstal pembaruan.</string>
+
+    <string name="updates_error_invalid_apk">File yang diunduh bukan pembaruan untuk aplikasi ini.</string>
+
+    <string name="updates_error_not_newer">Build yang diunduh tidak lebih baru daripada yang terpasang.</string>
+
+    <string name="updates_error_nothing_published">Belum ada build untuk perangkat ini yang dipublikasikan di saluran ini.</string>
+
+    <string name="updates_installed_version">Terpasang: %1$s</string>
+
+    <string name="updates_notification_channel">Pembaruan aplikasi</string>
+
+    <string name="updates_notification_confirm_text">Ketuk untuk mengonfirmasi instalasi.</string>
+
+    <string name="updates_notification_confirm_title">Selesaikan pembaruan Meloa</string>
+
+    <string name="updates_notification_text">Meloa %1$s siap diinstal.</string>
+
+    <string name="updates_notification_title">Pembaruan tersedia</string>
+
+    <string name="updates_status_available">Versi %1$s tersedia.</string>
+
+    <string name="updates_status_checking">Memeriksa pembaruan…</string>
+
+    <string name="updates_status_confirm">Konfirmasikan instalasi %1$s pada dialog sistem.</string>
+
+    <string name="updates_status_downloading">Mengunduh %1$s…</string>
+
+    <string name="updates_status_downloading_progress">Mengunduh %1$s… %2$d%%</string>
+
+    <string name="updates_status_idle">Periksa apakah build yang lebih baru tersedia.</string>
+
+    <string name="updates_status_installing">Menginstal %1$s…</string>
+
+    <string name="updates_status_permission">Izinkan Meloa menginstal aplikasi untuk menyelesaikan pembaruan ke %1$s.</string>
+
+    <string name="updates_status_reinstall">Versi %1$s ada di saluran %2$s. Berpindah saluran mengharuskan aplikasi diinstal ulang.</string>
+
+    <string name="updates_status_reinstall_signature">Versi %1$s tidak dapat diinstal di atas build ini: ditandatangani dengan kunci yang berbeda atau menggunakan nama paket yang berbeda (misalnya, build debug).</string>
+
+    <string name="updates_status_up_to_date">Anda menggunakan build %1$s terbaru.</string>
+
+    <string name="updates_switch_action_backup">Cadangkan</string>
+
+    <string name="updates_switch_action_close">Tutup</string>
+
+    <string name="updates_switch_action_download">Unduh APK</string>
+
+    <string name="updates_switch_action_open_github">Buka halaman github</string>
+
+    <string name="updates_switch_action_uninstall">Copot pemasangan</string>
+
+    <string name="updates_switch_dialog_body">Build stabil berasal dari github dan build alpha dari GitHub. Keduanya ditandatangani dengan kunci yang berbeda, sehingga Android tidak dapat memperbarui yang satu dengan yang lain. Mencopot pemasangan akan menghapus data aplikasi, jadi buat cadangan terlebih dahulu.</string>
+
+    <string name="updates_switch_dialog_title">Perlu instal ulang</string>
+
+    <string name="updates_switch_step_backup">1. Buat cadangan dan simpan file tersebut di luar aplikasi.</string>
+
+    <string name="updates_switch_step_download_alpha">2. Unduh APK %1$s.</string>
+
+    <string name="updates_switch_step_download_stable">2. Instal github jika belum ada, lalu buka Meloa di sana.</string>
+
+    <string name="updates_switch_step_uninstall">3. Copot pemasangan aplikasi ini, instal build baru, lalu pulihkan cadangan Anda.</string>
+
+    <string name="updates_title">Pembaruan</string>
+</resources>

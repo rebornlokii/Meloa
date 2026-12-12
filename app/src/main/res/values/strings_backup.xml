@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_app_version">App Version</string>
+
+    <string name="backup_cd_clear_selection">Clear selection</string>
+
+    <string name="backup_cd_select_all">Select all</string>
+
+    <string name="backup_confirm_export_pxpl">Export .pxpl</string>
+
+    <string name="backup_created">Created</string>
+
+    <string name="backup_details">Backup Details</string>
+
+    <string name="backup_device">Device</string>
+
+    <string name="backup_dialog_creating">Creating Backup</string>
+
+    <string name="backup_dialog_restoring">Restoring Backup</string>
+
+    <string name="backup_dialog_supporting_export">Choose exactly what you want to include in the backup package.</string>
+
+    <string name="backup_encrypt_subtitle">Protect the file with a password (AES-256). You\'ll need it to restore.</string>
+
+    <string name="backup_encrypt_title">Encrypt backup</string>
+
+    <string name="backup_encrypted_prompt_body">This backup is protected with a password. Enter it to continue.</string>
+
+    <string name="backup_encrypted_prompt_title">Encrypted backup</string>
+
+    <string name="backup_entries_replace_current">%1$d entries · Will replace current data</string>
+
+    <string name="backup_entries_will_replace">%1$d entries · Will replace current data</string>
+
+    <string name="backup_exporting">Exporting</string>
+
+    <string name="backup_file_name_format" translatable="false">Meloa_Music_Backup_%1$d.pxpl</string>
+
+    <string name="backup_history_modules_line">%1$d modules · v%2$s · schema v%3$d</string>
+
+    <string name="backup_how_body">Choose sections, export a .pxpl file, and import it later. Restore only replaces the sections you select.</string>
+
+    <string name="backup_how_title">How backup works</string>
+
+    <string name="backup_importing">Importing</string>
+
+    <string name="backup_invalid_format">Invalid backup: %1$s</string>
+
+    <string name="backup_manifest_device_line">%1$s %2$s</string>
+
+    <string name="backup_manifest_schema_v">v%1$d</string>
+
+    <string name="backup_modules_selected">%1$d of %2$d modules selected</string>
+
+    <string name="backup_password_confirm_hint">Confirm password</string>
+
+    <string name="backup_password_hint">Backup password</string>
+
+    <string name="backup_password_mismatch">Passwords don\'t match.</string>
+
+    <string name="backup_password_too_short">Use at least 4 characters.</string>
+
+    <string name="backup_progress_preparing_backup">Preparing backup</string>
+
+    <string name="backup_progress_preparing_restore">Preparing restore</string>
+
+    <string name="backup_progress_starting_backup_task">Starting backup task.</string>
+
+    <string name="backup_progress_starting_task">Starting restore task.</string>
+
+    <string name="backup_restore_modules">Restore Modules</string>
+
+    <string name="backup_restore_selected">Restore Selected</string>
+
+    <string name="backup_restoring">Restoring</string>
+
+    <string name="backup_schema">Schema</string>
+
+    <string name="backup_sections_selected_format">%1$d of %2$d sections selected</string>
+
+    <string name="backup_step_format">Step %1$d of %2$d</string>
+
+    <string name="backup_summary_all">All sections selected.</string>
+
+    <string name="backup_summary_none">No sections selected.</string>
+
+    <string name="backup_summary_partial">Selected %1$d of %2$d sections.</string>
+
+    <string name="backup_transfer_in_progress">Transfer in progress…</string>
+
+    <string name="backup_transfer_progress">Transfer in progress…</string>
+
+    <string name="backup_unknown">Unknown</string>
+
+    <string name="backup_unlock">Unlock</string>
+
+    <string name="backup_wrong_password">Incorrect password. Try again.</string>
+
+    <string name="data_exported_successfully">Data exported successfully</string>
+
+    <string name="data_restored_successfully">Data restored successfully</string>
+
+    <string name="export_failed_format">Export failed: %1$s</string>
+
+    <string name="import_backup_hint">Select a .pxpl backup file to inspect. You\'ll choose which sections to restore in the next step.</string>
+
+    <string name="import_backup_toolbar_title">Import Backup</string>
+
+    <string name="import_browse_file">Browse for file</string>
+
+    <string name="import_inspecting">Inspecting…</string>
+
+    <string name="import_no_recent_subtitle">Previously imported backups will appear here.</string>
+
+    <string name="import_no_recent_title">No recent backups</string>
+
+    <string name="import_recent_backups">Recent Backups</string>
+
+    <string name="restore_completed_partial_issues">Restore completed with some unresolved issues.</string>
+
+    <string name="restore_completed_success">Backup restored successfully</string>
+
+    <string name="restore_could_not_complete">Restore could not be completed: %1$s</string>
+
+    <string name="restore_failed_format">Restore failed: %1$s</string>
+
+    <string name="restore_partial_unresolved_format">Restore completed with unresolved issues. Failed: %1$s</string>
+</resources>

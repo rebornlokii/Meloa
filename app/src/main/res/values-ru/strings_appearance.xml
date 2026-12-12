@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accuracy_current">Текущая</string>
+
+    <string name="accuracy_more_accurate">Более точная</string>
+
+    <string name="accuracy_summary_balanced">%1$d • Сбалансированная</string>
+
+    <string name="accuracy_summary_current">0 • Текущая</string>
+
+    <string name="accuracy_summary_precise">%1$d • Точная</string>
+
+    <string name="accuracy_summary_subtle">%1$d • Незначительная</string>
+
+    <string name="apply">Применить</string>
+
+    <string name="collage_pattern_arrow_fanfare">Фанфары стрелок</string>
+
+    <string name="collage_pattern_cosmic_swirl">Космический вихрь</string>
+
+    <string name="collage_pattern_heart_garden">Сад сердец</string>
+
+    <string name="collage_pattern_honeycomb_groove">Ритм сот</string>
+
+    <string name="collage_pattern_pixel_cookie">Пиксельное печенье</string>
+
+    <string name="collage_pattern_pixel_mosaic">Пиксельная мозаика</string>
+
+    <string name="collage_pattern_soft_orbit">Мягкая орбита</string>
+
+    <string name="collage_pattern_stardust_scatter">Россыпь звёздной пыли</string>
+
+    <string name="collage_pattern_sunny_bloom">Солнечное цветение</string>
+
+    <string name="collage_pattern_vinyl_stack">Стопка пластинок</string>
+
+    <string name="color_accuracy_subtitle">0 сохраняет текущую настройку. Более высокие значения делают палитру ближе к доминирующему цвету обложки.</string>
+
+    <string name="color_accuracy_title">Точность цветов</string>
+
+    <string name="colors_title">Цвета</string>
+
+    <string name="corner_dp_format">%1$d dp</string>
+
+    <string name="corner_radius_label">Радиус скругления</string>
+
+    <string name="dialog_palette_progress_format">Завершено %1$d из %2$d</string>
+
+    <string name="dialog_palette_regenerate_failed">Не удалось пересоздать палитру для %1$s</string>
+
+    <string name="dialog_palette_regenerated">Палитра для %1$s успешно пересоздана</string>
+
+    <string name="dialog_regenerate_palettes_confirm_body">Сохранённые данные тем будут очищены, а все стили палитр пересозданы для %1$d уникальных обложек альбомов.</string>
+
+    <string name="dialog_regenerate_palettes_progress_body">Пересоздание сохранённых вариантов палитр для %1$d уникальных обложек альбомов. На больших медиатеках это может занять некоторое время.</string>
+
+    <string name="dialog_regenerate_palettes_title">Пересоздать все палитры альбомов?</string>
+
+    <string name="dialog_regenerating_palettes_title">Пересоздание палитр альбомов…</string>
+
+    <string name="navbar_adjust_subtitle">Подберите радиус скругления панели навигации под физические углы устройства для более цельного внешнего вида.</string>
+
+    <string name="navbar_adjust_title">Настройка скругления</string>
+
+    <string name="navigation_rail_collapse">Свернуть навигацию</string>
+
+    <string name="navigation_rail_expand">Развернуть навигацию</string>
+
+    <string name="palette_force_regenerate_subtitle">Выберите трек, чтобы очистить сохранённые данные темы и заново создать все стили палитры из обложки альбома.</string>
+
+    <string name="palette_force_regenerate_title">Обновить палитру альбома</string>
+
+    <string name="palette_label_expressive">Expressive</string>
+
+    <string name="palette_label_fruit_salad">Fruit Salad</string>
+
+    <string name="palette_label_tonal_spot">Tonal Spot</string>
+
+    <string name="palette_label_vibrant">Vibrant</string>
+
+    <string name="palette_regenerating_progress">Пересоздание палитры…</string>
+
+    <string name="palette_style_expressive_desc">Смелые оттенки и высокий контраст.</string>
+
+    <string name="palette_style_fruit_salad_desc">Игривые смещённые акценты.</string>
+
+    <string name="palette_style_heading">Стиль палитры</string>
+
+    <string name="palette_style_subtitle">Выберите цвета обложки для интерфейса плеера.</string>
+
+    <string name="palette_style_tonal_spot_desc">Сбалансированный и спокойный.</string>
+
+    <string name="palette_style_vibrant_desc">Яркие насыщенные акценты.</string>
+
+    <string name="toast_regenerated_palettes_all">Пересоздано палитр обложек: %1$d</string>
+
+    <string name="toast_regenerated_palettes_partial">Пересоздано палитр обложек: %1$d из %2$d</string>
+</resources>

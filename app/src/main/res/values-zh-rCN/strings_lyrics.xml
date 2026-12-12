@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_lyrics_align_center">歌词居中</string>
+
+    <string name="cd_lyrics_align_left">歌词居左</string>
+
+    <string name="cd_lyrics_align_right">歌词居右</string>
+
+    <string name="cd_refresh_lyrics">刷新歌词</string>
+
+    <string name="exp_blur_strength">模糊强度</string>
+
+    <string name="exp_blur_strength_subtitle">调节模糊效果的强弱。</string>
+
+    <string name="exp_blur_strength_value">%1$.1f 倍</string>
+
+    <string name="exp_lyric_blur_subtitle">对非活动歌词施加景深模糊。</string>
+
+    <string name="exp_lyric_blur_title">歌词模糊效果</string>
+
+    <string name="failed_to_fetch_lyrics_from_remote">获取远程歌词失败</string>
+
+    <string name="failed_to_search_for_lyrics">歌词搜索失败</string>
+
+    <string name="fetch_lyrics_show_options_subtitle">每次手动选择歌词，而不是直接应用第一条结果</string>
+
+    <string name="fetch_lyrics_show_options_title">显示歌词选项</string>
+
+    <string name="found_n_matches_format">找到 %d 条匹配结果</string>
+
+    <string name="loading_lyrics">正在加载歌词…</string>
+
+    <string name="local_lrc_already_available">已发现本地lrc歌词，跳过在线获取。</string>
+
+    <string name="lyrics">歌词</string>
+
+    <string name="lyrics_already_available">歌词已存在，跳过在线获取。</string>
+
+    <string name="lyrics_background_vocals_subtitle">在主歌词下方以较小字号显示和声</string>
+
+    <string name="lyrics_background_vocals_title">和声</string>
+
+    <string name="lyrics_cd_options">歌词选项</string>
+
+    <string name="lyrics_copied">歌词已复制到剪贴板</string>
+
+    <string name="lyrics_copy_line_action">复制此行</string>
+
+    <string name="lyrics_custom_search_hint">未能自动匹配歌词，你可以修改歌曲标题或歌手，手动搜索。</string>
+
+    <string name="lyrics_duet_layout_subtitle">当歌词标注了声部（v1:、v2:）时，将每位歌手放在各自一侧</string>
+
+    <string name="lyrics_duet_layout_title">对唱布局</string>
+
+    <string name="lyrics_embedded_already_available">已读取内嵌歌词，跳过在线获取。</string>
+
+    <string name="lyrics_fetch_timeout">连接超时，请检查网络。</string>
+
+    <string name="lyrics_highlight_style_classic">即时</string>
+
+    <string name="lyrics_highlight_style_classic_desc">每个音节一开始就立即点亮</string>
+
+    <string name="lyrics_highlight_style_fade">淡入</string>
+
+    <string name="lyrics_highlight_style_fade_desc">每个音节在演唱时逐渐淡入</string>
+
+    <string name="lyrics_highlight_style_subtitle">逐字同步歌词在演唱时的点亮方式</string>
+
+    <string name="lyrics_highlight_style_title">逐字高亮</string>
+
+    <string name="lyrics_highlight_style_wipe">渐变扫过</string>
+
+    <string name="lyrics_highlight_style_wipe_desc">柔和的边缘随演唱扫过每个词</string>
+
+    <string name="lyrics_line_copied">该行歌词已复制到剪贴板</string>
+
+    <string name="lyrics_mode_static">静态歌词</string>
+
+    <string name="lyrics_mode_synced">同步歌词</string>
+
+    <string name="lyrics_more_adjust_sync">调整歌词同步</string>
+
+    <string name="lyrics_more_alignment">对齐方式</string>
+
+    <string name="lyrics_more_appearance">外观</string>
+
+    <string name="lyrics_more_controls">控制选项</string>
+
+    <string name="lyrics_more_copy_lyrics">复制歌词</string>
+
+    <string name="lyrics_more_dialog_reset_message">确定要重置这首歌的歌词吗？</string>
+
+    <string name="lyrics_more_dialog_reset_title">重置歌词？</string>
+
+    <string name="lyrics_more_disable_immersive_once">临时退出沉浸模式</string>
+
+    <string name="lyrics_more_hide_sync_controls">隐藏同步调节控件</string>
+
+    <string name="lyrics_more_keep_screen_on">保持屏幕常亮</string>
+
+    <string name="lyrics_more_show_romanization">显示罗马音</string>
+
+    <string name="lyrics_more_show_translations">显示翻译</string>
+
+    <string name="lyrics_network_error">网络错误，请检查网络。</string>
+
+    <string name="lyrics_not_found">未找到歌词</string>
+
+    <string name="lyrics_offset_minus_half">−0.5</string>
+
+    <string name="lyrics_offset_minus_point_one">−0.1</string>
+
+    <string name="lyrics_offset_plus_half">+0.5</string>
+
+    <string name="lyrics_offset_plus_point_one">+0.1</string>
+
+    <string name="lyrics_offset_seconds_fmt">%1$+.1f 秒</string>
+
+    <string name="lyrics_offset_zero">0秒</string>
+
+    <string name="lyrics_provided_by">歌词来源</string>
+
+    <string name="lyrics_remote_disabled">设置中已关闭在线歌词功能。</string>
+
+    <string name="lyrics_save_failed">歌词保存失败</string>
+
+    <string name="lyrics_saved_successfully">歌词保存成功</string>
+
+    <string name="lyrics_server_error">服务器错误（代码 %d），请稍后重试。</string>
+
+    <string name="lyrics_synced_badge">已同步</string>
+
+    <string name="no_lyrics_to_save">没有可保存的歌词</string>
+
+    <string name="refresh_lyrics_processing">正在处理第 %1$d / %2$d 首歌曲</string>
+
+    <string name="refresh_lyrics_subtitle">通过 lrclib 自动获取全部歌曲的歌词。</string>
+
+    <string name="refresh_lyrics_title">刷新歌词</string>
+
+    <string name="reset_imported_lyrics">重置导入的歌词</string>
+
+    <string name="save_lyrics_dialog_message">请选择保存格式：</string>
+
+    <string name="save_lyrics_dialog_title">保存歌词</string>
+
+    <string name="save_plain_lyrics">纯文本歌词</string>
+
+    <string name="save_synced_lyrics">同步歌词（带时间戳）</string>
+
+    <string name="search_lyrics_online_prompt">是否在线搜索歌词？</string>
+
+    <string name="searched_for_x_format">搜索关键词：\"%s\"</string>
+
+    <string name="searching_lyrics">正在搜索歌词…</string>
+
+    <string name="song_field_artist_optional">艺术家（选填）</string>
+</resources>

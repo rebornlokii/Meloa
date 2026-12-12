@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_lyrics_align_center">Zarovnať text na stred</string>
+
+    <string name="cd_lyrics_align_left">Zarovnať text doľava</string>
+
+    <string name="cd_lyrics_align_right">Zarovnať text doprava</string>
+
+    <string name="cd_refresh_lyrics">Obnoviť texty skladieb</string>
+
+    <string name="exp_blur_strength">Intenzita rozmazania</string>
+
+    <string name="exp_blur_strength_subtitle">Upravte intenzitu rozmazania.</string>
+
+    <string name="exp_blur_strength_value">%1$.1f×</string>
+
+    <string name="exp_lyric_blur_subtitle">Rozmaže neaktívne riadky textu efektom hĺbky ostrosti.</string>
+
+    <string name="exp_lyric_blur_title">Rozmazanie textu skladby</string>
+
+    <string name="failed_to_fetch_lyrics_from_remote">Text skladby sa nepodarilo načítať zo servera</string>
+
+    <string name="failed_to_search_for_lyrics">Text skladby sa nepodarilo vyhľadať</string>
+
+    <string name="fetch_lyrics_show_options_subtitle">Vždy zobraziť výber namiesto automatického použitia prvej zhody</string>
+
+    <string name="fetch_lyrics_show_options_title">Zobraziť možnosti textu</string>
+
+    <string name="found_n_matches_format">Počet nájdených zhôd: %d</string>
+
+    <string name="loading_lyrics">Načítava sa text skladby…</string>
+
+    <string name="local_lrc_already_available">Miestny súbor s textom (.lrc) sa už našiel. Vyhľadávanie na internete sa preskočilo.</string>
+
+    <string name="lyrics">Text skladby</string>
+
+    <string name="lyrics_already_available">Text skladby už je k dispozícii. Vyhľadávanie na internete sa preskočilo.</string>
+
+    <string name="lyrics_background_vocals_subtitle">Zobraziť sprievodné vokály menším písmom pod hlavným riadkom</string>
+
+    <string name="lyrics_background_vocals_title">Sprievodné vokály</string>
+
+    <string name="lyrics_cd_options">Možnosti textu skladby</string>
+
+    <string name="lyrics_copied">Text skladby je skopírovaný do schránky</string>
+
+    <string name="lyrics_copy_line_action">Kopírovať riadok</string>
+
+    <string name="lyrics_custom_search_hint">Text sa nepodarilo nájsť automaticky. Upravte názov skladby alebo interpreta a skúste ho vyhľadať ručne.</string>
+
+    <string name="lyrics_duet_layout_subtitle">Ak sú hlasy v texte označené (v1:, v2:), zobrazí každého speváka na inej strane</string>
+
+    <string name="lyrics_duet_layout_title">Rozloženie duetu</string>
+
+    <string name="lyrics_embedded_already_available">V súbore už je vložený text skladby. Vyhľadávanie na internete sa preskočilo.</string>
+
+    <string name="lyrics_fetch_timeout">Čas na pripojenie vypršal. Skontrolujte pripojenie k internetu.</string>
+
+    <string name="lyrics_highlight_style_classic">Okamžité</string>
+
+    <string name="lyrics_highlight_style_classic_desc">Každá slabika sa zvýrazní hneď, ako zaznie</string>
+
+    <string name="lyrics_highlight_style_fade">Postupné zobrazenie</string>
+
+    <string name="lyrics_highlight_style_fade_desc">Každá slabika sa počas spevu zvýrazní postupne</string>
+
+    <string name="lyrics_highlight_style_subtitle">Ako sa zvýrazňujú slová synchronizovaného textu pri speve</string>
+
+    <string name="lyrics_highlight_style_title">Zvýrazňovanie slov</string>
+
+    <string name="lyrics_highlight_style_wipe">Plynulý prechod</string>
+
+    <string name="lyrics_highlight_style_wipe_desc">Cez každé spievané slovo plynule prejde zvýraznenie</string>
+
+    <string name="lyrics_line_copied">Riadok je skopírovaný do schránky</string>
+
+    <string name="lyrics_mode_static">Bez časovania</string>
+
+    <string name="lyrics_mode_synced">Synchronizované</string>
+
+    <string name="lyrics_more_adjust_sync">Upraviť časovanie textu</string>
+
+    <string name="lyrics_more_alignment">Zarovnanie</string>
+
+    <string name="lyrics_more_appearance">Vzhľad</string>
+
+    <string name="lyrics_more_controls">Ovládanie</string>
+
+    <string name="lyrics_more_copy_lyrics">Kopírovať text skladby</string>
+
+    <string name="lyrics_more_dialog_reset_message">Naozaj chcete obnoviť pôvodný text tejto skladby?</string>
+
+    <string name="lyrics_more_dialog_reset_title">Obnoviť pôvodný text skladby?</string>
+
+    <string name="lyrics_more_disable_immersive_once">Dočasne vypnúť režim celej obrazovky</string>
+
+    <string name="lyrics_more_hide_sync_controls">Skryť ovládanie synchronizácie</string>
+
+    <string name="lyrics_more_keep_screen_on">Nezhasínať obrazovku</string>
+
+    <string name="lyrics_more_show_romanization">Zobraziť prepis do latinky</string>
+
+    <string name="lyrics_more_show_translations">Zobraziť preklady</string>
+
+    <string name="lyrics_network_error">Chyba siete. Skontrolujte pripojenie k internetu.</string>
+
+    <string name="lyrics_not_found">Text skladby sa nenašiel</string>
+
+    <string name="lyrics_offset_minus_half">−0,5</string>
+
+    <string name="lyrics_offset_minus_point_one">−0,1</string>
+
+    <string name="lyrics_offset_plus_half">+0,5</string>
+
+    <string name="lyrics_offset_plus_point_one">+0,1</string>
+
+    <string name="lyrics_offset_seconds_fmt">%1$+.1f s</string>
+
+    <string name="lyrics_offset_zero">0 s</string>
+
+    <string name="lyrics_provided_by">Zdroj textu skladby:</string>
+
+    <string name="lyrics_remote_disabled">Vyhľadávanie textov na internete je v nastaveniach vypnuté.</string>
+
+    <string name="lyrics_save_failed">Text skladby sa nepodarilo uložiť</string>
+
+    <string name="lyrics_saved_successfully">Text skladby je uložený</string>
+
+    <string name="lyrics_server_error">Chyba servera (kód %d). Skúste to znova neskôr.</string>
+
+    <string name="lyrics_synced_badge">SYNCHRONIZOVANÉ</string>
+
+    <string name="no_lyrics_to_save">Nie je k dispozícii žiadny text na uloženie</string>
+
+    <string name="refresh_lyrics_processing">Spracované skladby: %1$d z %2$d</string>
+
+    <string name="refresh_lyrics_subtitle">Automaticky vyhľadať texty všetkých skladieb cez LRCLIB.</string>
+
+    <string name="refresh_lyrics_title">Obnoviť texty skladieb</string>
+
+    <string name="reset_imported_lyrics">Odstrániť importovaný text</string>
+
+    <string name="save_lyrics_dialog_message">Vyberte verziu na uloženie:</string>
+
+    <string name="save_lyrics_dialog_title">Uložiť text skladby</string>
+
+    <string name="save_plain_lyrics">Obyčajný text (bez časových značiek)</string>
+
+    <string name="save_synced_lyrics">Synchronizovaný text (s časovými značkami)</string>
+
+    <string name="search_lyrics_online_prompt">Chcete vyhľadať text skladby na internete?</string>
+
+    <string name="searched_for_x_format">Hľadaný výraz: „%s“</string>
+
+    <string name="searching_lyrics">Vyhľadáva sa text skladby…</string>
+
+    <string name="song_field_artist_optional">Interpret (nepovinné)</string>
+</resources>

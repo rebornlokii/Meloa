@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_lyrics_align_center">Rata tengah lirik</string>
+
+    <string name="cd_lyrics_align_left">Rata kiri lirik</string>
+
+    <string name="cd_lyrics_align_right">Rata kanan lirik</string>
+
+    <string name="cd_refresh_lyrics">Segarkan lirik</string>
+
+    <string name="exp_blur_strength">Kekuatan Buram</string>
+
+    <string name="exp_blur_strength_subtitle">Sesuaikan intensitas efek buram.</string>
+
+    <string name="exp_blur_strength_value">%1$.1fx</string>
+
+    <string name="exp_lyric_blur_subtitle">Menerapkan efek buram depth-of-field pada lirik yang tidak aktif.</string>
+
+    <string name="exp_lyric_blur_title">Efek Buram Lirik</string>
+
+    <string name="failed_to_fetch_lyrics_from_remote">Gagal mengambil lirik dari server</string>
+
+    <string name="failed_to_search_for_lyrics">Gagal mencari lirik</string>
+
+    <string name="fetch_lyrics_show_options_subtitle">Selalu buka pemilih alih-alih menerapkan kecocokan pertama secara otomatis</string>
+
+    <string name="fetch_lyrics_show_options_title">Tampilkan opsi lirik</string>
+
+    <string name="found_n_matches_format">Ditemukan %d kecocokan</string>
+
+    <string name="loading_lyrics">Memuat lirik…</string>
+
+    <string name="local_lrc_already_available">Lirik lokal (.lrc) sudah ditemukan. Pengambilan online dilewati.</string>
+
+    <string name="lyrics">Lirik</string>
+
+    <string name="lyrics_already_available">Lirik sudah tersedia. Pengambilan online dilewati.</string>
+
+    <string name="lyrics_background_vocals_subtitle">Tampilkan vokal latar dengan teks lebih kecil di bawah baris utama</string>
+
+    <string name="lyrics_background_vocals_title">Vokal latar</string>
+
+    <string name="lyrics_cd_options">Opsi lirik</string>
+
+    <string name="lyrics_copied">Lirik disalin ke papan klip</string>
+
+    <string name="lyrics_copy_line_action">Salin baris</string>
+
+    <string name="lyrics_custom_search_hint">Kami tidak dapat menemukan lirik secara otomatis. Anda dapat mengedit judul atau artis dan mencoba mencari secara manual.</string>
+
+    <string name="lyrics_duet_layout_subtitle">Tempatkan setiap penyanyi di sisinya sendiri saat lirik menandai suara (v1:, v2:)</string>
+
+    <string name="lyrics_duet_layout_title">Tata letak duet</string>
+
+    <string name="lyrics_embedded_already_available">Lirik yang tertanam sudah ditemukan. Pengambilan online dilewati.</string>
+
+    <string name="lyrics_fetch_timeout">Koneksi habis waktu. Silakan periksa koneksi internet Anda.</string>
+
+    <string name="lyrics_highlight_style_classic">Instan</string>
+
+    <string name="lyrics_highlight_style_classic_desc">Setiap suku kata langsung menyala saat dimulai</string>
+
+    <string name="lyrics_highlight_style_fade">Memudar</string>
+
+    <string name="lyrics_highlight_style_fade_desc">Setiap suku kata muncul perlahan saat dinyanyikan</string>
+
+    <string name="lyrics_highlight_style_subtitle">Cara lirik tersinkron per kata menyala saat dinyanyikan</string>
+
+    <string name="lyrics_highlight_style_title">Sorotan kata</string>
+
+    <string name="lyrics_highlight_style_wipe">Sapuan gradien</string>
+
+    <string name="lyrics_highlight_style_wipe_desc">Tepi lembut meluncur di setiap kata saat dinyanyikan</string>
+
+    <string name="lyrics_line_copied">Baris disalin ke papan klip</string>
+
+    <string name="lyrics_mode_static">Statis</string>
+
+    <string name="lyrics_mode_synced">Synced</string>
+
+    <string name="lyrics_more_adjust_sync">Sesuaikan sinkronisasi</string>
+
+    <string name="lyrics_more_alignment">Perataan</string>
+
+    <string name="lyrics_more_appearance">Tampilan</string>
+
+    <string name="lyrics_more_controls">Kontrol</string>
+
+    <string name="lyrics_more_copy_lyrics">Salin lirik</string>
+
+    <string name="lyrics_more_dialog_reset_message">Apakah Anda yakin ingin mengatur ulang lirik untuk lagu ini?</string>
+
+    <string name="lyrics_more_dialog_reset_title">Reset lirik?</string>
+
+    <string name="lyrics_more_disable_immersive_once">Nonaktifkan imersif (sekali)</string>
+
+    <string name="lyrics_more_hide_sync_controls">Sembunyikan kontrol sinkronisasi</string>
+
+    <string name="lyrics_more_keep_screen_on">Layar tetap menyala</string>
+
+    <string name="lyrics_more_show_romanization">Tampilkan romanisasi</string>
+
+    <string name="lyrics_more_show_translations">Tampilkan terjemahan</string>
+
+    <string name="lyrics_network_error">Kesalahan jaringan. Silakan periksa koneksi internet Anda.</string>
+
+    <string name="lyrics_not_found">Lirik tidak ditemukan</string>
+
+    <string name="lyrics_offset_minus_half">−.5</string>
+
+    <string name="lyrics_offset_minus_point_one">−.1</string>
+
+    <string name="lyrics_offset_plus_half">+.5</string>
+
+    <string name="lyrics_offset_plus_point_one">+.1</string>
+
+    <string name="lyrics_offset_seconds_fmt">%1$+.1fs</string>
+
+    <string name="lyrics_offset_zero">0s</string>
+
+    <string name="lyrics_provided_by">Lirik disediakan oleh</string>
+
+    <string name="lyrics_remote_disabled">Lirik online dinonaktifkan di pengaturan.</string>
+
+    <string name="lyrics_save_failed">Gagal menyimpan lirik</string>
+
+    <string name="lyrics_saved_successfully">Lirik berhasil disimpan</string>
+
+    <string name="lyrics_server_error">Kesalahan server (kode %d). Silakan coba lagi nanti.</string>
+
+    <string name="lyrics_synced_badge">SYNCED</string>
+
+    <string name="no_lyrics_to_save">Tidak ada lirik yang tersedia untuk disimpan</string>
+
+    <string name="refresh_lyrics_processing">Memproses %1$d dari %2$d lagu</string>
+
+    <string name="refresh_lyrics_subtitle">Ambil lirik secara otomatis untuk semua lagu menggunakan lrclib.</string>
+
+    <string name="refresh_lyrics_title">Segarkan Lirik</string>
+
+    <string name="reset_imported_lyrics">Reset lirik yang diimpor</string>
+
+    <string name="save_lyrics_dialog_message">Pilih versi yang ingin disimpan:</string>
+
+    <string name="save_lyrics_dialog_title">Simpan Lirik</string>
+
+    <string name="save_plain_lyrics">Biasa (hanya teks)</string>
+
+    <string name="save_synced_lyrics">Synced (dengan timestamp)</string>
+
+    <string name="search_lyrics_online_prompt">Apakah Anda ingin mencari lirik secara online?</string>
+
+    <string name="searched_for_x_format">Mencari \"%s\"</string>
+
+    <string name="searching_lyrics">Mencari lirik…</string>
+
+    <string name="song_field_artist_optional">Artis (opsional)</string>
+</resources>

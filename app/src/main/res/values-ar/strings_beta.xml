@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="beta_sheet_avoid_1">التقارير العامة مثل "إنه لا يعمل".</string>
+
+    <string name="beta_sheet_avoid_2">جمع مشكلات متعددة غير مترابطة في تذكرة واحدة.</string>
+
+    <string name="beta_sheet_avoid_3">السجلات أو لقطات الشاشة غير المظللة التي تحتوي على بيانات خاصة.</string>
+
+    <string name="beta_sheet_avoid_title">يرجى تجنب</string>
+
+    <string name="beta_sheet_before_1">ابحث في المشكلات المفتوحة والمغلقة الحالية لتجنب التكرار.</string>
+
+    <string name="beta_sheet_before_2">حدّث إلى أحدث إصدار من Meloa وتأكد من أن المشكلة لا تزال قائمة.</string>
+
+    <string name="beta_sheet_before_3">أعد تشغيل التطبيق وتأكد من بقاء المشكلة قائمّة.</string>
+
+    <string name="beta_sheet_before_4">حاول تكرار حدوث المشكلة واكتب الخطوات الدقيقة لذلك.</string>
+
+    <string name="beta_sheet_before_title">قبل فتح تذكرة مشكلة</string>
+
+    <string name="beta_sheet_bug_actual">السلوك الحالي:</string>
+
+    <string name="beta_sheet_bug_expected">السلوك المتوقع:</string>
+
+    <string name="beta_sheet_bug_frequency">كم مرة يحدث ذلك؟ دائماً / أحياناً / نادراً.</string>
+
+    <string name="beta_sheet_bug_logs">السجلات / تتبع الكومة (Stack trace): إن وجد.</string>
+
+    <string name="beta_sheet_bug_screenshot">لقطة شاشة / فيديو: إن وجد.</string>
+
+    <string name="beta_sheet_bug_steps">خطوات التشغيل/إعادة الإنتاج: 1. 2. 3.</string>
+
+    <string name="beta_sheet_bug_summary">ملخص قصير:</string>
+
+    <string name="beta_sheet_bug_summary_text">انسخ هذه الحقول عندما يتصرف شيء ما بشكل غير صحيح أو يتوقف فجأة.</string>
+
+    <string name="beta_sheet_bug_template_title">تقرير خطأ</string>
+
+    <string name="beta_sheet_bug_title">تقرير خطأ برمجى</string>
+
+    <string name="beta_sheet_env_android">إصدار أندرويد:</string>
+
+    <string name="beta_sheet_env_device">موديل الجهاز:</string>
+
+    <string name="beta_sheet_env_extra">سياق إضافي: استخدام بطاقة SD، إعدادات خاصة، أذونات، إلخ.</string>
+
+    <string name="beta_sheet_env_source">مصدر التثبيت: إصدار GitHub، بناء تصحيح خطأ، بناء ليلي، إلخ.</string>
+
+    <string name="beta_sheet_env_title">البيئة البرمجية</string>
+
+    <string name="beta_sheet_env_version">إصدار Meloa:</string>
+
+    <string name="beta_sheet_expect_1">قد تحدث أخطاء، توقفات مفاجئة، أو ميزات غير مكتملة بشكل غير متوقع.</string>
+
+    <string name="beta_sheet_expect_2">بعض الميزات قد تتغير أو تُزال دون إشعار مسبق.</string>
+
+    <string name="beta_sheet_expect_3">قد تكون النسخ التجريبية غير مستقرة مقارنة بالإصدارات الرسمية.</string>
+
+    <string name="beta_sheet_expect_4">تحقق دائماً من التحديثات قبل الإبلاغ عن مشكلة معروفة.</string>
+
+    <string name="beta_sheet_expect_summary">ما يمكن أن تغيره، تعلبه أو تحسنه النسخ التجريبية أثناء الاختبار.</string>
+
+    <string name="beta_sheet_expect_title">ماذا تتوقع</string>
+
+    <string name="beta_sheet_feature_alternatives">البدائل المدروسة: هل توجد أي مقاربات أخرى؟</string>
+
+    <string name="beta_sheet_feature_mockup">نموذج مبدئي (Mockup) أو صورة مرجعية إن وجدت.</string>
+
+    <string name="beta_sheet_feature_problem">بيان المشكلة: ما هي المشكلة التي تحاول حلها؟</string>
+
+    <string name="beta_sheet_feature_scope">النطاق: ما هي الشاشات أو التدفقات المتأثرة؟</string>
+
+    <string name="beta_sheet_feature_solution">الحل المقترح: كيف يجب أن تعمل الميزة؟</string>
+
+    <string name="beta_sheet_feature_summary">انسخ هذه الحقول عندما ترغب في طلب ميزة جديدة أو تحسين.</string>
+
+    <string name="beta_sheet_feature_title">طلب ميزة جديد</string>
+
+    <string name="beta_sheet_github_body">ابحث أولاً، ثم افتح تقريراً مركزاً للأخطاء، التوقفات المفاجئة، الطلبات، أو الاستفسارات.</string>
+
+    <string name="beta_sheet_github_title">اختصار مشكلات GitHub</string>
+
+    <string name="beta_sheet_issue_type_bug">تقرير خطأ برمي (Bug): شيء ما يتصرف بشكل غير صحيح.</string>
+
+    <string name="beta_sheet_issue_type_feature">طلب ميزة: إضافة ميزة جديدة أو تحسين.</string>
+
+    <string name="beta_sheet_issue_type_question">سؤال: استخدم قسم المناقشات إذا كان مفعلاً، أو افتح تذكرة بعلامة سؤال.</string>
+
+    <string name="beta_sheet_issue_type_title">ما هو نوع المشكلة؟</string>
+
+    <string name="beta_sheet_nightly_access">يمكنك الوصول إليها من ملحقات سير عمل GitHub Actions الخاصة بالمستودع إن وجدت.</string>
+
+    <string name="beta_sheet_nightly_body">يتم إنشاء البناءات الليلية من آخر التزامات برمجية (Commit)، وقد تحتوي على تغييرات غير مكتملة، أخطاء مؤقتة، أو تراجعات في الأداء. إنها تجريبية أكثر من الإصدارات الرسمية.</string>
+
+    <string name="beta_sheet_nightly_report_body">عند الإبلاغ عن مشكلة من بناء ليلي، اذكر دائماً أن ذلك حدث في نسخة ليلية وليس في إصدار رسمي. يرجى تضمين تاريخ البناء، اسم أو رقم تشغيل سير العمل، أو معرف الالتزام (Commit SHA) إن أمكن. وتحقق أيضاً مما إذا كانت نفس المشكلة تحدث في أحدث إصدار رسمي.</string>
+
+    <string name="beta_sheet_nightly_report_title">الإبلاغ عن مشكلات البناء الليلي</string>
+
+    <string name="beta_sheet_nightly_summary">كيف تختلف البناءات الليلية عن الإصدارات الرسمية، وماذا تضمن عندما تتعطل.</string>
+
+    <string name="beta_sheet_nightly_title">البناء الليلي (Nightly builds)</string>
+
+    <string name="beta_sheet_open_issues">فتح المشكلات الحالية</string>
+
+    <string name="beta_sheet_privacy_body">قبل نشر السجلات، لقطات الشاشة، أو الفيديوهات، قم بإزالة أي معلومات شخصية أو خاصة.</string>
+
+    <string name="beta_sheet_privacy_title">ملاحظة الخصوصية</string>
+
+    <string name="beta_sheet_quality_summary">اجعل التقرير سهلاً للفرز وآمناً للمشاركة.</string>
+
+    <string name="beta_sheet_quality_title">العناوين، الخصوصية والنطاق</string>
+
+    <string name="beta_sheet_report_bug">الإبلاغ عن مشكلة أو توقف مفاجئ</string>
+
+    <string name="beta_sheet_report_summary">قائمة مراجعة سريعة قبل فتح تذكرة مشكلة جديدة.</string>
+
+    <string name="beta_sheet_report_title">كيفية الإبلاغ</string>
+
+    <string name="beta_sheet_title_example_1">معادل الصوت: مؤشر الإزاحة يتغير عند تبديل تبويب التفضيلات</string>
+
+    <string name="beta_sheet_title_example_2">البحث: قائمة السجل لا تظهر عند الاستعلام الفارغ</string>
+
+    <string name="beta_sheet_title_example_3">ميزة: إضافة خيار فرز قائمة التشغيل حسب "المضافة حديثاً"</string>
+
+    <string name="beta_sheet_title_examples_title">عناوين جيدة للمشكلات</string>
+
+    <string name="beta_sheet_welcome_body">أنت تستخدم بناءً تجريبياً قد يحتوي على أخطاء، أو حالات توقف مفاجئ، أو ميزات تجريبية. ساعدنا في التحسين من خلال الإبلاغ عن المشكلات.</string>
+
+    <string name="beta_sheet_welcome_body_stable">أنت تستخدم بناء الإصدار المستقر. راجع سجل التغييرات لمعرفة الجديد، وأبلغ عن أي سلوك غير متوقع.</string>
+
+    <string name="beta_sheet_welcome_title">مرحباً بك في Meloa %1$s</string>
+</resources>

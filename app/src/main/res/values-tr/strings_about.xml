@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_contributions_format">%1$d katkı</string>
+
+    <string name="about_licenses_sheet_subtitle">Bu uygulamayla birlikte gelen üçüncü taraf yazılımlar, yazı tipleri ve veriler.</string>
+
+    <string name="about_licenses_subtitle">Açık kaynak kütüphaneler, yazı tipleri ve paketlenmiş veriler</string>
+
+    <string name="about_licenses_title">Lisanslar ve atıflar</string>
+
+    <string name="about_link_fdroid_subtitle">F-Droid kataloğunda mevcut</string>
+
+    <string name="about_link_fdroid_title">F-Droid</string>
+
+    <string name="about_link_source_title">Kaynak kodu</string>
+
+    <string name="about_maintainer_subtitle">FOSS ve orijinal/FOSS olmayan sürümlerin bakımı.</string>
+
+    <string name="about_maintainer_title">Bakımcılar</string>
+
+    <string name="about_project_subtitle">Kaynak kodu, sürümler ve topluluk bağlantıları.</string>
+
+    <string name="about_project_title">Proje</string>
+
+    <string name="about_signal_community_first">Önce topluluk</string>
+
+    <string name="about_signal_material3">Etkileyici Material 3</string>
+
+    <string name="about_signal_open_source">Açık kaynak</string>
+
+    <string name="about_support_body">FOSS sürümünün bakımının yapılmasına, gözden geçirilmesine ve gerçek Android cihazlarda test edilmesine destek olun.</string>
+
+    <string name="about_support_chip_ci">CI ve sürümler</string>
+
+    <string name="about_support_chip_foss">FOSS bakımı</string>
+
+    <string name="about_support_chip_streaming">Kendi barındırdığınız müzik</string>
+
+    <string name="about_support_cta">GitHub\'da sponsor ol</string>
+
+    <string name="about_support_eyebrow">GitHub Sponsors</string>
+
+    <string name="about_support_title">Meloa\'e destek ol</string>
+
+    <string name="about_tagline">Yerel öncelikli müzik, kendi barındırdığınız akış ve Material 3 işçiliği tek bir FOSS oynatıcıda.</string>
+
+    <string name="about_version_format">Sürüm v%1$s</string>
+
+    <string name="cd_about_open_link">%1$s bağlantısını aç</string>
+
+    <string name="cd_contributor_avatar">%1$s avatarı</string>
+
+    <string name="cd_contributor_icon">%1$s simgesi</string>
+
+    <string name="cd_open_github_profile">GitHub profilini aç</string>
+
+    <string name="cd_open_telegram_profile">Telegram profilini aç</string>
+
+    <string name="licenses_cd_clear_search">Aramayı temizle</string>
+
+    <string name="licenses_cd_close">Kapat</string>
+
+    <string name="licenses_cd_copy">Lisans metnini kopyala</string>
+
+    <string name="licenses_detail_license">Lisans</string>
+
+    <string name="licenses_detail_section">Bölüm</string>
+
+    <string name="licenses_detail_source">Kaynak</string>
+
+    <string name="licenses_empty_results">\"%1$s\" ile eşleşen lisans yok</string>
+
+    <string name="licenses_search_placeholder">Kütüphane veya lisans ara…</string>
+
+    <string name="licenses_tab_all">Tümü</string>
+
+    <string name="licenses_tab_contributors">Katkıda bulunanlar</string>
+
+    <string name="licenses_tab_data">Veriler</string>
+
+    <string name="licenses_tab_fonts">Yazı tipleri</string>
+
+    <string name="licenses_tab_libraries">Kütüphaneler</string>
+
+    <string name="licenses_tab_raw_notice">Ham bildirim</string>
+
+    <string name="licenses_toast_copied">Lisans metni panoya kopyalandı</string>
+
+    <string name="screen_about">Hakkında</string>
+</resources>

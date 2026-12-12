@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_path_delimiter">Tambah pemisah</string>
+
+    <string name="cd_add_word_delimiter">Tambah pemisah kata</string>
+
+    <string name="cd_reset_defaults">Reset ke default</string>
+
+    <string name="delimiter_add_title">Tambah Pemisah Baru</string>
+
+    <string name="delimiter_defaults_title">Pemisah Default</string>
+
+    <string name="delimiter_hint">misalnya, / atau ;</string>
+
+    <string name="delimiter_label_space">Spasi</string>
+
+    <string name="delimiter_reset_message">Ini akan menghapus semua pemisah kustom Anda dan mengembalikan default. Tindakan ini tidak dapat dibatalkan.</string>
+
+    <string name="delimiter_reset_title">Reset Pemisah?</string>
+
+    <string name="delimiter_section_subtitle">Ketuk pemisah untuk menghapusnya. Setidaknya satu pemisah diperlukan.</string>
+
+    <string name="delimiter_section_title">Pemisah Saat Ini</string>
+
+    <string name="delimiter_toast_added">Pemisah ditambahkan</string>
+
+    <string name="delimiter_toast_at_least_one">Setidaknya satu pemisah diperlukan</string>
+
+    <string name="delimiter_toast_invalid">Pemisah sudah ada atau tidak valid</string>
+
+    <string name="delimiter_toast_reset">Pemisah direset ke default</string>
+
+    <string name="file_explorer_cd_close">Tutup</string>
+
+    <string name="file_explorer_cd_done">Selesai</string>
+
+    <string name="file_explorer_cd_go_root">Kembali ke root</string>
+
+    <string name="file_explorer_cd_navigate_up">Navigasi ke atas</string>
+
+    <string name="file_explorer_cd_refresh">Refresh</string>
+
+    <string name="file_explorer_done">Selesai</string>
+
+    <string name="file_explorer_empty_folders">Tidak ada subfolder di sini</string>
+
+    <string name="file_explorer_hint">Semuanya diizinkan secara default. Ketuk folder untuk menandainya sebagai dikecualikan dari pemindaian.</string>
+
+    <string name="file_explorer_loading_all_subfolders">Mengumpulkan semua folder musik…</string>
+
+    <string name="file_explorer_mode_all_subfolders">Semua subfolder</string>
+
+    <string name="file_explorer_mode_folders">Folder</string>
+
+    <string name="folder_state_excluded">Dikecualikan</string>
+
+    <string name="folder_state_included">Disertakan</string>
+
+    <string name="path_delimiters_toolbar_title">Pemisah</string>
+
+    <string name="word_delimiter_add_title">Tambah Pemisah Kata Baru</string>
+
+    <string name="word_delimiter_empty">Tidak ada pemisah kata yang dikonfigurasi</string>
+
+    <string name="word_delimiter_help_body">Pemisah kata dicocokkan tanpa peka huruf besar-kecil dengan spasi di sekelilingnya.\n\nPemisah satu karakter (seperti \"x\") memerlukan spasi di kedua sisi untuk menghindari pencocokan yang salah.\n\nContoh:\n  \"Drake feat. Rihanna\" -&gt; Drake, Rihanna\n  \"Marshmello x Bastille\" -&gt; Marshmello, Bastille\n  \"A vs. B\" -&gt; A, B</string>
+
+    <string name="word_delimiter_help_title">Cara Kerja Pemisah Kata</string>
+
+    <string name="word_delimiter_hint">misalnya, feat. atau ft.</string>
+
+    <string name="word_delimiter_reset_message">Ini akan menghapus semua pemisah kata kustom Anda dan mengembalikan kata kunci default. Tindakan ini tidak dapat dibatalkan.</string>
+
+    <string name="word_delimiter_reset_title">Reset Pemisah Kata?</string>
+
+    <string name="word_delimiter_section_subtitle">Kata kunci ini memisahkan nama artis jika dikelilingi spasi. Tidak peka huruf besar-kecil. Ketuk untuk menghapus.</string>
+
+    <string name="word_delimiter_section_title">Pemisah Kata Saat Ini</string>
+
+    <string name="word_delimiter_toast_added">Pemisah kata ditambahkan</string>
+
+    <string name="word_delimiter_toast_invalid">Sudah ada atau tidak valid</string>
+
+    <string name="word_delimiter_toast_reset">Pemisah kata direset ke default</string>
+
+    <string name="word_delimiters_screen_title">Pemisah Kata</string>
+</resources>

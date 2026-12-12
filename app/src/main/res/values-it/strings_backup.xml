@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_app_version">Versione app</string>
+
+    <string name="backup_cd_clear_selection">Cancella selezione</string>
+
+    <string name="backup_cd_select_all">Seleziona tutti</string>
+
+    <string name="backup_confirm_export_pxpl">Esporta .pxpl</string>
+
+    <string name="backup_created">Creato</string>
+
+    <string name="backup_details">Dettagli backup</string>
+
+    <string name="backup_device">Dispositivo</string>
+
+    <string name="backup_dialog_creating">Creazione backup</string>
+
+    <string name="backup_dialog_restoring">Ripristino backup</string>
+
+    <string name="backup_dialog_supporting_export">Scegli esattamente cosa vuoi includere nel pacchetto di backup.</string>
+
+    <string name="backup_encrypt_subtitle">Proteggi il file con una password (AES-256). Ti servirà per il ripristino.</string>
+
+    <string name="backup_encrypt_title">Cifra il backup</string>
+
+    <string name="backup_encrypted_prompt_body">Questo backup è protetto da una password. Inseriscila per continuare.</string>
+
+    <string name="backup_encrypted_prompt_title">Backup cifrato</string>
+
+    <string name="backup_entries_replace_current">%1$d voci · Sostituirà i dati attuali</string>
+
+    <string name="backup_entries_will_replace">%1$d voci · Sostituirà i dati attuali</string>
+
+    <string name="backup_exporting">Esportazione</string>
+
+    <string name="backup_history_modules_line">%1$d moduli · v%2$s · schema v%3$d</string>
+
+    <string name="backup_how_body">Scegli le sezioni, esporta un file .pxpl e importalo in seguito. Il ripristino sostituisce solo le sezioni che selezioni.</string>
+
+    <string name="backup_how_title">Come funziona il backup</string>
+
+    <string name="backup_importing">Importazione</string>
+
+    <string name="backup_invalid_format">Backup non valido: %1$s</string>
+
+    <string name="backup_manifest_device_line">%1$s %2$s</string>
+
+    <string name="backup_manifest_schema_v">v%1$d</string>
+
+    <string name="backup_modules_selected">%1$d di %2$d moduli selezionati</string>
+
+    <string name="backup_password_confirm_hint">Conferma password</string>
+
+    <string name="backup_password_hint">Password del backup</string>
+
+    <string name="backup_password_mismatch">Le password non coincidono.</string>
+
+    <string name="backup_password_too_short">Usa almeno 4 caratteri.</string>
+
+    <string name="backup_progress_preparing_backup">Preparazione del backup</string>
+
+    <string name="backup_progress_preparing_restore">Preparazione del ripristino</string>
+
+    <string name="backup_progress_starting_backup_task">Avvio del processo di backup.</string>
+
+    <string name="backup_progress_starting_task">Avvio del processo di ripristino.</string>
+
+    <string name="backup_restore_modules">Ripristina moduli</string>
+
+    <string name="backup_restore_selected">Ripristina selezionati</string>
+
+    <string name="backup_restoring">Ripristino</string>
+
+    <string name="backup_schema">Schema</string>
+
+    <string name="backup_sections_selected_format">%1$d di %2$d sezioni selezionate</string>
+
+    <string name="backup_step_format">Passo %1$d di %2$d</string>
+
+    <string name="backup_summary_all">Tutte le sezioni selezionate.</string>
+
+    <string name="backup_summary_none">Nessuna sezione selezionata.</string>
+
+    <string name="backup_summary_partial">Selezionate %1$d di %2$d sezioni.</string>
+
+    <string name="backup_transfer_in_progress">Trasferimento in corso…</string>
+
+    <string name="backup_transfer_progress">Trasferimento in corso…</string>
+
+    <string name="backup_unknown">Sconosciuto</string>
+
+    <string name="backup_unlock">Sblocca</string>
+
+    <string name="backup_wrong_password">Password errata. Riprova.</string>
+
+    <string name="data_exported_successfully">Dati esportati correttamente</string>
+
+    <string name="data_restored_successfully">Dati ripristinati correttamente</string>
+
+    <string name="export_failed_format">Esportazione non riuscita: %1$s</string>
+
+    <string name="import_backup_hint">Seleziona un file .pxpl da ispezionare. Sceglierai quali sezioni ripristinare nel passaggio successivo.</string>
+
+    <string name="import_backup_toolbar_title">Importa backup</string>
+
+    <string name="import_browse_file">Sfoglia file</string>
+
+    <string name="import_inspecting">Ispezione…</string>
+
+    <string name="import_no_recent_subtitle">I backup importati precedentemente appariranno qui.</string>
+
+    <string name="import_no_recent_title">Nessun backup recente</string>
+
+    <string name="import_recent_backups">Backup recenti</string>
+
+    <string name="restore_completed_partial_issues">Ripristino completato con alcuni problemi non risolti.</string>
+
+    <string name="restore_completed_success">Backup ripristinato correttamente</string>
+
+    <string name="restore_could_not_complete">Impossibile completare il ripristino: %1$s</string>
+
+    <string name="restore_failed_format">Ripristino non riuscito: %1$s</string>
+
+    <string name="restore_partial_unresolved_format">Ripristino completato con problemi non risolti. Errore: %1$s</string>
+</resources>

@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_picker_count_multiple">%1$d artists</string>
+
+    <string name="artist_picker_count_single">1 artist</string>
+
+    <string name="artist_picker_primary_label">Primary artist</string>
+
+    <string name="artist_picker_shortcut_label">Artist page</string>
+
+    <string name="artist_picker_title">Pick an Artist</string>
+
+    <string name="audio_bookmarks_actions">Bookmark actions</string>
+
+    <string name="audio_bookmarks_back_to_top">Back to top</string>
+
+    <string name="audio_bookmarks_cd_add">Save bookmark</string>
+
+    <string name="audio_bookmarks_cd_delete_selected">Delete selected</string>
+
+    <string name="audio_bookmarks_cd_open">Audio bookmarks</string>
+
+    <string name="audio_bookmarks_cd_selected">Selected</string>
+
+    <string name="audio_bookmarks_clear_filter">Clear filter</string>
+
+    <plurals name="audio_bookmarks_delete_folders_message">
+        <item quantity="one">%1$d saved moment will be permanently removed. This can\'t be undone.</item>
+        <item quantity="other">%1$d saved moments will be permanently removed. This can\'t be undone.</item>
+    </plurals>
+
+    <plurals name="audio_bookmarks_delete_folders_title">
+        <item quantity="one">Delete this folder?</item>
+        <item quantity="other">Delete %1$d folders?</item>
+    </plurals>
+
+    <string name="audio_bookmarks_delete_moments_message">The selected saved moments will be permanently removed. This can\'t be undone.</string>
+
+    <plurals name="audio_bookmarks_delete_moments_title">
+        <item quantity="one">Delete this moment?</item>
+        <item quantity="other">Delete %1$d moments?</item>
+    </plurals>
+
+    <string name="audio_bookmarks_name_label">Bookmark name</string>
+
+    <string name="audio_bookmarks_selected_count">%1$d selected</string>
+
+    <string name="audio_bookmarks_title">Bookmarks</string>
+
+    <string name="batch_edit_cover_art_heading">Batch Cover Art</string>
+
+    <string name="batch_edit_cover_art_hint">This will replace the cover art for all %d selected songs</string>
+
+    <string name="batch_edit_failed">Failed to update songs</string>
+
+    <string name="batch_edit_info_message">Only modified fields will be updated. Leave fields empty to keep existing values.</string>
+
+    <string name="batch_edit_mixed_values">(Mixed values)</string>
+
+    <string name="batch_edit_multiple_covers">(Multiple different covers)</string>
+
+    <string name="batch_edit_optional">(Optional - leave empty to skip)</string>
+
+    <string name="batch_edit_partial_success">Updated %1$d of %2$d songs. Some files could not be edited.</string>
+
+    <string name="batch_edit_remove_all_art">Remove All Cover Art</string>
+
+    <string name="batch_edit_set_cover_art">Set Cover Art for All</string>
+
+    <string name="batch_edit_success">Successfully updated %d songs</string>
+
+    <string name="batch_edit_toolbar_title">Edit %d Songs</string>
+
+    <string name="close_notification_player">Close player</string>
+
+    <string name="duplicates_group_count">%1$d copies</string>
+
+    <string name="duplicates_group_title_format">%1$s — %2$s</string>
+
+    <string name="duplicates_none">No duplicate tracks found.</string>
+
+    <string name="duplicates_summary">%1$d groups · %2$d tracks</string>
+
+    <string name="duplicates_title">Duplicate tracks</string>
+
+    <string name="external_playback_error">Unable to open that audio file.</string>
+
+    <string name="external_queue_label">Quick play</string>
+
+    <string name="metadata_edit_write_interrupted">Save interrupted. A full copy was kept and the song will be restored later.</string>
+
+    <string name="metadata_edit_write_still_pending">Not saved: the song must be restored first. Allow access, free up space, then retry.</string>
+
+    <string name="metadata_restore_done">Restored the songs an interrupted save left incomplete</string>
+
+    <string name="metadata_restore_incomplete">Some songs could not be restored yet. The app will try again later.</string>
+
+    <string name="metadata_restore_permission_denied">Songs not restored. The app will ask again later or when you edit one.</string>
+
+    <string name="metadata_restore_permission_prompt">Allow access to restore songs an interrupted save left incomplete.</string>
+
+    <string name="metadata_updated_successfully">Metadata updated successfully</string>
+
+    <string name="next_track">Next track</string>
+
+    <string name="open_full_player">Open full player</string>
+
+    <string name="play_playback">Play</string>
+
+    <string name="playback_speed_custom_action">Enter exact speed</string>
+
+    <string name="playback_speed_custom_error">Enter a speed from %1$s× to %2$s×</string>
+
+    <string name="playback_speed_custom_field_label">Speed</string>
+
+    <string name="playback_speed_custom_supporting">From %1$s× to %2$s×, up to two decimals</string>
+
+    <string name="playback_speed_custom_title">Exact playback speed</string>
+
+    <string name="playback_speed_decrease">Decrease playback speed</string>
+
+    <!-- Playback speed -->
+    <string name="playback_speed_description">Pitch stays the same. Applies to everything you play.</string>
+
+    <string name="playback_speed_increase">Increase playback speed</string>
+
+    <string name="playback_speed_multiplier_suffix">×</string>
+
+    <string name="playback_speed_presets">Presets</string>
+
+    <string name="playback_speed_state_description">%1$s× speed</string>
+
+    <string name="playback_speed_value">%1$s×</string>
+
+    <string name="player_albums_added_to_queue_format">%1$d albums added to queue</string>
+
+    <string name="player_albums_queued_format">%1$d albums queued (%2$d songs)</string>
+
+    <string name="player_albums_will_play_next_format">%1$d albums will play next</string>
+
+    <string name="player_all_songs_already_in_favorites">All songs already in favorites</string>
+
+    <string name="player_audio_output_more_devices">More devices</string>
+
+    <string name="player_audio_output_more_devices_subtitle">Connect or switch using the system output picker</string>
+
+    <string name="player_audio_output_this_phone">This phone</string>
+
+    <string name="player_audio_output_title">Play on</string>
+
+    <string name="player_audio_output_unknown_device">Audio device</string>
+
+    <string name="player_audio_output_wired">Wired headphones</string>
+
+    <string name="player_batch_delete_files_deleted_skipped_format">%1$d files deleted (%2$d skipped - playing)</string>
+
+    <string name="player_batch_delete_partial_format">%1$d of %2$d files deleted</string>
+
+    <string name="player_batch_genre_updated_all">Successfully updated %1$d songs!</string>
+
+    <string name="player_batch_genre_updated_partial">Updated %1$d songs. Failed: %2$d</string>
+
+    <string name="player_cannot_delete_currently_playing">Cannot delete currently playing song</string>
+
+    <string name="player_could_not_add_albums_next">Could not add selected albums as next</string>
+
+    <string name="player_could_not_add_albums_queue">Could not add selected albums to queue</string>
+
+    <string name="player_could_not_locate_song">Could not locate song</string>
+
+    <string name="player_could_not_queue_albums">Could not queue selected albums</string>
+
+    <string name="player_could_not_queue_genres">Could not queue selected genres</string>
+
+    <string name="player_creating_zip">Creating ZIP file…</string>
+
+    <string name="player_default_track_title">Track</string>
+
+    <string name="player_delete_file_not_found">Can\'t delete the file or file not found</string>
+
+    <string name="player_delete_files_failed">Failed to delete files</string>
+
+    <string name="player_deletion_cancelled">Deletion cancelled</string>
+
+    <string name="player_error_skipping">Couldn\'t play this track — skipping</string>
+
+    <string name="player_file_deleted">File deleted</string>
+
+    <string name="player_no_playable_songs_in_albums">No playable songs found in selected albums</string>
+
+    <string name="player_no_playable_songs_in_genres">No playable songs found in selected genres</string>
+
+    <string name="player_no_songs_in_library_toast">No songs found in library</string>
+
+    <string name="player_no_songs_to_shuffle">No songs to shuffle.</string>
+
+    <string name="player_no_songs_were_in_favorites">No songs were in favorites</string>
+
+    <string name="player_only_first_n_albums_added_queue">Only the first %1$d albums were added to queue</string>
+
+    <string name="player_only_first_n_albums_next">Only the first %1$d albums were added as next</string>
+
+    <string name="player_only_first_n_albums_queued">Only the first %1$d albums were queued</string>
+
+    <string name="player_permission_denied_edit_files">Permission denied – cannot edit files</string>
+
+    <string name="player_permission_denied_edit_this_file">Permission denied – cannot edit this file</string>
+
+    <string name="player_permission_denied_save_lyrics">Permission denied – cannot save lyrics</string>
+
+    <string name="player_playback_stopped_eot">Playback stopped: %1$s finished (End of Track).</string>
+
+    <string name="player_queue_name_selected_albums">Selected Albums</string>
+
+    <string name="player_queue_name_selected_genres">Selected Genres</string>
+
+    <string name="player_share_zip_failed_format">Failed to share: %1$s</string>
+
+    <string name="player_song_not_found_in_list">Song not found in current list</string>
+
+    <string name="player_unsupported_format">Can\'t play %1$s: this device has no decoder for %2$s</string>
+
+    <string name="player_unsupported_format_unknown">this format</string>
+
+    <string name="player_updating_n_songs">Updating %1$d songs…</string>
+
+    <string name="previous_track">Previous track</string>
+
+    <string name="sleep_timer_cancelled_toast">Timer cancelled.</string>
+
+    <string name="sleep_timer_display_eot">End of track</string>
+
+    <string name="sleep_timer_eot_no_song_toast">Cannot enable end of track: no active song.</string>
+
+    <string name="sleep_timer_eot_song_changed_toast">End of track timer deactivated: song changed from %1$s to %2$s.</string>
+
+    <string name="sleep_timer_eot_stop_at_end_toast">Playback will stop at end of track.</string>
+
+    <string name="sleep_timer_label_current_track">Current track</string>
+
+    <string name="sleep_timer_label_previous_track">Previous track</string>
+
+    <string name="sleep_timer_n_minutes_format">%1$d minutes</string>
+
+    <plurals name="sleep_timer_play_count_times">
+        <item quantity="one">%d time</item>
+        <item quantity="other">%d times</item>
+    </plurals>
+
+    <string name="sleep_timer_set_for_minutes_toast">Timer set for %1$d minutes.</string>
+
+    <string name="sleep_timer_ui_cancel_timer">Cancel timer</string>
+
+    <string name="sleep_timer_ui_custom_time">Custom time</string>
+
+    <string name="sleep_timer_ui_end_of_current_track">End of current track</string>
+
+    <string name="sleep_timer_ui_play_count_label">Play count: %1$s</string>
+
+    <string name="sleep_timer_ui_play_count_one_time">1 time</string>
+
+    <string name="sleep_timer_ui_set_custom_duration">Set custom duration</string>
+
+    <string name="sleep_timer_ui_slider_label_timer">Timer</string>
+
+    <string name="sleep_timer_ui_title">Sleep timer</string>
+</resources>

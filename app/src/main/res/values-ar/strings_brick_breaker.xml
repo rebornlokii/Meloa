@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brick_cd_close">إغلاق</string>
+
+    <string name="brick_drag_paddle">اسحب لتحريك المضرب</string>
+
+    <string name="brick_game_over">انتهت اللعبة</string>
+
+    <string name="brick_high">أعلى %1$d</string>
+
+    <string name="brick_high_score">أعلى نتيجة  %1$d</string>
+
+    <string name="brick_level_complete">اكتمل المستوى!</string>
+
+    <string name="brick_next_level">المستوى التالي</string>
+
+    <string name="brick_play">لعب</string>
+
+    <string name="brick_play_random">تشغيل موسيقى عشوائية</string>
+
+    <string name="brick_restart">إعادة تشغيل اللعبة</string>
+
+    <string name="brick_score_line">النتيجة: %1$d</string>
+
+    <string name="brick_stat_lives">القلوب</string>
+
+    <string name="brick_stat_lvl">المستوى %1$d</string>
+
+    <string name="brick_stat_score">النتيجة</string>
+
+    <string name="brick_tap_relaunch">اضغط لإعادة الإطلاق</string>
+
+    <string name="brick_title">كسارة الطوب</string>
+
+    <string name="brick_try_again">المحاولة مجدداً؟</string>
+</resources>

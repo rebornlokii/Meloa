@@ -1,6 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="library_tab_genres">الأنواع</string>
-    <string name="lib_empty_genres_title">لم يتم العثور على أنواع</string>
+    <string name="add_custom_genre">إضافة نوع مخصص</string>
+
+    <string name="add_custom_genre_title">إضافة نوع مخصص</string>
+
+    <string name="cd_genre_illustration">رسم توضيحي للنوع</string>
+
+    <string name="genre_label_format">النوع: %1$s</string>
+
+    <string name="genre_name_label">اسم النوع</string>
+
+    <string name="genre_quick_fill">ملء سريع للنوع</string>
+
+    <string name="genre_shuffle_label">تشغيل %1$s عشوائياً</string>
+
+    <string name="genre_sort_album">الألبوم</string>
+
+    <string name="genre_sort_artist">الفنان</string>
+
+    <string name="genre_sort_by">فرز حسب</string>
+
+    <string name="genre_sort_shuffle">خلط عشوائي</string>
+
+    <string name="genre_sort_title">فرز وتشغيل</string>
+
+    <string name="genre_sort_title_opt">العنوان</string>
+
     <string name="lib_empty_genres_subtitle">ستظهر هنا الأنواع المأخوذة من وسوم أغانيك.</string>
+
+    <string name="lib_empty_genres_title">لم يتم العثور على أنواع</string>
+
+    <string name="library_tab_genres">الأنواع</string>
+
+    <string name="nav_error_genre_id_missing">خطأ: معرف النوع (Genre ID) مفقود</string>
+
+    <string name="new_genre">نوع جديد</string>
+
+    <string name="quick_fill">الملء السريع</string>
+
+    <string name="quick_fill_choose_genre">اختر النوع</string>
+
+    <string name="quick_fill_select_songs">اختر الأغاني</string>
+
+    <string name="search_songs_label">البحث عن الأغاني</string>
+
+    <string name="select_a_genre">اختر نوعاً</string>
+
+    <string name="select_icon">اختر أيقونة</string>
 </resources>

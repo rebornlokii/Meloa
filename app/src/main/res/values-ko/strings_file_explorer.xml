@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_path_delimiter">구분 기호 추가</string>
+
+    <string name="cd_add_word_delimiter">단어 구분 기호 추가</string>
+
+    <string name="cd_reset_defaults">기본값으로 초기화</string>
+
+    <string name="delimiter_add_title">새 구분 기호 추가</string>
+
+    <string name="delimiter_defaults_title">기본 구분 기호</string>
+
+    <string name="delimiter_hint">예: / 또는 ;</string>
+
+    <string name="delimiter_label_space">공백</string>
+
+    <string name="delimiter_reset_message">모든 사용자 지정 구분 기호를 지우고 기본값으로 복원합니다. 이 작업은 되돌릴 수 없습니다.</string>
+
+    <string name="delimiter_reset_title">구분 기호를 재설정하시겠습니까?</string>
+
+    <string name="delimiter_section_subtitle">구분 기호를 탭하여 제거하세요. 최소 하나의 구분 기호가 필요합니다.</string>
+
+    <string name="delimiter_section_title">현재 구분 기호</string>
+
+    <string name="delimiter_toast_added">구분 기호가 추가되었습니다</string>
+
+    <string name="delimiter_toast_at_least_one">최소 하나의 구분 기호가 필요합니다</string>
+
+    <string name="delimiter_toast_invalid">구분 기호가 이미 존재하거나 유효하지 않습니다</string>
+
+    <string name="delimiter_toast_reset">구분 기호가 기본값으로 재설정되었습니다</string>
+
+    <string name="file_explorer_cd_close">닫기</string>
+
+    <string name="file_explorer_cd_done">완료</string>
+
+    <string name="file_explorer_cd_go_root">최상위 폴더로 이동</string>
+
+    <string name="file_explorer_cd_navigate_up">상위 폴더로 이동</string>
+
+    <string name="file_explorer_cd_refresh">새로고침</string>
+
+    <string name="file_explorer_done">완료</string>
+
+    <string name="file_explorer_empty_folders">여기에 하위 폴더가 없습니다</string>
+
+    <string name="file_explorer_hint">모든 폴더가 기본적으로 허용됩니다. 폴더를 탭하여 스캔에서 제외할 수 있습니다.</string>
+
+    <string name="file_explorer_loading_all_subfolders">모든 음악 폴더를 불러오는 중…</string>
+
+    <string name="file_explorer_mode_all_subfolders">모든 하위 폴더</string>
+
+    <string name="file_explorer_mode_folders">폴더</string>
+
+    <string name="folder_state_excluded">제외됨</string>
+
+    <string name="folder_state_included">포함됨</string>
+
+    <string name="path_delimiters_toolbar_title">구분 기호</string>
+
+    <string name="word_delimiter_add_title">새 단어 구분 기호 추가</string>
+
+    <string name="word_delimiter_empty">구성된 단어 구분 기호 없음</string>
+
+    <string name="word_delimiter_help_body">단어 구분 기호는 대소문자를 구분하지 않고 주위에 공백이 있는 상태로 일치합니다.\n\n단일 문자 구분 기호(\"x\" 등)는 잘못된 일치를 방지하기 위해 양쪽에 공백이 필요합니다.\n\n예시:\n  \"Drake feat. Rihanna\" -&gt; Drake, Rihanna\n  \"Marshmello x Bastille\" -&gt; Marshmello, Bastille\n  \"A vs. B\" -&gt; A, B</string>
+
+    <string name="word_delimiter_help_title">단어 구분 기호 작동 방식</string>
+
+    <string name="word_delimiter_hint">예: feat. 또는 ft.</string>
+
+    <string name="word_delimiter_reset_message">모든 사용자 지정 단어 구분 기호를 지우고 기본 키워드로 복원합니다. 이 작업은 되돌릴 수 없습니다.</string>
+
+    <string name="word_delimiter_reset_title">단어 구분 기호를 재설정하시겠습니까?</string>
+
+    <string name="word_delimiter_section_subtitle">공백으로 둘러싸여 있을 때 아티스트 이름을 분할하는 키워드입니다. 대소문자를 구분하지 않고 일치합니다. 탭하여 제거하세요.</string>
+
+    <string name="word_delimiter_section_title">현재 단어 구분 기호</string>
+
+    <string name="word_delimiter_toast_added">단어 구분 기호가 추가되었습니다</string>
+
+    <string name="word_delimiter_toast_invalid">이미 존재하거나 유효하지 않습니다</string>
+
+    <string name="word_delimiter_toast_reset">단어 구분 기호가 기본값으로 재설정되었습니다</string>
+
+    <string name="word_delimiters_screen_title">단어 구분 기호</string>
+</resources>

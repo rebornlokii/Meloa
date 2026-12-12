@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts_available_services">الخدمات المتاحة</string>
+
+    <string name="accounts_connect_service">ربط %1$s</string>
+
+    <string name="accounts_linked_services">الخدمات المرتبطة</string>
+
+    <string name="accounts_listenbrainz_connect">اتصال</string>
+
+    <string name="accounts_listenbrainz_connect_failed">تعذر الاتصال. تحقق من الرمز المميز وعنوان الخادم، ثم أعد المحاولة.</string>
+
+    <string name="accounts_listenbrainz_custom_server">تسجيل الاستماع في %1$s</string>
+
+    <string name="accounts_listenbrainz_get_token">فتح listenbrainz.org</string>
+
+    <string name="accounts_listenbrainz_invalid_url">أدخل عنوان خادم صالحاً، مثل https://maloja.example.com/apis/listenbrainz</string>
+
+    <string name="accounts_listenbrainz_needs_reauth">لم يعد الرمز المميز صالحاً — أعد الاتصال لاستئناف تسجيل الاستماع. تُحفظ عمليات الاستماع الموجودة في قائمة الانتظار.</string>
+
+    <string name="accounts_listenbrainz_now_playing_format">%1$s — %2$s</string>
+
+    <string name="accounts_listenbrainz_now_playing_idle">لا يوجد تشغيل في الوقت الحالي</string>
+
+    <string name="accounts_listenbrainz_now_playing_label">جاري تسجيل الاستماع</string>
+
+    <string name="accounts_listenbrainz_reconnect">إعادة الاتصال</string>
+
+    <string name="accounts_listenbrainz_scrobble_jellyfin">تسجيل استماع بث Jellyfin</string>
+
+    <string name="accounts_listenbrainz_scrobble_local">تسجيل استماع الملفات المحلية</string>
+
+    <string name="accounts_listenbrainz_scrobble_navidrome">تسجيل استماع بث Subsonic</string>
+
+    <string name="accounts_listenbrainz_server_hint">عنوان الخادم (اختياري)</string>
+
+    <string name="accounts_listenbrainz_server_supporting">اتركه فارغاً لاستخدام listenbrainz.org. يعمل مع الخوادم المستضافة ذاتياً التي تدعم واجهة ListenBrainz البرمجية، مثل Maloja.</string>
+
+    <string name="accounts_listenbrainz_stat_listens">إجمالي عمليات الاستماع</string>
+
+    <string name="accounts_listenbrainz_stat_queued">في قائمة الانتظار</string>
+
+    <string name="accounts_listenbrainz_title">ListenBrainz</string>
+
+    <string name="accounts_listenbrainz_toggle_hint">إذا كان خادمك يسجل الاستماع في ListenBrainz بالفعل، فعطّل ذلك المصدر هنا لتجنب تكرار عمليات الاستماع.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_body">الصق الرمز المميز الخاص بك لتسجيل عمليات استماعك في ListenBrainz. ستجده في إعدادات حسابك على listenbrainz.org.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_title">الاتصال بـ ListenBrainz</string>
+
+    <string name="accounts_listenbrainz_token_hint">الرمز المميز للمستخدم</string>
+
+    <string name="accounts_logging_out">جاري تسجيل الخروج…</string>
+
+    <string name="accounts_no_linked_body">قم بربط أحد المزودين لتتمكن من إدارته من هذه الشاشة.</string>
+
+    <string name="accounts_no_linked_title">لا توجد حسابات مرتبطة بعد</string>
+
+    <string name="accounts_open_service">فتح الخدمة</string>
+
+    <string name="accounts_status_connected">متصل</string>
+
+    <string name="accounts_unable_open_screen">تعذر فتح هذه الشاشة في الوقت الحالي.</string>
+</resources>

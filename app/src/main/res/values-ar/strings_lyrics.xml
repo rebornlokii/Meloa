@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_lyrics_align_center">محاذاة الكلمات للوسط</string>
+
+    <string name="cd_lyrics_align_left">محاذاة الكلمات لليسار</string>
+
+    <string name="cd_lyrics_align_right">محاذاة الكلمات لليمين</string>
+
+    <string name="cd_refresh_lyrics">تحديث كلمات الأغاني</string>
+
+    <string name="exp_blur_strength">قوة التمويه</string>
+
+    <string name="exp_blur_strength_subtitle">ضبط كثافة تأثير التمويه.</string>
+
+    <string name="exp_blur_strength_value">%1$.1fx</string>
+
+    <string name="exp_lyric_blur_subtitle">يطبق تمويهاً لعمق الحقل على الكلمات غير النشطة حالياً.</string>
+
+    <string name="exp_lyric_blur_title">تأثير تمويه كلمات الأغاني (Blur)</string>
+
+    <string name="failed_to_fetch_lyrics_from_remote">فشل جلب كلمات الأغنية من الخادم</string>
+
+    <string name="failed_to_search_for_lyrics">فشل البحث عن كلمات الأغنية</string>
+
+    <string name="fetch_lyrics_show_options_subtitle">فتح أداة الاختيار دائماً بدلاً من التطبيق التلقائي لأول تطابق</string>
+
+    <string name="fetch_lyrics_show_options_title">إظهار خيارات كلمات الأغنية</string>
+
+    <string name="found_n_matches_format">تم العثور على %d من التطابقات</string>
+
+    <string name="loading_lyrics">جاري تحميل كلمات الأغنية…</string>
+
+    <string name="local_lrc_already_available">ملف الكلمات المحلي (.lrc) موجود بالفعل. تم تخطي الجلب عبر الإنترنت.</string>
+
+    <string name="lyrics">كلمات الأغنية</string>
+
+    <string name="lyrics_already_available">كلمات الأغنية متوفرة بالفعل. تم تخطي الجلب عبر الإنترنت.</string>
+
+    <string name="lyrics_background_vocals_subtitle">اعرض الغناء الخلفي بخط أصغر أسفل السطر الرئيسي</string>
+
+    <string name="lyrics_background_vocals_title">الغناء الخلفي</string>
+
+    <string name="lyrics_cd_options">خيارات كلمات الأغاني</string>
+
+    <string name="lyrics_copied">تم نسخ كلمات الأغنية إلى الحافظة</string>
+
+    <string name="lyrics_copy_line_action">نسخ السطر</string>
+
+    <string name="lyrics_custom_search_hint">لم نتمكن من العثور على كلمات الأغنية تلقائياً. يمكنك تعديل العنوان أو اسم الفنان والمحاولة بالبحث يدوياً.</string>
+
+    <string name="lyrics_duet_layout_subtitle">ضع كل مغنٍّ في جانب مستقل عندما تميّز الكلمات الأصوات (v1: و v2:)</string>
+
+    <string name="lyrics_duet_layout_title">تخطيط الدويتو</string>
+
+    <string name="lyrics_embedded_already_available">الكلمات المضمنة موجودة بالفعل. تم تخطي الجلب عبر الإنترنت.</string>
+
+    <string name="lyrics_fetch_timeout">انتهت مهلة الاتصال. يرجى التحقق من اتصالك بالإنترنت.</string>
+
+    <string name="lyrics_highlight_style_classic">فوري</string>
+
+    <string name="lyrics_highlight_style_classic_desc">يضيء كل مقطع لحظة بدايته</string>
+
+    <string name="lyrics_highlight_style_fade">تلاشٍ تدريجي</string>
+
+    <string name="lyrics_highlight_style_fade_desc">يظهر كل مقطع تدريجياً أثناء غنائه</string>
+
+    <string name="lyrics_highlight_style_subtitle">طريقة إضاءة الكلمات المتزامنة كلمةً بكلمة أثناء غنائها</string>
+
+    <string name="lyrics_highlight_style_title">إبراز الكلمات</string>
+
+    <string name="lyrics_highlight_style_wipe">تدرّج منساب</string>
+
+    <string name="lyrics_highlight_style_wipe_desc">حافة ناعمة تنساب عبر كل كلمة أثناء غنائها</string>
+
+    <string name="lyrics_line_copied">تم نسخ السطر إلى الحافظة</string>
+
+    <string name="lyrics_mode_static">ثابتة</string>
+
+    <string name="lyrics_mode_synced">متزامنة</string>
+
+    <string name="lyrics_more_adjust_sync">ضبط المزامنة</string>
+
+    <string name="lyrics_more_alignment">المحاذاة</string>
+
+    <string name="lyrics_more_appearance">المظهر</string>
+
+    <string name="lyrics_more_controls">عناصر التحكم</string>
+
+    <string name="lyrics_more_copy_lyrics">نسخ كلمات الأغنية</string>
+
+    <string name="lyrics_more_dialog_reset_message">هل أنت متأكد من أنك تريد إعادة تعيين كلمات هذه الأغنية؟</string>
+
+    <string name="lyrics_more_dialog_reset_title">إعادة تعيين كلمات الأغاني؟</string>
+
+    <string name="lyrics_more_disable_immersive_once">تعطيل الوضع الغامر (لمرة واحدة)</string>
+
+    <string name="lyrics_more_hide_sync_controls">إخفاء عناصر تحكم المزامنة</string>
+
+    <string name="lyrics_more_keep_screen_on">إبقاء الشاشة قيد التشغيل</string>
+
+    <string name="lyrics_more_show_romanization">إظهار اللتنّة (Romanization)</string>
+
+    <string name="lyrics_more_show_translations">إظهار الترجمات</string>
+
+    <string name="lyrics_network_error">خطأ في الشبكة. يرجى التحقق من اتصالك بالإنترنت.</string>
+
+    <string name="lyrics_not_found">لم يتم العثور على كلمات الأغنية</string>
+
+    <string name="lyrics_offset_minus_half">−.٥</string>
+
+    <string name="lyrics_offset_minus_point_one">−.١</string>
+
+    <string name="lyrics_offset_plus_half">+.٥</string>
+
+    <string name="lyrics_offset_plus_point_one">+.١</string>
+
+    <string name="lyrics_offset_seconds_fmt">%1$+.1f ث</string>
+
+    <string name="lyrics_offset_zero">٠ ثانية</string>
+
+    <string name="lyrics_provided_by">الكلمات مقدمة من</string>
+
+    <string name="lyrics_remote_disabled">كلمات الأغاني عبر الإنترنت معطلة في الإعدادات.</string>
+
+    <string name="lyrics_save_failed">فشل حفظ كلمات الأغنية</string>
+
+    <string name="lyrics_saved_successfully">تم حفظ كلمات الأغنية بنجاح</string>
+
+    <string name="lyrics_server_error">خطأ في الخادم (رمز %d). يرجى المحاولة مرة أخرى لاحقاً.</string>
+
+    <string name="lyrics_synced_badge">متزامنة</string>
+
+    <string name="no_lyrics_to_save">لا توجد كلمات أغنية متاحة لحفظها</string>
+
+    <string name="refresh_lyrics_processing">جاري معالجة %1$d من أصل %2$d أغنية</string>
+
+    <string name="refresh_lyrics_subtitle">جلب كلمات الأغاني تلقائياً لجميع الأغاني باستخدام lrclib.</string>
+
+    <string name="refresh_lyrics_title">تحديث كلمات الأغاني</string>
+
+    <string name="reset_imported_lyrics">إعادة تعيين الكلمات المستوردة</string>
+
+    <string name="save_lyrics_dialog_message">اختر النسخة المراد حفظها:</string>
+
+    <string name="save_lyrics_dialog_title">حفظ كلمات الأغنية</string>
+
+    <string name="save_plain_lyrics">عادية (نص فقط)</string>
+
+    <string name="save_synced_lyrics">مزامنة (مع الطوابع الزمنية)</string>
+
+    <string name="search_lyrics_online_prompt">هل تود البحث عن كلمات الأغنية عبر الإنترنت؟</string>
+
+    <string name="searched_for_x_format">تم البحث عن \"%s\"</string>
+
+    <string name="searching_lyrics">جاري البحث عن كلمات الأغنية…</string>
+
+    <string name="song_field_artist_optional">الفنان (اختياري)</string>
+</resources>

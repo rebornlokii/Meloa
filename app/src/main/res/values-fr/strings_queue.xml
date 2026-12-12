@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_clear_queue">Vider la file d\'attente</string>
+
+    <string name="action_locate_current_song">Localiser la chanson en cours</string>
+
+    <string name="action_save_as_playlist">Enregistrer comme liste de lecture</string>
+
+    <string name="cd_dismiss_song">Ignorer la chanson</string>
+
+    <string name="cd_queue_actions">Actions de la file d\'attente</string>
+
+    <string name="cd_remove_from_playlist">Retirer de la liste de lecture</string>
+
+    <string name="cd_sleep_timer">Minuteur de mise en veille</string>
+
+    <string name="cd_toggle_repeat">Activer/désactiver la répétition</string>
+
+    <string name="cd_toggle_shuffle">Activer/désactiver l\'aléatoire</string>
+
+    <string name="clear_queue_dialog_message">Voulez-vous vraiment supprimer toutes les chansons de la file d\'attente, sauf l\'actuelle ?</string>
+
+    <string name="clear_queue_dialog_title">Vider la file d\'attente</string>
+
+    <string name="enter_playlist_name">Entrez un nom de liste de lecture</string>
+
+    <string name="more_options_for_song">Plus d\'options pour %1$s</string>
+
+    <plurals name="n_songs_selected">
+        <item quantity="one">%d chanson sélectionnée</item>
+        <item quantity="other">%d chansons sélectionnées</item>
+    </plurals>
+
+    <string name="no_songs_match_query">Aucune chanson ne correspond à « %1$s »</string>
+
+    <string name="queue_current">File d\'attente actuelle</string>
+
+    <string name="queue_empty">La file d\'attente est vide.</string>
+
+    <string name="queue_named_suffix">File d\'attente %1$s</string>
+
+    <string name="queue_next_up">À suivre</string>
+
+    <string name="queue_removed">supprimé</string>
+
+    <string name="queue_source_fallback">File d\'attente</string>
+
+    <string name="queue_subtitle_empty">La file d\'attente est vide pour le moment.</string>
+
+    <plurals name="queue_tracks_lined_up">
+        <item quantity="one">%d piste en attente.</item>
+        <item quantity="other">%d pistes en attente.</item>
+    </plurals>
+
+    <string name="search_songs_to_include_placeholder">Rechercher des chansons à inclure…</string>
+</resources>

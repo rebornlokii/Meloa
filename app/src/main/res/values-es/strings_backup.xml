@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_app_version">Versión de la app</string>
+
+    <string name="backup_cd_clear_selection">Borrar selección</string>
+
+    <string name="backup_cd_select_all">Seleccionar todo</string>
+
+    <string name="backup_confirm_export_pxpl">Exportar .pxpl</string>
+
+    <string name="backup_created">Creada</string>
+
+    <string name="backup_details">Detalles de la copia de seguridad</string>
+
+    <string name="backup_device">Dispositivo</string>
+
+    <string name="backup_dialog_creating">Creando copia de seguridad</string>
+
+    <string name="backup_dialog_restoring">Restaurando copia de seguridad</string>
+
+    <string name="backup_dialog_supporting_export">Elige exactamente qué deseas incluir en el paquete de copia de seguridad.</string>
+
+    <string name="backup_encrypt_subtitle">Protege el archivo con una contraseña (AES-256). La necesitarás para restaurar.</string>
+
+    <string name="backup_encrypt_title">Cifrar copia de seguridad</string>
+
+    <string name="backup_encrypted_prompt_body">Esta copia de seguridad está protegida con una contraseña. Introdúcela para continuar.</string>
+
+    <string name="backup_encrypted_prompt_title">Copia de seguridad cifrada</string>
+
+    <string name="backup_entries_replace_current">%1$d entradas · Reemplazarán los datos actuales</string>
+
+    <string name="backup_entries_will_replace">%1$d entradas · Reemplazarán los datos actuales</string>
+
+    <string name="backup_exporting">Exportando</string>
+
+    <string name="backup_history_modules_line">%1$d módulos · v%2$s · esquema v%3$d</string>
+
+    <string name="backup_how_body">Elige secciones, exporta un archivo .pxpl e impórtalo más tarde. La restauración solo reemplaza las secciones que selecciones.</string>
+
+    <string name="backup_how_title">Cómo funciona la copia</string>
+
+    <string name="backup_importing">Importando</string>
+
+    <string name="backup_invalid_format">Copia de seguridad no válida: %1$s</string>
+
+    <string name="backup_manifest_device_line">%1$s %2$s</string>
+
+    <string name="backup_manifest_schema_v">v%1$d</string>
+
+    <string name="backup_modules_selected">%1$d de %2$d módulos seleccionados</string>
+
+    <string name="backup_password_confirm_hint">Confirmar contraseña</string>
+
+    <string name="backup_password_hint">Contraseña de la copia</string>
+
+    <string name="backup_password_mismatch">Las contraseñas no coinciden.</string>
+
+    <string name="backup_password_too_short">Usa al menos 4 caracteres.</string>
+
+    <string name="backup_progress_preparing_backup">Preparando copia de seguridad</string>
+
+    <string name="backup_progress_preparing_restore">Preparando restauración</string>
+
+    <string name="backup_progress_starting_backup_task">Iniciando tarea de copia de seguridad.</string>
+
+    <string name="backup_progress_starting_task">Iniciando tarea de restauración.</string>
+
+    <string name="backup_restore_modules">Restaurar módulos</string>
+
+    <string name="backup_restore_selected">Restaurar seleccionados</string>
+
+    <string name="backup_restoring">Restaurando</string>
+
+    <string name="backup_schema">Esquema</string>
+
+    <string name="backup_sections_selected_format">%1$d de %2$d secciones seleccionadas</string>
+
+    <string name="backup_step_format">Paso %1$d de %2$d</string>
+
+    <string name="backup_summary_all">Todas las secciones seleccionadas.</string>
+
+    <string name="backup_summary_none">Ninguna sección seleccionada.</string>
+
+    <string name="backup_summary_partial">Seleccionadas %1$d de %2$d secciones.</string>
+
+    <string name="backup_transfer_in_progress">Transferencia en curso…</string>
+
+    <string name="backup_transfer_progress">Transferencia en curso…</string>
+
+    <string name="backup_unknown">Desconocido</string>
+
+    <string name="backup_unlock">Desbloquear</string>
+
+    <string name="backup_wrong_password">Contraseña incorrecta. Inténtalo de nuevo.</string>
+
+    <string name="data_exported_successfully">Datos exportados correctamente</string>
+
+    <string name="data_restored_successfully">Datos restaurados correctamente</string>
+
+    <string name="export_failed_format">Error al exportar: %1$s</string>
+
+    <string name="import_backup_hint">Selecciona un archivo de copia de seguridad .pxpl para inspeccionarlo. Elegirás qué secciones restaurar en el siguiente paso.</string>
+
+    <string name="import_backup_toolbar_title">Importar copia</string>
+
+    <string name="import_browse_file">Buscar archivo</string>
+
+    <string name="import_inspecting">Inspeccionando…</string>
+
+    <string name="import_no_recent_subtitle">Las copias de seguridad importadas anteriormente aparecerán aquí.</string>
+
+    <string name="import_no_recent_title">No hay copias de seguridad recientes</string>
+
+    <string name="import_recent_backups">Copias de seguridad recientes</string>
+
+    <string name="restore_completed_partial_issues">Restauración completada con algunos problemas sin resolver.</string>
+
+    <string name="restore_completed_success">Copia de seguridad restaurada correctamente</string>
+
+    <string name="restore_could_not_complete">No se pudo completar la restauración: %1$s</string>
+
+    <string name="restore_failed_format">Error al restaurar: %1$s</string>
+
+    <string name="restore_partial_unresolved_format">Restauración completada con problemas sin resolver. Error: %1$s</string>
+</resources>

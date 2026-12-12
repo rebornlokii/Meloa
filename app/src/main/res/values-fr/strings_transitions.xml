@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transition_active_status">État actif</string>
+
+    <string name="transition_curves_subtitle">Ajuster la pente audio</string>
+
+    <string name="transition_curves_title">Courbes de volume</string>
+
+    <string name="transition_custom_override_body">Activer pour définir des règles spécifiques à cette liste de lecture.</string>
+
+    <string name="transition_custom_override_title">Remplacement personnalisé</string>
+
+    <string name="transition_duration_subtitle_format">%1$ds de chevauchement total</string>
+
+    <string name="transition_duration_title">Durée de la transition</string>
+
+    <string name="transition_fade_in">Fondu d\'ouverture</string>
+
+    <string name="transition_fade_out">Fondu de fermeture</string>
+
+    <string name="transition_intro_global">Cette configuration s\'applique à toutes les sources de lecture, sauf en cas de remplacement.</string>
+
+    <string name="transition_intro_playlist">Configurer le comportement par défaut pour cette liste de lecture spécifique.</string>
+
+    <string name="transition_mode_crossfade">Fondu enchaîné</string>
+
+    <string name="transition_mode_none">Aucun</string>
+
+    <string name="transition_overlap_explanation_format">Les pistes se chevaucheront pendant %1$ds</string>
+
+    <string name="transition_reset_cd">Réinitialiser</string>
+
+    <string name="transition_save_cd">Enregistrer</string>
+
+    <string name="transition_snackbar_saved">Modifications enregistrées avec succès</string>
+
+    <string name="transition_snackbar_using_global">Utilisation des paramètres globaux par défaut</string>
+
+    <string name="transition_status_custom_override">Remplacement personnalisé</string>
+
+    <string name="transition_status_following_global">Suit les paramètres globaux</string>
+
+    <string name="transition_status_global_default">Global par défaut</string>
+
+    <string name="transition_status_playlist_default">Liste de lecture par défaut</string>
+
+    <string name="transition_style_subtitle">Comment les pistes se mélangent</string>
+
+    <string name="transition_style_title">Style de transition</string>
+
+    <string name="transition_title_global">Transitions globales</string>
+
+    <string name="transition_title_playlist_rules">Règles de la liste de lecture</string>
+
+    <string name="transition_visualizer_current">Chanson actuelle</string>
+
+    <string name="transition_visualizer_next">Chanson suivante</string>
+</resources>

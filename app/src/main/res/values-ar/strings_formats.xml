@@ -1,19 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="duration_hours_medium">%1$d س</string>
+
     <!-- Total durations, such as a playlist's length -->
     <string name="duration_hours_minutes_long">%1$d س %2$02d د</string>
-    <string name="duration_minutes_long">%1$d د</string>
+
     <!-- Listening durations, such as the Stats overview total -->
     <string name="duration_hours_minutes_medium">%1$d س %2$02d د</string>
-    <string name="duration_hours_medium">%1$d س</string>
-    <string name="duration_minutes_medium">%1$d د</string>
-    <string name="duration_seconds_medium">%1$d ث</string>
+
     <!-- Compact listening durations for Stats chips and tiles -->
     <string name="duration_hours_minutes_short">%1$d س %2$02d د</string>
+
     <string name="duration_hours_short">%1$d س</string>
+
+    <string name="duration_minutes_long">%1$d د</string>
+
+    <string name="duration_minutes_medium">%1$d د</string>
+
     <string name="duration_minutes_short">%1$d د</string>
+
+    <string name="duration_seconds_medium">%1$d ث</string>
+
     <string name="duration_seconds_short">%1$d ث</string>
+
+    <plurals name="time_ago_days">
+        <item quantity="zero">منذ %d يوم</item>
+        <item quantity="one">منذ %d يوم</item>
+        <item quantity="two">منذ %d يومين</item>
+        <item quantity="few">منذ %d أيام</item>
+        <item quantity="many">منذ %d يوماً</item>
+        <item quantity="other">منذ %d يوم</item>
+    </plurals>
+
+    <plurals name="time_ago_hours">
+        <item quantity="zero">منذ %d ساعة</item>
+        <item quantity="one">منذ %d ساعة</item>
+        <item quantity="two">منذ %d ساعتين</item>
+        <item quantity="few">منذ %d ساعات</item>
+        <item quantity="many">منذ %d ساعة</item>
+        <item quantity="other">منذ %d ساعة</item>
+    </plurals>
+
+    <string name="time_ago_just_now">الآن</string>
+
+    <plurals name="time_ago_minutes">
+        <item quantity="zero">منذ %d دقيقة</item>
+        <item quantity="one">منذ %d دقيقة</item>
+        <item quantity="two">منذ %d دقيقتين</item>
+        <item quantity="few">منذ %d دقائق</item>
+        <item quantity="many">منذ %d دقيقة</item>
+        <item quantity="other">منذ %d دقيقة</item>
+    </plurals>
+
     <!-- Relative times, such as the last sync time -->
     <string name="time_ago_never">أبداً</string>
-    <string name="time_ago_just_now">الآن</string>
+
+    <string name="ui_format_percent_d">%1$d%%</string>
 </resources>

@@ -1,6 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="library_tab_genres">Žánre</string>
-    <string name="lib_empty_genres_title">Nenašli sa žiadne žánre</string>
+    <string name="add_custom_genre">Pridať vlastný</string>
+
+    <string name="add_custom_genre_title">Pridať vlastný žáner</string>
+
+    <string name="cd_genre_illustration">Ilustrácia žánru</string>
+
+    <string name="genre_label_format">Žáner: %1$s</string>
+
+    <string name="genre_name_label">Názov žánru</string>
+
+    <string name="genre_quick_fill">Rýchlo naplniť skladbami zo žánru</string>
+
+    <string name="genre_shuffle_label">Náhodný výber: %1$s</string>
+
+    <string name="genre_sort_artist">Interpret</string>
+
+    <string name="genre_sort_by">Zoradiť podľa</string>
+
+    <string name="genre_sort_shuffle">Náhodne</string>
+
+    <string name="genre_sort_title">Zoradiť a prehrať</string>
+
+    <string name="genre_sort_title_opt">Názov</string>
+
     <string name="lib_empty_genres_subtitle">Tu sa zobrazia žánre z metadát vašich skladieb.</string>
+
+    <string name="lib_empty_genres_title">Nenašli sa žiadne žánre</string>
+
+    <string name="library_tab_genres">Žánre</string>
+
+    <string name="nav_error_genre_id_missing">Chyba: chýba identifikátor žánru</string>
+
+    <string name="new_genre">Nový žáner</string>
+
+    <string name="quick_fill">Rýchlo vyplniť</string>
+
+    <string name="quick_fill_choose_genre">Vybrať žáner</string>
+
+    <string name="quick_fill_select_songs">Vybrať skladby</string>
+
+    <string name="search_songs_label">Hľadať skladby</string>
+
+    <string name="select_a_genre">Vyberte žáner</string>
+
+    <string name="select_icon">Vybrať ikonu</string>
 </resources>

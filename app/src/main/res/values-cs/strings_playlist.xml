@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adjust_cover_hint">Obrázek můžete přiblížit prsty nebo posunout podle potřeby</string>
+
+    <string name="adjust_cover_title">Upravit výřez obalu</string>
+
+    <string name="auto_generated_collage">Automaticky vytvořená koláž</string>
+
+    <string name="background_color">Barva pozadí</string>
+
+    <string name="cd_add_photo">Přidat fotku</string>
+
+    <string name="cd_back_or_cancel">Zpět nebo zrušit</string>
+
+    <string name="change">Změnit</string>
+
+    <string name="corner_radius">Zaoblení rohů</string>
+
+    <string name="create">Vytvořit</string>
+
+    <string name="create_playlist_add_songs">Přidat skladby</string>
+
+    <string name="create_playlist_creation_mode_manual">Ručně</string>
+
+    <string name="create_playlist_dialog_title">Nový playlist</string>
+
+    <string name="create_playlist_edit_title">Upravit playlist</string>
+
+    <string name="create_playlist_name_label">Název playlistu</string>
+
+    <string name="create_playlist_name_placeholder">Můj playlist</string>
+
+    <string name="create_playlist_subtitle">Vyberte způsob vytvoření playlistu.</string>
+
+    <string name="create_playlist_title">Vytvořit playlist</string>
+
+    <string name="creation_mode_manual_subtitle">Navrhněte obal, ikonu i tvar a sami vyberte skladby.</string>
+
+    <string name="creation_mode_smart">Chytrý</string>
+
+    <string name="curve">Zakřivení</string>
+
+    <string name="delete_playlist">Smazat playlist</string>
+
+    <string name="delete_playlist_confirm_body">Opravdu chcete smazat tento playlist?</string>
+
+    <string name="delete_playlist_confirm_title">Smazat playlist?</string>
+
+    <plurals name="delete_playlists_confirmation_body">
+        <item quantity="one">Opravdu chcete smazat %d playlist?</item>
+        <item quantity="few">Opravdu chcete smazat %d playlisty?</item>
+        <item quantity="many">Opravdu chcete smazat %d playlistu?</item>
+        <item quantity="other">Opravdu chcete smazat %d playlistů?</item>
+    </plurals>
+
+    <plurals name="delete_playlists_confirmation_title">
+        <item quantity="one">Smazat %d playlist?</item>
+        <item quantity="few">Smazat %d playlisty?</item>
+        <item quantity="many">Smazat %d playlistu?</item>
+        <item quantity="other">Smazat %d playlistů?</item>
+    </plurals>
+
+    <string name="done">Hotovo</string>
+
+    <string name="edit_cover_title">Upravit obal</string>
+
+    <string name="export_playlist">Exportovat playlist</string>
+
+    <plurals name="exported_playlists_message">
+        <item quantity="one">Do %2$s byl exportován %1$d playlist</item>
+        <item quantity="few">Do %2$s byly exportovány %1$d playlisty</item>
+        <item quantity="many">Do %2$s bylo exportováno %1$d playlistu</item>
+        <item quantity="other">Do %2$s bylo exportováno %1$d playlistů</item>
+    </plurals>
+
+    <string name="icon_symbol">Symbol ikony</string>
+
+    <plurals name="n_songs_added_to_favorites">
+        <item quantity="one">%d skladba byla přidána do oblíbených</item>
+        <item quantity="few">%d skladby byly přidány do oblíbených</item>
+        <item quantity="many">%d skladby bylo přidáno do oblíbených</item>
+        <item quantity="other">%d skladeb bylo přidáno do oblíbených</item>
+    </plurals>
+
+    <plurals name="n_songs_added_to_queue">
+        <item quantity="one">Do fronty byla přidána %d skladba</item>
+        <item quantity="few">Do fronty byly přidány %d skladby</item>
+        <item quantity="many">Do fronty bylo přidáno %d skladby</item>
+        <item quantity="other">Do fronty bylo přidáno %d skladeb</item>
+    </plurals>
+
+    <plurals name="n_songs_removed_from_favorites">
+        <item quantity="one">%d skladba byla odebrána z oblíbených</item>
+        <item quantity="few">%d skladby byly odebrány z oblíbených</item>
+        <item quantity="many">%d skladby bylo odebráno z oblíbených</item>
+        <item quantity="other">%d skladeb bylo odebráno z oblíbených</item>
+    </plurals>
+
+    <plurals name="n_songs_will_play_next">
+        <item quantity="one">Jako další se přehraje %d skladba</item>
+        <item quantity="few">Jako další se přehrají %d skladby</item>
+        <item quantity="many">Jako další se přehraje %d skladby</item>
+        <item quantity="other">Jako další se přehraje %d skladeb</item>
+    </plurals>
+
+    <string name="new_name">Nový název</string>
+
+    <string name="new_playlist">Nový playlist</string>
+
+    <string name="new_playlist_hint">Začněte klepnutím na tlačítko „Nový playlist“.</string>
+
+    <string name="new_smart_playlist">Nový chytrý playlist</string>
+
+    <string name="next">Další</string>
+
+    <string name="no_playlist_created">Zatím nebyl vytvořen žádný playlist.</string>
+
+    <string name="pick_image">Vybrat obrázek</string>
+
+    <string name="play_it">Přehrát</string>
+
+    <string name="playlist_add_songs">Přidat skladby</string>
+
+    <string name="playlist_created_songs_added_toast">Playlist byl vytvořen a skladby byly přidány</string>
+
+    <string name="playlist_creation_mode_manual">Ručně</string>
+
+    <string name="playlist_dismissed_message">Playlist byl skryt</string>
+
+    <string name="playlist_edit_action">Upravit playlist</string>
+
+    <string name="playlist_empty_add_hint">Začněte klepnutím na „Přidat skladby“.</string>
+
+    <string name="playlist_empty_folder_body">V této složce nejsou žádné skladby.</string>
+
+    <string name="playlist_empty_smart_body">Tomuto pravidlu zatím neodpovídá žádná skladba.</string>
+
+    <string name="playlist_empty_title">Tento playlist je prázdný.</string>
+
+    <string name="playlist_export_failed">Export se nezdařil: %1$s</string>
+
+    <string name="playlist_name_label">Název playlistu</string>
+
+    <string name="playlist_name_placeholder">Můj úžasný mix</string>
+
+    <string name="playlist_none_to_export">Žádné playlisty k exportu</string>
+
+    <string name="playlist_none_to_share">Žádné playlisty ke sdílení</string>
+
+    <string name="playlist_not_found">Playlist se nenašel.</string>
+
+    <string name="playlist_options_title">Možnosti playlistu</string>
+
+    <string name="playlist_picker_add_songs_title">Přidat skladby (%1$d) do…</string>
+
+    <string name="playlist_picker_select_playlists">Vybrat playlisty</string>
+
+    <string name="playlist_restored_toast">Playlist byl obnoven</string>
+
+    <string name="playlist_saved_toast">Uloženo</string>
+
+    <string name="playlist_share_chooser_title">Sdílet playlisty</string>
+
+    <string name="playlist_share_failed">Sdílení se nezdařilo: %1$s</string>
+
+    <string name="playlist_songs_added_toast">Skladby byly přidány do playlistů</string>
+
+    <string name="remove">Odebrat</string>
+
+    <string name="remove_songs">Odebrat skladby</string>
+
+    <string name="rename_playlist_dialog_title">Přejmenovat playlist</string>
+
+    <string name="reorder_song">Přesunout skladbu</string>
+
+    <string name="reorder_songs">Změnit pořadí skladeb</string>
+
+    <string name="rotation">Otočení</string>
+
+    <string name="save">Uložit</string>
+
+    <string name="save_as_format">Uložit jako: %1$s</string>
+
+    <string name="save_as_playlist_name_label">Název playlistu</string>
+
+    <string name="save_as_playlist_sheet_title">Uložit jako playlist</string>
+
+    <string name="scale">Měřítko</string>
+
+    <string name="search_playlists_hint">Hledat playlisty…</string>
+
+    <string name="set_default_transition">Nastavit výchozí přechod</string>
+
+    <string name="shape_parameters">Parametry tvaru</string>
+
+    <string name="shape_style">Styl tvaru</string>
+
+    <plurals name="sharing_playlists_message">
+        <item quantity="one">Sdílení %d playlistu</item>
+        <item quantity="few">Sdílení %d playlistů</item>
+        <item quantity="many">Sdílení %d playlistu</item>
+        <item quantity="other">Sdílení %d playlistů</item>
+    </plurals>
+
+    <string name="sides">Počet stran</string>
+
+    <string name="smart_rule">Pravidlo výběru</string>
+
+    <string name="smart_rule_forgotten_favorites_subtitle">Oblíbené skladby, které jste už nějakou dobu nepřehrávali.</string>
+
+    <string name="smart_rule_forgotten_favorites_title">Zapomenuté oblíbené</string>
+
+    <string name="smart_rule_new_gems_subtitle">Nedávno přidané skladby s malým počtem přehrání.</string>
+
+    <string name="smart_rule_new_gems_title">Nové objevy</string>
+
+    <string name="smart_rule_recently_played_subtitle">Skladby, které jste poslouchali naposledy.</string>
+
+    <string name="smart_rule_recently_played_title">Nedávno přehrané</string>
+
+    <string name="smart_rule_top_played_subtitle">Vaše nejčastěji přehrávané skladby.</string>
+
+    <string name="smart_rule_top_played_title">Nejhranější</string>
+
+    <string name="smoothness">Plynulost</string>
+
+    <string name="song_picker_action_add">Přidat</string>
+
+    <string name="song_picker_error_load_failed">Skladby se nepodařilo načíst</string>
+
+    <string name="song_picker_filter_favorites">Oblíbené</string>
+
+    <string name="song_picker_load_more">Načíst další</string>
+
+    <string name="song_picker_search_label">Hledat nebo filtrovat skladby…</string>
+
+    <string name="song_picker_title">Přidat skladby</string>
+
+    <string name="sort_songs">Seřadit skladby</string>
+
+    <string name="tab_default">Výchozí</string>
+
+    <string name="tab_icon">Ikona</string>
+
+    <string name="tab_image">Obrázek</string>
+</resources>

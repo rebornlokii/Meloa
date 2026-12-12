@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_cover_for">Обложка %1$s</string>
+
+    <string name="album_detail_meta_line">%1$s · %2$s</string>
+
+    <string name="album_id_not_found">ID альбома не найден</string>
+
+    <string name="album_not_found">Альбом не найден</string>
+
+    <string name="artist_id_not_found">ID исполнителя не найден</string>
+
+    <string name="cd_artist">Исполнитель</string>
+
+    <string name="cd_artist_format">Исполнитель: %1$s</string>
+
+    <string name="cd_folder">Папка</string>
+
+    <string name="cd_generic_artist">Неизвестный исполнитель</string>
+
+    <string name="cd_no_songs_in_library">Треки не найдены</string>
+
+    <string name="cd_play_album">Воспроизвести альбом</string>
+
+    <string name="cd_play_artist">Воспроизвести исполнителя</string>
+
+    <string name="cd_play_playlist">Воспроизвести плейлист</string>
+
+    <string name="cd_shuffle_play_album">Перемешать альбом</string>
+
+    <string name="cd_sort_options">Параметры сортировки</string>
+
+    <string name="cd_toggle_grid_list">Переключить сетку/список</string>
+
+    <string name="cloud_only">Только облако</string>
+
+    <string name="cloud_sources_heading">Облако</string>
+
+    <string name="could_not_find_artist">Не удалось найти исполнителя</string>
+
+    <plurals name="delete_songs_confirmation_title">
+        <item quantity="one">Удалить %d трек?</item>
+        <item quantity="few">Удалить %d трека?</item>
+        <item quantity="many">Удалить %d треков?</item>
+        <item quantity="other">Удалить %d треков?</item>
+    </plurals>
+
+    <string name="delete_songs_permanent_message">Эти треки будут безвозвратно удалены с устройства и не могут быть восстановлены.</string>
+
+    <string name="detail_hero_add_to_playlist">Добавить в плейлист</string>
+
+    <string name="detail_hero_add_to_queue">Добавить в очередь</string>
+
+    <string name="detail_hero_album_count_many">Альбомов: %1$d</string>
+
+    <string name="detail_hero_album_count_one">1 альбом</string>
+
+    <string name="detail_hero_duration_hours">%1$d ч %2$d мин</string>
+
+    <string name="detail_hero_duration_minutes">%1$d мин</string>
+
+    <string name="detail_hero_more_actions">Другие действия</string>
+
+    <string name="detail_hero_pause">Пауза</string>
+
+    <string name="detail_hero_play">Воспроизвести</string>
+
+    <string name="detail_hero_play_next">Воспроизвести следующим</string>
+
+    <string name="detail_hero_resume">Продолжить</string>
+
+    <string name="detail_hero_shuffle">Перемешать</string>
+
+    <string name="dialog_delete_song_message">«%1$s» — %2$s\n\nЭтот трек будет безвозвратно удалён с устройства и не может быть восстановлен.</string>
+
+    <string name="dialog_delete_song_title">Удалить трек?</string>
+
+    <string name="disc_number_header">Диск %d</string>
+
+    <string name="edit_library_tabs_cd">Редактирование</string>
+
+    <string name="error_loading_album">Ошибка загрузки данных альбома: %s</string>
+
+    <string name="error_loading_artist">Ошибка загрузки данных исполнителя: %s</string>
+
+    <string name="folder_name_fallback">Папка</string>
+
+    <string name="invalid_album_id">Недопустимый ID альбома</string>
+
+    <string name="invalid_artist_id">Недопустимый ID исполнителя</string>
+
+    <string name="lib_empty_albums_all_subtitle">Альбомы появятся здесь после группировки треков в библиотеке.</string>
+
+    <string name="lib_empty_albums_all_title">Нет доступных альбомов</string>
+
+    <string name="lib_empty_albums_offline_subtitle">Для создания локальных альбомов необходимы локальные треки.</string>
+
+    <string name="lib_empty_albums_offline_title">Локальные альбомы не найдены</string>
+
+    <string name="lib_empty_albums_online_subtitle">Облачные треки с данными альбомов появятся здесь после синхронизации.</string>
+
+    <string name="lib_empty_albums_online_title">Облачные альбомы не найдены</string>
+
+    <string name="lib_empty_artists_all_subtitle">Исполнители появятся после индексации треков из любого источника.</string>
+
+    <string name="lib_empty_artists_all_title">Нет доступных исполнителей</string>
+
+    <string name="lib_empty_artists_offline_subtitle">Для локальных треков сейчас отсутствуют данные об исполнителях.</string>
+
+    <string name="lib_empty_artists_offline_title">Локальные исполнители не найдены</string>
+
+    <string name="lib_empty_artists_online_subtitle">Облачные исполнители появятся после синхронизации удалённых треков.</string>
+
+    <string name="lib_empty_artists_online_title">Облачные исполнители не найдены</string>
+
+    <string name="lib_empty_folders_subtitle">Здесь будут отображаться папки с музыкой из внутреннего хранилища.</string>
+
+    <string name="lib_empty_folders_title">Папки не найдены</string>
+
+    <string name="lib_empty_liked_all_subtitle">Нажмите значок сердца во время воспроизведения, чтобы сохранить трек здесь.</string>
+
+    <string name="lib_empty_liked_all_title">Пока нет избранных треков</string>
+
+    <string name="lib_empty_liked_offline_subtitle">Смените фильтр источника или добавьте в избранное треки с устройства.</string>
+
+    <string name="lib_empty_liked_offline_title">Нет избранных локальных треков</string>
+
+    <string name="lib_empty_liked_online_subtitle">Добавляйте треки Navidrome или Jellyfin в избранное, чтобы они появились здесь.</string>
+
+    <string name="lib_empty_liked_online_title">Нет избранных облачных треков</string>
+
+    <string name="lib_empty_playlists_subtitle">Создайте свой первый плейлист для организации библиотеки.</string>
+
+    <string name="lib_empty_playlists_title">Пока нет плейлистов</string>
+
+    <string name="lib_empty_songs_all_subtitle">Добавьте музыку на устройство или синхронизируйте облачный источник, чтобы начать прослушивание.</string>
+
+    <string name="lib_empty_songs_all_title">Пока нет треков</string>
+
+    <string name="lib_empty_songs_offline_subtitle">Попробуйте другой фильтр источников или повторно просканируйте библиотеку устройства.</string>
+
+    <string name="lib_empty_songs_offline_title">Локальные треки не найдены</string>
+
+    <string name="lib_empty_songs_online_subtitle">Синхронизируйте треки Navidrome или Jellyfin либо переключитесь на локальный источник.</string>
+
+    <string name="lib_empty_songs_online_title">Облачные треки не найдены</string>
+
+    <string name="library_action_new">Создать</string>
+
+    <string name="library_error_loading_albums">Ошибка загрузки альбомов</string>
+
+    <string name="library_error_loading_artists">Ошибка загрузки исполнителей</string>
+
+    <string name="library_error_loading_songs">Ошибка загрузки треков</string>
+
+    <string name="library_no_songs_in_library_message">В вашей библиотеке не найдено треков.</string>
+
+    <string name="library_no_songs_rescan_hint">Попробуйте повторно просканировать библиотеку в настройках, если музыка есть на устройстве.</string>
+
+    <string name="library_retry">Повторить</string>
+
+    <string name="library_storage_filter_all_songs">Все треки</string>
+
+    <string name="library_storage_filter_offline">Локальные</string>
+
+    <string name="library_storage_filter_online">Облако</string>
+
+    <string name="library_tab_albums">Альбомы</string>
+
+    <string name="library_tab_artists">Исполнители</string>
+
+    <string name="library_tab_folders">Папки</string>
+
+    <string name="library_tab_liked">Избранное</string>
+
+    <string name="library_tab_playlists">Плейлисты</string>
+
+    <string name="library_tab_songs">Песни</string>
+
+    <string name="library_tabs_sheet_subtitle">Быстро переходите между вкладками и меняйте их порядок.</string>
+
+    <string name="library_tabs_sheet_title">Вкладки библиотеки</string>
+
+    <string name="library_title">Библиотека</string>
+
+    <string name="merge_playlists_body">Это объединит %1$d выбранных плейлистов в один.</string>
+
+    <string name="merge_playlists_placeholder">Объединённый плейлист</string>
+
+    <string name="merge_playlists_prompt">Введите название для объединённого плейлиста:</string>
+
+    <string name="merge_playlists_title">Объединить плейлисты</string>
+
+    <plurals name="n_files_deleted">
+        <item quantity="one">%d файл удалён</item>
+        <item quantity="few">%d файла удалено</item>
+        <item quantity="many">%d файлов удалено</item>
+        <item quantity="other">%d файлов удалено</item>
+    </plurals>
+
+    <string name="no_valid_songs">Не найдено доступных для воспроизведения треков</string>
+
+    <string name="playlist_view">Режим плейлистов</string>
+
+    <string name="reorder_tabs_cd">Изменить порядок вкладок</string>
+
+    <string name="reorder_tabs_hidden_title">Скрытые вкладки</string>
+
+    <string name="reorder_tabs_hide_action">Скрыть вкладку</string>
+
+    <string name="reorder_tabs_label">Изменить порядок вкладок</string>
+
+    <string name="reorder_tabs_reordering">Изменение порядка вкладок…</string>
+
+    <string name="reorder_tabs_reset_dialog_body">Сбросить порядок вкладок к значениям по умолчанию?</string>
+
+    <string name="reorder_tabs_reset_dialog_title">Сбросить порядок</string>
+
+    <string name="reorder_tabs_sheet_title">Изменить порядок вкладок библиотеки</string>
+
+    <string name="reorder_tabs_show_action">Показать вкладку</string>
+
+    <string name="reorder_tabs_visible_title">Видимые вкладки</string>
+
+    <string name="sd_card_unavailable">SD-карта сейчас недоступна.</string>
+
+    <string name="storage_internal">Внутренняя память</string>
+
+    <string name="storage_sd_card">SD-карта</string>
+
+    <string name="switch_is_on">Переключатель включён</string>
+
+    <string name="unknown_album">Неизвестный альбом</string>
+
+    <string name="unknown_artist">Неизвестный исполнитель</string>
+
+    <string name="unknown_song_title">Неизвестный трек</string>
+
+    <string name="view_section_layout">Макет</string>
+
+    <string name="view_section_view">Вид</string>
+</resources>

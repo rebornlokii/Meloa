@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brick_cd_close">Schließen</string>
+
+    <string name="brick_drag_paddle">Ziehen, um das Paddel zu bewegen</string>
+
+    <string name="brick_game_over">GAME OVER</string>
+
+    <string name="brick_high">REKORD %1$d</string>
+
+    <string name="brick_high_score">HIGH SCORE %1$d</string>
+
+    <string name="brick_level_complete">LEVEL ABGESCHLOSSEN!</string>
+
+    <string name="brick_next_level">Nächstes Level</string>
+
+    <string name="brick_play">Abspielen</string>
+
+    <string name="brick_play_random">Zufällige Musik abspielen</string>
+
+    <string name="brick_restart">Spiel neu starten</string>
+
+    <string name="brick_score_line">Ergebnis: %1$d</string>
+
+    <string name="brick_stat_lives">LEBEN</string>
+
+    <string name="brick_stat_lvl">LVL %1$d</string>
+
+    <string name="brick_stat_score">PUNKTE</string>
+
+    <string name="brick_tap_relaunch">ZUM ERNEUTEN STARTEN TIPPEN</string>
+
+    <string name="brick_title">Brick Breaker</string>
+
+    <string name="brick_try_again">Nochmal versuchen?</string>
+</resources>

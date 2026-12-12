@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_clear_queue">Svuota coda</string>
+
+    <string name="action_locate_current_song">Trova brano attuale</string>
+
+    <string name="action_save_as_playlist">Salva come playlist</string>
+
+    <string name="cd_dismiss_song">Rimuovi brano</string>
+
+    <string name="cd_queue_actions">Azioni coda</string>
+
+    <string name="cd_remove_from_playlist">Rimuovi dalla playlist</string>
+
+    <string name="cd_sleep_timer">Timer spegnimento</string>
+
+    <string name="cd_toggle_repeat">Attiva/disattiva ripetizione</string>
+
+    <string name="cd_toggle_shuffle">Attiva/disattiva riproduzione casuale</string>
+
+    <string name="clear_queue_dialog_message">Sei sicuro di voler rimuovere tutti i brani dalla coda tranne quello attuale?</string>
+
+    <string name="clear_queue_dialog_title">Svuota coda</string>
+
+    <string name="enter_playlist_name">Inserisci un nome per la playlist</string>
+
+    <string name="more_options_for_song">Altre opzioni per %1$s</string>
+
+    <plurals name="n_songs_selected">
+        <item quantity="one">%d brano selezionato</item>
+        <item quantity="other">%d brani selezionati</item>
+    </plurals>
+
+    <string name="no_songs_match_query">Nessun brano corrisponde a \"%1$s\"</string>
+
+    <string name="queue_current">Coda attuale</string>
+
+    <string name="queue_empty">La coda è vuota.</string>
+
+    <string name="queue_named_suffix">Coda %1$s</string>
+
+    <string name="queue_next_up">Prossimi</string>
+
+    <string name="queue_removed">rimosso</string>
+
+    <string name="queue_source_fallback">Coda</string>
+
+    <string name="queue_subtitle_empty">La coda è vuota per ora.</string>
+
+    <plurals name="queue_tracks_lined_up">
+        <item quantity="one">1 traccia in coda.</item>
+        <item quantity="other">%d tracce in coda.</item>
+    </plurals>
+
+    <string name="search_songs_to_include_placeholder">Cerca brani da includere…</string>
+</resources>

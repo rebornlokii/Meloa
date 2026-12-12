@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_clear_queue">Очистить очередь</string>
+
+    <string name="action_locate_current_song">Найти текущий трек</string>
+
+    <string name="action_save_as_playlist">Сохранить как плейлист</string>
+
+    <string name="cd_dismiss_song">Убрать трек</string>
+
+    <string name="cd_queue_actions">Действия с очередью</string>
+
+    <string name="cd_remove_from_playlist">Удалить из плейлиста</string>
+
+    <string name="cd_sleep_timer">Таймер сна</string>
+
+    <string name="cd_toggle_repeat">Переключить повтор</string>
+
+    <string name="cd_toggle_shuffle">Переключить перемешивание</string>
+
+    <string name="clear_queue_dialog_message">Вы уверены, что хотите удалить из очереди все треки, кроме текущего?</string>
+
+    <string name="clear_queue_dialog_title">Очистить очередь</string>
+
+    <string name="enter_playlist_name">Введите название плейлиста</string>
+
+    <string name="more_options_for_song">Другие действия для %1$s</string>
+
+    <plurals name="n_songs_selected">
+        <item quantity="one">Выбран %d трек</item>
+        <item quantity="few">Выбрано %d трека</item>
+        <item quantity="many">Выбрано %d треков</item>
+        <item quantity="other">Выбрано %d треков</item>
+    </plurals>
+
+    <string name="no_songs_match_query">Нет совпадений для «%1$s»</string>
+
+    <string name="queue_current">Текущая очередь</string>
+
+    <string name="queue_empty">Очередь пуста.</string>
+
+    <string name="queue_named_suffix">Очередь %1$s</string>
+
+    <string name="queue_next_up">Далее</string>
+
+    <string name="queue_removed">удалён</string>
+
+    <string name="queue_source_fallback">Очередь</string>
+
+    <string name="queue_subtitle_empty">Очередь пока пуста.</string>
+
+    <plurals name="queue_tracks_lined_up">
+        <item quantity="one">Добавлен %d трек.</item>
+        <item quantity="few">Добавлено %d трека.</item>
+        <item quantity="many">Добавлено %d треков.</item>
+        <item quantity="other">Добавлено %d треков.</item>
+    </plurals>
+
+    <string name="search_songs_to_include_placeholder">Поиск треков для добавления…</string>
+</resources>

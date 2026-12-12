@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_cd_configure">Cấu hình</string>
+
+    <string name="artist_ex_1_in">\"NghệSĩ1/NghệSĩ2\"</string>
+
+    <string name="artist_ex_1_out">NghệSĩ1, NghệSĩ2</string>
+
+    <string name="artist_ex_2_in">\"Drake feat. Rihanna\"</string>
+
+    <string name="artist_ex_2_out">Drake, Rihanna</string>
+
+    <string name="artist_ex_3_in">\"Marshmello x Bastille\"</string>
+
+    <string name="artist_ex_3_out">Marshmello, Bastille</string>
+
+    <string name="artist_ex_4_in">\"Bài hát (ft. B)\" của A</string>
+
+    <string name="artist_ex_4_out">A, B</string>
+
+    <string name="artist_ex_5_in">\"AC\\DC\"</string>
+
+    <string name="artist_ex_5_out">AC/DC (đã thoát ký tự)</string>
+
+    <string name="artist_example_arrow"> → </string>
+
+    <string name="artist_example_bullet">♪</string>
+
+    <string name="artist_examples_title">Ví dụ</string>
+
+    <string name="artist_extract_from_title">Trích xuất nghệ sĩ từ tiêu đề</string>
+
+    <string name="artist_extract_from_title_sub">Nhận diện feat., ft., with trong tiêu đề bài hát</string>
+
+    <string name="artist_group_by_album_artist">Nhóm theo nghệ sĩ album</string>
+
+    <string name="artist_group_by_album_artist_sub">Nhóm thẻ Nghệ sĩ và album theo nghệ sĩ của album để tránh làm rối danh sách với các nghệ sĩ góp giọng hoặc hợp tuyển</string>
+
+    <string name="artist_info_body">Meloa tách thẻ nghệ sĩ bằng ký tự phân tách (/, ;, &amp;) và từ phân tách (feat., ft., vs., x). Các từ phân tách không phân biệt hoa thường.
+
+"Trích xuất nghệ sĩ từ tiêu đề" nhận diện các mẫu như (feat. Nghệ sĩ) trong tiêu đề bài hát.
+
+Dấu gạch chéo ngược (\) có thể dùng để thoát ký tự phân tách.</string>
+
+    <string name="artist_info_title">Về phân tích nhiều nghệ sĩ</string>
+
+    <string name="artist_item_char_delimiters">Ký tự phân tách</string>
+
+    <string name="artist_item_char_delimiters_current">Hiện tại: %1$s</string>
+
+    <string name="artist_item_word_delimiters">Từ phân tách</string>
+
+    <string name="artist_rescan">Quét lại</string>
+
+    <string name="artist_rescan_banner_body">Cài đặt nghệ sĩ đã thay đổi. Quét lại thư viện để áp dụng.</string>
+
+    <string name="artist_rescan_banner_title">Cần quét lại thư viện</string>
+
+    <string name="artist_rescan_scanning">Đang quét…</string>
+
+    <string name="artist_section_library_org">Tổ chức thư viện</string>
+
+    <string name="artist_section_multi_parsing">Phân tích nhiều nghệ sĩ</string>
+
+    <string name="artist_word_current_prefix">Hiện tại: %1$s</string>
+
+    <string name="artist_word_none">Không có</string>
+
+    <string name="cd_collapse_title">Thu gọn %1$s</string>
+
+    <string name="cd_expand_title">Mở rộng %1$s</string>
+
+    <string name="cd_open_album_title">Mở album %1$s</string>
+
+    <string name="cd_play_title">Phát %1$s</string>
+
+    <string name="change_photo">Đổi ảnh</string>
+
+    <string name="edit_artist_image_cd">Chỉnh sửa ảnh nghệ sĩ</string>
+
+    <string name="reset_to_default">Đặt lại về mặc định</string>
+</resources>

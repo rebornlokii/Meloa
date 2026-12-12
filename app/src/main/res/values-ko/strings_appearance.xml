@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accuracy_current">현재</string>
+
+    <string name="accuracy_more_accurate">정확함</string>
+
+    <string name="accuracy_summary_balanced">%1$d • 균형</string>
+
+    <string name="accuracy_summary_current">0 • 현재</string>
+
+    <string name="accuracy_summary_precise">%1$d • 정밀함</string>
+
+    <string name="accuracy_summary_subtle">%1$d • 미묘함</string>
+
+    <string name="apply">적용</string>
+
+    <string name="collage_pattern_arrow_fanfare">화살표 팡파르</string>
+
+    <string name="collage_pattern_cosmic_swirl">우주 소용돌이</string>
+
+    <string name="collage_pattern_heart_garden">하트 정원</string>
+
+    <string name="collage_pattern_honeycomb_groove">벌집 그루브</string>
+
+    <string name="collage_pattern_pixel_cookie">픽셀 쿠키</string>
+
+    <string name="collage_pattern_pixel_mosaic">픽셀 모자이크</string>
+
+    <string name="collage_pattern_soft_orbit">부드러운 궤도</string>
+
+    <string name="collage_pattern_stardust_scatter">흩날리는 별가루</string>
+
+    <string name="collage_pattern_sunny_bloom">햇살 꽃</string>
+
+    <string name="collage_pattern_vinyl_stack">레코드 더미</string>
+
+    <string name="color_accuracy_subtitle">0은 현재 조정을 유지합니다. 값이 높을수록 앨범 아트의 지배적인 색상에 더 가깝게 유지됩니다.</string>
+
+    <string name="color_accuracy_title">색상 정확도</string>
+
+    <string name="colors_title">색상</string>
+
+    <string name="corner_dp_format">%1$d dp</string>
+
+    <string name="corner_radius_label">모서리 반경</string>
+
+    <string name="dialog_palette_progress_format">%2$d개 중 %1$d개 완료</string>
+
+    <string name="dialog_palette_regenerate_failed">%1$s의 팔레트를 재생성할 수 없습니다</string>
+
+    <string name="dialog_palette_regenerated">%1$s의 팔레트가 재생성되었습니다</string>
+
+    <string name="dialog_regenerate_palettes_confirm_body">캐시된 테마 데이터를 지우고 %1$d개의 고유한 앨범 아트에 대해 모든 팔레트 스타일을 다시 빌드합니다.</string>
+
+    <string name="dialog_regenerate_palettes_progress_body">%1$d개의 고유한 앨범 아트에 대해 캐시된 팔레트 변형을 다시 빌드합니다. 라이브러리가 큰 경우 시간이 걸릴 수 있습니다.</string>
+
+    <string name="dialog_regenerate_palettes_title">모든 앨범 팔레트를 재생성하시겠습니까?</string>
+
+    <string name="dialog_regenerating_palettes_title">앨범 팔레트 재생성 중…</string>
+
+    <string name="navbar_adjust_subtitle">자연스러운 디자인을 위해 기기의 실제 모서리에 맞게 내비게이션 바 모서리 반경을 조정하세요.</string>
+
+    <string name="navbar_adjust_title">모서리 반경 조정</string>
+
+    <string name="navigation_rail_collapse">탐색 접기</string>
+
+    <string name="navigation_rail_expand">탐색 펼치기</string>
+
+    <string name="palette_force_regenerate_subtitle">곡을 선택하여 캐시된 테마 데이터를 지우고 앨범 아트에서 모든 팔레트 스타일을 재생성합니다.</string>
+
+    <string name="palette_force_regenerate_title">앨범 팔레트 강제 재생성</string>
+
+    <string name="palette_label_expressive">Expressive</string>
+
+    <string name="palette_label_fruit_salad">Fruit Salad</string>
+
+    <string name="palette_label_tonal_spot">Tonal Spot</string>
+
+    <string name="palette_label_vibrant">Vibrant</string>
+
+    <string name="palette_regenerating_progress">팔레트 재생성 중…</string>
+
+    <string name="palette_style_expressive_desc">대담한 색조 변화와 대비.</string>
+
+    <string name="palette_style_fruit_salad_desc">장난스러운 회전 강조색.</string>
+
+    <string name="palette_style_heading">팔레트 스타일</string>
+
+    <string name="palette_style_subtitle">플레이어 UI에 사용할 앨범 색상을 선택하세요.</string>
+
+    <string name="palette_style_tonal_spot_desc">균형 잡히고 차분함.</string>
+
+    <string name="palette_style_vibrant_desc">높은 채도의 강조색.</string>
+
+    <string name="toast_regenerated_palettes_all">%1$d개의 앨범 아트 팔레트가 재생성되었습니다</string>
+
+    <string name="toast_regenerated_palettes_partial">%2$d개 중 %1$d개의 앨범 아트 팔레트가 재생성되었습니다</string>
+</resources>

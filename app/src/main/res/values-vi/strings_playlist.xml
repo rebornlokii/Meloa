@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adjust_cover_hint">Dùng cử chỉ chụm và kéo để chọn góc chụp hoàn hảo</string>
+
+    <string name="adjust_cover_title">Điều chỉnh ảnh bìa của bạn</string>
+
+    <string name="auto_generated_collage">Ảnh ghép tự động tạo</string>
+
+    <string name="background_color">Màu nền</string>
+
+    <string name="cd_add_photo">Thêm ảnh</string>
+
+    <string name="cd_back_or_cancel">Quay lại hoặc Hủy</string>
+
+    <string name="change">Thay đổi</string>
+
+    <string name="corner_radius">Bán kính góc</string>
+
+    <string name="create">Tạo</string>
+
+    <string name="create_playlist_add_songs">Thêm bài hát</string>
+
+    <string name="create_playlist_creation_mode_manual">Thủ công</string>
+
+    <string name="create_playlist_dialog_title">Danh sách phát mới</string>
+
+    <string name="create_playlist_edit_title">Chỉnh sửa danh sách phát</string>
+
+    <string name="create_playlist_name_label">Tên danh sách phát</string>
+
+    <string name="create_playlist_name_placeholder">Danh sách phát của tôi</string>
+
+    <string name="create_playlist_subtitle">Chọn cách tạo.</string>
+
+    <string name="create_playlist_title">Tạo danh sách phát</string>
+
+    <string name="creation_mode_manual_subtitle">Tự thiết kế ảnh bìa, biểu tượng, hình dạng và tự chọn bài hát.</string>
+
+    <string name="creation_mode_smart">Thông minh</string>
+
+    <string name="curve">Đường cong</string>
+
+    <string name="delete_playlist">Xóa danh sách phát</string>
+
+    <string name="delete_playlist_confirm_body">Bạn có chắc chắn muốn xóa danh sách phát này?</string>
+
+    <string name="delete_playlist_confirm_title">Xóa danh sách phát?</string>
+
+    <plurals name="delete_playlists_confirmation_body">
+        <item quantity="other">Bạn có chắc chắn muốn xóa %d danh sách phát không?</item>
+    </plurals>
+
+    <plurals name="delete_playlists_confirmation_title">
+        <item quantity="other">Xóa %d danh sách phát?</item>
+    </plurals>
+
+    <string name="done">Xong</string>
+
+    <string name="edit_cover_title">Chỉnh sửa ảnh bìa</string>
+
+    <string name="export_playlist">Xuất danh sách phát</string>
+
+    <plurals name="exported_playlists_message">
+        <item quantity="other">Đã xuất %1$d danh sách phát sang %2$s</item>
+    </plurals>
+
+    <string name="icon_symbol">Biểu tượng</string>
+
+    <plurals name="n_songs_added_to_favorites">
+        <item quantity="other">Đã thêm %d bài hát vào mục yêu thích</item>
+    </plurals>
+
+    <plurals name="n_songs_added_to_queue">
+        <item quantity="other">Đã thêm %d bài hát vào hàng đợi</item>
+    </plurals>
+
+    <plurals name="n_songs_removed_from_favorites">
+        <item quantity="other">Đã xóa %d bài hát khỏi mục yêu thích</item>
+    </plurals>
+
+    <plurals name="n_songs_will_play_next">
+        <item quantity="other">Sẽ phát tiếp %d bài hát</item>
+    </plurals>
+
+    <string name="new_name">Tên mới</string>
+
+    <string name="new_playlist">Danh sách phát mới</string>
+
+    <string name="new_playlist_hint">Chạm vào nút \'Danh sách phát mới\' để bắt đầu.</string>
+
+    <string name="new_smart_playlist">Danh sách phát thông minh mới</string>
+
+    <string name="next">Tiếp theo</string>
+
+    <string name="no_playlist_created">Chưa có danh sách phát nào được tạo.</string>
+
+    <string name="pick_image">Chọn ảnh</string>
+
+    <string name="play_it">Phát bài này</string>
+
+    <string name="playlist_add_songs">Thêm bài hát</string>
+
+    <string name="playlist_created_songs_added_toast">Đã tạo danh sách phát và thêm bài hát</string>
+
+    <string name="playlist_creation_mode_manual">Thủ công</string>
+
+    <string name="playlist_dismissed_message">Đã đóng danh sách phát</string>
+
+    <string name="playlist_edit_action">Chỉnh sửa danh sách phát</string>
+
+    <string name="playlist_empty_add_hint">Chạm vào \'Thêm bài hát\' để bắt đầu.</string>
+
+    <string name="playlist_empty_folder_body">Thư mục này không chứa bài hát nào.</string>
+
+    <string name="playlist_empty_smart_body">Chưa có bài hát nào khớp với quy tắc thông minh này.</string>
+
+    <string name="playlist_empty_title">Danh sách phát này đang trống.</string>
+
+    <string name="playlist_export_failed">Xuất thất bại: %1$s</string>
+
+    <string name="playlist_name_label">Tên danh sách phát</string>
+
+    <string name="playlist_name_placeholder">Bản phối tuyệt vời của tôi</string>
+
+    <string name="playlist_none_to_export">Không có danh sách phát nào để xuất</string>
+
+    <string name="playlist_none_to_share">Không có danh sách phát nào để chia sẻ</string>
+
+    <string name="playlist_not_found">Không tìm thấy danh sách phát</string>
+
+    <string name="playlist_options_title">Tùy chọn danh sách phát</string>
+
+    <string name="playlist_picker_add_songs_title">Thêm %1$d bài hát vào…</string>
+
+    <string name="playlist_picker_select_playlists">Chọn danh sách phát</string>
+
+    <string name="playlist_restored_toast">Đã khôi phục danh sách phát</string>
+
+    <string name="playlist_saved_toast">Đã lưu</string>
+
+    <string name="playlist_share_chooser_title">Chia sẻ danh sách phát qua</string>
+
+    <string name="playlist_share_failed">Chia sẻ thất bại: %1$s</string>
+
+    <string name="playlist_songs_added_toast">Đã thêm bài hát vào danh sách phát</string>
+
+    <string name="remove">Xóa</string>
+
+    <string name="remove_songs">Xóa bài hát</string>
+
+    <string name="rename_playlist_dialog_title">Đổi tên danh sách phát</string>
+
+    <string name="reorder_song">Sắp xếp lại bài hát</string>
+
+    <string name="reorder_songs">Sắp xếp lại bài hát</string>
+
+    <string name="rotation">Xoay</string>
+
+    <string name="save">Lưu</string>
+
+    <string name="save_as_format">Lưu dưới dạng: %1$s</string>
+
+    <string name="save_as_playlist_name_label">Tên danh sách phát</string>
+
+    <string name="save_as_playlist_sheet_title">Lưu thành danh sách phát</string>
+
+    <string name="scale">Tỷ lệ</string>
+
+    <string name="search_playlists_hint">Tìm kiếm danh sách phát…</string>
+
+    <string name="set_default_transition">Đặt hiệu ứng chuyển bài mặc định</string>
+
+    <string name="shape_parameters">Thông số hình dạng</string>
+
+    <string name="shape_style">Kiểu hình dạng</string>
+
+    <plurals name="sharing_playlists_message">
+        <item quantity="other">Đang chia sẻ %d danh sách phát</item>
+    </plurals>
+
+    <string name="sides">Số cạnh</string>
+
+    <string name="smart_rule">Quy tắc thông minh</string>
+
+    <string name="smart_rule_forgotten_favorites_subtitle">Các bài hát yêu thích mà đã lâu bạn chưa nghe lại</string>
+
+    <string name="smart_rule_forgotten_favorites_title">Giai điệu lãng quên</string>
+
+    <string name="smart_rule_new_gems_subtitle">Các bài hát mới thêm gần đây có ít lượt nghe</string>
+
+    <string name="smart_rule_new_gems_title">Viên ngọc mới</string>
+
+    <string name="smart_rule_recently_played_subtitle">Những bài hát bạn vừa nghe gần đây nhất.</string>
+
+    <string name="smart_rule_recently_played_title">Đã phát gần đây</string>
+
+    <string name="smart_rule_top_played_subtitle">Các bài hát được nghe nhiều nhất của bạn.</string>
+
+    <string name="smart_rule_top_played_title">Phát nhiều nhất</string>
+
+    <string name="smoothness">Độ mượt</string>
+
+    <string name="song_picker_action_add">Thêm</string>
+
+    <string name="song_picker_error_load_failed">Không thể tải bài hát</string>
+
+    <string name="song_picker_filter_favorites">Đã thích</string>
+
+    <string name="song_picker_load_more">Tải thêm</string>
+
+    <string name="song_picker_search_label">Tìm kiếm hoặc lọc bài hát…</string>
+
+    <string name="song_picker_title">Thêm bài hát</string>
+
+    <string name="sort_songs">Sắp xếp bài hát</string>
+
+    <string name="tab_default">Mặc định</string>
+
+    <string name="tab_icon">Biểu tượng</string>
+
+    <string name="tab_image">Hình ảnh</string>
+</resources>

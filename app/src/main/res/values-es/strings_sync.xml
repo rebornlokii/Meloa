@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_rebuild_database_message">Se reconstruirá por completo la biblioteca musical. Se perderán letras importadas, favoritos y metadatos personalizados. No se puede deshacer.</string>
+
+    <string name="dialog_rebuild_database_title">¿Reconstruir la base de datos?</string>
+
+    <string name="library_background_sync_cache">Limpiando caché de portadas…</string>
+
+    <string name="library_background_sync_cloud">Sincronizando fuentes en la nube…</string>
+
+    <string name="library_background_sync_lyrics">Buscando letras…</string>
+
+    <string name="rebuild">Reconstruir</string>
+
+    <string name="sync_complete">Sincronización completada</string>
+
+    <string name="sync_failed_toast">Error al sincronizar la biblioteca. Desliza hacia abajo para actualizar e inténtalo de nuevo.</string>
+
+    <string name="sync_files_progress">%1$d de %2$d archivos</string>
+
+    <string name="sync_in_progress">Sincronizando biblioteca…</string>
+
+    <string name="sync_indicator_rebuilding">Reconstruyendo base de datos</string>
+
+    <string name="sync_pending">Esperando…</string>
+
+    <string name="sync_percent">%1$d%%</string>
+
+    <string name="sync_phase_cleaning_cache">Limpiando caché de carátulas</string>
+
+    <string name="sync_phase_completing">Completando sincronización</string>
+
+    <string name="sync_phase_preparing">Preparando sincronización</string>
+
+    <string name="sync_phase_processing_tracks">Procesando pistas</string>
+
+    <string name="sync_phase_reading_mediastore">Leyendo MediaStore</string>
+
+    <string name="sync_phase_saving_db">Guardando en la base de datos</string>
+
+    <string name="sync_phase_scanning_lrc">Buscando archivos de letras</string>
+
+    <string name="sync_phase_syncing_cloud">Sincronizando fuentes en la nube</string>
+
+    <string name="sync_preparing_library">Preparando tu biblioteca…</string>
+
+    <string name="sync_processing">Procesando archivos…</string>
+
+    <string name="sync_progress_detailed">%1$s • %2$d%% (%3$d/%4$d)</string>
+
+    <string name="sync_progress_indeterminate">%1$s…</string>
+
+    <string name="sync_scanned_count">%1$d de %2$d canciones escaneadas</string>
+
+    <string name="sync_scanning">Escaneando archivos de música…</string>
+
+    <string name="syncing_library">Sincronizando biblioteca…</string>
+
+    <string name="toast_rebuilding_database">Reconstruyendo base de datos…</string>
+</resources>

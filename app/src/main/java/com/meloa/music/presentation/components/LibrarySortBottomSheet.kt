@@ -224,7 +224,7 @@ fun LibrarySortBottomSheet(
             if (sourceToggleContent != null) {
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = stringResource(R.string.presentation_batch_g_sort_source),
+                    text = stringResource(R.string.sort_source),
                     style = MaterialTheme.typography.headlineSmall,
                     fontFamily = RoundedSans,
                     fontWeight = FontWeight.Bold,
@@ -278,9 +278,9 @@ private fun LibrarySheetSortSection(
 
         if (shouldShowDirectionToggle && resolvedSelectedOption != null) {
             val directionLabel = when (selectedDirection) {
-                SortDirection.Descending -> stringResource(R.string.presentation_batch_g_sort_descending)
-                SortDirection.Ascending -> stringResource(R.string.presentation_batch_g_sort_ascending)
-                null -> stringResource(R.string.presentation_batch_g_sort_original_order)
+                SortDirection.Descending -> stringResource(R.string.sort_descending)
+                SortDirection.Ascending -> stringResource(R.string.sort_ascending)
+                null -> stringResource(R.string.sort_original_order)
             }
             val isDescending = selectedDirection == SortDirection.Descending
 
@@ -501,7 +501,7 @@ private fun LibrarySheetSortDirectionCard(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = stringResource(R.string.presentation_batch_g_sort_order),
+                    text = stringResource(R.string.sort_order),
                     style = MaterialTheme.typography.labelLarge,
                     color = contentColor.copy(alpha = 0.82f)
                 )
@@ -575,7 +575,7 @@ internal fun LibrarySheetToggleCard(
                     {
                         Icon(
                             imageVector = Icons.Rounded.Check,
-                            contentDescription = stringResource(R.string.presentation_batch_g_cd_switch_on),
+                            contentDescription = stringResource(R.string.switch_is_on),
                             modifier = Modifier.size(SwitchDefaults.IconSize),
                         )
                     }

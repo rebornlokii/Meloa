@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts_available_services">Serviços disponíveis</string>
+
+    <string name="accounts_listenbrainz_connect">Conectar</string>
+
+    <string name="accounts_listenbrainz_connect_failed">Não foi possível conectar. Confira seu token e o endereço do servidor e tente novamente.</string>
+
+    <string name="accounts_listenbrainz_custom_server">Enviando registros de audição para %1$s</string>
+
+    <string name="accounts_listenbrainz_get_token">Abrir listenbrainz.org</string>
+
+    <string name="accounts_listenbrainz_invalid_url">Digite uma URL de servidor válida, como https://maloja.example.com/apis/listenbrainz</string>
+
+    <string name="accounts_listenbrainz_needs_reauth">Seu token não é mais válido. Conecte-se novamente para retomar o envio dos registros de audição. As audições que estão na fila serão mantidas.</string>
+
+    <string name="accounts_listenbrainz_now_playing_format">%1$s — %2$s</string>
+
+    <string name="accounts_listenbrainz_now_playing_idle">Nenhuma música em reprodução no momento</string>
+
+    <string name="accounts_listenbrainz_now_playing_label">Registrando audição agora</string>
+
+    <string name="accounts_listenbrainz_reconnect">Conectar novamente</string>
+
+    <string name="accounts_listenbrainz_scrobble_jellyfin">Registrar audições do streaming do Jellyfin</string>
+
+    <string name="accounts_listenbrainz_scrobble_local">Registrar audições de arquivos locais</string>
+
+    <string name="accounts_listenbrainz_scrobble_navidrome">Registrar audições do streaming Subsonic</string>
+
+    <string name="accounts_listenbrainz_server_hint">URL do servidor (opcional)</string>
+
+    <string name="accounts_listenbrainz_server_supporting">Deixe em branco para usar listenbrainz.org. Também funciona com servidores próprios compatíveis com a API do ListenBrainz, como o Maloja.</string>
+
+    <string name="accounts_listenbrainz_stat_listens">Total de audições</string>
+
+    <string name="accounts_listenbrainz_stat_queued">Na fila</string>
+
+    <string name="accounts_listenbrainz_title">ListenBrainz</string>
+
+    <string name="accounts_listenbrainz_toggle_hint">Se o seu servidor já envia registros de audição ao ListenBrainz, desative essa origem aqui para evitar registros duplicados.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_body">Cole seu token de usuário para enviar seus registros de audição ao ListenBrainz. Você pode encontrá-lo nas configurações da sua conta em listenbrainz.org.</string>
+
+    <string name="accounts_listenbrainz_token_dialog_title">Conectar ao ListenBrainz</string>
+
+    <string name="accounts_listenbrainz_token_hint">Token de usuário</string>
+</resources>

@@ -247,7 +247,7 @@ fun HomeScreen(
 
     val yourMixSubtitle = stringResource(R.string.home_your_mix_subtitle)
     val yourMixQueueName = stringResource(R.string.home_your_mix_queue_name)
-    val recentlyPlayedQueueName = stringResource(R.string.presentation_batch_b_queue_recently_played)
+    val recentlyPlayedQueueName = stringResource(R.string.queue_recently_played)
     val recentlyAddedQueueName = stringResource(R.string.home_recently_added_title)
 
     // Seed with the live value: starting from null made the bottom padding grow one frame

@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_cover_for">Portada de %1$s</string>
+
+    <string name="album_detail_meta_line">%1$s · %2$s</string>
+
+    <string name="album_id_not_found">ID de álbum no encontrado</string>
+
+    <string name="album_not_found">Álbum no encontrado</string>
+
+    <string name="artist_id_not_found">ID de artista no encontrado</string>
+
+    <string name="cd_artist">Artista</string>
+
+    <string name="cd_artist_format">Artista: %1$s</string>
+
+    <string name="cd_folder">Carpeta</string>
+
+    <string name="cd_generic_artist">Artista genérico</string>
+
+    <string name="cd_no_songs_in_library">No se encontraron canciones</string>
+
+    <string name="cd_play_album">Reproducir álbum</string>
+
+    <string name="cd_play_artist">Reproducir artista</string>
+
+    <string name="cd_play_playlist">Reproducir lista</string>
+
+    <string name="cd_shuffle_play_album">Reproducción aleatoria del álbum</string>
+
+    <string name="cd_sort_options">Opciones de ordenación</string>
+
+    <string name="cd_toggle_grid_list">Cambiar entre vista de cuadrícula y lista</string>
+
+    <string name="cloud_only">Solo nube</string>
+
+    <string name="cloud_sources_heading">Nube</string>
+
+    <string name="could_not_find_artist">No se pudo encontrar el artista</string>
+
+    <plurals name="delete_songs_confirmation_title">
+        <item quantity="one">¿Eliminar %d canción?</item>
+        <item quantity="other">¿Eliminar %d canciones?</item>
+    </plurals>
+
+    <string name="delete_songs_permanent_message">Estas canciones se eliminarán permanentemente de tu dispositivo y no se podrán recuperar.</string>
+
+    <string name="detail_hero_add_to_playlist">Añadir a una lista</string>
+
+    <string name="detail_hero_add_to_queue">Añadir a la cola</string>
+
+    <string name="detail_hero_album_count_many">%1$d álbumes</string>
+
+    <string name="detail_hero_album_count_one">1 álbum</string>
+
+    <string name="detail_hero_duration_hours">%1$d h %2$d min</string>
+
+    <string name="detail_hero_duration_minutes">%1$d min</string>
+
+    <string name="detail_hero_more_actions">Más acciones</string>
+
+    <string name="detail_hero_pause">Pausa</string>
+
+    <string name="detail_hero_play">Reproducir</string>
+
+    <string name="detail_hero_play_next">Reproducir a continuación</string>
+
+    <string name="detail_hero_resume">Reanudar</string>
+
+    <string name="detail_hero_shuffle">Aleatorio</string>
+
+    <string name="dialog_delete_song_message">\"%1$s\" de %2$s\n\nEsta canción se eliminará permanentemente de tu dispositivo y no se podrá recuperar.</string>
+
+    <string name="dialog_delete_song_title">¿Eliminar canción?</string>
+
+    <string name="disc_number_header">Disco %d</string>
+
+    <string name="edit_library_tabs_cd">Editar</string>
+
+    <string name="error_loading_album">Error al cargar los datos del álbum: %s</string>
+
+    <string name="error_loading_artist">Error al cargar los datos del artista: %s</string>
+
+    <string name="folder_name_fallback">Carpeta</string>
+
+    <string name="invalid_album_id">ID de álbum no válido</string>
+
+    <string name="invalid_artist_id">ID de artista no válido</string>
+
+    <string name="lib_empty_albums_all_subtitle">Los álbumes aparecerán aquí en cuanto tu biblioteca tenga canciones agrupadas.</string>
+
+    <string name="lib_empty_albums_all_title">No hay álbumes disponibles</string>
+
+    <string name="lib_empty_albums_offline_subtitle">Se necesitan canciones locales para crear grupos de álbumes locales.</string>
+
+    <string name="lib_empty_albums_offline_title">No se encontraron álbumes locales</string>
+
+    <string name="lib_empty_albums_online_subtitle">Las canciones en la nube con datos de álbum aparecerán aquí tras la sincronización.</string>
+
+    <string name="lib_empty_albums_online_title">No se encontraron álbumes en la nube</string>
+
+    <string name="lib_empty_artists_all_subtitle">Los artistas se muestran después de indexar canciones de cualquier origen.</string>
+
+    <string name="lib_empty_artists_all_title">No hay artistas disponibles</string>
+
+    <string name="lib_empty_artists_offline_subtitle">No hay metadatos de artista disponibles para canciones locales en este momento.</string>
+
+    <string name="lib_empty_artists_offline_title">No se encontraron artistas locales</string>
+
+    <string name="lib_empty_artists_online_subtitle">Las entradas de artistas en la nube aparecen cuando se sincronizan canciones remotas.</string>
+
+    <string name="lib_empty_artists_online_title">No se encontraron artistas en la nube</string>
+
+    <string name="lib_empty_folders_subtitle">Las carpetas del almacenamiento interno con música aparecerán aquí.</string>
+
+    <string name="lib_empty_folders_title">No se encontraron carpetas</string>
+
+    <string name="lib_empty_liked_all_subtitle">Toca el icono del corazón mientras escuchas una canción para guardarla aquí.</string>
+
+    <string name="lib_empty_liked_all_title">Aún no hay canciones favoritas</string>
+
+    <string name="lib_empty_liked_offline_subtitle">Cambia el filtro de origen o marca canciones favoritas en tu dispositivo.</string>
+
+    <string name="lib_empty_liked_offline_title">No hay canciones favoritas locales</string>
+
+    <string name="lib_empty_liked_online_subtitle">Marca como favoritas pistas de Navidrome o Jellyfin para verlas en esta vista.</string>
+
+    <string name="lib_empty_liked_online_title">No hay canciones favoritas en la nube</string>
+
+    <string name="lib_empty_playlists_subtitle">Crea tu primera lista para organizar tu biblioteca.</string>
+
+    <string name="lib_empty_playlists_title">Aún no hay listas</string>
+
+    <string name="lib_empty_songs_all_subtitle">Añade música a tu dispositivo o sincroniza una fuente en la nube para empezar a escuchar.</string>
+
+    <string name="lib_empty_songs_all_title">Aún no hay canciones</string>
+
+    <string name="lib_empty_songs_offline_subtitle">Prueba con otro filtro de origen o vuelve a escanear tu biblioteca local.</string>
+
+    <string name="lib_empty_songs_offline_title">No se encontraron canciones locales</string>
+
+    <string name="lib_empty_songs_online_subtitle">Sincroniza canciones de Navidrome o Jellyfin, o cambia a la fuente local.</string>
+
+    <string name="lib_empty_songs_online_title">No se encontraron canciones en la nube</string>
+
+    <string name="library_action_new">Nuevo</string>
+
+    <string name="library_error_loading_albums">Error al cargar álbumes</string>
+
+    <string name="library_error_loading_artists">Error al cargar artistas</string>
+
+    <string name="library_error_loading_songs">Error al cargar canciones</string>
+
+    <string name="library_no_songs_in_library_message">No se encontraron canciones en tu biblioteca.</string>
+
+    <string name="library_no_songs_rescan_hint">Prueba a volver a escanear en los ajustes si tienes música en tu dispositivo.</string>
+
+    <string name="library_retry">Reintentar</string>
+
+    <string name="library_storage_filter_all_songs">Todas las canciones</string>
+
+    <string name="library_storage_filter_offline">Local</string>
+
+    <string name="library_storage_filter_online">Nube</string>
+
+    <string name="library_tab_albums">Álbumes</string>
+
+    <string name="library_tab_artists">Artistas</string>
+
+    <string name="library_tab_folders">Carpetas</string>
+
+    <string name="library_tab_liked">Me gusta</string>
+
+    <string name="library_tab_playlists">Listas</string>
+
+    <string name="library_tab_songs">Canciones</string>
+
+    <string name="library_tabs_sheet_subtitle">Ve directamente a cualquier pestaña o reordénalas.</string>
+
+    <string name="library_tabs_sheet_title">Pestañas de la biblioteca</string>
+
+    <string name="library_title">Biblioteca</string>
+
+    <string name="merge_playlists_body">Esto combinará %1$d listas seleccionadas en una sola.</string>
+
+    <string name="merge_playlists_placeholder">Lista combinada</string>
+
+    <string name="merge_playlists_prompt">Introduce un nombre para la lista combinada:</string>
+
+    <string name="merge_playlists_title">Combinar listas de reproducción</string>
+
+    <plurals name="n_files_deleted">
+        <item quantity="one">%d archivo eliminado</item>
+        <item quantity="other">%d archivos eliminados</item>
+    </plurals>
+
+    <string name="no_valid_songs">No se encontraron canciones válidas para reproducir</string>
+
+    <string name="playlist_view">Vista de listas</string>
+
+    <string name="reorder_tabs_cd">Reorder pestañas</string>
+
+    <string name="reorder_tabs_hidden_title">Pestañas ocultas</string>
+
+    <string name="reorder_tabs_hide_action">Ocultar pestaña</string>
+
+    <string name="reorder_tabs_label">Reordenar pestañas</string>
+
+    <string name="reorder_tabs_reordering">Reordenando pestañas…</string>
+
+    <string name="reorder_tabs_reset_dialog_body">¿Restablecer el orden de las pestañas al predeterminado?</string>
+
+    <string name="reorder_tabs_reset_dialog_title">Restablecer orden</string>
+
+    <string name="reorder_tabs_sheet_title">Reordenar pestañas de la biblioteca</string>
+
+    <string name="reorder_tabs_show_action">Mostrar pestaña</string>
+
+    <string name="reorder_tabs_visible_title">Pestañas visibles</string>
+
+    <string name="sd_card_unavailable">La tarjeta SD no está disponible ahora.</string>
+
+    <string name="storage_internal">Interna</string>
+
+    <string name="storage_sd_card">Tarjeta SD</string>
+
+    <string name="switch_is_on">Interruptor activado</string>
+
+    <string name="unknown_album">Álbum desconocido</string>
+
+    <string name="unknown_artist">Artista desconocido</string>
+
+    <string name="unknown_song_title">Pista desconocida</string>
+
+    <string name="view_section_layout">Diseño</string>
+
+    <string name="view_section_view">Vista</string>
+</resources>

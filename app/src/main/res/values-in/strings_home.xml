@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="daily_mix_based_on_history">Berdasarkan Riwayat</string>
+
+    <string name="daily_mix_heading">DAILY MIX</string>
+
+    <string name="daily_mix_queue_name">Daily Mix</string>
+
+    <string name="daily_mix_see_all">Lihat semua Daily Mix</string>
+
+    <string name="daily_mix_title">Daily Mix</string>
+
+    <string name="date_today">Hari ini</string>
+
+    <string name="date_yesterday">Kemarin</string>
+
+    <string name="home_empty_placeholder_refresh">Refresh</string>
+
+    <string name="home_empty_placeholder_subtitle">Mix Anda akan muncul di sini saat Meloa menemukan lagu atau menyinkronkan sumber.</string>
+
+    <string name="home_empty_placeholder_title">Belum ada data untuk ditampilkan</string>
+
+    <string name="home_option_dj_mashup">DJ Mashup</string>
+
+    <string name="home_recently_added_play_cd">Putar lagu yang baru ditambahkan</string>
+
+    <string name="home_recently_added_title">Baru ditambahkan</string>
+
+    <string name="home_your_mix_queue_name">Mix Anda</string>
+
+    <string name="home_your_mix_subtitle">Mix hari ini untuk Anda</string>
+
+    <string name="home_your_mix_title">Your\nMix</string>
+
+    <string name="play_latest">Putar terbaru</string>
+
+    <string name="queue_recently_played">Baru-baru Ini Diputar</string>
+
+    <string name="recent_empty_subtitle">Ubah rentang atau putar lebih banyak lagu untuk mengisi timeline ini.</string>
+
+    <string name="recent_empty_title">Belum ada yang diputar di %1$s</string>
+
+    <string name="recently_played_section_title">Baru Diputar</string>
+
+    <string name="recently_played_title">Baru-baru Ini Diputar</string>
+
+    <plurals name="songs_dot_duration">
+        <item quantity="one">%1$d lagu • %2$s</item>
+        <item quantity="other">%1$d lagu • %2$s</item>
+    </plurals>
+</resources>

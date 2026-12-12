@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_cover_for">غلاف %1$s</string>
+
+    <string name="album_detail_meta_line">%1$s · %2$s</string>
+
+    <string name="album_id_not_found">لم يتم العثور على معرف الألبوم</string>
+
+    <string name="album_not_found">لم يتم العثور على الألبوم</string>
+
+    <string name="artist_id_not_found">لم يتم العثور على معرف الفنان</string>
+
+    <string name="cd_artist">الفنان</string>
+
+    <string name="cd_artist_format">الفنان: %1$s</string>
+
+    <string name="cd_folder">مجلد</string>
+
+    <string name="cd_generic_artist">فنان عام</string>
+
+    <string name="cd_no_songs_in_library">لم يتم العثور على أغانٍ</string>
+
+    <string name="cd_play_album">تشغيل الألبوم</string>
+
+    <string name="cd_play_artist">تشغيل الفنان</string>
+
+    <string name="cd_play_playlist">تشغيل قائمة التشغيل</string>
+
+    <string name="cd_shuffle_play_album">تشغيل الألبوم عشوائياً</string>
+
+    <string name="cd_sort_options">خيارات الفرز</string>
+
+    <string name="cd_toggle_grid_list">تبديل عرض الشبكة/القائمة</string>
+
+    <string name="cloud_only">سحابي فقط</string>
+
+    <string name="cloud_sources_heading">سحابي</string>
+
+    <string name="could_not_find_artist">تعذر العثور على الفنان</string>
+
+    <plurals name="delete_songs_confirmation_title">
+        <item quantity="zero">هل تريد حذف الملفات؟</item>
+        <item quantity="one">هل تريد حذف أغنية واحدة؟</item>
+        <item quantity="two">هل تريد حذف أغنيتين؟</item>
+        <item quantity="few">هل تريد حذف %d أغانٍ؟</item>
+        <item quantity="many">هل تريد حذف %d أغنية؟</item>
+        <item quantity="other">هل تريد حذف %d أغنية؟</item>
+    </plurals>
+
+    <string name="delete_songs_permanent_message">سيتم حذف هذه الأغاني نهائياً من جهازك ولا يمكن استعادتها.</string>
+
+    <string name="detail_hero_add_to_playlist">إضافة إلى قائمة التشغيل</string>
+
+    <string name="detail_hero_add_to_queue">إضافة إلى قائمة الانتظار</string>
+
+    <string name="detail_hero_album_count_many">%1$d ألبومات</string>
+
+    <string name="detail_hero_album_count_one">ألبوم واحد</string>
+
+    <string name="detail_hero_duration_hours">%1$d س %2$d د</string>
+
+    <string name="detail_hero_duration_minutes">%1$d د</string>
+
+    <string name="detail_hero_more_actions">المزيد من الإجراءات</string>
+
+    <string name="detail_hero_pause">إيقاف مؤقت</string>
+
+    <string name="detail_hero_play">تشغيل</string>
+
+    <string name="detail_hero_play_next">التشغيل تالياً</string>
+
+    <string name="detail_hero_resume">استئناف</string>
+
+    <string name="detail_hero_shuffle">تشغيل عشوائي</string>
+
+    <string name="dialog_delete_song_message">\"%1$s\" بواسطة %2$s\n\nسيتم حذف هذه الأغنية نهائياً من جهازك ولا يمكن استعادتها.</string>
+
+    <string name="dialog_delete_song_title">حذف الأغنية؟</string>
+
+    <string name="disc_number_header">القرص %d</string>
+
+    <string name="edit_library_tabs_cd">تعديل</string>
+
+    <string name="error_loading_album">خطأ أثناء تحميل بيانات الألبوم: %s</string>
+
+    <string name="error_loading_artist">خطأ أثناء تحميل بيانات الفنان: %s</string>
+
+    <string name="folder_name_fallback">مجلد</string>
+
+    <string name="invalid_album_id">معرف الألبوم غير صالح</string>
+
+    <string name="invalid_artist_id">معرف الفنان غير صالح</string>
+
+    <string name="lib_empty_albums_all_subtitle">ستظهر الألبومات هنا بمجرد أن تحتوي مكتبتك على مسارات مجمعة.</string>
+
+    <string name="lib_empty_albums_all_title">لا توجد ألبومات متاحة</string>
+
+    <string name="lib_empty_albums_offline_subtitle">يلزم وجود أغانٍ محلية لإنشاء مجموعات ألبومات محلية.</string>
+
+    <string name="lib_empty_albums_offline_title">لم يتم العثور على ألبومات محلية</string>
+
+    <string name="lib_empty_albums_online_subtitle">ستظهر الأغاني السحابية التي تحتوي على بيانات الألبوم هنا بعد المزامنة.</string>
+
+    <string name="lib_empty_albums_online_title">لم يتم العثور على ألبومات سحابية</string>
+
+    <string name="lib_empty_artists_all_subtitle">يتم عرض الفنانين بعد فهرسة الأغاني من أي مصدر.</string>
+
+    <string name="lib_empty_artists_all_title">لا يوجد فنانون متاحون</string>
+
+    <string name="lib_empty_artists_offline_subtitle">لا تتوفر بيانات وصفية للفنانين للأغاني المحلية في الوقت الحالي.</string>
+
+    <string name="lib_empty_artists_offline_title">لم يتم العثور على فنانين محليين</string>
+
+    <string name="lib_empty_artists_online_subtitle">تظهر إدخالات الفنانين السحابيين عند مزامنة الأغاني عن بُعد.</string>
+
+    <string name="lib_empty_artists_online_title">لم يتم العثور على فنانين سحابيين</string>
+
+    <string name="lib_empty_folders_subtitle">ستظهر مجلدات وحدة التخزين الداخلية التي تحتوي على موسيقى هنا.</string>
+
+    <string name="lib_empty_folders_title">لم يتم العثور على مجلدات</string>
+
+    <string name="lib_empty_liked_all_subtitle">انقر على أيقونة القلب أثناء تشغيل أي أغنية لحفظها هنا.</string>
+
+    <string name="lib_empty_liked_all_title">لا توجد أغانٍ مفضلة بعد</string>
+
+    <string name="lib_empty_liked_offline_subtitle">قم بتغيير فلتر المصدر أو أضف إعجاباً بالأغاني الموجودة على جهازك.</string>
+
+    <string name="lib_empty_liked_offline_title">لا توجد أغانٍ محلية مفضلة</string>
+
+    <string name="lib_empty_liked_online_subtitle">أضف إعجاباً بمسارات Telegram أو NetEase لرؤيتها في هذا العرض.</string>
+
+    <string name="lib_empty_liked_online_title">لا توجد أغانٍ سحابية مفضلة</string>
+
+    <string name="lib_empty_playlists_subtitle">أنشئ قائمة تشغيلك الأولى لتنظيم مكتبتك الموسيقية.</string>
+
+    <string name="lib_empty_playlists_title">لا توجد قوائم تشغيل بعد</string>
+
+    <string name="lib_empty_songs_all_subtitle">أضف موسيقى إلى جهازك أو قم بمزامنة مصدر سحابي لبدء الاستماع.</string>
+
+    <string name="lib_empty_songs_all_title">لا توجد أغانٍ بعد</string>
+
+    <string name="lib_empty_songs_offline_subtitle">جرّب فلتراً آخر للمصادر أو أعد فحص مكتبة جهازك.</string>
+
+    <string name="lib_empty_songs_offline_title">لم يتم العثور على أغانٍ محلية</string>
+
+    <string name="lib_empty_songs_online_subtitle">قم بمزامنة أغانٍ من Telegram أو NetEase، أو تحوّل إلى المصدر المحلي.</string>
+
+    <string name="lib_empty_songs_online_title">لم يتم العثور على أغانٍ سحابية</string>
+
+    <string name="library_action_new">جديد</string>
+
+    <string name="library_error_loading_albums">خطأ أثناء تحميل الألبومات</string>
+
+    <string name="library_error_loading_artists">خطأ أثناء تحميل الفنانين</string>
+
+    <string name="library_error_loading_songs">خطأ أثناء تحميل الأغاني</string>
+
+    <string name="library_no_songs_in_library_message">لم يتم العثور على أغانٍ في مكتبتك.</string>
+
+    <string name="library_no_songs_rescan_hint">جرّب إعادة فحص مكتبتك من الإعدادات إذا كانت لديك ملفات موسيقى على جهازك.</string>
+
+    <string name="library_retry">إعادة المحاولة</string>
+
+    <string name="library_storage_filter_all_songs">جميع الأغاني</string>
+
+    <string name="library_storage_filter_offline">محلي</string>
+
+    <string name="library_storage_filter_online">سحابي</string>
+
+    <string name="library_tab_albums">الألبومات</string>
+
+    <string name="library_tab_artists">الفنانون</string>
+
+    <string name="library_tab_folders">المجلدات</string>
+
+    <string name="library_tab_liked">المحبوبة</string>
+
+    <string name="library_tab_playlists">قوائم التشغيل</string>
+
+    <string name="library_tab_songs">الأغاني</string>
+
+    <string name="library_tabs_sheet_subtitle">الانتقال مباشرة إلى أي علامة تبويب أو إعادة ترتيبها.</string>
+
+    <string name="library_tabs_sheet_title">علامات تبويب المكتبة</string>
+
+    <string name="library_title">المكتبة</string>
+
+    <string name="merge_playlists_body">سيؤدي هذا إلى دمج %1$d من قوائم التشغيل المحددة في قائمة واحدة.</string>
+
+    <string name="merge_playlists_placeholder">قائمة تشغيل مدمجة</string>
+
+    <string name="merge_playlists_prompt">أدخل اسماً لقائمة التشغيل المدمجة:</string>
+
+    <string name="merge_playlists_title">دمج قوائم التشغيل</string>
+
+    <plurals name="n_files_deleted">
+        <item quantity="zero">لم يتم حذف أي ملف</item>
+        <item quantity="one">تم حذف ملف واحد</item>
+        <item quantity="two">تم حذف ملفين</item>
+        <item quantity="few">تم حذف %d ملفات</item>
+        <item quantity="many">تم حذف %d ملفاً</item>
+        <item quantity="other">تم حذف %d ملفاً</item>
+    </plurals>
+
+    <string name="no_valid_songs">لم يتم العثور على أغانٍ صالحة للتشغيل</string>
+
+    <string name="playlist_view">عرض قوائم التشغيل</string>
+
+    <string name="reorder_tabs_cd">إعادة ترتيب علامات التبويب</string>
+
+    <string name="reorder_tabs_hidden_title">علامات التبويب المخفية</string>
+
+    <string name="reorder_tabs_hide_action">إخفاء علامة التبويب</string>
+
+    <string name="reorder_tabs_label">إعادة ترتيب علامات التبويب</string>
+
+    <string name="reorder_tabs_reordering">جاري إعادة ترتيب علامات التبويب…</string>
+
+    <string name="reorder_tabs_reset_dialog_body">هل تريد إعادة تعيين ترتيب علامات التبويب إلى الوضع الافتراضي؟</string>
+
+    <string name="reorder_tabs_reset_dialog_title">إعادة تعيين الترتيب</string>
+
+    <string name="reorder_tabs_sheet_title">إعادة ترتيب علامات تبويب المكتبة</string>
+
+    <string name="reorder_tabs_show_action">إظهار علامة التبويب</string>
+
+    <string name="reorder_tabs_visible_title">علامات التبويب المرئية</string>
+
+    <string name="sd_card_unavailable">بطاقة SD غير متاحة حالياً.</string>
+
+    <string name="storage_internal">الذاكرة الداخلية</string>
+
+    <string name="storage_sd_card">بطاقة SD</string>
+
+    <string name="switch_is_on">المفتاح مفعل</string>
+
+    <string name="unknown_album">ألبوم مجهول</string>
+
+    <string name="unknown_artist">فنان مجهول</string>
+
+    <string name="unknown_song_title">مسار مجهول</string>
+
+    <string name="view_section_layout">التخطيط</string>
+
+    <string name="view_section_view">عرض</string>
+</resources>

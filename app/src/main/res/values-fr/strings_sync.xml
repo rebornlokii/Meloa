@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_rebuild_database_message">Cela reconstruira complètement votre bibliothèque musicale à partir de zéro. Toutes les paroles importées, les favoris et les métadonnées personnalisées seront perdus. Cette action ne peut pas être annulée.</string>
+
+    <string name="dialog_rebuild_database_title">Reconstruire la base de données ?</string>
+
+    <string name="library_background_sync_cache">Nettoyage du cache des pochettes d\'album…</string>
+
+    <string name="library_background_sync_cloud">Synchronisation des sources cloud…</string>
+
+    <string name="library_background_sync_lyrics">Analyse des paroles…</string>
+
+    <string name="rebuild">Reconstruire</string>
+
+    <string name="sync_complete">Synchronisation terminée</string>
+
+    <string name="sync_failed_toast">Échec de la synchronisation de la bibliothèque. Tirez vers le bas pour actualiser et réessayez.</string>
+
+    <string name="sync_files_progress">%1$d sur %2$d fichiers</string>
+
+    <string name="sync_in_progress">Synchronisation de la bibliothèque…</string>
+
+    <string name="sync_indicator_rebuilding">Reconstruction de la base de données</string>
+
+    <string name="sync_pending">En attente…</string>
+
+    <string name="sync_percent">%1$d%%</string>
+
+    <string name="sync_phase_cleaning_cache">Nettoyage du cache des pochettes</string>
+
+    <string name="sync_phase_completing">Finalisation de la synchronisation</string>
+
+    <string name="sync_phase_preparing">Préparation de la synchronisation</string>
+
+    <string name="sync_phase_processing_tracks">Traitement des pistes</string>
+
+    <string name="sync_phase_reading_mediastore">Lecture de MediaStore</string>
+
+    <string name="sync_phase_saving_db">Enregistrement dans la base de données</string>
+
+    <string name="sync_phase_scanning_lrc">Analyse des fichiers de paroles</string>
+
+    <string name="sync_phase_syncing_cloud">Synchronisation des sources cloud</string>
+
+    <string name="sync_preparing_library">Préparation de votre bibliothèque…</string>
+
+    <string name="sync_processing">Traitement des fichiers…</string>
+
+    <string name="sync_progress_detailed">%1$s • %2$d%% (%3$d/%4$d)</string>
+
+    <string name="sync_progress_indeterminate">%1$s…</string>
+
+    <string name="sync_scanned_count">%1$d chansons analysées sur %2$d</string>
+
+    <string name="sync_scanning">Analyse des fichiers musicaux…</string>
+
+    <string name="syncing_library">Synchronisation de la bibliothèque…</string>
+
+    <string name="toast_rebuilding_database">Reconstruction de la base de données…</string>
+</resources>

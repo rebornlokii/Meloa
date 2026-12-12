@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_delete_all">Delete all</string>
+
+    <string name="action_play_all">Play all</string>
+
+    <string name="album_sel_count">%1$d ALBUMS</string>
+
+    <string name="album_sel_limit">Limit: %1$d albums per selection.</string>
+
+    <string name="album_sel_queue_hint">Queue + play respects your selection order.</string>
+
+    <string name="album_sel_selected">selected</string>
+
+    <string name="cd_add_all_to_queue">Add all to queue</string>
+
+    <string name="cd_add_selected_albums_to_queue">Add selected albums to queue</string>
+
+    <string name="cd_delete_all_songs">Delete all</string>
+
+    <string name="cd_export_all">Export all</string>
+
+    <string name="cd_like_all">Like all</string>
+
+    <string name="cd_merge_all">Merge all</string>
+
+    <string name="cd_play_all">Play all</string>
+
+    <string name="cd_play_selected_albums">Play selected albums</string>
+
+    <string name="cd_play_selected_albums_next">Play selected albums next</string>
+
+    <string name="cd_share_all">Share all</string>
+
+    <string name="cd_share_all_as_zip">Share all as ZIP</string>
+
+    <string name="cd_unlike_all">Unlike all</string>
+
+    <string name="list_cd_album_art_for">Album art for %1$s</string>
+
+    <string name="list_cd_more_for_title">More options for %1$s</string>
+
+    <string name="list_cd_playing">Playing</string>
+
+    <string name="list_cd_selected">Selected</string>
+
+    <string name="list_song_artist_album">%1$s • %2$s</string>
+
+    <string name="max_albums_selection">You can select up to %1$d albums</string>
+
+    <string name="multi_selection_genres_count_upper">%1$d GENRES</string>
+
+    <string name="multi_selection_genres_queue_hint">Perform batch operations on all songs within these genres.</string>
+
+    <string name="multi_selection_playlists_count_upper">%1$d PLAYLISTS</string>
+
+    <string name="multi_selection_selected">selected</string>
+
+    <string name="multi_selection_songs_count_upper">%1$d SONGS</string>
+
+    <string name="selection_all">All</string>
+
+    <string name="selection_cd_like">Like selected</string>
+
+    <string name="selection_cd_more">More options</string>
+
+    <string name="selection_cd_share">Share selected</string>
+
+    <string name="selection_deselect">Deselect</string>
+
+    <string name="selection_n_songs">songs selected</string>
+
+    <string name="selection_one_song">song selected</string>
+
+    <string name="selection_overflow_count">+%1$d</string>
+
+    <string name="selection_play">Play</string>
+
+    <string name="selection_select_between">Select all between selected tracks</string>
+</resources>

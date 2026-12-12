@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_delete_all">Удалить всё</string>
+
+    <string name="action_play_all">Воспроизвести всё</string>
+
+    <string name="album_sel_count">%1$d АЛЬБОМОВ</string>
+
+    <string name="album_sel_limit">Лимит: %1$d альбомов за одно выделение.</string>
+
+    <string name="album_sel_queue_hint">Очередь + воспроизведение сохраняют порядок вашего выбора.</string>
+
+    <string name="album_sel_selected">выбрано</string>
+
+    <string name="cd_add_all_to_queue">Добавить все в очередь</string>
+
+    <string name="cd_add_selected_albums_to_queue">Добавить выбранные альбомы в очередь</string>
+
+    <string name="cd_delete_all_songs">Удалить всё</string>
+
+    <string name="cd_export_all">Экспортировать всё</string>
+
+    <string name="cd_like_all">Лайкнуть все</string>
+
+    <string name="cd_merge_all">Объединить всё</string>
+
+    <string name="cd_play_all">Воспроизвести всё</string>
+
+    <string name="cd_play_selected_albums">Воспроизвести выбранные альбомы</string>
+
+    <string name="cd_play_selected_albums_next">Воспроизвести выбранные альбомы следующими</string>
+
+    <string name="cd_share_all">Поделиться всем</string>
+
+    <string name="cd_share_all_as_zip">Поделиться всем как ZIP</string>
+
+    <string name="cd_unlike_all">Убрать лайк у всех</string>
+
+    <string name="list_cd_album_art_for">Обложка альбома: %1$s</string>
+
+    <string name="list_cd_more_for_title">Дополнительные параметры: %1$s</string>
+
+    <string name="list_cd_playing">Воспроизведение</string>
+
+    <string name="list_cd_selected">Выбрано</string>
+
+    <string name="list_song_artist_album">%1$s • %2$s</string>
+
+    <string name="max_albums_selection">Можно выбрать не более %1$d альбомов</string>
+
+    <string name="multi_selection_genres_count_upper">%1$d ЖАНРОВ</string>
+
+    <string name="multi_selection_genres_queue_hint">Выполняйте пакетные операции для всех треков в этих жанрах.</string>
+
+    <string name="multi_selection_playlists_count_upper">%1$d ПЛЕЙЛИСТОВ</string>
+
+    <string name="multi_selection_selected">выбрано</string>
+
+    <string name="multi_selection_songs_count_upper">%1$d ТРЕКОВ</string>
+
+    <string name="selection_all">Все</string>
+
+    <string name="selection_cd_like">Лайкнуть</string>
+
+    <string name="selection_cd_more">Дополнительные параметры</string>
+
+    <string name="selection_cd_share">Поделиться</string>
+
+    <string name="selection_deselect">Снять выбор</string>
+
+    <string name="selection_n_songs">песен выбрано</string>
+
+    <string name="selection_one_song">песня выбрана</string>
+
+    <string name="selection_overflow_count">+%1$d</string>
+
+    <string name="selection_play">Воспроизвести</string>
+</resources>

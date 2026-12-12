@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transition_active_status">Текущий статус</string>
+
+    <string name="transition_curves_subtitle">Точная настройка изменения громкости</string>
+
+    <string name="transition_curves_title">Кривые громкости</string>
+
+    <string name="transition_custom_override_body">Включите, чтобы задать особые правила для этого плейлиста.</string>
+
+    <string name="transition_custom_override_title">Пользовательская настройка</string>
+
+    <string name="transition_duration_subtitle_format">%1$dс перекрытия</string>
+
+    <string name="transition_duration_title">Длительность перехода</string>
+
+    <string name="transition_fade_in">Нарастание</string>
+
+    <string name="transition_fade_out">Затухание</string>
+
+    <string name="transition_intro_global">Эта конфигурация применяется ко всем источникам воспроизведения, если не задано иное.</string>
+
+    <string name="transition_intro_playlist">Настройте поведение по умолчанию для этого плейлиста.</string>
+
+    <string name="transition_mode_crossfade">Кроссфейд</string>
+
+    <string name="transition_mode_none">Без перехода</string>
+
+    <string name="transition_overlap_explanation_format">Треки будут перекрываться %1$dс</string>
+
+    <string name="transition_reset_cd">Сбросить</string>
+
+    <string name="transition_save_cd">Сохранить</string>
+
+    <string name="transition_snackbar_saved">Изменения успешно сохранены</string>
+
+    <string name="transition_snackbar_using_global">Используются глобальные настройки</string>
+
+    <string name="transition_status_custom_override">Пользовательская настройка</string>
+
+    <string name="transition_status_following_global">Следует глобальным настройкам</string>
+
+    <string name="transition_status_global_default">Глобально по умолчанию</string>
+
+    <string name="transition_status_playlist_default">По умолчанию для плейлиста</string>
+
+    <string name="transition_style_subtitle">Как композиции переходят друг в друга</string>
+
+    <string name="transition_style_title">Стиль перехода</string>
+
+    <string name="transition_title_global">Глобальные переходы</string>
+
+    <string name="transition_title_playlist_rules">Правила плейлиста</string>
+
+    <string name="transition_visualizer_current">Текущий трек</string>
+
+    <string name="transition_visualizer_next">Следующий трек</string>
+</resources>

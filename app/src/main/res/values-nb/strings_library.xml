@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="album_cover_for">Cover for %1$s</string>
+
+    <string name="album_detail_meta_line">%1$s · %2$s</string>
+
+    <string name="album_id_not_found">Album-ID ikke funnet</string>
+
+    <string name="album_not_found">Album ikke funnet</string>
+
+    <string name="artist_id_not_found">Artist-ID ikke funnet</string>
+
+    <string name="cd_artist">Artist</string>
+
+    <string name="cd_artist_format">Artist: %1$s</string>
+
+    <string name="cd_folder">Mappe</string>
+
+    <string name="cd_generic_artist">Artist</string>
+
+    <string name="cd_no_songs_in_library">Ingen sanger funnet</string>
+
+    <string name="cd_play_album">Spill album</string>
+
+    <string name="cd_play_artist">Spill artist</string>
+
+    <string name="cd_play_playlist">Spill spilleliste</string>
+
+    <string name="cd_shuffle_play_album">Bland album</string>
+
+    <string name="cd_sort_options">Sorteringsalternativer</string>
+
+    <string name="cd_toggle_grid_list">Bytt mellom rutenett og liste</string>
+
+    <string name="cloud_only">Kun sky</string>
+
+    <string name="cloud_sources_heading">Sky</string>
+
+    <string name="could_not_find_artist">Kunne ikke finne artisten</string>
+
+    <plurals name="delete_songs_confirmation_title">
+        <item quantity="one">Slett %d sang?</item>
+        <item quantity="other">Slett %d sanger?</item>
+    </plurals>
+
+    <string name="delete_songs_permanent_message">Disse sangene vil bli permanent slettet fra enheten din og kan ikke gjenopprettes.</string>
+
+    <string name="detail_hero_add_to_playlist">Legg til i spilleliste</string>
+
+    <string name="detail_hero_add_to_queue">Legg til i kø</string>
+
+    <string name="detail_hero_album_count_many">%1$d album</string>
+
+    <string name="detail_hero_album_count_one">1 album</string>
+
+    <string name="detail_hero_duration_hours">%1$d t %2$d min</string>
+
+    <string name="detail_hero_duration_minutes">%1$d min</string>
+
+    <string name="detail_hero_more_actions">Flere handlinger</string>
+
+    <string name="detail_hero_pause">Pause</string>
+
+    <string name="detail_hero_play">Spill av</string>
+
+    <string name="detail_hero_play_next">Spill neste</string>
+
+    <string name="detail_hero_resume">Fortsett</string>
+
+    <string name="detail_hero_shuffle">Bland</string>
+
+    <string name="dialog_delete_song_message">\"%1$s\" av %2$s\n\nDenne sangen vil bli permanent slettet fra enheten din og kan ikke gjenopprettes.</string>
+
+    <string name="dialog_delete_song_title">Slett sang?</string>
+
+    <string name="disc_number_header">Disk %d</string>
+
+    <string name="edit_library_tabs_cd">Rediger</string>
+
+    <string name="error_loading_album">Feil ved lasting av albumdata: %s</string>
+
+    <string name="error_loading_artist">Feil ved lasting av artistdata: %s</string>
+
+    <string name="folder_name_fallback">Mappe</string>
+
+    <string name="invalid_album_id">Ugyldig album-ID</string>
+
+    <string name="invalid_artist_id">Ugyldig artist-ID</string>
+
+    <string name="lib_empty_albums_all_subtitle">Album vises her så snart biblioteket ditt har gruppert spor.</string>
+
+    <string name="lib_empty_albums_all_title">Ingen album tilgjengelig</string>
+
+    <string name="lib_empty_albums_offline_subtitle">Lokale sanger er nødvendig for å bygge lokale albumgrupper.</string>
+
+    <string name="lib_empty_albums_offline_title">Ingen lokale album funnet</string>
+
+    <string name="lib_empty_albums_online_subtitle">Skysanger med albumdata vises her etter synkronisering.</string>
+
+    <string name="lib_empty_albums_online_title">Ingen skyalbum funnet</string>
+
+    <string name="lib_empty_artists_all_subtitle">Artister vises etter at sanger er indeksert fra en kilde.</string>
+
+    <string name="lib_empty_artists_all_title">Ingen artister tilgjengelig</string>
+
+    <string name="lib_empty_artists_offline_subtitle">Ingen artistmetadata er tilgjengelig for lokale sanger akkurat nå.</string>
+
+    <string name="lib_empty_artists_offline_title">Ingen lokale artister funnet</string>
+
+    <string name="lib_empty_artists_online_subtitle">Skyartister vises når eksterne sanger er synkronisert.</string>
+
+    <string name="lib_empty_artists_online_title">Ingen skyartister funnet</string>
+
+    <string name="lib_empty_folders_subtitle">Mapper på intern lagring med musikk vises her.</string>
+
+    <string name="lib_empty_folders_title">Ingen mapper funnet</string>
+
+    <string name="lib_empty_liked_all_subtitle">Trykk på hjerteikonet mens du spiller en sang for å lagre den her.</string>
+
+    <string name="lib_empty_liked_all_title">Ingen likede sanger ennå</string>
+
+    <string name="lib_empty_liked_offline_subtitle">Bytt kildefilter eller like sanger fra enheten din.</string>
+
+    <string name="lib_empty_liked_offline_title">Ingen likede lokale sanger</string>
+
+    <string name="lib_empty_liked_online_subtitle">Lik Navidrome- eller Jellyfin-spor for å se dem i denne visningen.</string>
+
+    <string name="lib_empty_liked_online_title">Ingen likede skysanger</string>
+
+    <string name="lib_empty_playlists_subtitle">Opprett din første spilleliste for å organisere biblioteket ditt.</string>
+
+    <string name="lib_empty_playlists_title">Ingen spillelister ennå</string>
+
+    <string name="lib_empty_songs_all_subtitle">Legg til musikk på enheten eller synkroniser en skykilde for å begynne å lytte.</string>
+
+    <string name="lib_empty_songs_all_title">Ingen sanger ennå</string>
+
+    <string name="lib_empty_songs_offline_subtitle">Prøv et annet kildefilter eller skann enhetsbiblioteket på nytt.</string>
+
+    <string name="lib_empty_songs_offline_title">Ingen lokale sanger funnet</string>
+
+    <string name="lib_empty_songs_online_subtitle">Synkroniser Navidrome- eller Jellyfin-sanger, eller bytt til lokal kilde.</string>
+
+    <string name="lib_empty_songs_online_title">Ingen skysanger funnet</string>
+
+    <string name="library_action_new">Ny</string>
+
+    <string name="library_error_loading_albums">Feil ved lasting av album</string>
+
+    <string name="library_error_loading_artists">Feil ved lasting av artister</string>
+
+    <string name="library_error_loading_songs">Feil ved lasting av sanger</string>
+
+    <string name="library_no_songs_in_library_message">Ingen sanger funnet i biblioteket ditt.</string>
+
+    <string name="library_no_songs_rescan_hint">Prøv å skanne biblioteket på nytt i innstillingene hvis du har musikk på enheten.</string>
+
+    <string name="library_retry">Prøv igjen</string>
+
+    <string name="library_storage_filter_all_songs">Alle sanger</string>
+
+    <string name="library_storage_filter_offline">Lokal</string>
+
+    <string name="library_storage_filter_online">Sky</string>
+
+    <string name="library_tab_albums">Albumer</string>
+
+    <string name="library_tab_artists">Artister</string>
+
+    <string name="library_tab_folders">Mapper</string>
+
+    <string name="library_tab_liked">Likte</string>
+
+    <string name="library_tab_playlists">Spillelister</string>
+
+    <string name="library_tab_songs">Sanger</string>
+
+    <string name="library_tabs_sheet_subtitle">Hopp direkte til en fane eller endre rekkefølgen.</string>
+
+    <string name="library_tabs_sheet_title">Bibliotekfaner</string>
+
+    <string name="library_title">Bibliotek</string>
+
+    <string name="merge_playlists_body">Dette vil slå sammen %1$d valgte spillelister til én.</string>
+
+    <string name="merge_playlists_placeholder">Sammenslått spilleliste</string>
+
+    <string name="merge_playlists_prompt">Skriv inn et navn for den sammenslåtte spillelisten:</string>
+
+    <string name="merge_playlists_title">Slå sammen spillelister</string>
+
+    <plurals name="n_files_deleted">
+        <item quantity="one">%d fil slettet</item>
+        <item quantity="other">%d filer slettet</item>
+    </plurals>
+
+    <string name="no_valid_songs">Ingen gyldige sanger funnet å spille av</string>
+
+    <string name="playlist_view">Spillelistevisning</string>
+
+    <string name="reorder_tabs_cd">Endre fanerekkefølge</string>
+
+    <string name="reorder_tabs_hidden_title">Skjulte faner</string>
+
+    <string name="reorder_tabs_hide_action">Skjul fane</string>
+
+    <string name="reorder_tabs_label">Endre fanerekkefølge</string>
+
+    <string name="reorder_tabs_reordering">Endrer fanerekkefølge…</string>
+
+    <string name="reorder_tabs_reset_dialog_body">Tilbakestill fanerekkefølgen til standard?</string>
+
+    <string name="reorder_tabs_reset_dialog_title">Tilbakestill rekkefølge</string>
+
+    <string name="reorder_tabs_sheet_title">Endre rekkefølge på bibliotekfaner</string>
+
+    <string name="reorder_tabs_show_action">Vis fane</string>
+
+    <string name="reorder_tabs_visible_title">Synlige faner</string>
+
+    <string name="sd_card_unavailable">SD-kortet er ikke tilgjengelig akkurat nå.</string>
+
+    <string name="storage_internal">Intern</string>
+
+    <string name="storage_sd_card">SD-kort</string>
+
+    <string name="switch_is_on">Bryter er på</string>
+
+    <string name="unknown_album">Ukjent album</string>
+
+    <string name="unknown_artist">Ukjent artist</string>
+
+    <string name="unknown_song_title">Ukjent spor</string>
+
+    <string name="view_section_layout">Oppsett</string>
+
+    <string name="view_section_view">Visning</string>
+</resources>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_add_path_delimiter">إضافة محدد</string>
+
+    <string name="cd_add_word_delimiter">إضافة محدد كلمات</string>
+
+    <string name="cd_reset_defaults">إعادة تعيين الافتراضيات</string>
+
+    <string name="delimiter_add_title">إضافة محدد جديد</string>
+
+    <string name="delimiter_defaults_title">المحددات الافتراضية</string>
+
+    <string name="delimiter_hint">مثال: / أو ;</string>
+
+    <string name="delimiter_label_space">مسافة</string>
+
+    <string name="delimiter_reset_message">سيؤدي هذا إلى مسح جميع المحددات المخصصة واستعادة المحددات الافتراضية. لا يمكن التراجع عن هذا الإجراء.</string>
+
+    <string name="delimiter_reset_title">إعادة تعيين المحددات؟</string>
+
+    <string name="delimiter_section_subtitle">انقر على محدد لإزالته. يلزم وجود محدد واحد على الأقل.</string>
+
+    <string name="delimiter_section_title">المحددات الحالية</string>
+
+    <string name="delimiter_toast_added">تمت إضافة المحدد</string>
+
+    <string name="delimiter_toast_at_least_one">يلزم وجود محدد واحد على الأقل</string>
+
+    <string name="delimiter_toast_invalid">المحدد موجود بالفعل أو غير صالح</string>
+
+    <string name="delimiter_toast_reset">تمت إعادة تعيين المحددات إلى الافتراضية</string>
+
+    <string name="file_explorer_cd_close">إغلاق</string>
+
+    <string name="file_explorer_cd_done">تم</string>
+
+    <string name="file_explorer_cd_go_root">الانتقال إلى الدليل الرئيسي</string>
+
+    <string name="file_explorer_cd_navigate_up">الانتقال للأعلى</string>
+
+    <string name="file_explorer_cd_refresh">تحديث</string>
+
+    <string name="file_explorer_done">تم</string>
+
+    <string name="file_explorer_empty_folders">لا توجد مجلدات فرعية هنا</string>
+
+    <string name="file_explorer_hint">كل شيء مسموح به افتراضياً. اضغط مطولاً على أي مجلد لتمييزه كـ مستبعد من الفحص.</string>
+
+    <string name="file_explorer_loading_all_subfolders">جاري جمع كل مجلدات الموسيقى…</string>
+
+    <string name="file_explorer_mode_all_subfolders">كل المجلدات الفرعية</string>
+
+    <string name="file_explorer_mode_folders">المجلدات</string>
+
+    <string name="folder_state_excluded">مستبعد</string>
+
+    <string name="folder_state_included">مضمَّن</string>
+
+    <string name="path_delimiters_toolbar_title">المحددات</string>
+
+    <string name="word_delimiter_add_title">إضافة محدد كلمات جديد</string>
+
+    <string name="word_delimiter_empty">لم يتم تهيئة أي محددات كلمات</string>
+
+    <string name="word_delimiter_help_body">يتم مطابقة محددات الكلمات دون تفرقة بين الأحرف الكبيرة والصغيرة مع وجود مسافات حولها.\n\nالمحددات المكونة من حرف واحد (مثل \"x\") تتطلب مسافات من كلا الجانبين لتجنب المطابقات الخاطئة.\n\nأمثلة:\n  \"Drake feat. Rihanna\" -&gt; Drake, Rihanna\n  \"Marshmello x Bastille\" -&gt; Marshmello, Bastille\n  \"A vs. B\" -&gt; A, B</string>
+
+    <string name="word_delimiter_help_title">كيف تعمل محددات الكلمات</string>
+
+    <string name="word_delimiter_hint">مثال: .feat أو .ft</string>
+
+    <string name="word_delimiter_reset_message">سيؤدي هذا إلى مسح جميع محددات الكلمات المخصصة واستعادة الكلمات المفتاحية الافتراضية. لا يمكن التراجع عن هذا الإجراء.</string>
+
+    <string name="word_delimiter_reset_title">إعادة تعيين محددات الكلمات؟</string>
+
+    <string name="word_delimiter_section_subtitle">هذه الكلمات المفتاحية تفصل أسماء الفنانين عندما تكون محاطة بمسافات. يتم مطابقتها دون تفرقة بين الأحرف الكبيرة والصغيرة. اضغط للحذف.</string>
+
+    <string name="word_delimiter_section_title">محددات الكلمات الحالية</string>
+
+    <string name="word_delimiter_toast_added">تمت إضافة محدد الكلمات</string>
+
+    <string name="word_delimiter_toast_invalid">موجود بالفعل أو غير صالح</string>
+
+    <string name="word_delimiter_toast_reset">تمت إعادة تعيين محددات الكلمات إلى الافتراضية</string>
+
+    <string name="word_delimiters_screen_title">محددات الكلمات</string>
+</resources>

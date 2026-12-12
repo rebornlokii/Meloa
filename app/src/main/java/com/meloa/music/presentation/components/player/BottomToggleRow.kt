@@ -50,7 +50,7 @@ fun BottomToggleRow(
 ) {
     val isFavorite = isFavoriteProvider()
     val rowCorners = 60.dp
-    val lyricsDescription = stringResource(R.string.presentation_batch_g_player_cd_lyrics)
+    val lyricsDescription = stringResource(R.string.player_cd_lyrics)
     val addToPlaylistDescription = stringResource(R.string.cd_add_to_playlist)
 
     Row(

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_by_genre">장르별 찾아보기</string>
+
+    <string name="cd_clear_search_query">검색어 지우기</string>
+
+    <string name="cd_delete_search_history_item">검색 기록 항목 삭제</string>
+
+    <string name="cd_no_search_results">결과 없음</string>
+
+    <string name="cd_search_history_icon">기록</string>
+
+    <string name="cd_search_icon">검색</string>
+
+    <string name="cd_search_lyrics_lrclib">lrclib.net에서 가사 검색</string>
+
+    <string name="clear_all">모두 지우기</string>
+
+    <string name="no_genres_available">사용 가능한 장르가 없습니다.</string>
+
+    <string name="recent_searches">최근 검색어</string>
+
+    <string name="search_filter_all">전체</string>
+
+    <string name="search_no_results_for_query">\"%1$s\"에 대한 결과가 없습니다</string>
+
+    <string name="search_no_results_found">검색 결과가 없습니다.</string>
+
+    <string name="search_no_songs_match">검색 결과와 일치하는 노래가 없습니다.</string>
+
+    <string name="search_nothing_found">검색 결과가 없습니다</string>
+
+    <string name="search_placeholder">검색…</string>
+
+    <string name="search_songs_by_title_artist_album">제목, 아티스트 또는 앨범으로 검색</string>
+
+    <string name="search_try_different_or_filters">다른 검색어를 입력하거나 필터를 확인해 보세요.</string>
+</resources>

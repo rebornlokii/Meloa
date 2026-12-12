@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_album_download">Last ned album</string>
+
+    <string name="cloud_album_remove_downloads">Fjern nedlastinger</string>
+
+    <string name="cloud_download_action">Last ned</string>
+
+    <string name="cloud_download_progress">%1$d %%</string>
+
+    <string name="cloud_download_queued">I kø</string>
+
+    <string name="cloud_download_retry">Prøv igjen</string>
+
+    <string name="cloud_download_selected">Last ned valgte skysanger</string>
+
+    <string name="cloud_download_selected_count">Last ned %1$d skysanger</string>
+
+    <plurals name="cloud_download_selected_started">
+        <item quantity="one">Klargjør %1$d sang fra skyen for avspilling uten nett</item>
+        <item quantity="other">Klargjør %1$d sanger fra skyen for avspilling uten nett</item>
+    </plurals>
+
+    <string name="cloud_downloading">Laster ned…</string>
+
+    <string name="cloud_downloads_active_section">I kø og lastes ned</string>
+
+    <string name="cloud_downloads_completed_section">Fullført</string>
+
+    <string name="cloud_downloads_downloaded_size">Lastet ned · %1$s</string>
+
+    <string name="cloud_downloads_empty_subtitle">Skysanger du laster ned, vises her.</string>
+
+    <string name="cloud_downloads_empty_title">Ingen offline-nedlastinger</string>
+
+    <string name="cloud_downloads_failed_fallback">Nedlastingen mislyktes</string>
+
+    <string name="cloud_downloads_failed_section">Mislyktes</string>
+
+    <string name="cloud_downloads_section_count">%1$s · %2$d</string>
+
+    <string name="cloud_downloads_settings_subtitle">Administrer skysanger for offline bruk og lagring</string>
+
+    <string name="cloud_downloads_storage_summary">%1$d fullført · %2$d totalt</string>
+
+    <string name="cloud_downloads_storage_used">Brukt offline-lagring</string>
+
+    <string name="cloud_downloads_title">Nedlastinger</string>
+
+    <string name="cloud_downloads_unknown_track">Ukjent spor</string>
+
+    <string name="cloud_playlist_download">Last ned spilleliste</string>
+
+    <string name="cloud_remove_download">Fjern nedlasting</string>
+</resources>

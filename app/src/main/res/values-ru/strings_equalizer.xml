@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_hidden">Скрытый</string>
+
+    <string name="cd_reset_presets_default">Сбросить по умолчанию</string>
+
+    <string name="cd_visible">Видимый</string>
+
+    <string name="eq_band_bass">Басы</string>
+
+    <string name="eq_band_bass_low">Басы / Низкие</string>
+
+    <string name="eq_band_high_mids">Верхние средние</string>
+
+    <string name="eq_band_low_mids">Нижние средние</string>
+
+    <string name="eq_band_mid_high">Средние / Высокие</string>
+
+    <string name="eq_band_treble">Высокие частоты</string>
+
+    <string name="eq_bass_boost">Усиление басов</string>
+
+    <string name="eq_change_view_mode_cd">Изменить режим отображения</string>
+
+    <string name="eq_custom_preset_cd">Пользовательский пресет</string>
+
+    <string name="eq_disable_cd">Отключить эквалайзер</string>
+
+    <string name="eq_edit_presets_cd">Редактировать пресеты</string>
+
+    <string name="eq_edit_tab_title">Редактирование</string>
+
+    <string name="eq_effect_not_supported">Не поддерживается</string>
+
+    <string name="eq_effect_not_supported_device">Не поддерживается на этом устройстве</string>
+
+    <string name="eq_enable_cd">Включить эквалайзер</string>
+
+    <string name="eq_frequency_response">Частотная характеристика</string>
+
+    <string name="eq_loudness">Громкость</string>
+
+    <string name="eq_page_n">Страница %1$d</string>
+
+    <string name="eq_presets_cd">Пресеты</string>
+
+    <string name="eq_unit_hz">Гц</string>
+
+    <string name="eq_virtualizer">Виртуализатор</string>
+
+    <string name="eq_volume">Громкость</string>
+
+    <string name="equalizer_action_save_new">Сохранить как новый</string>
+
+    <string name="equalizer_preset_name_label">Название пресета</string>
+
+    <string name="equalizer_rename_preset_title">Переименовать пресет</string>
+
+    <string name="equalizer_save_custom_preset_body">Введите имя для пользовательского пресета эквалайзера.</string>
+
+    <string name="equalizer_save_custom_preset_title">Сохранить пользовательский пресет</string>
+
+    <string name="error_name_empty">Имя не может быть пустым</string>
+
+    <string name="manage_presets_title">Управление пресетами</string>
+
+    <string name="presets_cd_delete">Удалить</string>
+
+    <string name="presets_cd_pin">Закрепить</string>
+
+    <string name="presets_cd_rename">Переименовать</string>
+
+    <string name="presets_cd_unpin">Открепить</string>
+
+    <string name="presets_drag_hint">Перетащите для изменения порядка • Нажмите на глаз, чтобы показать или скрыть</string>
+
+    <string name="presets_empty">Пользовательские пресеты ещё не сохранены.</string>
+
+    <string name="presets_saved_title">Сохранённые пресеты</string>
+
+    <string name="reset_presets_message">Это восстановит порядок и видимость пресетов по умолчанию. Продолжить?</string>
+
+    <string name="reset_presets_title">Сбросить пресеты</string>
+</resources>

@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adjust_cover_hint">완벽한 구도를 잡으려면 두 손가락으로 벌리거나 드래그하세요</string>
+
+    <string name="adjust_cover_title">커버 아트 조정</string>
+
+    <string name="auto_generated_collage">자동 생성된 콜라주</string>
+
+    <string name="background_color">배경색</string>
+
+    <string name="cd_add_photo">사진 추가</string>
+
+    <string name="cd_back_or_cancel">뒤로 또는 취소</string>
+
+    <string name="change">변경</string>
+
+    <string name="corner_radius">모서리 반경</string>
+
+    <string name="create">생성</string>
+
+    <string name="create_playlist_add_songs">곡 추가</string>
+
+    <string name="create_playlist_creation_mode_manual">수동</string>
+
+    <string name="create_playlist_dialog_title">새 플레이리스트</string>
+
+    <string name="create_playlist_edit_title">플레이리스트 편집</string>
+
+    <string name="create_playlist_name_label">플레이리스트 이름</string>
+
+    <string name="create_playlist_name_placeholder">내 플레이리스트</string>
+
+    <string name="create_playlist_subtitle">생성 방식을 선택하세요.</string>
+
+    <string name="create_playlist_title">플레이리스트 생성</string>
+
+    <string name="creation_mode_manual_subtitle">아트워크, 아이콘, 모양을 디자인하고 곡을 직접 선택합니다.</string>
+
+    <string name="creation_mode_smart">스마트</string>
+
+    <string name="curve">곡률</string>
+
+    <string name="delete_playlist">플레이리스트 삭제</string>
+
+    <string name="delete_playlist_confirm_body">이 플레이리스트를 삭제하시겠습니까?</string>
+
+    <string name="delete_playlist_confirm_title">플레이리스트를 삭제하시겠습니까?</string>
+
+    <plurals name="delete_playlists_confirmation_body">
+        <item quantity="other">플레이리스트 %d개를 정말 삭제하시겠습니까?</item>
+    </plurals>
+
+    <plurals name="delete_playlists_confirmation_title">
+        <item quantity="other">플레이리스트 %d개를 삭제하시겠습니까?</item>
+    </plurals>
+
+    <string name="done">완료</string>
+
+    <string name="edit_cover_title">커버 편집</string>
+
+    <string name="export_playlist">플레이리스트 내보내기</string>
+
+    <plurals name="exported_playlists_message">
+        <item quantity="other">플레이리스트 %1$d개를 %2$s(으)로 내보냈습니다</item>
+    </plurals>
+
+    <string name="icon_symbol">아이콘 기호</string>
+
+    <plurals name="n_songs_added_to_favorites">
+        <item quantity="other">곡 %d개가 즐겨찾기에 추가되었습니다</item>
+    </plurals>
+
+    <plurals name="n_songs_added_to_queue">
+        <item quantity="other">곡 %d개가 대기열에 추가되었습니다</item>
+    </plurals>
+
+    <plurals name="n_songs_removed_from_favorites">
+        <item quantity="other">곡 %d개가 즐겨찾기에서 제거되었습니다</item>
+    </plurals>
+
+    <plurals name="n_songs_will_play_next">
+        <item quantity="other">곡 %d개가 다음에 재생됩니다</item>
+    </plurals>
+
+    <string name="new_name">새 이름</string>
+
+    <string name="new_playlist">새 플레이리스트</string>
+
+    <string name="new_playlist_hint">\'새 플레이리스트\' 버튼을 눌러 시작하세요.</string>
+
+    <string name="new_smart_playlist">새 스마트 플레이리스트</string>
+
+    <string name="next">다음</string>
+
+    <string name="no_playlist_created">생성된 플레이리스트가 없습니다.</string>
+
+    <string name="pick_image">이미지 선택</string>
+
+    <string name="play_it">재생</string>
+
+    <string name="playlist_add_songs">곡 추가</string>
+
+    <string name="playlist_created_songs_added_toast">플레이리스트가 생성되고 곡이 추가되었습니다</string>
+
+    <string name="playlist_creation_mode_manual">직접 만들기</string>
+
+    <string name="playlist_dismissed_message">플레이리스트 닫힘</string>
+
+    <string name="playlist_edit_action">플레이리스트 편집</string>
+
+    <string name="playlist_empty_add_hint">시작하려면 \'곡 추가\'를 누르세요.</string>
+
+    <string name="playlist_empty_folder_body">이 폴더에는 곡이 포함되어 있지 않습니다.</string>
+
+    <string name="playlist_empty_smart_body">아직 이 스마트 규칙과 일치하는 곡이 없습니다.</string>
+
+    <string name="playlist_empty_title">이 플레이리스트는 비어 있습니다.</string>
+
+    <string name="playlist_export_failed">내보내기 실패: %1$s</string>
+
+    <string name="playlist_name_label">플레이리스트 이름</string>
+
+    <string name="playlist_name_placeholder">나만의 멋진 믹스</string>
+
+    <string name="playlist_none_to_export">내보낼 플레이리스트가 없습니다</string>
+
+    <string name="playlist_none_to_share">공유할 플레이리스트가 없습니다</string>
+
+    <string name="playlist_not_found">플레이리스트를 찾을 수 없습니다.</string>
+
+    <string name="playlist_options_title">플레이리스트 옵션</string>
+
+    <string name="playlist_picker_add_songs_title">플레이리스트에 %1$d곡 추가…</string>
+
+    <string name="playlist_picker_select_playlists">플레이리스트 선택</string>
+
+    <string name="playlist_restored_toast">플레이리스트 복원됨</string>
+
+    <string name="playlist_saved_toast">저장됨</string>
+
+    <string name="playlist_share_chooser_title">플레이리스트 공유</string>
+
+    <string name="playlist_share_failed">공유 실패: %1$s</string>
+
+    <string name="playlist_songs_added_toast">플레이리스트에 곡이 추가되었습니다</string>
+
+    <string name="remove">제거</string>
+
+    <string name="remove_songs">곡 제거</string>
+
+    <string name="rename_playlist_dialog_title">플레이리스트 이름 변경</string>
+
+    <string name="reorder_song">곡 순서 변경</string>
+
+    <string name="reorder_songs">곡 순서 변경</string>
+
+    <string name="rotation">회전</string>
+
+    <string name="save">저장</string>
+
+    <string name="save_as_format">저장 형식: %1$s</string>
+
+    <string name="save_as_playlist_name_label">플레이리스트 이름</string>
+
+    <string name="save_as_playlist_sheet_title">플레이리스트로 저장</string>
+
+    <string name="scale">비율</string>
+
+    <string name="search_playlists_hint">플레이리스트 검색…</string>
+
+    <string name="set_default_transition">기본 전환 설정</string>
+
+    <string name="shape_parameters">모양 매개변수</string>
+
+    <string name="shape_style">모양 스타일</string>
+
+    <plurals name="sharing_playlists_message">
+        <item quantity="other">플레이리스트 %d개 공유 중</item>
+    </plurals>
+
+    <string name="sides">변의 수</string>
+
+    <string name="smart_rule">스마트 규칙</string>
+
+    <string name="smart_rule_forgotten_favorites_subtitle">한동안 재생하지 않은 즐겨찾기 트랙입니다.</string>
+
+    <string name="smart_rule_forgotten_favorites_title">잊혀진 즐겨찾기</string>
+
+    <string name="smart_rule_new_gems_subtitle">최근에 추가되었지만 재생 횟수가 적은 트랙입니다.</string>
+
+    <string name="smart_rule_new_gems_title">새로운 보석</string>
+
+    <string name="smart_rule_recently_played_subtitle">가장 최근에 감상한 곡입니다.</string>
+
+    <string name="smart_rule_recently_played_title">최근 재생함</string>
+
+    <string name="smart_rule_top_played_subtitle">가장 많이 재생한 트랙입니다.</string>
+
+    <string name="smart_rule_top_played_title">많이 재생함</string>
+
+    <string name="smoothness">부드러움</string>
+
+    <string name="song_picker_action_add">추가</string>
+
+    <string name="song_picker_error_load_failed">곡을 불러오지 못했습니다</string>
+
+    <string name="song_picker_filter_favorites">좋아요</string>
+
+    <string name="song_picker_load_more">더 불러오기</string>
+
+    <string name="song_picker_search_label">곡 검색 및 필터링…</string>
+
+    <string name="song_picker_title">곡 추가</string>
+
+    <string name="sort_songs">곡 정렬</string>
+
+    <string name="tab_default">기본값</string>
+
+    <string name="tab_icon">아이콘</string>
+
+    <string name="tab_image">이미지</string>
+</resources>

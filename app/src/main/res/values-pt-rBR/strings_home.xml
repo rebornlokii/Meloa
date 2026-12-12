@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_recently_added_play_cd">Reproduzir músicas adicionadas recentemente</string>
+
+    <string name="home_recently_added_title">Adicionados recentemente</string>
+
+    <string name="home_your_mix_queue_name">Seu mix</string>
+
+    <string name="home_your_mix_subtitle">Seu mix de hoje</string>
+</resources>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="daily_mix_based_on_history">Basert på historikk</string>
+
+    <string name="daily_mix_heading">DAILY MIX</string>
+
+    <string name="daily_mix_queue_name">Daily Mix</string>
+
+    <string name="daily_mix_see_all">Se hele Daily Mix</string>
+
+    <string name="daily_mix_title">Daily Mix</string>
+
+    <string name="date_today">I dag</string>
+
+    <string name="date_yesterday">I går</string>
+
+    <string name="home_empty_placeholder_refresh">Oppdater</string>
+
+    <string name="home_empty_placeholder_subtitle">Miksen din vises her når Meloa finner sanger eller synkroniserer en kilde.</string>
+
+    <string name="home_empty_placeholder_title">Ingen data å vise ennå</string>
+
+    <string name="home_option_dj_mashup">DJ Mashup</string>
+
+    <string name="home_recently_added_play_cd">Spill av nylig tillagte sanger</string>
+
+    <string name="home_recently_added_title">Nylig lagt til</string>
+
+    <string name="home_your_mix_queue_name">Din miks</string>
+
+    <string name="home_your_mix_subtitle">Dagens miks for deg</string>
+
+    <string name="home_your_mix_title">Din\nMix</string>
+
+    <string name="play_latest">Spill siste</string>
+
+    <string name="queue_recently_played">Nylig spilt</string>
+
+    <string name="recent_empty_subtitle">Endre tidsrommet eller spill flere sanger for å fylle denne oversikten.</string>
+
+    <string name="recent_empty_title">Ingen nylige avspillinger i %1$s</string>
+
+    <string name="recently_played_section_title">Nylig spilt</string>
+
+    <string name="recently_played_title">Nylig spilt</string>
+
+    <plurals name="songs_dot_duration">
+        <item quantity="one">%1$d sang • %2$s</item>
+        <item quantity="other">%1$d sanger • %2$s</item>
+    </plurals>
+</resources>

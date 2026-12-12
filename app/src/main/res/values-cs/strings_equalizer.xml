@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_hidden">Skryto</string>
+
+    <string name="cd_reset_presets_default">Obnovit výchozí nastavení</string>
+
+    <string name="cd_visible">Zobrazeno</string>
+
+    <string name="eq_band_bass">Basy</string>
+
+    <string name="eq_band_bass_low">Basy / nízké tóny</string>
+
+    <string name="eq_band_high_mids">Vyšší středy</string>
+
+    <string name="eq_band_low_mids">Nižší středy</string>
+
+    <string name="eq_band_mid_high">Středy / vysoké tóny</string>
+
+    <string name="eq_band_treble">Výšky</string>
+
+    <string name="eq_bass_boost">Zesílení basů</string>
+
+    <string name="eq_change_view_mode_cd">Změnit režim zobrazení</string>
+
+    <string name="eq_custom_preset_cd">Vlastní předvolba</string>
+
+    <string name="eq_disable_cd">Vypnout ekvalizér</string>
+
+    <string name="eq_edit_presets_cd">Upravit předvolby</string>
+
+    <string name="eq_edit_tab_title">Upravit</string>
+
+    <string name="eq_effect_not_supported">Nepodporováno</string>
+
+    <string name="eq_effect_not_supported_device">Na tomto zařízení není podporováno</string>
+
+    <string name="eq_enable_cd">Zapnout ekvalizér</string>
+
+    <string name="eq_frequency_response">Frekvenční odezva</string>
+
+    <string name="eq_loudness">Zesílení hlasitosti</string>
+
+    <string name="eq_page_n">Stránka %1$d</string>
+
+    <string name="eq_presets_cd">Předvolby</string>
+
+    <string name="eq_virtualizer">Prostorový zvuk</string>
+
+    <string name="eq_volume">Hlasitost</string>
+
+    <string name="equalizer_action_save_new">Uložit jako novou</string>
+
+    <string name="equalizer_preset_name_label">Název předvolby</string>
+
+    <string name="equalizer_rename_preset_title">Přejmenovat předvolbu</string>
+
+    <string name="equalizer_save_custom_preset_body">Zadejte název vlastní předvolby ekvalizéru.</string>
+
+    <string name="equalizer_save_custom_preset_title">Uložit vlastní předvolbu</string>
+
+    <string name="error_name_empty">Název nesmí být prázdný</string>
+
+    <string name="manage_presets_title">Spravovat předvolby</string>
+
+    <string name="presets_cd_delete">Smazat</string>
+
+    <string name="presets_cd_pin">Připnout</string>
+
+    <string name="presets_cd_rename">Přejmenovat</string>
+
+    <string name="presets_cd_unpin">Odepnout</string>
+
+    <string name="presets_drag_hint">Pořadí změňte tažením • Klepnutím na oko předvolbu zobrazíte nebo skryjete</string>
+
+    <string name="presets_empty">Zatím nebyly uloženy žádné vlastní předvolby.</string>
+
+    <string name="presets_saved_title">Uložené předvolby</string>
+
+    <string name="reset_presets_message">Obnoví se výchozí pořadí a viditelnost předvoleb. Pokračovat?</string>
+
+    <string name="reset_presets_title">Obnovit předvolby</string>
+</resources>

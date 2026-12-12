@@ -52,7 +52,7 @@ fun AlbumArtCollage(
     onSongClick: (Song) -> Unit,
 ) {
     val context = LocalContext.current
-    val moreOptionsLabel = stringResource(R.string.presentation_batch_b_more_options)
+    val moreOptionsLabel = stringResource(R.string.more_options)
     val songsToShow = remember(songs) {
         (songs.take(6) + List(6 - songs.size.coerceAtMost(6)) { null }).toImmutableList()
     }

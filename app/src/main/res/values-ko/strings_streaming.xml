@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_logout">로그아웃</string>
+
+    <string name="cd_sync">동기화</string>
+
+    <string name="dash_action_disconnect">연결 해제</string>
+
+    <string name="dash_action_sync">동기화</string>
+
+    <string name="dash_action_sync_library">라이브러리 동기화</string>
+
+    <string name="dash_jellyfin_sync_favorites_failed">Jellyfin과 즐겨찾기를 동기화하지 못했습니다</string>
+
+    <string name="dash_jellyfin_sync_favorites_subtitle">좋아요한 곡을 Jellyfin 즐겨찾기와 양방향 동기화</string>
+
+    <string name="dash_jellyfin_sync_favorites_synced">Jellyfin과 즐겨찾기를 동기화했습니다</string>
+
+    <string name="dash_jellyfin_sync_favorites_title">즐겨찾기 동기화</string>
+
+    <string name="dash_last_synced_format">마지막 동기화: %1$s</string>
+
+    <string name="dash_libraries_all">모든 라이브러리</string>
+
+    <string name="dash_libraries_all_subtitle">이 서버가 제공하는 모든 라이브러리를 포함합니다</string>
+
+    <string name="dash_libraries_change">변경</string>
+
+    <string name="dash_libraries_folder_subtitle">다음 라이브러리 동기화에 이 라이브러리를 포함합니다</string>
+
+    <string name="dash_libraries_load_failed">라이브러리를 불러올 수 없어 전체를 동기화합니다</string>
+
+    <string name="dash_libraries_more_count">+%1$d개 더 보기</string>
+
+    <string name="dash_libraries_not_music">음악 라이브러리가 아님</string>
+
+    <string name="dash_libraries_selected_count">%2$d개 중 %1$d개 선택됨</string>
+
+    <string name="dash_libraries_sheet_subtitle">메인 라이브러리를 동기화할 때 포함할 서버 라이브러리를 선택하세요.</string>
+
+    <string name="dash_libraries_sync_needed">변경 사항을 적용하려면 라이브러리를 동기화하세요</string>
+
+    <string name="dash_libraries_title">라이브러리</string>
+
+    <string name="dash_library_playlist_title">라이브러리</string>
+
+    <string name="dash_playlists_empty_hint_jellyfin">Jellyfin 플레이리스트를 가져오려면 동기화를 누르세요.</string>
+
+    <string name="dash_playlists_empty_hint_subsonic">플레이리스트를 가져오려면 동기화를 누르세요.</string>
+
+    <string name="dash_playlists_empty_title">동기화된 플레이리스트 없음</string>
+
+    <string name="dash_playlists_synced_count">%1$d개의 플레이리스트 동기화됨</string>
+
+    <string name="dash_quick_actions">빠른 작업</string>
+
+    <string name="dash_quick_actions_jellyfin_subtitle">Jellyfin 서버 연결을 관리합니다.</string>
+
+    <string name="dash_quick_actions_subsonic_subtitle">Navidrome, Airsonic 및 기타 Subsonic 호환 서버를 관리합니다.</string>
+
+    <string name="dash_song_count">곡 %1$d개</string>
+
+    <string name="dash_status_fetching_albums">앨범 목록 가져오는 중…</string>
+
+    <string name="dash_status_fetching_playlists">플레이리스트를 가져오는 중…</string>
+
+    <string name="dash_status_fetching_songs_from_format">%1$s에서 곡 가져오는 중…</string>
+
+    <string name="dash_status_library_sync_complete">라이브러리 동기화 완료</string>
+
+    <string name="dash_status_no_songs_found">라이브러리 곡을 찾을 수 없음</string>
+
+    <string name="dash_status_saving_songs_format">%1$d곡을 데이터베이스에 저장하는 중…</string>
+
+    <string name="dash_status_sync_complete">동기화 완료</string>
+
+    <string name="dash_status_syncing">동기화 중</string>
+
+    <string name="dash_status_syncing_library">라이브러리 동기화 중…</string>
+
+    <string name="dash_status_syncing_playlist_format">플레이리스트 동기화 중: %1$s</string>
+
+    <string name="dash_status_updating_local">로컬 라이브러리 업데이트 중…</string>
+
+    <string name="dash_title_playlists">플레이리스트</string>
+
+    <string name="error_share_song_format">곡을 공유할 수 없음: %1$s</string>
+
+    <string name="screen_subsonic_dashboard_title">Subsonic</string>
+
+    <string name="streaming_subtitle">클라우드 계정에서 음악 스트리밍</string>
+
+    <string name="streaming_title">클라우드 스트리밍</string>
+
+    <string name="toast_added_to_queue">대기열에 추가됨</string>
+
+    <string name="toast_playing_next">다음에 재생됨</string>
+
+    <string name="toast_playlist_created">플레이리스트가 생성되었습니다</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="musicbrainz_applied">Identificatori MusicBrainz salvati. Sono stati integrati l\'anno mancante e i nomi segnaposto.</string>
+
+    <string name="musicbrainz_choose_match">Scegli una corrispondenza di MusicBrainz</string>
+
+    <string name="musicbrainz_lookup">Cerca su MusicBrainz</string>
+
+    <string name="musicbrainz_lookup_failed">Ricerca su MusicBrainz non riuscita</string>
+
+    <string name="musicbrainz_match_score">Affidabilità della corrispondenza: %1$d%%</string>
+
+    <string name="musicbrainz_no_results">Nessuna registrazione adatta trovata.</string>
+
+    <string name="musicbrainz_save_failed_fallback">Impossibile salvare i metadati di MusicBrainz</string>
+
+    <string name="musicbrainz_search_failed_fallback">Ricerca MusicBrainz non riuscita</string>
+
+    <string name="musicbrainz_searching">Ricerca di registrazioni corrispondenti…</string>
+</resources>

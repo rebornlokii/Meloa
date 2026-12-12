@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="musicbrainz_applied">Identificadores de MusicBrainz guardados. Se completaron el año que faltaba y los nombres provisionales.</string>
+
+    <string name="musicbrainz_choose_match">Elige una coincidencia de MusicBrainz</string>
+
+    <string name="musicbrainz_lookup">Buscar en MusicBrainz</string>
+
+    <string name="musicbrainz_lookup_failed">Error en la búsqueda en MusicBrainz</string>
+
+    <string name="musicbrainz_match_score">Confianza de la coincidencia: %1$d%%</string>
+
+    <string name="musicbrainz_no_results">No se encontraron grabaciones adecuadas.</string>
+
+    <string name="musicbrainz_save_failed_fallback">No se pudieron guardar los metadatos de MusicBrainz</string>
+
+    <string name="musicbrainz_search_failed_fallback">Error en la búsqueda de MusicBrainz</string>
+
+    <string name="musicbrainz_searching">Buscando coincidencias de grabaciones…</string>
+</resources>

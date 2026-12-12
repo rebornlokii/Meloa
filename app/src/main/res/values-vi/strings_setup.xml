@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_expand_menu">Mở rộng menu</string>
+
+    <string name="cd_finish">Hoàn tất</string>
+
+    <string name="cd_next_step">Bước tiếp theo</string>
+
+    <string name="customize_corner_radius">Tùy chỉnh góc bo</string>
+
+    <string name="restore_selected">Khôi phục mục đã chọn</string>
+
+    <string name="restoring">Đang khôi phục…</string>
+
+    <string name="setup_all_set_body">Thư viện của bạn đã được thiết lập. Hãy bắt đầu tận hưởng âm nhạc thôi nào!</string>
+
+    <string name="setup_all_set_title">Tất cả đã sẵn sàng!</string>
+
+    <string name="setup_app_navigation_subtitle">Chọn kiểu thanh điều hướng bạn thích.</string>
+
+    <string name="setup_app_navigation_title">Điều hướng ứng dụng</string>
+
+    <string name="setup_backup_created_format">Tạo lúc: %1$s</string>
+
+    <string name="setup_backup_from_version">Từ phiên bản: %1$s</string>
+
+    <string name="setup_backup_have_description">Nhập bản sao lưu để khôi phục danh sách phát và cài đặt của bạn.</string>
+
+    <string name="setup_backup_have_title">Bạn đã có bản sao lưu?</string>
+
+    <string name="setup_battery_optimization_description">Tắt tối ưu hóa pin để nhạc không bị dừng đột ngột khi chạy ngầm.</string>
+
+    <string name="setup_battery_optimization_title">Tối ưu hóa pin</string>
+
+    <string name="setup_beta_label">Beta</string>
+
+    <string name="setup_beta_symbol">β</string>
+
+    <string name="setup_checking_backup">Đang kiểm tra bản sao lưu…</string>
+
+    <string name="setup_choose_folders_ignore">Chọn thư mục cần bỏ qua</string>
+
+    <string name="setup_compact_mode">Chế độ thu gọn</string>
+
+    <string name="setup_compact_mode_pill_hint">Dạng viên thuốc nổi thu gọn</string>
+
+    <string name="setup_compact_mode_tab_hint">Dạng thẻ điều hướng tiêu chuẩn</string>
+
+    <string name="setup_disable_battery_optimization">Tắt tối ưu hóa pin</string>
+
+    <string name="setup_enable_notifications">Bật thông báo</string>
+
+    <string name="setup_excluded_folders_description">Bỏ qua các thư mục chứa âm thanh thông báo, ghi âm hoặc tệp không muốn nghe.</string>
+
+    <string name="setup_excluded_folders_title">Thư mục loại trừ</string>
+
+    <string name="setup_external_artist_images_description">Tải ảnh nghệ sĩ để làm đẹp thư viện âm nhạc của bạn.</string>
+
+    <string name="setup_external_artist_images_title">Ảnh nghệ sĩ</string>
+
+    <string name="setup_external_lyrics_description">Tự động tải lời bài hát từ lrclib.net khi phát.</string>
+
+    <string name="setup_external_lyrics_title">Lời bài hát trực tuyến</string>
+
+    <string name="setup_external_services_footer">Dữ liệu được lấy từ các dịch vụ mở cộng đồng.</string>
+
+    <string name="setup_external_services_subtitle">Kết nối để làm phong phú trải nghiệm âm nhạc của bạn.</string>
+
+    <string name="setup_external_services_title">Dịch vụ trực tuyến</string>
+
+    <string name="setup_gate_preparing">Đang chuẩn bị thiết lập…</string>
+
+    <string name="setup_grant_media_permission">Cấp quyền âm thanh</string>
+
+    <string name="setup_grant_permission_generic">Cấp quyền</string>
+
+    <string name="setup_import_backup">Nhập bản sao lưu</string>
+
+    <string name="setup_inspecting_backup">Đang kiểm tra tệp sao lưu…</string>
+
+    <string name="setup_intro_body">Hãy cùng thiết lập mọi thứ cho bạn.</string>
+
+    <string name="setup_lets_go">Bắt đầu ngay</string>
+
+    <string name="setup_library_layout_footer">Tùy biến các thẻ theo ý thích của bạn.</string>
+
+    <string name="setup_library_layout_subtitle">Chọn cách hiển thị các mục trong thư viện.</string>
+
+    <string name="setup_library_layout_title">Bố cục thư viện</string>
+
+    <string name="setup_modules_selected_format">Đã chọn %1$d trên %2$d mục</string>
+
+    <string name="setup_nav_floating_pill_description">Thanh điều hướng dạng viên thuốc nổi</string>
+
+    <string name="setup_nav_full_width_description">Thanh điều hướng trải rộng toàn màn hình</string>
+
+    <string name="setup_navbar_default_style">Kiểu mặc định</string>
+
+    <string name="setup_navbar_footer">Bạn luôn có thể tùy chỉnh lại thanh điều hướng.</string>
+
+    <string name="setup_permission_alarms_description">Cần thiết để tính năng hẹn giờ ngủ hoạt động chính xác.</string>
+
+    <string name="setup_permission_alarms_title">Báo thức và Lời nhắc</string>
+
+    <string name="setup_permission_granted">Đã cấp quyền</string>
+
+    <string name="setup_permission_media_description">Cần thiết để quét và phát các tệp nhạc trên thiết bị của bạn.</string>
+
+    <string name="setup_permission_media_title">Quyền truy cập âm thanh</string>
+
+    <string name="setup_permission_notifications_description">Hiển thị trình điều khiển phát nhạc trên thanh thông báo và màn hình khóa.</string>
+
+    <string name="setup_permission_notifications_title">Quyền thông báo</string>
+
+    <string name="setup_preview_songs_label">Xem trước danh sách bài hát</string>
+
+    <string name="setup_recommended">Khuyên dùng</string>
+
+    <string name="setup_restore_backup_subtitle">Khôi phục danh sách phát và cài đặt của bạn.</string>
+
+    <string name="setup_restore_backup_title">Khôi phục từ bản sao lưu</string>
+
+    <string name="setup_restoring_backup">Đang khôi phục bản sao lưu…</string>
+
+    <string name="setup_step_format">Bước %1$d / %2$d</string>
+
+    <string name="setup_theme_dark_description">Giao diện nền tối êm dịu cho mắt.</string>
+
+    <string name="setup_theme_dark_title">Tối</string>
+
+    <string name="setup_theme_follow_description">Tự động đổi theo cài đặt giao diện của thiết bị.</string>
+
+    <string name="setup_theme_follow_title">Theo hệ thống</string>
+
+    <string name="setup_theme_footer">Bạn có thể thay đổi lại bất cứ lúc nào trong Cài đặt.</string>
+
+    <string name="setup_theme_light_description">Giao diện nền sáng rõ ràng và thanh lịch.</string>
+
+    <string name="setup_theme_light_title">Sáng</string>
+
+    <string name="setup_theme_subtitle">Chọn phong cách hiển thị bạn yêu thích.</string>
+
+    <string name="setup_theme_title">Giao diện ứng dụng</string>
+
+    <string name="setup_welcome_prefix">Chào mừng bạn đến với</string>
+
+    <string name="skip_for_now">Để sau</string>
+
+    <string name="skip_not_now">Không phải bây giờ</string>
+
+    <string name="tab_albums">Album</string>
+
+    <string name="tab_artists">Nghệ sĩ</string>
+
+    <string name="tab_songs">Bài hát</string>
+
+    <string name="toast_grant_all_permissions">Vui lòng cấp tất cả các quyền cần thiết</string>
+
+    <string name="toast_grant_permission_first">Vui lòng cấp quyền trước</string>
+
+    <string name="toast_grant_storage_first">Vui lòng cấp quyền bộ nhớ trước</string>
+
+    <string name="unknown_version">Không rõ phiên bản</string>
+</resources>

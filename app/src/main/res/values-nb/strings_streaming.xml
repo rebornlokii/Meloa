@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_logout">Logg ut</string>
+
+    <string name="cd_sync">Synkroniser</string>
+
+    <string name="dash_action_disconnect">Koble fra</string>
+
+    <string name="dash_action_sync">Synk</string>
+
+    <string name="dash_action_sync_library">Synkroniser bibliotek</string>
+
+    <string name="dash_jellyfin_sync_favorites_failed">Kunne ikke synkronisere favoritter med Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_subtitle">Toveis synkronisering av likte sanger med Jellyfin-favoritter</string>
+
+    <string name="dash_jellyfin_sync_favorites_synced">Favoritter synkronisert med Jellyfin</string>
+
+    <string name="dash_jellyfin_sync_favorites_title">Synkroniser favoritter</string>
+
+    <string name="dash_last_synced_format">Sist synkronisert: %1$s</string>
+
+    <string name="dash_libraries_all">Alle bibliotek</string>
+
+    <string name="dash_libraries_all_subtitle">Ta med alle bibliotek denne serveren tilbyr</string>
+
+    <string name="dash_libraries_change">Endre</string>
+
+    <string name="dash_libraries_folder_subtitle">Ta med dette biblioteket i neste biblioteksynkronisering</string>
+
+    <string name="dash_libraries_load_failed">Kunne ikke laste bibliotekene; synkronisering bruker alle</string>
+
+    <string name="dash_libraries_more_count">+%1$d flere</string>
+
+    <string name="dash_libraries_not_music">Ikke et musikkbibliotek</string>
+
+    <string name="dash_libraries_selected_count">%1$d av %2$d valgt</string>
+
+    <string name="dash_libraries_sheet_subtitle">Velg hvilke serverbibliotek som skal tas med når hovedbiblioteket synkroniseres.</string>
+
+    <string name="dash_libraries_sync_needed">Synkroniser biblioteket for å ta i bruk endringene</string>
+
+    <string name="dash_libraries_title">Bibliotek</string>
+
+    <string name="dash_library_playlist_title">Bibliotek</string>
+
+    <string name="dash_playlists_empty_hint_jellyfin">Trykk på synk for å hente Jellyfin-spillelister</string>
+
+    <string name="dash_playlists_empty_hint_subsonic">Trykk på synk for å hente spillelister</string>
+
+    <string name="dash_playlists_empty_title">Ingen spillelister synkronisert ennå</string>
+
+    <string name="dash_playlists_synced_count">%1$d spillelister synkronisert</string>
+
+    <string name="dash_quick_actions">Hurtighandlinger</string>
+
+    <string name="dash_quick_actions_jellyfin_subtitle">Administrer din Jellyfin-tilkobling.</string>
+
+    <string name="dash_quick_actions_subsonic_subtitle">Administrer Navidrome, Airsonic og andre Subsonic-kompatible servere.</string>
+
+    <string name="dash_song_count">%1$d sanger</string>
+
+    <string name="dash_status_fetching_albums">Henter albumliste…</string>
+
+    <string name="dash_status_fetching_playlists">Henter spillelister…</string>
+
+    <string name="dash_status_fetching_songs_from_format">Henter sanger fra %1$s…</string>
+
+    <string name="dash_status_library_sync_complete">Biblioteksynkronisering fullført</string>
+
+    <string name="dash_status_no_songs_found">Ingen biblioteksanger funnet</string>
+
+    <string name="dash_status_saving_songs_format">Lagrer %1$d sanger i databasen…</string>
+
+    <string name="dash_status_sync_complete">Synkronisering fullført</string>
+
+    <string name="dash_status_syncing">Synkroniserer</string>
+
+    <string name="dash_status_syncing_library">Synkroniserer bibliotek…</string>
+
+    <string name="dash_status_syncing_playlist_format">Synkroniserer spilleliste: %1$s</string>
+
+    <string name="dash_status_updating_local">Oppdaterer lokalt bibliotek…</string>
+
+    <string name="dash_title_playlists">Spillelister</string>
+
+    <string name="error_share_song_format">Kunne ikke dele sang: %1$s</string>
+
+    <string name="screen_subsonic_dashboard_title">Subsonic</string>
+
+    <string name="streaming_subtitle">Strøm musikk fra dine skykontoer</string>
+
+    <string name="streaming_title">Skystrømming</string>
+
+    <string name="toast_added_to_queue">Lagt til i kø</string>
+
+    <string name="toast_playing_next">Spilles neste</string>
+
+    <string name="toast_playlist_created">Spilleliste opprettet</string>
+</resources>

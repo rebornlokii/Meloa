@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artist_picker_count_multiple">%1$d فنانين</string>
+
+    <string name="artist_picker_count_single">فنان واحد</string>
+
+    <string name="artist_picker_primary_label">الفنان الرئيسي</string>
+
+    <string name="artist_picker_shortcut_label">صفحة الفنان</string>
+
+    <string name="artist_picker_title">اختر فناناً</string>
+
+    <string name="audio_bookmarks_actions">إجراءات الإشارة المرجعية</string>
+
+    <string name="audio_bookmarks_back_to_top">العودة إلى الأعلى</string>
+
+    <string name="audio_bookmarks_cd_add">حفظ إشارة مرجعية</string>
+
+    <string name="audio_bookmarks_cd_delete_selected">حذف المحدد</string>
+
+    <string name="audio_bookmarks_cd_open">الإشارات المرجعية الصوتية</string>
+
+    <string name="audio_bookmarks_cd_selected">محدد</string>
+
+    <string name="audio_bookmarks_clear_filter">مسح عامل التصفية</string>
+
+    <plurals name="audio_bookmarks_delete_folders_message">
+        <item quantity="zero">سيتم حذف %1$d لحظة محفوظة نهائياً. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="one">سيتم حذف %1$d لحظة محفوظة نهائياً. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="two">سيتم حذف %1$d لحظة محفوظة نهائياً. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="few">سيتم حذف %1$d لحظات محفوظة نهائياً. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="many">سيتم حذف %1$d لحظة محفوظة نهائياً. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="other">سيتم حذف %1$d لحظة محفوظة نهائياً. لا يمكن التراجع عن ذلك.</item>
+    </plurals>
+
+    <plurals name="audio_bookmarks_delete_folders_title">
+        <item quantity="zero">هل تريد حذف %1$d مجلد؟</item>
+        <item quantity="one">هل تريد حذف %1$d مجلد؟</item>
+        <item quantity="two">هل تريد حذف %1$d مجلد؟</item>
+        <item quantity="few">هل تريد حذف %1$d مجلدات؟</item>
+        <item quantity="many">هل تريد حذف %1$d مجلداً؟</item>
+        <item quantity="other">هل تريد حذف %1$d مجلد؟</item>
+    </plurals>
+
+    <string name="audio_bookmarks_delete_moments_message">سيتم حذف اللحظات المحفوظة المحددة نهائياً. لا يمكن التراجع عن ذلك.</string>
+
+    <plurals name="audio_bookmarks_delete_moments_title">
+        <item quantity="zero">هل تريد حذف %1$d لحظة؟</item>
+        <item quantity="one">هل تريد حذف %1$d لحظة؟</item>
+        <item quantity="two">هل تريد حذف %1$d لحظة؟</item>
+        <item quantity="few">هل تريد حذف %1$d لحظات؟</item>
+        <item quantity="many">هل تريد حذف %1$d لحظة؟</item>
+        <item quantity="other">هل تريد حذف %1$d لحظة؟</item>
+    </plurals>
+
+    <string name="audio_bookmarks_name_label">اسم الإشارة المرجعية</string>
+
+    <string name="audio_bookmarks_selected_count">تم تحديد %1$d</string>
+
+    <string name="audio_bookmarks_title">الإشارات المرجعية</string>
+
+    <string name="batch_edit_cover_art_heading">تعديل غلاف المجموعة</string>
+
+    <string name="batch_edit_cover_art_hint">سيؤدي هذا إلى استبدال غلاف الألبوم لجميع الأغاني المحددة وعددها %d</string>
+
+    <string name="batch_edit_failed">فشل تحديث الأغاني</string>
+
+    <string name="batch_edit_info_message">سيتم تحديث الحقول المعدلة فقط. اترك الحقول فارغة للاحتفاظ بالقيم الحالية.</string>
+
+    <string name="batch_edit_mixed_values">(قيم مختلطة)</string>
+
+    <string name="batch_edit_multiple_covers">(أغلفة متعددة مختلفة)</string>
+
+    <string name="batch_edit_optional">(اختياري - اتركه فارغاً للتخطي)</string>
+
+    <string name="batch_edit_partial_success">تم تحديث %1$d من أصل %2$d أغنية. تعذر تعديل بعض الملفات.</string>
+
+    <string name="batch_edit_remove_all_art">إزالة جميع أغلفة الألبومات</string>
+
+    <string name="batch_edit_set_cover_art">تعيين غلاف الألبوم للكل</string>
+
+    <string name="batch_edit_success">تم تحديث %d أغنية بنجاح</string>
+
+    <string name="batch_edit_toolbar_title">تعديل %d أغنية</string>
+
+    <string name="close_notification_player">إغلاق المشغل</string>
+
+    <string name="duplicates_group_count">عدد النسخ: %1$d</string>
+
+    <string name="duplicates_group_title_format">%1$s — %2$s</string>
+
+    <string name="duplicates_none">لم يتم العثور على مسارات مكررة.</string>
+
+    <string name="duplicates_summary">المجموعات: %1$d · المسارات: %2$d</string>
+
+    <string name="duplicates_title">المسارات المكررة</string>
+
+    <string name="external_playback_error">تعذر فتح ملف الصوت هذا.</string>
+
+    <string name="external_queue_label">تشغيل سريع</string>
+
+    <string name="metadata_edit_write_interrupted">انقطع الحفظ. تم الاحتفاظ بنسخة كاملة وستتم استعادة الأغنية لاحقًا.</string>
+
+    <string name="metadata_edit_write_still_pending">لم يُحفظ: يجب استعادة الأغنية أولاً. اسمح بالوصول وأفرغ مساحة ثم أعد المحاولة.</string>
+
+    <string name="metadata_restore_done">تمت استعادة الأغاني التي لم تُحفظ بالكامل</string>
+
+    <string name="metadata_restore_incomplete">تعذّرت استعادة بعض الأغاني حتى الآن. سيحاول التطبيق مرة أخرى لاحقًا.</string>
+
+    <string name="metadata_restore_permission_denied">لم تتم استعادة الأغاني. سيطلب التطبيق ذلك لاحقًا أو عند تعديل إحداها.</string>
+
+    <string name="metadata_restore_permission_prompt">اسمح بالوصول لاستعادة الأغاني التي لم تُحفظ بالكامل.</string>
+
+    <string name="metadata_updated_successfully">تم تحديث البيانات الوصفية بنجاح</string>
+
+    <string name="next_track">المسار التالي</string>
+
+    <string name="open_full_player">فتح المشغل الكامل</string>
+
+    <string name="play_playback">تشغيل</string>
+
+    <string name="playback_speed_custom_action">إدخال سرعة محددة</string>
+
+    <string name="playback_speed_custom_error">أدخل سرعة من %1$s× إلى %2$s×</string>
+
+    <string name="playback_speed_custom_field_label">السرعة</string>
+
+    <string name="playback_speed_custom_supporting">من %1$s× إلى %2$s×، بحد أقصى منزلتين عشريتين</string>
+
+    <string name="playback_speed_custom_title">سرعة تشغيل محددة</string>
+
+    <string name="playback_speed_decrease">خفض سرعة التشغيل</string>
+
+    <string name="playback_speed_description">تبقى طبقة الصوت كما هي. ينطبق على كل ما تشغّله.</string>
+
+    <string name="playback_speed_increase">زيادة سرعة التشغيل</string>
+
+    <string name="playback_speed_multiplier_suffix">×</string>
+
+    <string name="playback_speed_presets">الإعدادات المسبقة</string>
+
+    <string name="playback_speed_state_description">السرعة %1$s×</string>
+
+    <string name="playback_speed_value">%1$s×</string>
+
+    <string name="player_albums_added_to_queue_format">تم إدراج %1$d ألبومات في قائمة الانتظار</string>
+
+    <string name="player_albums_queued_format">تم إدراج %1$d ألبومات في قائمة الانتظار (%2$d أغنية)</string>
+
+    <string name="player_albums_will_play_next_format">سيتم تشغيل %1$d ألبومات تالياً</string>
+
+    <string name="player_all_songs_already_in_favorites">جميع الأغاني موجودة بالفعل في المفضلة</string>
+
+    <string name="player_audio_output_more_devices">المزيد من الأجهزة</string>
+
+    <string name="player_audio_output_more_devices_subtitle">الاتصال أو التبديل باستخدام أداة اختيار إخراج الصوت في النظام</string>
+
+    <string name="player_audio_output_this_phone">هذا الهاتف</string>
+
+    <string name="player_audio_output_title">التشغيل على</string>
+
+    <string name="player_audio_output_unknown_device">جهاز صوتي</string>
+
+    <string name="player_audio_output_wired">سماعات سلكية</string>
+
+    <string name="player_batch_delete_files_deleted_skipped_format">تم حذف %1$d ملفات (تم تخطي %2$d - قيد التشغيل)</string>
+
+    <string name="player_batch_delete_partial_format">تم حذف %1$d من أصل %2$d ملفاً</string>
+
+    <string name="player_batch_genre_updated_all">تم تحديث %1$d من الأغاني بنجاح!</string>
+
+    <string name="player_batch_genre_updated_partial">تم تحديث %1$d أغنية. فشل: %2$d</string>
+
+    <string name="player_cannot_delete_currently_playing">لا يمكن حذف الأغنية التي يتم تشغيلها حالياً</string>
+
+    <string name="player_could_not_add_albums_next">تعذر تعيين الألبومات المحددة للتشغيل تالياً</string>
+
+    <string name="player_could_not_add_albums_queue">تعذر إدراج الألبومات المحددة في قائمة الانتظار</string>
+
+    <string name="player_could_not_locate_song">تعذر تحديد موقع الأغنية</string>
+
+    <string name="player_could_not_queue_albums">تعذر إدراج الألبومات المحددة في قائمة الانتظار</string>
+
+    <string name="player_could_not_queue_genres">تعذرت إضافة الأنواع المحددة إلى قائمة الانتظار</string>
+
+    <string name="player_creating_zip">جاري إنشاء ملف ZIP…</string>
+
+    <string name="player_default_track_title">مسار</string>
+
+    <string name="player_delete_file_not_found">تعذر حذف الملف أو أن الملف غير موجود</string>
+
+    <string name="player_delete_files_failed">فشل حذف الملفات</string>
+
+    <string name="player_deletion_cancelled">تم إلغاء الحذف</string>
+
+    <string name="player_error_skipping">تعذر تشغيل هذا المسار — جاري التخطي</string>
+
+    <string name="player_file_deleted">تم حذف الملف</string>
+
+    <string name="player_no_playable_songs_in_albums">لم يتم العثور على أغانٍ قابلة للتشغيل في الألبومات المحددة</string>
+
+    <string name="player_no_playable_songs_in_genres">لم يتم العثور على أغانٍ قابلة للتشغيل في الأنواع المحددة</string>
+
+    <string name="player_no_songs_in_library_toast">لم يتم العثور على أغانٍ في المكتبة</string>
+
+    <string name="player_no_songs_to_shuffle">لا توجد أغانٍ لتشغيلها عشوائياً.</string>
+
+    <string name="player_no_songs_were_in_favorites">لم تكن هناك أي أغانٍ في المفضلة</string>
+
+    <string name="player_only_first_n_albums_added_queue">تم إدراج أول %1$d ألبومات فقط في قائمة الانتظار</string>
+
+    <string name="player_only_first_n_albums_next">تم تعيين أول %1$d ألبومات فقط للتشغيل تالياً</string>
+
+    <string name="player_only_first_n_albums_queued">تم إدراج أول %1$d ألبومات فقط في قائمة الانتظار</string>
+
+    <string name="player_permission_denied_edit_files">تم رفض الإذن - لا يمكن تعديل الملفات</string>
+
+    <string name="player_permission_denied_edit_this_file">تم رفض الإذن - لا يمكن تعديل هذا الملف</string>
+
+    <string name="player_permission_denied_save_lyrics">تم رفض الإذن - لا يمكن حفظ كلمات الأغنية</string>
+
+    <string name="player_playback_stopped_eot">توقف التشغيل: انتهى %1$s (نهاية المسار).</string>
+
+    <string name="player_queue_name_selected_albums">الألبومات المحددة</string>
+
+    <string name="player_queue_name_selected_genres">الأنواع المحددة</string>
+
+    <string name="player_share_zip_failed_format">فشلت المشاركة: %1$s</string>
+
+    <string name="player_song_not_found_in_list">لم يتم العثور على الأغنية في القائمة الحالية</string>
+
+    <string name="player_unsupported_format">تعذر تشغيل %1$s: لا يتوفر على هذا الجهاز مفكك ترميز لـ %2$s</string>
+
+    <string name="player_unsupported_format_unknown">هذا التنسيق</string>
+
+    <string name="player_updating_n_songs">جاري تحديث %1$d من الأغاني…</string>
+
+    <string name="previous_track">المسار السابق</string>
+
+    <string name="sleep_timer_cancelled_toast">تم إلغاء المؤقت.</string>
+
+    <string name="sleep_timer_display_eot">نهاية المسار</string>
+
+    <string name="sleep_timer_eot_no_song_toast">لا يمكن تفعيل خيار نهاية المسار: لا توجد أغنية نشطة حالياً.</string>
+
+    <string name="sleep_timer_eot_song_changed_toast">تم إلغاء تفعيل مؤقت نهاية المسار: تغيرت الأغنية من %1$s إلى %2$s.</string>
+
+    <string name="sleep_timer_eot_stop_at_end_toast">سيتوقف التشغيل عند نهاية المسار.</string>
+
+    <string name="sleep_timer_label_current_track">المسار الحالي</string>
+
+    <string name="sleep_timer_label_previous_track">المسار السابق</string>
+
+    <string name="sleep_timer_n_minutes_format">%1$d دقائق</string>
+
+    <plurals name="sleep_timer_play_count_times">
+        <item quantity="zero">بدون تكرار</item>
+        <item quantity="one">مرة واحدة</item>
+        <item quantity="two">مرتان</item>
+        <item quantity="few">%d مرات</item>
+        <item quantity="many">%d مرة</item>
+        <item quantity="other">%d مرة</item>
+    </plurals>
+
+    <string name="sleep_timer_set_for_minutes_toast">تم ضبط المؤقت لمدة %1$d دقائق.</string>
+
+    <string name="sleep_timer_ui_cancel_timer">إلغاء المؤقت</string>
+
+    <string name="sleep_timer_ui_custom_time">وقت مخصص</string>
+
+    <string name="sleep_timer_ui_end_of_current_track">نهاية المسار الحالي</string>
+
+    <string name="sleep_timer_ui_play_count_label">عدد مرات التشغيل: %1$s</string>
+
+    <string name="sleep_timer_ui_play_count_one_time">مرة واحدة</string>
+
+    <string name="sleep_timer_ui_set_custom_duration">ضبط مدة مخصصة</string>
+
+    <string name="sleep_timer_ui_slider_label_timer">المؤقت</string>
+
+    <string name="sleep_timer_ui_title">مؤقت النوم</string>
+</resources>

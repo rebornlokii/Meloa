@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brick_cd_close">Đóng trò chơi</string>
+
+    <string name="brick_drag_paddle">Kéo thanh đỡ để di chuyển</string>
+
+    <string name="brick_game_over">Trò chơi kết thúc</string>
+
+    <string name="brick_high">Điểm cao: %1$d</string>
+
+    <string name="brick_high_score">KỶ LỤC  %1$d</string>
+
+    <string name="brick_level_complete">Hoàn thành màn chơi!</string>
+
+    <string name="brick_next_level">Màn tiếp theo</string>
+
+    <string name="brick_play">Chơi ngay</string>
+
+    <string name="brick_play_random">Phát nhạc ngẫu nhiên khi chơi</string>
+
+    <string name="brick_restart">Chơi lại từ đầu</string>
+
+    <string name="brick_score_line">Điểm của bạn: %1$d</string>
+
+    <string name="brick_stat_lives">MẠNG</string>
+
+    <string name="brick_stat_lvl">Màn: %1$d</string>
+
+    <string name="brick_stat_score">ĐIỂM</string>
+
+    <string name="brick_tap_relaunch">Chạm để phóng bóng</string>
+
+    <string name="brick_title">Pixel Bricks</string>
+
+    <string name="brick_try_again">Thử lại</string>
+</resources>

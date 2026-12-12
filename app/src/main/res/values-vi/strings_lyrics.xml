@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_lyrics_align_center">Căn giữa lời bài hát</string>
+
+    <string name="cd_lyrics_align_left">Căn lề trái lời bài hát</string>
+
+    <string name="cd_lyrics_align_right">Căn lề phải lời bài hát</string>
+
+    <string name="cd_refresh_lyrics">Làm mới lời bài hát</string>
+
+    <string name="exp_blur_strength">Độ mờ</string>
+
+    <string name="exp_blur_strength_subtitle">Điều chỉnh cường độ làm mờ nền</string>
+
+    <string name="exp_blur_strength_value">%1$.1fx</string>
+
+    <string name="exp_lyric_blur_subtitle">Làm mờ các dòng lời bài hát không hoạt động</string>
+
+    <string name="exp_lyric_blur_title">Làm mờ nền lời bài hát</string>
+
+    <string name="failed_to_fetch_lyrics_from_remote">Không thể lấy lời bài hát từ máy chủ từ xa</string>
+
+    <string name="failed_to_search_for_lyrics">Không thể tìm kiếm lời bài hát</string>
+
+    <string name="fetch_lyrics_show_options_subtitle">Chọn nguồn tải lời bài hát</string>
+
+    <string name="fetch_lyrics_show_options_title">Tùy chọn lời bài hát</string>
+
+    <string name="found_n_matches_format">Tìm thấy %d kết quả phù hợp</string>
+
+    <string name="loading_lyrics">Đang tải lời bài hát…</string>
+
+    <string name="local_lrc_already_available">Đã tìm thấy tệp LRC cục bộ. Bỏ qua tìm kiếm trực tuyến.</string>
+
+    <string name="lyrics">Lời bài hát</string>
+
+    <string name="lyrics_already_available">Lời bài hát đã có sẵn. Đã bỏ qua tìm kiếm trực tuyến.</string>
+
+    <string name="lyrics_background_vocals_subtitle">Hiển thị phần hát bè với cỡ chữ nhỏ hơn bên dưới dòng chính</string>
+
+    <string name="lyrics_background_vocals_title">Hát bè / Hát nền</string>
+
+    <string name="lyrics_cd_options">Tùy chọn lời bài hát</string>
+
+    <string name="lyrics_copied">Đã sao chép lời bài hát vào bộ nhớ tạm</string>
+
+    <string name="lyrics_copy_line_action">Sao chép dòng</string>
+
+    <string name="lyrics_custom_search_hint">Không thể tự động tìm lời bài hát. Bạn có thể chỉnh sửa tiêu đề hoặc nghệ sĩ để tìm thủ công.</string>
+
+    <string name="lyrics_duet_layout_subtitle">Hiển thị mỗi ca sĩ ở một phía riêng khi lời bài hát có đánh dấu giọng (v1:, v2:)</string>
+
+    <string name="lyrics_duet_layout_title">Bố cục song ca</string>
+
+    <string name="lyrics_embedded_already_available">Đã tìm thấy lời bài hát nhúng. Bỏ qua tìm kiếm trực tuyến.</string>
+
+    <string name="lyrics_fetch_timeout">Hết thời gian kết nối. Vui lòng kiểm tra kết nối mạng của bạn.</string>
+
+    <string name="lyrics_highlight_style_classic">Tức thì</string>
+
+    <string name="lyrics_highlight_style_classic_desc">Mỗi âm tiết sáng lên ngay khi bắt đầu</string>
+
+    <string name="lyrics_highlight_style_fade">Mờ dần</string>
+
+    <string name="lyrics_highlight_style_fade_desc">Từng âm tiết hiện dần lên trong khi được hát</string>
+
+    <string name="lyrics_highlight_style_subtitle">Cách lời bài hát đồng bộ theo từng từ sáng lên khi được hát</string>
+
+    <string name="lyrics_highlight_style_title">Làm nổi bật từ</string>
+
+    <string name="lyrics_highlight_style_wipe">Lướt chuyển màu</string>
+
+    <string name="lyrics_highlight_style_wipe_desc">Hiệu ứng mềm mại lướt qua từng từ khi được hát</string>
+
+    <string name="lyrics_line_copied">Đã sao chép dòng vào bộ nhớ tạm</string>
+
+    <string name="lyrics_mode_static">Tĩnh</string>
+
+    <string name="lyrics_mode_synced">Đã đồng bộ</string>
+
+    <string name="lyrics_more_adjust_sync">Điều chỉnh đồng bộ</string>
+
+    <string name="lyrics_more_alignment">Căn chỉnh lề</string>
+
+    <string name="lyrics_more_appearance">Giao diện</string>
+
+    <string name="lyrics_more_controls">Điều khiển</string>
+
+    <string name="lyrics_more_copy_lyrics">Sao chép lời bài hát</string>
+
+    <string name="lyrics_more_dialog_reset_message">Bạn có chắc chắn muốn đặt lại lời bài hát cho bài này không?</string>
+
+    <string name="lyrics_more_dialog_reset_title">Đặt lại lời bài hát?</string>
+
+    <string name="lyrics_more_disable_immersive_once">Tắt toàn màn hình (một lần)</string>
+
+    <string name="lyrics_more_hide_sync_controls">Ẩn điều khiển đồng bộ</string>
+
+    <string name="lyrics_more_keep_screen_on">Giữ màn hình luôn sáng</string>
+
+    <string name="lyrics_more_show_romanization">Hiện phiên âm (Romanization)</string>
+
+    <string name="lyrics_more_show_translations">Hiện bản dịch</string>
+
+    <string name="lyrics_network_error">Lỗi mạng. Vui lòng kiểm tra kết nối Internet của bạn.</string>
+
+    <string name="lyrics_not_found">Không tìm thấy lời bài hát</string>
+
+    <string name="lyrics_offset_minus_half">−.5</string>
+
+    <string name="lyrics_offset_minus_point_one">−.1</string>
+
+    <string name="lyrics_offset_plus_half">+.5</string>
+
+    <string name="lyrics_offset_plus_point_one">+.1</string>
+
+    <string name="lyrics_offset_seconds_fmt">%1$+.1fgi</string>
+
+    <string name="lyrics_offset_zero">0gi</string>
+
+    <string name="lyrics_provided_by">Lời bài hát cung cấp bởi</string>
+
+    <string name="lyrics_remote_disabled">Lời bài hát trực tuyến đã bị tắt trong cài đặt.</string>
+
+    <string name="lyrics_save_failed">Không thể lưu lời bài hát</string>
+
+    <string name="lyrics_saved_successfully">Đã lưu lời bài hát thành công</string>
+
+    <string name="lyrics_server_error">Lỗi máy chủ (mã %d). Vui lòng thử lại sau.</string>
+
+    <string name="lyrics_synced_badge">ĐÃ KHỚP LỜI</string>
+
+    <string name="no_lyrics_to_save">Không có lời bài hát nào để lưu</string>
+
+    <string name="refresh_lyrics_processing">Đang xử lý %1$d trên %2$d bài hát</string>
+
+    <string name="refresh_lyrics_subtitle">Tự động tải lời bài hát cho tất cả các bài bằng lrclib.</string>
+
+    <string name="refresh_lyrics_title">Làm mới lời bài hát</string>
+
+    <string name="reset_imported_lyrics">Đặt lại lời bài hát đã nhập</string>
+
+    <string name="save_lyrics_dialog_message">Chọn định dạng lưu lời bài hát.</string>
+
+    <string name="save_lyrics_dialog_title">Lưu lời bài hát</string>
+
+    <string name="save_plain_lyrics">Lưu lời bài hát dạng văn bản (.txt)</string>
+
+    <string name="save_synced_lyrics">Lưu lời bài hát đã đồng bộ (.lrc)</string>
+
+    <string name="search_lyrics_online_prompt">Bạn có muốn tìm kiếm lời bài hát trực tuyến không?</string>
+
+    <string name="searched_for_x_format">Đã tìm kiếm "%s"</string>
+
+    <string name="searching_lyrics">Đang tìm kiếm lời bài hát…</string>
+
+    <string name="song_field_artist_optional">Nghệ sĩ (không bắt buộc)</string>
+</resources>
