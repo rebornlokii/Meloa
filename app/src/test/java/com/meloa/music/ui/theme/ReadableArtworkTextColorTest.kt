@@ -47,6 +47,30 @@ class ReadableArtworkTextColorTest {
         assertThat(readableArtworkTextColor(Color.Unspecified, lightSurface)).isEqualTo(Color.Black)
     }
 
+    @Test
+    fun alreadyReadableBackgroundIsReturnedUnchanged() {
+        val accent = darkSurface
+
+        val result = readableArtworkBackground(accent)
+
+        assertThat(result).isEqualTo(accent)
+    }
+
+    @Test
+    fun brightArtworkAccentIsDarkenedForWhiteText() {
+        val accent = Color(0xFFFFE082)
+
+        val result = readableArtworkBackground(accent)
+
+        assertThat(contrastRatio(Color.White, result)).isAtLeast(4.5)
+        assertThat(result.luminance()).isLessThan(accent.luminance())
+    }
+
+    @Test
+    fun unspecifiedAccentFallsBackToBlackUnderWhiteText() {
+        assertThat(readableArtworkBackground(Color.Unspecified)).isEqualTo(Color.Black)
+    }
+
     private fun contrastRatio(foreground: Color, background: Color): Double {
         val foregroundLuminance = foreground.luminance().toDouble()
         val backgroundLuminance = background.luminance().toDouble()

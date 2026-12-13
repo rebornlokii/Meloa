@@ -2,21 +2,15 @@
 
 package com.meloa.music.presentation.screens
 
-import com.meloa.music.presentation.components.albumTitleMarquee
-import com.meloa.music.presentation.components.rememberSwipeToQueue
-import com.meloa.music.presentation.navigation.navigateSafely
 import com.meloa.music.presentation.navigation.navigateSafelyReplacing
 import com.meloa.music.presentation.components.DetailHeroFloatingLayer
 import com.meloa.music.presentation.components.DetailHeroPinnedActionsHeight
-import com.meloa.music.presentation.components.DetailSongsSummary
 import com.meloa.music.presentation.components.HeroPlayState
 import com.meloa.music.presentation.components.MediaDetailHero
 import com.meloa.music.presentation.components.DetailHeroMenuAction
 import com.meloa.music.presentation.components.ExpressiveDropdownMenu
 import com.meloa.music.presentation.components.rememberDetailHeroDock
 import com.meloa.music.presentation.components.rememberSongCollectionMenuActions
-import com.meloa.music.presentation.utils.getSegmentedItemShape
-import com.meloa.music.presentation.utils.SegmentedItemShapeDefaults
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -24,18 +18,14 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -45,11 +35,9 @@ import androidx.compose.material.icons.rounded.Album
 import androidx.compose.material.icons.rounded.AddAPhoto
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.SurroundSound
 import androidx.compose.material3.*
@@ -57,32 +45,31 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.isSpecified
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.lerp as lerpColor
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
-import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
+import com.meloa.music.ui.theme.DarkColorScheme
 import com.meloa.music.ui.theme.ArtistNameSans
-import com.meloa.music.ui.theme.readableArtworkTextColor
+import com.meloa.music.ui.theme.readableArtworkBackground
 import com.meloa.music.ui.theme.LocalShowScrollbar
 import com.meloa.music.ui.theme.MeloaMusicStatusBarStyle
 import androidx.compose.ui.unit.lerp
@@ -93,33 +80,23 @@ import androidx.navigation.NavController
 import com.meloa.music.data.model.Artist
 import com.meloa.music.data.model.Song
 import com.meloa.music.presentation.components.CollapsibleCommonTopBar
-import com.meloa.music.presentation.components.DetailSongSelectionControls
-import com.meloa.music.presentation.components.DetailSongSelectionControlsHeight
 import com.meloa.music.presentation.components.ExpressiveScrollBar
 import com.meloa.music.presentation.components.MiniPlayerHeight
 import com.meloa.music.presentation.components.PlaylistBottomSheet
-import com.meloa.music.presentation.components.PlayerSheetAwareBackHandler
-import com.meloa.music.presentation.components.SmartImageCompactListTargetSize
 import com.meloa.music.presentation.components.SmartImage
 import com.meloa.music.presentation.components.SongInfoBottomSheet
 import com.meloa.music.presentation.components.resolveNavBarOccupiedHeight
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.window.core.layout.WindowSizeClass
 import com.meloa.music.presentation.navigation.Screen
-import com.meloa.music.presentation.selection.DetailSongSelection
 import com.meloa.music.presentation.viewmodel.ArtistDetailViewModel
-import com.meloa.music.presentation.viewmodel.ArtistAlbumSection
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
-import com.meloa.music.presentation.viewmodel.collapseKey
-import com.meloa.music.presentation.viewmodel.isAlbumSectionExpanded
 import com.meloa.music.presentation.viewmodel.PlaylistViewModel
 import com.meloa.music.utils.formatSongCount
 import com.meloa.music.utils.shapes.RoundedStarShape
 import kotlinx.coroutines.launch
-import com.meloa.music.presentation.components.subcomps.EnhancedSongListItem
 import kotlin.math.roundToInt
 import androidx.compose.ui.unit.IntOffset
-import kotlinx.coroutines.delay
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
@@ -133,7 +110,6 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import coil.size.Size
-import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 import androidx.compose.ui.res.stringResource
 import com.meloa.music.R
 import kotlinx.collections.immutable.persistentListOf
@@ -153,41 +129,16 @@ fun ArtistDetailScreen(
     playlistViewModel: PlaylistViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    // Kept as State and read only by the album list and the expand-all button, so a header tap
-    // does not recompose the whole screen.
-    val albumExpansionOverrides = viewModel.albumExpansionOverrides.collectAsStateWithLifecycle()
     val stablePlayerState by playerViewModel.stablePlayerState.collectAsStateWithLifecycle()
-    val selection = remember(artistId) { DetailSongSelection<String>() }
-    val isSelectionMode = selection.isActive
-    val haptic = LocalHapticFeedback.current
-    val onBack: () -> Unit = {
-        if (selection.isActive) selection.clear() else navController.popBackStack()
-    }
-    PlayerSheetAwareBackHandler(
-        coordinator = playerViewModel.playerSheetBackCoordinator,
-        enabled = isSelectionMode,
-        onBack = selection::clear
-    )
-    
-    var isTransitionFinished by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        delay(300)
-        isTransitionFinished = true
-    }
+    val onBack: () -> Unit = { navController.popBackStack() }
 
     val lazyListState = rememberLazyListState()
     val favoriteIds by playerViewModel.favoriteSongIds.collectAsStateWithLifecycle()
     val navBarCompactMode by playerViewModel.navBarCompactMode.collectAsStateWithLifecycle()
-    val swipeToQueue = rememberSwipeToQueue(playerViewModel)
     var showSongInfoBottomSheet by remember { mutableStateOf(false) }
     val selectedSongForInfo by playerViewModel.selectedSongForInfo.collectAsStateWithLifecycle()
     val systemNavBarInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val listBottomPadding = MiniPlayerHeight + systemNavBarInset + 8.dp
-    val selectionBottomPadding = if (stablePlayerState.currentSong != null) {
-        listBottomPadding
-    } else {
-        systemNavBarInset + 8.dp
-    }
     val useNavigationRail = currentWindowAdaptiveInfo().windowSizeClass
         .isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
     val bottomBarHeightDp = resolveNavBarOccupiedHeight(systemNavBarInset, navBarCompactMode, useNavigationRail)
@@ -196,13 +147,27 @@ fun ArtistDetailScreen(
     val configuration = LocalConfiguration.current
     val density = LocalDensity.current
     val coroutineScope = rememberCoroutineScope()
-    val isDarkTheme = LocalMeloaMusicDarkTheme.current
-    val baseColorScheme = MaterialTheme.colorScheme
-
     val artistColorSchemePair by viewModel.artistColorScheme.collectAsStateWithLifecycle()
-    val artistColorScheme = remember(artistColorSchemePair, isDarkTheme) {
-        artistColorSchemePair?.let { pair -> if (isDarkTheme) pair.dark else pair.light }
-            ?: baseColorScheme
+    // The page is painted in the artwork's dominant colour and writes in white, so it always
+    // presents its dark scheme: white text needs a dark surface, whichever theme the app is in.
+    val artistDarkScheme = remember(artistColorSchemePair) {
+        artistColorSchemePair?.dark ?: DarkColorScheme
+    }
+    val artistDominantColor = remember(artistColorSchemePair, artistDarkScheme) {
+        readableArtworkBackground(
+            accent = artistColorSchemePair?.seedColor?.takeIf { it.isSpecified }
+                ?: artistDarkScheme.primary
+        )
+    }
+    val artistColorScheme = remember(artistDarkScheme, artistDominantColor) {
+        artistDarkScheme.copy(
+            surface = artistDominantColor,
+            background = artistDominantColor,
+            onSurface = Color.White,
+            onBackground = Color.White,
+            // The page colour is chosen for white text, so secondary text uses white too.
+            onSurfaceVariant = Color.White
+        )
     }
 
     val imagePickerLauncher = rememberLauncherForActivityResult(
@@ -217,7 +182,8 @@ fun ArtistDetailScreen(
 
     val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val minTopBarHeight = 64.dp + statusBarHeight
-    val maxTopBarHeight = 300.dp
+    // Tall enough to show the whole artist picture rather than a cropped band of it.
+    val maxTopBarHeight = 360.dp
 
     val minTopBarHeightPx = with(density) { minTopBarHeight.toPx() }
     val maxTopBarHeightPx = with(density) { maxTopBarHeight.toPx() }
@@ -340,10 +306,6 @@ fun ArtistDetailScreen(
                 uiState.artist != null -> {
                     val artist = uiState.artist!!
                     val songs = uiState.songs
-                    val artistDurationMs = remember(songs) { songs.sumOf { it.duration } }
-                    // A horizontal preview of the catalogue; the album sections below hold the
-                    // full list.
-                    val artistSongsPreview = remember(songs) { songs.take(ArtistSongsPreviewLimit) }
                     val currentTopBarHeightDp = with(density) { topBarHeight.value.toDp() }
 
                     val albumSections = uiState.albumSections
@@ -356,21 +318,10 @@ fun ArtistDetailScreen(
                             .roundToInt()
                             .coerceAtLeast(0)
                     }
-                    // The page writes the name as a display word: the artwork's dominant colour
-                    // on the generated surface, set in wide, heavy capitals like the reference.
+                    // The page writes the name as a display word: white on the artwork's
+                    // dominant colour, set in wide, heavy capitals like the reference.
                     val artistDisplayName = remember(artist.name) { artist.name.uppercase() }
-                    val artistNameColor = remember(
-                        artistColorSchemePair?.seedColor,
-                        artistColorScheme.primary,
-                        artistColorScheme.surface
-                    ) {
-                        readableArtworkTextColor(
-                            accent = artistColorSchemePair?.seedColor
-                                ?.takeIf { it.isSpecified }
-                                ?: artistColorScheme.primary,
-                            background = artistColorScheme.surface
-                        )
-                    }
+                    val artistNameColor = Color.White
                     // The hero text sits inside the list's 16dp side padding and its own 8dp
                     // inset; the navigation rail takes another 80dp when the window is wide.
                     val artistNameMaxWidth = configuration.screenWidthDp.dp -
@@ -428,9 +379,9 @@ fun ArtistDetailScreen(
                             else (lazyListState.firstVisibleItemScrollOffset / barScrimFadePx).coerceIn(0f, 1f)
                         }
                     }
-                    val visibleSections = remember(albumSections) { albumSections.filter { it.songs.isNotEmpty() } }
-                    val visibleSectionKeys = remember(visibleSections) { visibleSections.map { it.collapseKey() } }
-                    val albumCount = visibleSections.size
+                    val albumCount = remember(albumSections) {
+                        albumSections.count { it.songs.isNotEmpty() }
+                    }
                     val albumCountLabel = if (albumCount == 1) {
                         stringResource(R.string.detail_hero_album_count_one)
                     } else {
@@ -442,35 +393,6 @@ fun ArtistDetailScreen(
                         "$albumCountLabel • $songCountLabel"
                     } else {
                         null
-                    }
-                    val albumsCollapsedByDefault = uiState.albumsCollapsedByDefault
-                    val isSectionExpanded: (String) -> Boolean = remember(
-                        albumExpansionOverrides, albumsCollapsedByDefault, albumCount
-                    ) {
-                        { sectionKey ->
-                            isAlbumSectionExpanded(
-                                key = sectionKey,
-                                overrides = albumExpansionOverrides.value,
-                                collapsedByDefault = albumsCollapsedByDefault,
-                                sectionCount = albumCount
-                            )
-                        }
-                    }
-                    val displayedSongs = remember(isTransitionFinished) {
-                        { section: ArtistAlbumSection ->
-                            if (isTransitionFinished) section.songs else section.songs.take(5)
-                        }
-                    }
-                    val visibleSongs = remember(visibleSections, visibleSectionKeys, isSectionExpanded, displayedSongs) {
-                        derivedStateOf {
-                            buildMap {
-                                visibleSections.forEachIndexed { index, section ->
-                                    if (isSectionExpanded(visibleSectionKeys[index])) {
-                                        displayedSongs(section).forEach { song -> put(song.id, song) }
-                                    }
-                                }
-                            }
-                        }
                     }
 
                     val isScrollbarEnabled = LocalShowScrollbar.current
@@ -505,11 +427,10 @@ fun ArtistDetailScreen(
                         contentPadding = PaddingValues(
                             top = listTopPadding,
                             start = 16.dp,
-                            // Fixed, so the hero never shifts; only album cards make room for
-                            // the scrollbar (scrollbarInset).
+                            // Fixed, so the hero never shifts; the scrollbar inset only pads
+                            // the content rows that can sit beside it.
                             end = 16.dp,
-                            bottom = listBottomPadding +
-                                if (isSelectionMode) DetailSongSelectionControlsHeight else 0.dp
+                            bottom = listBottomPadding
                         )
                     ) {
                         item(key = "artist_hero", contentType = "artist_hero") {
@@ -531,11 +452,7 @@ fun ArtistDetailScreen(
                         if (songs.isNotEmpty()) {
                             item(key = "artist_songs_preview", contentType = "artist_songs_preview") {
                                 ArtistSongsSection(
-                                    songs = artistSongsPreview,
-                                    showAction = visibleSections.isNotEmpty(),
-                                    onActionClick = {
-                                        viewModel.setAllAlbumSectionsExpanded(true)
-                                    },
+                                    songs = songs,
                                     onSongClick = { song ->
                                         playerViewModel.showAndPlaySong(song, songs)
                                     },
@@ -545,115 +462,6 @@ fun ArtistDetailScreen(
                                     },
                                     modifier = Modifier.padding(end = scrollbarInset)
                                 )
-                            }
-                            item(key = "artist_songs_summary", contentType = "detail_songs_summary") {
-                                DetailSongsSummary(
-                                    songCount = songs.size,
-                                    durationMs = artistDurationMs,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(start = 8.dp, bottom = 12.dp)
-                                        .padding(end = scrollbarInset)
-                                )
-                            }
-                        }
-                        visibleSections.forEachIndexed { index, section ->
-                            val sectionKey = visibleSectionKeys[index]
-                            val isFirstSection = index == 0
-                            val isLastSection = index == visibleSections.lastIndex
-                            val isExpanded = isSectionExpanded(sectionKey)
-                            val sectionSongs = displayedSongs(section)
-
-                            item(
-                                key = "${sectionKey}_header",
-                                contentType = "artist_section_header"
-                            ) {
-                                CollapsibleAlbumSectionHeader(
-                                    modifier = Modifier.padding(end = scrollbarInset),
-                                    section = section,
-                                    isExpanded = isExpanded,
-                                    isFirstSection = isFirstSection,
-                                    isLastSection = isLastSection,
-                                    onToggleExpanded = {
-                                        viewModel.setAlbumSectionExpanded(sectionKey, !isExpanded)
-                                    },
-                                    onOpenAlbum = {
-                                        if (section.albumId != 0L && section.albumId != -1L) {
-                                            navController.navigateSafely(
-                                                Screen.AlbumDetail.createRoute(section.albumId)
-                                            )
-                                        }
-                                    },
-                                    onPlayAlbum = {
-                                        section.songs.firstOrNull()?.let { firstSong ->
-                                            playerViewModel.showAndPlaySong(firstSong, section.songs)
-                                        }
-                                    }
-                                )
-                            }
-
-                            if (isExpanded) {
-                                item(
-                                    key = "${sectionKey}_song_group_spacer",
-                                    contentType = "artist_section_spacer"
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .animateItem(
-                                                fadeInSpec = tween(durationMillis = 160),
-                                                fadeOutSpec = tween(durationMillis = 120),
-                                                placementSpec = tween(durationMillis = 180)
-                                            )
-                                            .padding(end = scrollbarInset)
-                                            .fillMaxWidth()
-                                            .height(10.dp)
-                                            .background(MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.5f))
-                                    )
-                                }
-
-                                itemsIndexed(
-                                    items = sectionSongs,
-                                    key = { songIndex, song -> "${sectionKey}_song_${song.id}_$songIndex" },
-                                    contentType = { _, _ -> "artist_section_song" }
-                                ) { songIndex, song ->
-                                    ArtistAlbumSectionSongItem(
-                                        modifier = Modifier
-                                            .animateItem(
-                                                fadeInSpec = tween(durationMillis = 180),
-                                                fadeOutSpec = tween(durationMillis = 120),
-                                                placementSpec = tween(durationMillis = 200)
-                                            )
-                                            .padding(end = scrollbarInset),
-                                        song = song,
-                                        songIndex = songIndex,
-                                        songCount = section.songs.size,
-                                        isLastSection = isLastSection,
-                                        isCurrentSong = stablePlayerState.currentSong?.id == song.id,
-                                        isPlaying = stablePlayerState.isPlaying,
-                                        isSelected = song.id in selection.keys,
-                                        isSelectionMode = isSelectionMode,
-                                        onSelectSong = {
-                                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                            selection.toggle(song.id)
-                                        },
-                                        onSongClick = {
-                                            playerViewModel.showAndPlaySong(song, section.songs)
-                                        },
-                                        onSwipeToQueue = swipeToQueue?.let { { it(song) } },
-                                        onMoreOptionsClick = {
-                                            playerViewModel.selectSongForInfo(song)
-                                            showSongInfoBottomSheet = true
-                                        }
-                                    )
-                                }
-                            }
-
-                            item(
-                                key = "${sectionKey}_footer",
-                                contentType = "artist_section_footer"
-                            ) {
-                                // Album cards sit 4dp apart, as one segmented group.
-                                Spacer(modifier = Modifier.height(if (isLastSection) 24.dp else 4.dp))
                             }
                         }
                     }
@@ -665,8 +473,7 @@ fun ArtistDetailScreen(
                                 .align(Alignment.CenterEnd)
                                 .padding(
                                     top = minTopBarHeight + DetailHeroPinnedActionsHeight + 4.dp,
-                                    bottom = listBottomPadding +
-                                        if (isSelectionMode) DetailSongSelectionControlsHeight else 0.dp
+                                    bottom = listBottomPadding
                                 )
                         )
                     }
@@ -722,17 +529,6 @@ fun ArtistDetailScreen(
                         titleStyle = artistNameStyle,
                         titleColor = artistNameColor,
                         metaLine = heroMetaLine
-                    )
-                    DetailSongSelectionControls(
-                        selection = selection,
-                        visibleSongs = { visibleSongs.value },
-                        favoriteSongIds = favoriteIds,
-                        playerViewModel = playerViewModel,
-                        playlistViewModel = playlistViewModel,
-                        bottomBarHeight = bottomBarHeightDp,
-                        modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .padding(bottom = selectionBottomPadding)
                     )
                 }
             }
@@ -852,10 +648,6 @@ fun ArtistDetailScreen(
     }
 }
 
-private val SectionOuterCorner = 24.dp
-private val SectionInnerCorner = 8.dp
-
-private const val ArtistSongsPreviewLimit = 10
 private val ArtistSongPreviewCardWidth = 148.dp
 private val ArtistSongPreviewCardHeight = 170.dp
 private val ArtistSongPreviewArtTargetSize = Size(480, 480)
@@ -863,14 +655,11 @@ private val ArtistSongPreviewShape = RoundedCornerShape(18.dp)
 
 /**
  * The artist's songs as large cover cards, the preview block from the artist reference.
- * The album list below keeps the full, grouped catalogue; "See all" opens every group so the
- * whole list is visible on the page.
+ * Every song is shown; the row scrolls horizontally.
  */
 @Composable
 private fun ArtistSongsSection(
     songs: List<Song>,
-    showAction: Boolean,
-    onActionClick: () -> Unit,
     onSongClick: (Song) -> Unit,
     onSongLongClick: (Song) -> Unit,
     modifier: Modifier = Modifier
@@ -881,31 +670,12 @@ private fun ArtistSongsSection(
             .padding(top = 4.dp, bottom = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = stringResource(R.string.library_tab_songs),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            if (showAction) {
-                FilledTonalButton(
-                    onClick = onActionClick,
-                    modifier = Modifier.heightIn(min = 32.dp),
-                    contentPadding = PaddingValues(horizontal = 16.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.artist_page_see_all_songs),
-                        style = MaterialTheme.typography.labelLarge,
-                        maxLines = 1
-                    )
-                }
-            }
-        }
+        Text(
+            text = stringResource(R.string.library_tab_songs),
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface
+        )
         LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             items(items = songs, key = { it.id }) { song ->
                 ArtistSongPreviewCard(
@@ -982,201 +752,11 @@ private fun ArtistSongPreviewCard(
     }
 }
 
-@Composable
-private fun CollapsibleAlbumSectionHeader(
-    section: ArtistAlbumSection,
-    isExpanded: Boolean,
-    isFirstSection: Boolean,
-    isLastSection: Boolean,
-    onToggleExpanded: () -> Unit,
-    onOpenAlbum: () -> Unit,
-    modifier: Modifier = Modifier,
-    onPlayAlbum: () -> Unit
-) {
-    val expandIconRotation by animateFloatAsState(
-        targetValue = if (isExpanded) 180f else 0f,
-        animationSpec = tween(durationMillis = 260),
-        label = "ArtistAlbumExpandRotation"
-    )
-    val songCountText = formatSongCount(section.songs.size)
-    val subtitle = remember(section.year, section.genre, songCountText) {
-        // The genre goes last so a long one is what gets ellipsized, not the song count.
-        listOfNotNull(
-            section.year?.takeIf { it > 0 }?.toString(),
-            songCountText,
-            section.genre
-        ).joinToString(" • ")
-    }
-
-    val containerColor = MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.5f)
-    // Album cards form one segmented group: only the group's outer corners stay round.
-    val top = if (isFirstSection) SectionOuterCorner else SectionInnerCorner
-    val bottom = when {
-        isExpanded -> 0.dp
-        isLastSection -> SectionOuterCorner
-        else -> SectionInnerCorner
-    }
-    val shape = remember(top, bottom) {
-        AbsoluteSmoothCornerShape(
-            cornerRadiusTR = top, smoothnessAsPercentTR = 60,
-            cornerRadiusTL = top, smoothnessAsPercentTL = 60,
-            cornerRadiusBR = bottom, smoothnessAsPercentBR = 60,
-            cornerRadiusBL = bottom, smoothnessAsPercentBL = 60
-        )
-    }
-
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(containerColor, shape)
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(shape)
-                .clickable(onClick = onToggleExpanded)
-                .padding(horizontal = 14.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            val canOpenAlbum = section.albumId != 0L && section.albumId != -1L
-            val openAlbumLabel = stringResource(
-                R.string.cd_open_album_title,
-                section.title
-            )
-            SmartImage(
-                model = section.albumArtUriString,
-                contentDescription = if (canOpenAlbum) openAlbumLabel else section.title,
-                targetSize = SmartImageCompactListTargetSize,
-                modifier = Modifier
-                    .size(52.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .then(
-                        if (canOpenAlbum) {
-                            Modifier.clickable(
-                                role = Role.Button,
-                                onClickLabel = openAlbumLabel,
-                                onClick = onOpenAlbum
-                            )
-                        } else {
-                            Modifier
-                        }
-                    )
-            )
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = section.title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.albumTitleMarquee(),
-                    maxLines = 1,
-                    softWrap = false
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            FilledTonalIconButton(
-                onClick = onPlayAlbum,
-                colors = IconButtonDefaults.filledTonalIconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer
-                )
-            ) {
-                Icon(Icons.Rounded.PlayArrow, contentDescription = stringResource(R.string.cd_play_title, section.title))
-            }
-            Icon(
-                imageVector = Icons.Rounded.ExpandMore,
-                contentDescription = if (isExpanded) {
-                    stringResource(R.string.cd_collapse_title, section.title)
-                } else {
-                    stringResource(R.string.cd_expand_title, section.title)
-                },
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.graphicsLayer {
-                    rotationZ = expandIconRotation
-                }
-            )
-        }
-    }
-}
-
-@Composable
-private fun ArtistAlbumSectionSongItem(
-    modifier: Modifier = Modifier,
-    song: Song,
-    songIndex: Int,
-    songCount: Int,
-    isLastSection: Boolean,
-    isCurrentSong: Boolean,
-    isPlaying: Boolean,
-    isSelected: Boolean,
-    isSelectionMode: Boolean,
-    onSelectSong: () -> Unit,
-    onSongClick: () -> Unit,
-    onSwipeToQueue: (() -> Unit)?,
-    onMoreOptionsClick: () -> Unit
-) {
-    val isLastSong = songIndex == songCount - 1
-
-    val songItemShape = getSegmentedItemShape(
-        index = songIndex,
-        count = songCount,
-        outerRadius = SegmentedItemShapeDefaults.CardOuterCornerRadius
-    )
-
-    val containerShape = remember(isLastSong, isLastSection) {
-        if (isLastSong) {
-            val bottom = if (isLastSection) SectionOuterCorner else SectionInnerCorner
-            AbsoluteSmoothCornerShape(
-                cornerRadiusTR = 0.dp, smoothnessAsPercentTR = 0,
-                cornerRadiusTL = 0.dp, smoothnessAsPercentTL = 0,
-                cornerRadiusBR = bottom, smoothnessAsPercentBR = 60,
-                cornerRadiusBL = bottom, smoothnessAsPercentBL = 60
-            )
-        } else {
-            RectangleShape
-        }
-    }
-
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.5f), containerShape)
-            .padding(horizontal = 8.dp)
-    ) {
-        Column {
-            if (songIndex > 0) {
-                Spacer(modifier = Modifier.height(4.dp))
-            }
-
-            EnhancedSongListItem(
-                modifier = Modifier.fillMaxWidth(),
-                song = song,
-                isCurrentSong = isCurrentSong,
-                isPlaying = isPlaying,
-                isSelected = isSelected,
-                isSelectionMode = isSelectionMode,
-                onLongPress = onSelectSong,
-                showAlbumArt = false,
-                customShape = songItemShape,
-                onSwipeToQueue = onSwipeToQueue,
-                onMoreOptionsClick = { onMoreOptionsClick() },
-                onClick = onSongClick
-            )
-
-            if (isLastSong) {
-                Spacer(modifier = Modifier.height(8.dp))
-            }
-        }
-    }
-}
+/** Height of the blurred lower edge that melts the artist picture into the page. */
+private val ArtistHeaderBlurBand = 140.dp
+private val ArtistHeaderBlurRadius = 28.dp
+/** How far the sharp picture runs into the blurred band, hiding the seam between them. */
+private val ArtistHeaderBlurOverlap = 48.dp
 
 @Composable
 private fun ArtistHeaderBackdrop(
@@ -1191,11 +771,11 @@ private fun ArtistHeaderBackdrop(
     val displayUrl = effectiveImageUrl?.takeIf { it.isNotBlank() }
     val headerOverlayBrush = remember(surfaceColor, expandedContentAlpha) {
         Brush.verticalGradient(
-            colors = listOf(
-                Color.Transparent,
-                surfaceColor.copy(alpha = 0.24f * expandedContentAlpha),
-                surfaceColor.copy(alpha = 0.84f * expandedContentAlpha),
-                surfaceColor
+            colorStops = arrayOf(
+                0f to Color.Transparent,
+                0.45f to surfaceColor.copy(alpha = 0.10f * expandedContentAlpha),
+                0.75f to surfaceColor.copy(alpha = 0.55f * expandedContentAlpha),
+                1f to surfaceColor
             )
         )
     }
@@ -1207,16 +787,53 @@ private fun ArtistHeaderBackdrop(
             .clipToBounds()
     ) {
         if (!displayUrl.isNullOrEmpty()) {
-            SmartImage(
-                model = displayUrl,
-                contentDescription = artistName,
-                contentScale = ContentScale.Crop,
-                targetSize = headerImageRequestSize,
-                allowHardware = true,
-                crossfadeDurationMillis = 0,
-                alpha = expandedContentAlpha,
-                modifier = Modifier.fillMaxSize()
-            )
+            // The whole picture, fitted instead of cropped; the page colour fills the sides.
+            // Its lower edge is blurred and then faded into the page, so the artwork ends
+            // softly instead of on a cut line.
+            val blurBand = ArtistHeaderBlurBand.coerceAtMost(headerHeight / 3)
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(blurBand)
+                    .align(Alignment.BottomCenter)
+                    .clipToBounds()
+            ) {
+                SmartImage(
+                    model = displayUrl,
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    targetSize = headerImageRequestSize,
+                    allowHardware = true,
+                    crossfadeDurationMillis = 0,
+                    alpha = expandedContentAlpha,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .requiredHeight(headerHeight)
+                        // The band is the bottom of the same picture.
+                        .offset(y = blurBand - headerHeight)
+                        // A no-op before Android 12; the fade below still ends the picture softly.
+                        .blur(ArtistHeaderBlurRadius)
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height((headerHeight - blurBand + ArtistHeaderBlurOverlap).coerceAtMost(headerHeight))
+                    .clipToBounds()
+            ) {
+                SmartImage(
+                    model = displayUrl,
+                    contentDescription = artistName,
+                    contentScale = ContentScale.Fit,
+                    targetSize = headerImageRequestSize,
+                    allowHardware = true,
+                    crossfadeDurationMillis = 0,
+                    alpha = expandedContentAlpha,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .requiredHeight(headerHeight)
+                )
+            }
         } else {
             MusicIconPattern(
                 modifier = Modifier
@@ -1275,6 +892,12 @@ private fun artistNameTextStyle(fontFamily: FontFamily, fontSizeSp: Float): Text
         fontSize = fontSizeSp.sp,
         lineHeight = 0.92.em,
         letterSpacing = (-0.02).em,
+        // White on a picture: a soft shadow keeps the name legible over light artwork.
+        shadow = Shadow(
+            color = Color.Black.copy(alpha = 0.35f),
+            offset = Offset(0f, 2f),
+            blurRadius = 12f
+        ),
         platformStyle = PlatformTextStyle(includeFontPadding = false)
     )
 
@@ -1298,7 +921,7 @@ private fun SharedArtistTopBarProbe(
     val displayName = remember(artist.name) { artist.name.uppercase() }
     val surfaceColor = MaterialTheme.colorScheme.surface
     val statusBarColor =
-        if (LocalMeloaMusicDarkTheme.current) Color.Black.copy(alpha = 0.6f)
+        if (surfaceColor.luminance() < 0.5f) Color.Black.copy(alpha = 0.6f)
         else Color.White.copy(alpha = 0.4f)
     val solidAlpha = (collapseFraction * 2f).coerceIn(0f, 1f)
     val statusBarBrush = remember(statusBarColor) {
@@ -1403,7 +1026,7 @@ private fun CustomCollapsingTopBar(
     onClearCustomImage: () -> Unit
 ) {
     val surfaceColor = MaterialTheme.colorScheme.surface
-    val statusBarColor = if (LocalMeloaMusicDarkTheme.current) Color.Black.copy(alpha = 0.6f) else Color.White.copy(alpha = 0.4f)
+    val statusBarColor = if (surfaceColor.luminance() < 0.5f) Color.Black.copy(alpha = 0.6f) else Color.White.copy(alpha = 0.4f)
 
     val fabScale = 1f - collapseFraction
     val backgroundAlpha = collapseFraction
