@@ -893,15 +893,14 @@ private fun ArtistSongsSection(
                 color = MaterialTheme.colorScheme.onSurface
             )
             if (showAction) {
-                val height = ButtonDefaults.ExtraSmallContainerHeight
                 FilledTonalButton(
                     onClick = onActionClick,
-                    modifier = Modifier.heightIn(min = height),
-                    contentPadding = ButtonDefaults.contentPaddingFor(height)
+                    modifier = Modifier.heightIn(min = 32.dp),
+                    contentPadding = PaddingValues(horizontal = 16.dp)
                 ) {
                     Text(
                         text = stringResource(R.string.artist_page_see_all_songs),
-                        style = ButtonDefaults.textStyleFor(height),
+                        style = MaterialTheme.typography.labelLarge,
                         maxLines = 1
                     )
                 }
