@@ -9,6 +9,9 @@
 
     <string name="artist_page_expand_all_albums">Expand all</string>
 
+    <!-- Button on the Songs preview of an artist's page; opens the full song list -->
+    <string name="artist_page_see_all_songs">See all</string>
+
     <!-- Settings > Library > Artists, and the album list of an artist's page -->
     <string name="artist_page_settings_section">Artist Page</string>
 </resources>

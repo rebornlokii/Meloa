@@ -30,8 +30,11 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -49,8 +52,6 @@ import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.SurroundSound
-import androidx.compose.material.icons.rounded.UnfoldLess
-import androidx.compose.material.icons.rounded.UnfoldMore
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -111,7 +112,6 @@ import com.meloa.music.presentation.viewmodel.ArtistAlbumSection
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
 import com.meloa.music.presentation.viewmodel.collapseKey
 import com.meloa.music.presentation.viewmodel.isAlbumSectionExpanded
-import com.meloa.music.presentation.viewmodel.isAnyAlbumSectionExpanded
 import com.meloa.music.presentation.viewmodel.PlaylistViewModel
 import com.meloa.music.utils.formatSongCount
 import com.meloa.music.utils.shapes.RoundedStarShape
@@ -341,6 +341,9 @@ fun ArtistDetailScreen(
                     val artist = uiState.artist!!
                     val songs = uiState.songs
                     val artistDurationMs = remember(songs) { songs.sumOf { it.duration } }
+                    // A horizontal preview of the catalogue; the album sections below hold the
+                    // full list.
+                    val artistSongsPreview = remember(songs) { songs.take(ArtistSongsPreviewLimit) }
                     val currentTopBarHeightDp = with(density) { topBarHeight.value.toDp() }
 
                     val albumSections = uiState.albumSections
@@ -469,21 +472,6 @@ fun ArtistDetailScreen(
                             }
                         }
                     }
-                    // Derived and read only by the summary row: this scope recomposes on every
-                    // frame of the header collapse, which should not re-check every album.
-                    val anySectionExpanded = remember(
-                        albumExpansionOverrides,
-                        visibleSectionKeys,
-                        albumsCollapsedByDefault
-                    ) {
-                        derivedStateOf {
-                            isAnyAlbumSectionExpanded(
-                                sectionKeys = visibleSectionKeys,
-                                overrides = albumExpansionOverrides.value,
-                                collapsedByDefault = albumsCollapsedByDefault
-                            )
-                        }
-                    }
 
                     val isScrollbarEnabled = LocalShowScrollbar.current
                     val showScrollBar by remember(isScrollbarEnabled) {
@@ -541,27 +529,32 @@ fun ArtistDetailScreen(
                             )
                         }
                         if (songs.isNotEmpty()) {
+                            item(key = "artist_songs_preview", contentType = "artist_songs_preview") {
+                                ArtistSongsSection(
+                                    songs = artistSongsPreview,
+                                    showAction = visibleSections.isNotEmpty(),
+                                    onActionClick = {
+                                        viewModel.setAllAlbumSectionsExpanded(true)
+                                    },
+                                    onSongClick = { song ->
+                                        playerViewModel.showAndPlaySong(song, songs)
+                                    },
+                                    onSongLongClick = { song ->
+                                        playerViewModel.selectSongForInfo(song)
+                                        showSongInfoBottomSheet = true
+                                    },
+                                    modifier = Modifier.padding(end = scrollbarInset)
+                                )
+                            }
                             item(key = "artist_songs_summary", contentType = "detail_songs_summary") {
-                                Row(
+                                DetailSongsSummary(
+                                    songCount = songs.size,
+                                    durationMs = artistDurationMs,
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(start = 8.dp, bottom = 12.dp)
-                                        .padding(end = scrollbarInset),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    DetailSongsSummary(
-                                        songCount = songs.size,
-                                        durationMs = artistDurationMs,
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                    if (albumCount > 1) {
-                                        val anyExpanded = anySectionExpanded.value
-                                        ArtistAlbumsExpandAllButton(
-                                            anyExpanded = anyExpanded,
-                                            onClick = { viewModel.setAllAlbumSectionsExpanded(!anyExpanded) }
-                                        )
-                                    }
-                                }
+                                        .padding(end = scrollbarInset)
+                                )
                             }
                         }
                         visibleSections.forEachIndexed { index, section ->
@@ -862,32 +855,131 @@ fun ArtistDetailScreen(
 private val SectionOuterCorner = 24.dp
 private val SectionInnerCorner = 8.dp
 
-/** "Collapse all" while any album shows its songs, "Expand all" once every album is collapsed. */
+private const val ArtistSongsPreviewLimit = 10
+private val ArtistSongPreviewCardWidth = 148.dp
+private val ArtistSongPreviewCardHeight = 170.dp
+private val ArtistSongPreviewArtTargetSize = Size(480, 480)
+private val ArtistSongPreviewShape = RoundedCornerShape(18.dp)
+
+/**
+ * The artist's songs as large cover cards, the preview block from the artist reference.
+ * The album list below keeps the full, grouped catalogue; "See all" opens every group so the
+ * whole list is visible on the page.
+ */
 @Composable
-private fun ArtistAlbumsExpandAllButton(
-    anyExpanded: Boolean,
-    onClick: () -> Unit,
+private fun ArtistSongsSection(
+    songs: List<Song>,
+    showAction: Boolean,
+    onActionClick: () -> Unit,
+    onSongClick: (Song) -> Unit,
+    onSongLongClick: (Song) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val height = ButtonDefaults.ExtraSmallContainerHeight
-    TextButton(
-        onClick = onClick,
-        modifier = modifier.heightIn(min = height),
-        contentPadding = ButtonDefaults.contentPaddingFor(height, hasStartIcon = true)
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(top = 4.dp, bottom = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Icon(
-            imageVector = if (anyExpanded) Icons.Rounded.UnfoldLess else Icons.Rounded.UnfoldMore,
-            contentDescription = null,
-            modifier = Modifier.size(ButtonDefaults.iconSizeFor(height))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.library_tab_songs),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            if (showAction) {
+                val height = ButtonDefaults.ExtraSmallContainerHeight
+                FilledTonalButton(
+                    onClick = onActionClick,
+                    modifier = Modifier.heightIn(min = height),
+                    contentPadding = ButtonDefaults.contentPaddingFor(height)
+                ) {
+                    Text(
+                        text = stringResource(R.string.artist_page_see_all_songs),
+                        style = ButtonDefaults.textStyleFor(height),
+                        maxLines = 1
+                    )
+                }
+            }
+        }
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            items(items = songs, key = { it.id }) { song ->
+                ArtistSongPreviewCard(
+                    song = song,
+                    onClick = { onSongClick(song) },
+                    onLongClick = { onSongLongClick(song) }
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun ArtistSongPreviewCard(
+    song: Song,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier
+            .width(ArtistSongPreviewCardWidth)
+            .height(ArtistSongPreviewCardHeight)
+            .clip(ArtistSongPreviewShape)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+        shape = ArtistSongPreviewShape,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
         )
-        Spacer(modifier = Modifier.width(ButtonDefaults.iconSpacingFor(height)))
-        Text(
-            text = stringResource(
-                if (anyExpanded) R.string.artist_page_collapse_all_albums else R.string.artist_page_expand_all_albums
-            ),
-            style = ButtonDefaults.textStyleFor(height),
-            maxLines = 1
-        )
+    ) {
+        Box(modifier = Modifier.fillMaxSize()) {
+            SmartImage(
+                model = song.albumArtUriString,
+                contentDescription = stringResource(R.string.cd_album_art_for_title, song.title),
+                targetSize = ArtistSongPreviewArtTargetSize,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            0f to Color.Transparent,
+                            0.42f to Color.Transparent,
+                            1f to Color.Black.copy(alpha = 0.82f)
+                        )
+                    )
+            )
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 10.dp)
+            ) {
+                Text(
+                    text = song.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = song.album.ifBlank { song.displayArtist },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.White.copy(alpha = 0.78f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
     }
 }
 
