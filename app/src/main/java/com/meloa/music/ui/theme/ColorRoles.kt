@@ -6,6 +6,8 @@ import android.graphics.Bitmap
 import android.util.LruCache
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.isSpecified
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.ColorUtils
 import com.meloa.music.presentation.viewmodel.ColorSchemePair
@@ -24,6 +26,7 @@ import androidx.core.graphics.scale
 import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.roundToInt
 
 data class ColorScoringConfig(
@@ -156,13 +159,14 @@ fun generateColorSchemeFromSeed(
         if (shouldForceNeutral) {
             ColorSchemePair(
                 light = lightScheme.toGrayscaleColorScheme(),
-                dark = darkScheme.toGrayscaleColorScheme()
+                dark = darkScheme.toGrayscaleColorScheme(),
+                seedColor = seedColor
             )
         } else {
-            ColorSchemePair(lightScheme, darkScheme)
+            ColorSchemePair(lightScheme, darkScheme, seedColor = seedColor)
         }
     }.getOrElse {
-        ColorSchemePair(LightColorScheme, DarkColorScheme)
+        ColorSchemePair(LightColorScheme, DarkColorScheme, seedColor = seedColor)
     }
 }
 
@@ -171,11 +175,51 @@ fun generateMonochromeColorSchemeFromSeed(seedColor: Color): ColorSchemePair {
         val sourceHct = Hct.fromInt(seedColor.toArgb())
         ColorSchemePair(
             light = SchemeMonochrome(sourceHct, false, 0.0).toComposeColorScheme(),
-            dark = SchemeMonochrome(sourceHct, true, 0.0).toComposeColorScheme()
+            dark = SchemeMonochrome(sourceHct, true, 0.0).toComposeColorScheme(),
+            seedColor = seedColor
         )
     }.getOrElse {
-        ColorSchemePair(LightColorScheme, DarkColorScheme)
+        ColorSchemePair(LightColorScheme, DarkColorScheme, seedColor = seedColor)
     }
+}
+
+private const val ARTWORK_TEXT_MIN_CONTRAST = 4.5
+private const val ARTWORK_TEXT_TONE_STEP = 2.0
+
+/**
+ * Makes an artwork-derived accent usable as text on [background] without losing the artwork's
+ * colour: when the pair is below [minContrastRatio], the accent's HCT tone walks away from the
+ * background until it clears the threshold, keeping its hue and chroma. This is what lets the
+ * artist page write the name in the image's dominant colour even though the page surface is
+ * generated from that same colour.
+ */
+fun readableArtworkTextColor(
+    accent: Color,
+    background: Color,
+    minContrastRatio: Double = ARTWORK_TEXT_MIN_CONTRAST
+): Color {
+    if (!accent.isSpecified) {
+        return if (background.luminance() < 0.5f) Color.White else Color.Black
+    }
+    if (contrastRatio(accent, background) >= minContrastRatio) return accent
+
+    val hct = Hct.fromInt(accent.toArgb())
+    val lighten = background.luminance() < 0.5f
+    var tone = hct.tone
+    while (tone > 0.0 && tone < 100.0) {
+        tone = (tone + if (lighten) ARTWORK_TEXT_TONE_STEP else -ARTWORK_TEXT_TONE_STEP)
+            .coerceIn(0.0, 100.0)
+        val candidate = Color(Hct.from(hct.hue, hct.chroma, tone).toInt())
+        if (contrastRatio(candidate, background) >= minContrastRatio) return candidate
+    }
+    return if (lighten) Color.White else Color.Black
+}
+
+private fun contrastRatio(foreground: Color, background: Color): Double {
+    val foregroundLuminance = foreground.luminance().toDouble()
+    val backgroundLuminance = background.luminance().toDouble()
+    return (max(foregroundLuminance, backgroundLuminance) + 0.05) /
+        (min(foregroundLuminance, backgroundLuminance) + 0.05)
 }
 
 internal fun selectSeedColorArgbFromPixels(

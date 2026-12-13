@@ -65,6 +65,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.lerp as lerpColor
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -79,7 +80,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
-import com.meloa.music.ui.theme.RoundedSans
+import com.meloa.music.ui.theme.ArtistNameSans
+import com.meloa.music.ui.theme.readableArtworkTextColor
 import com.meloa.music.ui.theme.LocalShowScrollbar
 import com.meloa.music.ui.theme.MeloaMusicStatusBarStyle
 import androidx.compose.ui.unit.lerp
@@ -120,7 +122,13 @@ import androidx.compose.ui.unit.IntOffset
 import kotlinx.coroutines.delay
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextGeometricTransform
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
@@ -345,6 +353,27 @@ fun ArtistDetailScreen(
                             .roundToInt()
                             .coerceAtLeast(0)
                     }
+                    // The name wears the artwork's dominant colour, pulled to a tone that can be
+                    // read on the surface generated from that same colour.
+                    val artistNameColor = remember(
+                        artistColorSchemePair?.seedColor,
+                        artistColorScheme.primary,
+                        artistColorScheme.surface
+                    ) {
+                        readableArtworkTextColor(
+                            accent = artistColorSchemePair?.seedColor
+                                ?.takeIf { it.isSpecified }
+                                ?: artistColorScheme.primary,
+                            background = artistColorScheme.surface
+                        )
+                    }
+                    val artistNameStyle = rememberArtistNameDisplayStyle(
+                        name = artist.name,
+                        maxWidth = (
+                            configuration.screenWidthDp.dp -
+                                if (useNavigationRail) 80.dp else 0.dp
+                            ) - 48.dp
+                    )
                     val heroDock = rememberDetailHeroDock(
                         heroTopPx = {
                             if (lazyListState.firstVisibleItemIndex == 0) {
@@ -360,7 +389,8 @@ fun ArtistDetailScreen(
                         collapsedBarBottom = minTopBarHeight,
                         hasBarSubtitle = true,
                         // The bar keeps the image menu on the right.
-                        collapsedTitleEndPadding = 88.dp
+                        collapsedTitleEndPadding = 88.dp,
+                        titleStyle = artistNameStyle
                     )
                     val artistMenuActions = rememberSongCollectionMenuActions(
                         onAddToPlaylist = { showArtistPlaylistSheet = true },
@@ -400,6 +430,13 @@ fun ArtistDetailScreen(
                         stringResource(R.string.detail_hero_album_count_one)
                     } else {
                         stringResource(R.string.detail_hero_album_count_many, albumCount)
+                    }
+                    // One line under the name, as in the artist mock: "3 Albums · 3 Songs".
+                    val songCountLabel = formatSongCount(songs.size)
+                    val heroMetaLine = if (albumCount > 0) {
+                        "$albumCountLabel · $songCountLabel"
+                    } else {
+                        null
                     }
                     val albumsCollapsedByDefault = uiState.albumsCollapsedByDefault
                     val isSectionExpanded: (String) -> Boolean = remember(
@@ -488,15 +525,17 @@ fun ArtistDetailScreen(
                         item(key = "artist_hero", contentType = "artist_hero") {
                             MediaDetailHero(
                                 title = artist.name,
-                                // Song count and total length live in the summary above the list.
-                                metaLine = albumCountLabel.takeIf { albumCount > 0 },
+                                // Albums and songs, the compact summary above the list.
+                                metaLine = heroMetaLine,
                                 onShuffle = onHeroShuffle,
                                 onPlay = onHeroPlay,
                                 playState = heroPlayState,
                                 menuActions = artistMenuActions,
                                 enabled = songs.isNotEmpty(),
                                 modifier = Modifier.padding(bottom = 8.dp),
-                                dock = heroDock
+                                dock = heroDock,
+                                titleStyle = artistNameStyle,
+                                titleColor = artistNameColor
                             )
                         }
                         if (songs.isNotEmpty()) {
@@ -646,6 +685,7 @@ fun ArtistDetailScreen(
                             subtitleAlpha = heroDock.barSubtitleAlpha,
                             containerAlpha = maxOf(barContainerAlpha, heroDock.barContainerAlpha),
                             headerHeight = currentTopBarHeightDp,
+                            titleColor = artistNameColor,
                             hasCustomImage = !artist.customImageUri.isNullOrBlank(),
                             onBackPressed = onBack,
                             onChangeImage = { imagePickerLauncher.launch("image/*") },
@@ -684,7 +724,9 @@ fun ArtistDetailScreen(
                         menuActions = artistMenuActions,
                         playState = heroPlayState,
                         enabled = songs.isNotEmpty(),
-                        metaLine = albumCountLabel.takeIf { albumCount > 0 }
+                        titleStyle = artistNameStyle,
+                        titleColor = artistNameColor,
+                        metaLine = heroMetaLine
                     )
                     DetailSongSelectionControls(
                         selection = selection,
@@ -1100,6 +1142,49 @@ private fun ArtistHeaderBackdrop(
 /** How far the hero rides up over the bottom of the expanded artist header. */
 private val ArtistHeroHeaderOverlap = 120.dp
 
+private const val ArtistNameMaxFontSizeSp = 96f
+private const val ArtistNameMinFontSizeSp = 32f
+
+/**
+ * Lays the artist name out as the page's display element: Google Sans Flex at the widest,
+ * heaviest, roundest setting, scaled down from [ArtistNameMaxFontSizeSp] only as far as needed
+ * to keep the name on one line. Passing the resulting size into the hero dock keeps the title
+ * proportional while it travels into the collapsed bar.
+ */
+@Composable
+private fun rememberArtistNameDisplayStyle(name: String, maxWidth: Dp): TextStyle {
+    val fontFamily = ArtistNameSans
+    val measurer = rememberTextMeasurer()
+    // A hair of slack so rounding in the real text layout never wraps a fitted line.
+    val maxWidthPx = with(LocalDensity.current) { (maxWidth - 4.dp).toPx() }.coerceAtLeast(1f)
+    return remember(name, fontFamily, maxWidthPx, measurer) {
+        val maxStyle = artistNameTextStyle(fontFamily, ArtistNameMaxFontSizeSp)
+        val intrinsicWidth = measurer.measure(
+            text = AnnotatedString(name),
+            style = maxStyle,
+            maxLines = 1,
+            softWrap = false
+        ).size.width.toFloat()
+        val fittedSizeSp = if (intrinsicWidth <= 0f || intrinsicWidth <= maxWidthPx) {
+            ArtistNameMaxFontSizeSp
+        } else {
+            (ArtistNameMaxFontSizeSp * maxWidthPx / intrinsicWidth)
+                .coerceAtLeast(ArtistNameMinFontSizeSp)
+        }
+        artistNameTextStyle(fontFamily, fittedSizeSp)
+    }
+}
+
+private fun artistNameTextStyle(fontFamily: FontFamily, fontSizeSp: Float): TextStyle =
+    TextStyle(
+        fontFamily = fontFamily,
+        fontWeight = FontWeight(1000),
+        fontSize = fontSizeSp.sp,
+        lineHeight = 0.92.em,
+        letterSpacing = (-0.02).em,
+        platformStyle = PlatformTextStyle(includeFontPadding = false)
+    )
+
 @Composable
 private fun SharedArtistTopBarProbe(
     artist: Artist,
@@ -1109,6 +1194,7 @@ private fun SharedArtistTopBarProbe(
     subtitleAlpha: Float,
     containerAlpha: Float,
     headerHeight: Dp,
+    titleColor: Color,
     hasCustomImage: Boolean,
     onBackPressed: () -> Unit,
     onChangeImage: () -> Unit,
@@ -1160,9 +1246,9 @@ private fun SharedArtistTopBarProbe(
             expandedTitleEndPadding = 88.dp,
             containerHeightRange = 112.dp to 56.dp,
             titleStyle = MaterialTheme.typography.headlineMedium.copy(
-                fontFamily = RoundedSans,
-                fontWeight = FontWeight.SemiBold,
-                textGeometricTransform = TextGeometricTransform(scaleX = 1.08f)
+                fontFamily = ArtistNameSans,
+                fontWeight = FontWeight(1000),
+                letterSpacing = (-0.02).em
             ),
             titleScaleRange = 1f to 1f,
             titleFontSizeRange = 30.sp to 18.sp,
@@ -1171,7 +1257,7 @@ private fun SharedArtistTopBarProbe(
             expandedSubtitleMaxLines = 1,
             // The hero title docks into this slot itself (DetailHeroFloatingLayer); the bar's
             // own title only shows for titles too long to dock.
-            contentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = titleAlpha),
+            contentColor = titleColor.copy(alpha = titleAlpha),
             subtitleColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = subtitleAlpha),
             fadeSubtitleOnCollapse = false,
             syncStatusBarWithContainer = false,
