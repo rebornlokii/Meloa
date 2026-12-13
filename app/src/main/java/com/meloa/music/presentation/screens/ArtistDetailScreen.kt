@@ -353,8 +353,9 @@ fun ArtistDetailScreen(
                             .roundToInt()
                             .coerceAtLeast(0)
                     }
-                    // The name wears the artwork's dominant colour, pulled to a tone that can be
-                    // read on the surface generated from that same colour.
+                    // The page writes the name as a display word: the artwork's dominant colour
+                    // on the generated surface, set in wide, heavy capitals like the reference.
+                    val artistDisplayName = remember(artist.name) { artist.name.uppercase() }
                     val artistNameColor = remember(
                         artistColorSchemePair?.seedColor,
                         artistColorScheme.primary,
@@ -367,12 +368,13 @@ fun ArtistDetailScreen(
                             background = artistColorScheme.surface
                         )
                     }
+                    // The hero text sits inside the list's 16dp side padding and its own 8dp
+                    // inset; the navigation rail takes another 80dp when the window is wide.
+                    val artistNameMaxWidth = configuration.screenWidthDp.dp -
+                        (if (useNavigationRail) 80.dp else 0.dp) - 48.dp
                     val artistNameStyle = rememberArtistNameDisplayStyle(
-                        name = artist.name,
-                        maxWidth = (
-                            configuration.screenWidthDp.dp -
-                                if (useNavigationRail) 80.dp else 0.dp
-                            ) - 48.dp
+                        name = artistDisplayName,
+                        maxWidth = artistNameMaxWidth
                     )
                     val heroDock = rememberDetailHeroDock(
                         heroTopPx = {
@@ -431,10 +433,10 @@ fun ArtistDetailScreen(
                     } else {
                         stringResource(R.string.detail_hero_album_count_many, albumCount)
                     }
-                    // One line under the name, as in the artist mock: "3 Albums · 3 Songs".
+                    // One line under the name, as in the artist mock: "3 Albums • 3 Songs".
                     val songCountLabel = formatSongCount(songs.size)
                     val heroMetaLine = if (albumCount > 0) {
-                        "$albumCountLabel · $songCountLabel"
+                        "$albumCountLabel • $songCountLabel"
                     } else {
                         null
                     }
@@ -524,7 +526,7 @@ fun ArtistDetailScreen(
                     ) {
                         item(key = "artist_hero", contentType = "artist_hero") {
                             MediaDetailHero(
-                                title = artist.name,
+                                title = artistDisplayName,
                                 // Albums and songs, the compact summary above the list.
                                 metaLine = heroMetaLine,
                                 onShuffle = onHeroShuffle,
@@ -716,7 +718,7 @@ fun ArtistDetailScreen(
                     }
 
                     DetailHeroFloatingLayer(
-                        title = artist.name,
+                        title = artistDisplayName,
                         dock = heroDock,
                         listState = lazyListState,
                         onShuffle = onHeroShuffle,
@@ -1201,6 +1203,8 @@ private fun SharedArtistTopBarProbe(
     onClearCustomImage: () -> Unit
 ) {
     var showImageMenu by remember { mutableStateOf(false) }
+    // Matches the hero title, which the floating layer docks into the bar's slot.
+    val displayName = remember(artist.name) { artist.name.uppercase() }
     val surfaceColor = MaterialTheme.colorScheme.surface
     val statusBarColor =
         if (LocalMeloaMusicDarkTheme.current) Color.Black.copy(alpha = 0.6f)
@@ -1232,7 +1236,7 @@ private fun SharedArtistTopBarProbe(
         )
 
         CollapsibleCommonTopBar(
-            title = artist.name,
+            title = displayName,
             subtitle = formatSongCount(songsCount),
             collapseFraction = collapseFraction,
             headerHeight = headerHeight,

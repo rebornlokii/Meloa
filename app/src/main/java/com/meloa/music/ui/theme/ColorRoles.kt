@@ -198,9 +198,7 @@ fun readableArtworkTextColor(
     background: Color,
     minContrastRatio: Double = ARTWORK_TEXT_MIN_CONTRAST
 ): Color {
-    if (!accent.isSpecified) {
-        return if (background.luminance() < 0.5f) Color.White else Color.Black
-    }
+    if (!accent.isSpecified) return bestOpaqueContrast(background)
     if (contrastRatio(accent, background) >= minContrastRatio) return accent
 
     val hct = Hct.fromInt(accent.toArgb())
@@ -212,8 +210,16 @@ fun readableArtworkTextColor(
         val candidate = Color(Hct.from(hct.hue, hct.chroma, tone).toInt())
         if (contrastRatio(candidate, background) >= minContrastRatio) return candidate
     }
-    return if (lighten) Color.White else Color.Black
+    return bestOpaqueContrast(background)
 }
+
+/** Black or white, whichever stands out more on [background] (mid tones fail every tint). */
+private fun bestOpaqueContrast(background: Color): Color =
+    if (contrastRatio(Color.White, background) >= contrastRatio(Color.Black, background)) {
+        Color.White
+    } else {
+        Color.Black
+    }
 
 private fun contrastRatio(foreground: Color, background: Color): Double {
     val foregroundLuminance = foreground.luminance().toDouble()
