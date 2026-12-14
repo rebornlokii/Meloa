@@ -45,12 +45,16 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
@@ -182,8 +186,9 @@ fun ArtistDetailScreen(
 
     val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val minTopBarHeight = 64.dp + statusBarHeight
-    // Tall enough to show the whole artist picture rather than a cropped band of it.
-    val maxTopBarHeight = 360.dp
+    // Tall enough that the picture dissolves into the page well above the name instead of
+    // ending on an edge right behind it, but never more than half of a short screen.
+    val maxTopBarHeight = minOf(400.dp, configuration.screenHeightDp.dp * 0.55f)
 
     val minTopBarHeightPx = with(density) { minTopBarHeight.toPx() }
     val maxTopBarHeightPx = with(density) { maxTopBarHeight.toPx() }
@@ -752,11 +757,43 @@ private fun ArtistSongPreviewCard(
     }
 }
 
-/** Height of the blurred lower edge that melts the artist picture into the page. */
-private val ArtistHeaderBlurBand = 140.dp
-private val ArtistHeaderBlurRadius = 28.dp
-/** How far the sharp picture runs into the blurred band, hiding the seam between them. */
-private val ArtistHeaderBlurOverlap = 48.dp
+/** Radius of the out-of-focus copy that takes over as the sharp artist picture fades out. */
+private val ArtistHeaderBlurRadius = 32.dp
+
+/**
+ * The artist picture dissolves into the page over the lower part of the header instead of
+ * ending on an edge. Each array holds stops (0 at the top of the header, 1 at its bottom)
+ * paired with the alpha of one layer, so the layers hand over to each other: sharp picture,
+ * out-of-focus picture, page colour.
+ */
+private val ArtistHeaderSharpStops = arrayOf(0f to 1f, 0.30f to 1f, 0.60f to 0f)
+private val ArtistHeaderBlurStops = arrayOf(0.18f to 0f, 0.52f to 1f, 0.68f to 1f, 0.80f to 0f)
+private val ArtistHeaderWashStops = arrayOf(
+    0f to 0f,
+    0.42f to 0f,
+    0.58f to 0.35f,
+    0.72f to 0.85f,
+    0.80f to 1f,
+    1f to 1f
+)
+
+/** Turns alpha stops into the brush that punches them out of a layer (see [fadeWith]). */
+private fun alphaMask(stops: Array<Pair<Float, Float>>): Brush = Brush.verticalGradient(
+    colorStops = Array(stops.size) { index ->
+        stops[index].first to Color.White.copy(alpha = stops[index].second)
+    }
+)
+
+/**
+ * Fades the layer along [mask] instead of ending it on a hard edge: the gradient's alpha is
+ * punched out of an offscreen copy, which is what lets the artwork melt into the page.
+ */
+private fun Modifier.fadeWith(mask: Brush): Modifier = this
+    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+    .drawWithContent {
+        drawContent()
+        drawRect(brush = mask, blendMode = BlendMode.DstIn)
+    }
 
 @Composable
 private fun ArtistHeaderBackdrop(
@@ -769,14 +806,14 @@ private fun ArtistHeaderBackdrop(
     val surfaceColor = MaterialTheme.colorScheme.surface
     val expandedContentAlpha = 1f - (collapseFraction * 2f).coerceIn(0f, 1f)
     val displayUrl = effectiveImageUrl?.takeIf { it.isNotBlank() }
-    val headerOverlayBrush = remember(surfaceColor, expandedContentAlpha) {
+    val sharpMask = remember { alphaMask(ArtistHeaderSharpStops) }
+    val blurMask = remember { alphaMask(ArtistHeaderBlurStops) }
+    val washBrush = remember(surfaceColor, expandedContentAlpha) {
         Brush.verticalGradient(
-            colorStops = arrayOf(
-                0f to Color.Transparent,
-                0.45f to surfaceColor.copy(alpha = 0.10f * expandedContentAlpha),
-                0.75f to surfaceColor.copy(alpha = 0.55f * expandedContentAlpha),
-                1f to surfaceColor
-            )
+            colorStops = Array(ArtistHeaderWashStops.size) { index ->
+                val (at, alpha) = ArtistHeaderWashStops[index]
+                at to surfaceColor.copy(alpha = alpha * expandedContentAlpha)
+            }
         )
     }
     if (expandedContentAlpha <= 0.01f) return
@@ -787,53 +824,36 @@ private fun ArtistHeaderBackdrop(
             .clipToBounds()
     ) {
         if (!displayUrl.isNullOrEmpty()) {
-            // The whole picture, fitted instead of cropped; the page colour fills the sides.
-            // Its lower edge is blurred and then faded into the page, so the artwork ends
-            // softly instead of on a cut line.
-            val blurBand = ArtistHeaderBlurBand.coerceAtMost(headerHeight / 3)
-            Box(
+            // Full bleed: cropped to the header, so the picture reaches the screen edges
+            // instead of sitting in a letterboxed box.
+            SmartImage(
+                model = displayUrl,
+                contentDescription = artistName,
+                contentScale = ContentScale.Crop,
+                targetSize = headerImageRequestSize,
+                allowHardware = true,
+                crossfadeDurationMillis = 0,
+                alpha = expandedContentAlpha,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(blurBand)
-                    .align(Alignment.BottomCenter)
-                    .clipToBounds()
-            ) {
-                SmartImage(
-                    model = displayUrl,
-                    contentDescription = null,
-                    contentScale = ContentScale.Fit,
-                    targetSize = headerImageRequestSize,
-                    allowHardware = true,
-                    crossfadeDurationMillis = 0,
-                    alpha = expandedContentAlpha,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .requiredHeight(headerHeight)
-                        // The band is the bottom of the same picture.
-                        .offset(y = blurBand - headerHeight)
-                        // A no-op before Android 12; the fade below still ends the picture softly.
-                        .blur(ArtistHeaderBlurRadius)
-                )
-            }
-            Box(
+                    .fillMaxSize()
+                    .fadeWith(sharpMask)
+            )
+            // The out-of-focus copy takes over exactly where the sharp one lets go, so the
+            // picture loses focus before the page colour swallows it. On Android 11 and older
+            // the blur is a no-op; the fade alone still keeps the edge soft.
+            SmartImage(
+                model = displayUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                targetSize = headerImageRequestSize,
+                allowHardware = true,
+                crossfadeDurationMillis = 0,
+                alpha = expandedContentAlpha,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height((headerHeight - blurBand + ArtistHeaderBlurOverlap).coerceAtMost(headerHeight))
-                    .clipToBounds()
-            ) {
-                SmartImage(
-                    model = displayUrl,
-                    contentDescription = artistName,
-                    contentScale = ContentScale.Fit,
-                    targetSize = headerImageRequestSize,
-                    allowHardware = true,
-                    crossfadeDurationMillis = 0,
-                    alpha = expandedContentAlpha,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .requiredHeight(headerHeight)
-                )
-            }
+                    .fillMaxSize()
+                    .blur(ArtistHeaderBlurRadius, edgeTreatment = BlurredEdgeTreatment.Unbounded)
+                    .fadeWith(blurMask)
+            )
         } else {
             MusicIconPattern(
                 modifier = Modifier
@@ -844,13 +864,13 @@ private fun ArtistHeaderBackdrop(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(headerOverlayBrush)
+                .background(washBrush)
         )
     }
 }
 
 /** How far the hero rides up over the bottom of the expanded artist header. */
-private val ArtistHeroHeaderOverlap = 120.dp
+private val ArtistHeroHeaderOverlap = 100.dp
 
 private const val ArtistNameMaxFontSizeSp = 96f
 private const val ArtistNameMinFontSizeSp = 32f
