@@ -765,15 +765,19 @@ private val ArtistHeaderBlurRadius = 32.dp
  * ending on an edge. Each array holds stops (0 at the top of the header, 1 at its bottom)
  * paired with the alpha of one layer, so the layers hand over to each other: sharp picture,
  * out-of-focus picture, page colour.
+ * 
+ * The blur now starts later — at about mid‑header (~50%) — so the out‑of‑focus layer
+ * only becomes visible after the sharp picture has faded, keeping the transition clean
+ * and giving the name room to sit just below where the blur ends.
  */
-private val ArtistHeaderSharpStops = arrayOf(0f to 1f, 0.40f to 1f, 0.55f to 0f)
-private val ArtistHeaderBlurStops = arrayOf(0.40f to 0f, 0.50f to 1f, 0.75f to 1f, 0.85f to 0f)
+private val ArtistHeaderSharpStops = arrayOf(0f to 1f, 0.35f to 1f, 0.50f to 0f)
+private val ArtistHeaderBlurStops = arrayOf(0.50f to 0f, 0.60f to 1f, 0.80f to 1f, 0.90f to 0f)
 private val ArtistHeaderWashStops = arrayOf(
     0f to 0f,
-    0.55f to 0f,
-    0.70f to 0.35f,
-    0.80f to 0.85f,
-    0.90f to 1f,
+    0.65f to 0f,
+    0.80f to 0.35f,
+    0.90f to 0.85f,
+    0.95f to 1f,
     1f to 1f
 )
 
@@ -870,7 +874,7 @@ private fun ArtistHeaderBackdrop(
 }
 
 /** How far the hero rides up over the bottom of the expanded artist header. */
-private val ArtistHeroHeaderOverlap = 100.dp
+private val ArtistHeroHeaderOverlap = 60.dp
 
 private const val ArtistNameMaxFontSizeSp = 96f
 private const val ArtistNameMinFontSizeSp = 32f
