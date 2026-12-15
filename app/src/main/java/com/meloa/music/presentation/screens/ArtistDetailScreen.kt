@@ -766,14 +766,14 @@ private val ArtistHeaderBlurRadius = 32.dp
  * paired with the alpha of one layer, so the layers hand over to each other: sharp picture,
  * out-of-focus picture, page colour.
  */
-private val ArtistHeaderSharpStops = arrayOf(0f to 1f, 0.30f to 1f, 0.60f to 0f)
-private val ArtistHeaderBlurStops = arrayOf(0.18f to 0f, 0.52f to 1f, 0.68f to 1f, 0.80f to 0f)
+private val ArtistHeaderSharpStops = arrayOf(0f to 1f, 0.40f to 1f, 0.55f to 0f)
+private val ArtistHeaderBlurStops = arrayOf(0.40f to 0f, 0.50f to 1f, 0.75f to 1f, 0.85f to 0f)
 private val ArtistHeaderWashStops = arrayOf(
     0f to 0f,
-    0.42f to 0f,
-    0.58f to 0.35f,
-    0.72f to 0.85f,
-    0.80f to 1f,
+    0.55f to 0f,
+    0.70f to 0.35f,
+    0.80f to 0.85f,
+    0.90f to 1f,
     1f to 1f
 )
 
