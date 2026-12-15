@@ -766,19 +766,6 @@ private val ArtistHeaderBlurRadius = 32.dp
  * paired with the alpha of one layer, so the layers hand over to each other: sharp picture,
  * out-of-focus picture, page colour.
  * 
- * The blur now starts later — at about mid‑header (~50%) — so the out‑of‑focus layer
- * only becomes visible after the sharp picture has faded, keeping the transition clean
- * and giving the name room to sit just below where the blur ends.
- */
-/** Radius of the out-of-focus copy that takes over as the sharp artist picture fades out. */
-private val ArtistHeaderBlurRadius = 32.dp
-
-/**
- * The artist picture dissolves into the page over the lower part of the header instead of
- * ending on an edge. Each array holds stops (0 at the top of the header, 1 at its bottom)
- * paired with the alpha of one layer, so the layers hand over to each other: sharp picture,
- * out-of-focus picture, page colour.
- * 
  * Designed so the upper artwork remains clearly visible, the blur enters subtly near the
  * middle, and the purple background builds gradually towards the bottom — creating one
  * continuous composition rather than a blurred image sitting behind a separate section.
