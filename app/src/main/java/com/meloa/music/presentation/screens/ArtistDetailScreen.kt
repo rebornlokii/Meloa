@@ -766,18 +766,19 @@ private val ArtistHeaderBlurRadius = 32.dp
  * paired with the alpha of one layer, so the layers hand over to each other: sharp picture,
  * out-of-focus picture, page colour.
  * 
- * Designed so the upper artwork remains clearly visible, the blur enters subtly near the
- * middle, and the purple background builds gradually towards the bottom — creating one
- * continuous composition rather than a blurred image sitting behind a separate section.
+ * The sharp artwork remains clearly visible for a larger portion of the header (top ~60%),
+ * the blur enters progressively towards the bottom, and the purple background builds
+ * gradually - creating a seamless transition where the artwork naturally blends into
+ * the artist's dynamically generated dominant-colour theme.
  */
-private val ArtistHeaderSharpStops = arrayOf(0f to 1f, 0.35f to 1f, 0.50f to 0f)
-private val ArtistHeaderBlurStops = arrayOf(0.50f to 0f, 0.65f to 0.2f, 0.75f to 0.7f, 0.90f to 1f)
+private val ArtistHeaderSharpStops = arrayOf(0f to 1f, 0.35f to 1f, 0.60f to 0f)
+private val ArtistHeaderBlurStops = arrayOf(0.65f to 0f, 0.75f to 0.2f, 0.85f to 0.7f, 0.95f to 1f)
 private val ArtistHeaderWashStops = arrayOf(
     0f to 0f,
-    0.70f to 0f,
-    0.80f to 0.1f,
-    0.88f to 0.5f,
-    0.95f to 0.9f,
+    0.75f to 0f,
+    0.85f to 0.1f,
+    0.90f to 0.4f,
+    0.97f to 0.8f,
     1f to 1f
 )
 
