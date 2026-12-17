@@ -186,9 +186,9 @@ fun ArtistDetailScreen(
 
     val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val minTopBarHeight = 64.dp + statusBarHeight
-    // Tall enough that the picture dissolves into the page well above the name instead of
-    // ending on an edge right behind it, but never more than half of a short screen.
-    val maxTopBarHeight = minOf(400.dp, configuration.screenHeightDp.dp * 0.55f)
+    // Tall enough for portrait artwork to keep its subject visible while dissolving into the
+    // page behind the hero, but never more than 55% of a short screen.
+    val maxTopBarHeight = minOf(480.dp, configuration.screenHeightDp.dp * 0.55f)
 
     val minTopBarHeightPx = with(density) { minTopBarHeight.toPx() }
     val maxTopBarHeightPx = with(density) { maxTopBarHeight.toPx() }
@@ -314,7 +314,13 @@ fun ArtistDetailScreen(
                     val currentTopBarHeightDp = with(density) { topBarHeight.value.toDp() }
 
                     val albumSections = uiState.albumSections
-                    val heroOverlapPx = with(density) { ArtistHeroHeaderOverlap.toPx() }
+                    // Start the title about 62% of the way down the expanded header so it sits in
+                    // the artwork's wash like the reference instead of below the whole picture. The
+                    // hero item lands 8dp in from the header's bottom minus this overlap and its
+                    // title another 8dp in, so the overlap is (1 - 0.62) * height + 16dp.
+                    val heroOverlap = (maxTopBarHeight * 0.38f + 16.dp)
+                        .coerceAtMost((maxTopBarHeight - minTopBarHeight).coerceAtLeast(0.dp))
+                    val heroOverlapPx = with(density) { heroOverlap.toPx() }
                     val listTopPadding = minTopBarHeight + 8.dp
                     val listTopPaddingPx = with(density) { listTopPadding.toPx() }
                     // The list rides down with the header, overlapping its artwork by the hero overlap.
@@ -763,22 +769,27 @@ private val ArtistHeaderBlurRadius = 32.dp
 /**
  * The artist picture dissolves into the page over the lower part of the header instead of
  * ending on an edge. Each array holds stops (0 at the top of the header, 1 at its bottom)
- * paired with the alpha of one layer, so the layers hand over to each other: sharp picture,
- * out-of-focus picture, page colour.
- * 
- * The sharp artwork remains clearly visible for a larger portion of the header (top ~60%),
- * the blur enters progressively towards the bottom, and the purple background builds
- * gradually - creating a seamless transition where the artwork naturally blends into
- * the artist's dynamically generated dominant-colour theme.
+ * paired with the alpha of one layer, so the layers hand over continuously:
+ *
+ * - the sharp picture stays opaque underneath while the out-of-focus copy fades in over it,
+ *   so there is never a gap where both picture layers are transparent;
+ * - once the picture is fully out of focus, the page colour washes over it and becomes solid
+ *   just below the title, leaving no visible bottom edge to the header.
  */
-private val ArtistHeaderSharpStops = arrayOf(0f to 1f, 0.35f to 1f, 0.60f to 0f)
-private val ArtistHeaderBlurStops = arrayOf(0.65f to 0f, 0.75f to 0.2f, 0.85f to 0.7f, 0.95f to 1f)
+private val ArtistHeaderBlurStops = arrayOf(
+    0f to 0f,
+    0.26f to 0f,
+    0.38f to 0.35f,
+    0.48f to 0.8f,
+    0.56f to 1f
+)
 private val ArtistHeaderWashStops = arrayOf(
     0f to 0f,
-    0.75f to 0f,
-    0.85f to 0.1f,
-    0.90f to 0.4f,
-    0.97f to 0.8f,
+    0.50f to 0f,
+    0.58f to 0.10f,
+    0.66f to 0.32f,
+    0.74f to 0.68f,
+    0.82f to 1f,
     1f to 1f
 )
 
@@ -811,7 +822,6 @@ private fun ArtistHeaderBackdrop(
     val surfaceColor = MaterialTheme.colorScheme.surface
     val expandedContentAlpha = 1f - (collapseFraction * 2f).coerceIn(0f, 1f)
     val displayUrl = effectiveImageUrl?.takeIf { it.isNotBlank() }
-    val sharpMask = remember { alphaMask(ArtistHeaderSharpStops) }
     val blurMask = remember { alphaMask(ArtistHeaderBlurStops) }
     val washBrush = remember(surfaceColor, expandedContentAlpha) {
         Brush.verticalGradient(
@@ -829,8 +839,10 @@ private fun ArtistHeaderBackdrop(
             .clipToBounds()
     ) {
         if (!displayUrl.isNullOrEmpty()) {
-            // Full bleed: cropped to the header, so the picture reaches the screen edges
-            // instead of sitting in a letterboxed box.
+            // Full bleed: anchored to the top so portrait artwork keeps its subject instead of
+            // losing it from both ends; extra height is cropped below, where the fade hides it.
+            // This copy stays opaque underneath the out-of-focus copy, so the page colour never
+            // shows through a transparent gap between the two picture layers.
             SmartImage(
                 model = displayUrl,
                 contentDescription = artistName,
@@ -839,13 +851,12 @@ private fun ArtistHeaderBackdrop(
                 allowHardware = true,
                 crossfadeDurationMillis = 0,
                 alpha = expandedContentAlpha,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .fadeWith(sharpMask)
+                alignment = Alignment.TopCenter,
+                modifier = Modifier.fillMaxSize()
             )
-            // The out-of-focus copy takes over exactly where the sharp one lets go, so the
-            // picture loses focus before the page colour swallows it. On Android 11 and older
-            // the blur is a no-op; the fade alone still keeps the edge soft.
+            // The out-of-focus copy fades in over the sharp one so the picture loses focus
+            // progressively instead of being switched out. On Android 11 and older the blur is a
+            // no-op; the wash alone still keeps the edge soft.
             SmartImage(
                 model = displayUrl,
                 contentDescription = null,
@@ -854,6 +865,7 @@ private fun ArtistHeaderBackdrop(
                 allowHardware = true,
                 crossfadeDurationMillis = 0,
                 alpha = expandedContentAlpha,
+                alignment = Alignment.TopCenter,
                 modifier = Modifier
                     .fillMaxSize()
                     .blur(ArtistHeaderBlurRadius, edgeTreatment = BlurredEdgeTreatment.Unbounded)
@@ -873,9 +885,6 @@ private fun ArtistHeaderBackdrop(
         )
     }
 }
-
-/** How far the hero rides up over the bottom of the expanded artist header. */
-private val ArtistHeroHeaderOverlap = 20.dp
 
 private const val ArtistNameMaxFontSizeSp = 96f
 private const val ArtistNameMinFontSizeSp = 32f
