@@ -250,6 +250,8 @@ dependencies {
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
+    // Hilt/Dagger 2.61 pins kotlin-metadata-jvm 2.3.21, which cannot read Kotlin 2.5 metadata.
+    ksp(libs.kotlin.metadata.jvm)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.androidx.hilt.work)
