@@ -100,6 +100,33 @@ val RoundedSans: FontFamily
     @Composable @ReadOnlyComposable
     get() = if (LocalUseSystemFont.current) FontFamily.Default else BundledRoundedSans
 
+// The oversized display face of the artist page: Google Sans Flex at its widest, heaviest,
+// roundest and slightly slanted, with an optical size tuned for large lettering.
+private const val ArtistNameFlexOpsz = 72f
+private const val ArtistNameFlexWidth = 102f
+private const val ArtistNameFlexWeight = 1000
+private const val ArtistNameFlexRond = 100f
+private const val ArtistNameFlexSlant = -5f
+
+val ArtistNameSans: FontFamily
+    @Composable @ReadOnlyComposable
+    get() = if (LocalUseSystemFont.current) FontFamily.Default else BundledArtistNameSans
+
+@OptIn(ExperimentalTextApi::class)
+private val BundledArtistNameSans = FontFamily(
+    androidx.compose.ui.text.font.Font(
+        resId = R.font.gflex_variable,
+        weight = FontWeight(ArtistNameFlexWeight),
+        variationSettings = FontVariation.Settings(
+            FontVariation.weight(ArtistNameFlexWeight),
+            FontVariation.width(ArtistNameFlexWidth),
+            FontVariation.Setting("opsz", ArtistNameFlexOpsz),
+            FontVariation.Setting("ROND", ArtistNameFlexRond),
+            FontVariation.slant(ArtistNameFlexSlant)
+        )
+    )
+)
+
 @Composable
 internal fun rememberDisplayFont(vararg keys: Any, bundledFont: () -> FontFamily): FontFamily =
     if (LocalUseSystemFont.current) FontFamily.Default else remember(*keys, calculation = bundledFont)

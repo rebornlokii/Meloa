@@ -407,9 +407,13 @@ class ColorSchemeProcessor @Inject constructor(
             onTertiaryFixed = sv.onTertiaryFixed.toComposeColor(),
             onTertiaryFixedVariant = sv.onTertiaryFixedVariant.toComposeColor()
         )
+        val light = mapStored(entity.lightThemeValues)
         return ColorSchemePair(
-            light = mapStored(entity.lightThemeValues),
-            dark = mapStored(entity.darkThemeValues)
+            light = light,
+            dark = mapStored(entity.darkThemeValues),
+            // The raw seed is not persisted, but the stored primary keeps its hue, so callers
+            // that tint text with the artwork colour still get the right family of colours.
+            seedColor = light.primary
         )
     }
 
