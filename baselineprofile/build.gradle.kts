@@ -6,6 +6,7 @@ plugins {
 android {
     namespace = "com.meloa.music.baselineprofile"
     compileSdk = 37
+    compileSdkMinor = 2
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21

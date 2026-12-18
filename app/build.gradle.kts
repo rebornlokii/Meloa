@@ -62,6 +62,7 @@ val enableComposeCompilerReports = providers.gradleProperty("meloa.enableCompose
 android {
     namespace = "com.meloa.music"
     compileSdk = 37
+    compileSdkMinor = 2
 
     sourceSets {
         getByName("androidTest") {
@@ -205,7 +206,6 @@ ksp {
 kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
-        freeCompilerArgs.add("-Xannotation-default-target=param-property")
 
         if (enableComposeCompilerReports) {
             val buildDir = project.layout.buildDirectory.get().asFile.absolutePath
@@ -227,6 +227,7 @@ dependencies {
     "baselineProfile"(project(":baselineprofile"))
 
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.documentfile)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.lifecycleprocess)
@@ -249,6 +250,8 @@ dependencies {
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
+    // Hilt/Dagger 2.61 pins kotlin-metadata-jvm 2.3.21, which cannot read Kotlin 2.5 metadata.
+    ksp(libs.kotlin.metadata.jvm)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.androidx.hilt.work)
