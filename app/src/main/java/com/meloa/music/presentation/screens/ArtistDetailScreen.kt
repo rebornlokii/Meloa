@@ -778,17 +778,17 @@ private val ArtistHeaderBlurRadius = 32.dp
  */
 private val ArtistHeaderBlurStops = arrayOf(
     0f to 0f,
-    0.26f to 0f,
-    0.38f to 0.35f,
-    0.48f to 0.8f,
-    0.56f to 1f
+    0.30f to 0f,
+    0.41f to 0.35f,
+    0.50f to 0.8f,
+    0.57f to 1f
 )
 private val ArtistHeaderWashStops = arrayOf(
     0f to 0f,
-    0.50f to 0f,
-    0.58f to 0.10f,
-    0.66f to 0.32f,
-    0.74f to 0.68f,
+    0.54f to 0f,
+    0.61f to 0.10f,
+    0.68f to 0.32f,
+    0.75f to 0.68f,
     0.82f to 1f,
     1f to 1f
 )
