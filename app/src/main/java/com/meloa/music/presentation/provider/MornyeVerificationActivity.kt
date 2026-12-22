@@ -257,9 +257,10 @@ private fun createVerificationWebView(
         safeBrowsingEnabled = true
         userAgentString = "$userAgentString Meloa/1.0 Mobile"
     }
+    val owner = this
     CookieManager.getInstance().apply {
         setAcceptCookie(true)
-        setAcceptThirdPartyCookies(this@apply, true)
+        setAcceptThirdPartyCookies(owner, true)
     }
     webViewClient = object : WebViewClient() {
         override fun shouldOverrideUrlLoading(view: WebView, request: android.webkit.WebResourceRequest): Boolean {

@@ -54,6 +54,14 @@ class MornyeBackend @Inject constructor(
         }
     }
 
+    /** Cancellation is deliberately outside the operation mutex so active downloads can stop. */
+    suspend fun cancelDownload(itemId: String) = withContext(Dispatchers.IO) {
+        manager?.environment()?.use { environment ->
+            environment.downloadState().use { it.cancelDownload(itemId) }
+        }
+        Unit
+    }
+
     private fun ensureManager(): ExtensionManager {
         manager?.let { return it }
         sourceDirectory.mkdirs()
@@ -69,7 +77,12 @@ class MornyeBackend @Inject constructor(
             "{}",
         )
         created.environment().use { environment ->
-            environment.setAllowedDownloadDirectories(listOf(downloadDirectory.absolutePath))
+            environment.setAllowedDownloadDirectories(
+                listOf(
+                    downloadDirectory.absolutePath,
+                    File(context.filesDir, "cloud_downloads").absolutePath,
+                ),
+            )
             environment.setAllowPrivateNetwork(false)
             environment.setNetworkCompatibilityOptions(false, false)
             environment.setRuntimeState("{\"d\":\"${runtimeHint()}\",\"s\":{}}")

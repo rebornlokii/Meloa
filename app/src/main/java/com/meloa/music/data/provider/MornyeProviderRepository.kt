@@ -27,6 +27,7 @@ data class MornyeProviderUiState(
     val providers: List<MornyeProvider> = emptyList(),
     val verifiedProviderIds: Set<String> = emptySet(),
     val qualities: Map<String, HostQuality> = emptyMap(),
+    val downloadPriority: List<String> = emptyList(),
     val updating: Boolean = false,
     val friendlyError: String? = null,
 ) {
@@ -65,6 +66,7 @@ class MornyeProviderRepository @Inject constructor(
             it.copy(
                 verifiedProviderIds = preferences.getStringSet(KEY_VERIFIED, emptySet()).orEmpty(),
                 qualities = readQualities(),
+                downloadPriority = readDownloadPriority(),
             )
         }
     }
@@ -84,6 +86,13 @@ class MornyeProviderRepository @Inject constructor(
         runCatching {
             backend.call { manager -> MornyeProviderJson.providers(manager.installed()) }
         }.onSuccess { providers ->
+            val downloadableIds = providers.filter { it.hasDownloads }.map { it.id }
+            val priority = _state.value.downloadPriority.filter { it in downloadableIds } +
+                downloadableIds.filterNot { it in _state.value.downloadPriority }
+            backend.call { manager ->
+                manager.setProviderPriority("download", priority)
+                manager.setFallbackProviders(priority)
+            }
             _state.update {
                 it.copy(
                     loading = false,
@@ -113,6 +122,27 @@ class MornyeProviderRepository @Inject constructor(
     fun setQuality(providerId: String, quality: HostQuality) {
         preferences.edit().putString("$KEY_QUALITY$providerId", quality.name).apply()
         _state.update { it.copy(qualities = readQualities()) }
+    }
+
+    suspend fun setDownloadPriority(providerIds: List<String>) = mutation {
+        val ordered = providerIds.distinct()
+        backend.call { manager ->
+            manager.setProviderPriority("download", ordered)
+            manager.setFallbackProviders(ordered)
+        }
+        preferences.edit().putString(KEY_DOWNLOAD_PRIORITY, ordered.joinToString(",")).apply()
+        _state.update { it.copy(downloadPriority = ordered) }
+    }
+
+    fun moveDownloadPriority(providerId: String, delta: Int) {
+        val current = _state.value.downloadPriority.toMutableList()
+        val index = current.indexOf(providerId)
+        val destination = (index + delta).coerceIn(0, current.lastIndex)
+        if (index < 0 || destination == index) return
+        val moved = current.removeAt(index)
+        current.add(destination, moved)
+        _state.update { it.copy(downloadPriority = current) }
+        preferences.edit().putString(KEY_DOWNLOAD_PRIORITY, current.joinToString(",")).apply()
     }
 
     suspend fun friendlySettings(providerId: String): Map<String, JsonElement> = backend.call { manager ->
@@ -189,6 +219,12 @@ class MornyeProviderRepository @Inject constructor(
         }
     }
 
+    private fun readDownloadPriority(): List<String> {
+        val saved = preferences.getString(KEY_DOWNLOAD_PRIORITY, null)
+            ?.split(',')?.filter { it.isNotBlank() }.orEmpty()
+        return (saved + DEFAULT_PRIORITY).distinct()
+    }
+
     private fun readQualities(): Map<String, HostQuality> = buildMap {
         BUNDLED_PROVIDER_IDS.forEach { id ->
             val saved = preferences.getString("$KEY_QUALITY$id", null)
@@ -219,6 +255,7 @@ class MornyeProviderRepository @Inject constructor(
     companion object {
         private const val KEY_VERIFIED = "verified"
         private const val KEY_QUALITY = "quality_"
+        private const val KEY_DOWNLOAD_PRIORITY = "download_priority"
         private val ALLOWED_SETTINGS = setOf(
             "storefront", "homeCountry", "countryCode", "lang", "preferExplicit",
         )
@@ -228,5 +265,9 @@ class MornyeProviderRepository @Inject constructor(
             "bugs-music", "melon-music", "genie-music",
         )
         private val PROVIDER_ORDER = BUNDLED_PROVIDER_IDS
+        private val DEFAULT_PRIORITY = listOf(
+            "apple-music", "tidal-web", "qobuz-web", "amazon", "deezer", "beatport",
+            "ytmusic-spotiflac", "jiosaavn", "soundcloud",
+        )
     }
 }

@@ -209,3 +209,11 @@ val MIGRATION_6_7 = object : Migration(6, 7) {
         db.execSQL("ALTER TABLE `transition_rules` ADD COLUMN `mixJson` TEXT")
     }
 }
+
+/**
+ * v7 -> v8 adds the EXTENSION source-type constant used by bundled music providers. It is an
+ * integer enum interpreted by the host, so existing rows and the physical schema stay unchanged.
+ */
+val MIGRATION_7_8 = object : Migration(7, 8) {
+    override fun migrate(db: SupportSQLiteDatabase) = Unit
+}

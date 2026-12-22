@@ -23,6 +23,11 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ArrowDownward
+import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -330,6 +335,7 @@ fun AllMusicSourcesSheet(
     providers: List<MornyeProvider>,
     onDismiss: () -> Unit,
     onSelect: (MornyeProvider) -> Unit,
+    onEditPriority: () -> Unit = {},
 ) {
     var query by remember { mutableStateOf("") }
     val filtered = providers.filter {
@@ -347,7 +353,10 @@ fun AllMusicSourcesSheet(
                     label = { Text("Search services") },
                     singleLine = true,
                 )
-                Spacer(Modifier.height(16.dp))
+                TextButton(onClick = onEditPriority, modifier = Modifier.fillMaxWidth()) {
+                    Text("Preferred download order")
+                }
+                Spacer(Modifier.height(8.dp))
             }
             listOf(
                 "Streaming & downloads" to filtered.filter { it.hasDownloads },
@@ -372,6 +381,64 @@ fun AllMusicSourcesSheet(
                         )
                     }
                 }
+            }
+            item { Spacer(Modifier.height(28.dp)) }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MornyeDownloadPrioritySheet(
+    state: MornyeProviderUiState,
+    repository: MornyeProviderRepository,
+    onDismiss: () -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    val ordered = state.downloadPriority.mapNotNull(state::provider)
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        LazyColumn(modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
+            item {
+                Text("Preferred download order", style = MaterialTheme.typography.headlineSmall)
+                Text(
+                    "Meloa tries these services from top to bottom when a catalogue track needs a playable source.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(vertical = 8.dp),
+                )
+            }
+            items(ordered, key = { it.id }) { provider ->
+                val index = ordered.indexOf(provider)
+                ListItem(
+                    headlineContent = { Text(provider.displayName) },
+                    leadingContent = { MornyeProviderIcon(provider) },
+                    trailingContent = {
+                        Row {
+                            IconButton(
+                                enabled = index > 0,
+                                onClick = {
+                                    repository.moveDownloadPriority(provider.id, -1)
+                                    scope.launch {
+                                        repository.setDownloadPriority(
+                                            repository.state.value.downloadPriority,
+                                        )
+                                    }
+                                },
+                            ) { Icon(Icons.Rounded.ArrowUpward, contentDescription = "Move up") }
+                            IconButton(
+                                enabled = index < ordered.lastIndex,
+                                onClick = {
+                                    repository.moveDownloadPriority(provider.id, 1)
+                                    scope.launch {
+                                        repository.setDownloadPriority(
+                                            repository.state.value.downloadPriority,
+                                        )
+                                    }
+                                },
+                            ) { Icon(Icons.Rounded.ArrowDownward, contentDescription = "Move down") }
+                        }
+                    },
+                )
             }
             item { Spacer(Modifier.height(28.dp)) }
         }

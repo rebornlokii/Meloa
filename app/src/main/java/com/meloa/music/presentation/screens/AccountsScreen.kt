@@ -99,6 +99,7 @@ import com.meloa.music.presentation.components.CollapsibleCommonTopBar
 import com.meloa.music.presentation.components.AllMusicSourcesSheet
 import com.meloa.music.presentation.components.MiniPlayerHeight
 import com.meloa.music.presentation.components.MornyeProviderManagementSheet
+import com.meloa.music.presentation.components.MornyeDownloadPrioritySheet
 import com.meloa.music.presentation.components.mornyeProviderAccountItems
 import com.meloa.music.data.provider.MornyeProvider
 import com.meloa.music.presentation.jellyfin.auth.JellyfinLoginActivity
@@ -128,6 +129,7 @@ fun AccountsScreen(
     val mornyeProviderState by viewModel.mornyeProviders.collectAsStateWithLifecycle()
     var showListenBrainzDialog by remember { mutableStateOf(false) }
     var showAllMusicSources by remember { mutableStateOf(false) }
+    var showDownloadPriority by remember { mutableStateOf(false) }
     var managedProvider by remember { mutableStateOf<MornyeProvider?>(null) }
 
     LaunchedEffect(listenBrainzConnectState) {
@@ -338,6 +340,18 @@ fun AccountsScreen(
                     showAllMusicSources = false
                     managedProvider = it
                 },
+                onEditPriority = {
+                    showAllMusicSources = false
+                    showDownloadPriority = true
+                },
+            )
+        }
+
+        if (showDownloadPriority) {
+            MornyeDownloadPrioritySheet(
+                state = mornyeProviderState,
+                repository = viewModel.mornyeProviderRepository,
+                onDismiss = { showDownloadPriority = false },
             )
         }
 
