@@ -60,6 +60,8 @@ jose4j = "0.9.7"
 httpclient = "4.5.14"
 orgJson = "20261213"
 snakeYaml = "2.7"
+jna = "5.19.1"
+ffmpegKit = "3.0.0"
 
 # DI
 dagger = "2.61"
@@ -185,6 +187,8 @@ turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine
 truth = { group = "com.google.truth", name = "truth", version.ref = "truth" }
 org-json = { group = "org.json", name = "json", version.ref = "orgJson" }
 snakeyaml = { group = "org.yaml", name = "snakeyaml", version.ref = "snakeYaml" }
+jna = { group = "net.java.dev.jna", name = "jna", version.ref = "jna" }
+ffmpeg-kit-audio = { group = "com.antonkarpenko", name = "ffmpeg-kit-audio", version.ref = "ffmpegKit" }
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
 
 

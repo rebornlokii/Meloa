@@ -96,7 +96,11 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.meloa.music.R
 import com.meloa.music.data.listenbrainz.ListenBrainzProfileStats
 import com.meloa.music.presentation.components.CollapsibleCommonTopBar
+import com.meloa.music.presentation.components.AllMusicSourcesSheet
 import com.meloa.music.presentation.components.MiniPlayerHeight
+import com.meloa.music.presentation.components.MornyeProviderManagementSheet
+import com.meloa.music.presentation.components.mornyeProviderAccountItems
+import com.meloa.music.data.provider.MornyeProvider
 import com.meloa.music.presentation.jellyfin.auth.JellyfinLoginActivity
 import com.meloa.music.presentation.navidrome.auth.NavidromeLoginActivity
 import com.meloa.music.presentation.viewmodel.AccountsViewModel
@@ -121,7 +125,10 @@ fun AccountsScreen(
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val listenBrainzConnectState by viewModel.listenBrainzConnectState.collectAsStateWithLifecycle()
+    val mornyeProviderState by viewModel.mornyeProviders.collectAsStateWithLifecycle()
     var showListenBrainzDialog by remember { mutableStateOf(false) }
+    var showAllMusicSources by remember { mutableStateOf(false) }
+    var managedProvider by remember { mutableStateOf<MornyeProvider?>(null) }
 
     LaunchedEffect(listenBrainzConnectState) {
         if (listenBrainzConnectState == ListenBrainzConnectState.Success) {
@@ -295,6 +302,13 @@ fun AccountsScreen(
                     )
                 }
             }
+
+            mornyeProviderAccountItems(
+                state = mornyeProviderState,
+                locale = context.resources.configuration.locales[0],
+                onManage = { managedProvider = it },
+                onShowAll = { showAllMusicSources = true },
+            )
         }
 
         CollapsibleCommonTopBar(
@@ -305,6 +319,27 @@ fun AccountsScreen(
             expandedTitleStartPadding = 20.dp,
             collapsedTitleStartPadding = 68.dp
         )
+
+        managedProvider?.let { selected ->
+            val current = mornyeProviderState.provider(selected.id) ?: selected
+            MornyeProviderManagementSheet(
+                provider = current,
+                state = mornyeProviderState,
+                repository = viewModel.mornyeProviderRepository,
+                onDismiss = { managedProvider = null },
+            )
+        }
+
+        if (showAllMusicSources) {
+            AllMusicSourcesSheet(
+                providers = mornyeProviderState.providers,
+                onDismiss = { showAllMusicSources = false },
+                onSelect = {
+                    showAllMusicSources = false
+                    managedProvider = it
+                },
+            )
+        }
 
         if (showListenBrainzDialog) {
             ListenBrainzTokenDialog(

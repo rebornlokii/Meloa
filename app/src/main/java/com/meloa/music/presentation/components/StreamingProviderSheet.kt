@@ -4,6 +4,8 @@ import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -11,6 +13,10 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -27,6 +33,9 @@ import androidx.compose.ui.res.stringResource
 import com.meloa.music.R
 import com.meloa.music.presentation.jellyfin.auth.JellyfinLoginActivity
 import com.meloa.music.presentation.navidrome.auth.NavidromeLoginActivity
+import com.meloa.music.data.provider.MornyeProvider
+import com.meloa.music.data.provider.MornyeProviderRepository
+import com.meloa.music.data.provider.MornyeProviderUiState
 import com.meloa.music.ui.theme.RoundedSans
 
 /**
@@ -42,6 +51,8 @@ fun StreamingProviderSheet(
     onNavigateToNavidromeDashboard: () -> Unit = {},
     isJellyfinLoggedIn: Boolean = false,
     onNavigateToJellyfinDashboard: () -> Unit = {},
+    mornyeState: MornyeProviderUiState? = null,
+    mornyeRepository: MornyeProviderRepository? = null,
     sheetState: SheetState = rememberModalSheetState(
         skipPartiallyExpanded = true
     )
@@ -49,6 +60,7 @@ fun StreamingProviderSheet(
     val context = LocalContext.current
     val providerSegmentContainerShape = RoundedCornerShape(20.dp)
     val providerSegmentItemShape = RoundedCornerShape(8.dp)
+    var managedProvider by remember { mutableStateOf<MornyeProvider?>(null) }
 
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
@@ -94,7 +106,8 @@ fun StreamingProviderSheet(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(4.dp)
-                        .clip(providerSegmentContainerShape),
+                        .clip(providerSegmentContainerShape)
+                        .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     ProviderRow(
@@ -130,8 +143,37 @@ fun StreamingProviderSheet(
                             onDismissRequest()
                         }
                     )
+
+                    mornyeState?.providers?.filter { it.hasDownloads }?.forEach { provider ->
+                        Surface(
+                            modifier = Modifier.fillMaxWidth().clip(providerSegmentItemShape)
+                                .clickable { managedProvider = provider },
+                            shape = providerSegmentItemShape,
+                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        ) {
+                            ListItem(
+                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                                headlineContent = { Text(provider.displayName, fontFamily = RoundedSans) },
+                                supportingContent = {
+                                    Text(if (mornyeState.isVerified(provider.id)) "Verified · Streaming & downloads" else "Streaming & downloads")
+                                },
+                                leadingContent = { MornyeProviderIcon(provider) },
+                            )
+                        }
+                    }
                 }
             }
+        }
+    }
+
+    if (mornyeState != null && mornyeRepository != null) {
+        managedProvider?.let { selected ->
+            MornyeProviderManagementSheet(
+                provider = mornyeState.provider(selected.id) ?: selected,
+                state = mornyeState,
+                repository = mornyeRepository,
+                onDismiss = { managedProvider = null },
+            )
         }
     }
 }

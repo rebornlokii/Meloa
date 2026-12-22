@@ -1,0 +1,232 @@
+package com.meloa.music.data.provider
+
+import android.content.Context
+import android.content.SharedPreferences
+import dagger.hilt.android.qualifiers.ApplicationContext
+import java.net.URI
+import java.net.URLDecoder
+import java.util.Locale
+import java.util.concurrent.atomic.AtomicBoolean
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import timber.log.Timber
+
+data class MornyeProviderUiState(
+    val loading: Boolean = true,
+    val providers: List<MornyeProvider> = emptyList(),
+    val verifiedProviderIds: Set<String> = emptySet(),
+    val qualities: Map<String, HostQuality> = emptyMap(),
+    val updating: Boolean = false,
+    val friendlyError: String? = null,
+) {
+    fun provider(id: String): MornyeProvider? = providers.firstOrNull { it.id == id }
+    fun isVerified(id: String): Boolean = id in verifiedProviderIds
+    fun quality(id: String): HostQuality = qualities[id] ?: HostQuality.HIGH
+
+    /** Region-aware suggestions; the searchable source sheet still contains every service. */
+    fun suggestedProviders(locale: Locale): List<MornyeProvider> {
+        val korean = locale.language.equals("ko", ignoreCase = true) ||
+            locale.country.equals("KR", ignoreCase = true)
+        return providers.filter { provider ->
+            when (provider.id) {
+                "bugs-music", "melon-music", "genie-music" -> korean ||
+                    provider.id in verifiedProviderIds
+                "jiosaavn" -> true
+                else -> true
+            }
+        }
+    }
+}
+
+@Singleton
+class MornyeProviderRepository @Inject constructor(
+    @ApplicationContext private val context: Context,
+    private val backend: MornyeBackend,
+) {
+    private val preferences: SharedPreferences =
+        context.getSharedPreferences("mornye_provider_ui", Context.MODE_PRIVATE)
+    private val started = AtomicBoolean(false)
+    private val _state = MutableStateFlow(MornyeProviderUiState())
+    val state: StateFlow<MornyeProviderUiState> = _state.asStateFlow()
+
+    init {
+        _state.update {
+            it.copy(
+                verifiedProviderIds = preferences.getStringSet(KEY_VERIFIED, emptySet()).orEmpty(),
+                qualities = readQualities(),
+            )
+        }
+    }
+
+    /** Seeds bundled services once, then performs silent verified updates off the UI thread. */
+    fun start(scope: CoroutineScope) {
+        if (!started.compareAndSet(false, true)) return
+        scope.launch {
+            refresh()
+            runCatching { backend.refreshRegistry() }
+                .onFailure { Timber.w(it, "Silent music service update unavailable") }
+            refresh()
+        }
+    }
+
+    suspend fun refresh() {
+        runCatching {
+            backend.call { manager -> MornyeProviderJson.providers(manager.installed()) }
+        }.onSuccess { providers ->
+            _state.update {
+                it.copy(
+                    loading = false,
+                    providers = providers.sortedBy { provider ->
+                        PROVIDER_ORDER.indexOf(provider.id).let { index ->
+                            if (index < 0) Int.MAX_VALUE else index
+                        }
+                    },
+                    friendlyError = null,
+                )
+            }
+        }.onFailure { error ->
+            Timber.w(error, "Music services could not be initialized")
+            _state.update {
+                it.copy(
+                    loading = false,
+                    friendlyError = "Music services couldn't be opened. Please try again.",
+                )
+            }
+        }
+    }
+
+    suspend fun setEnabled(providerId: String, enabled: Boolean) = mutation {
+        backend.call { it.setEnabled(providerId, enabled) }
+    }
+
+    fun setQuality(providerId: String, quality: HostQuality) {
+        preferences.edit().putString("$KEY_QUALITY$providerId", quality.name).apply()
+        _state.update { it.copy(qualities = readQualities()) }
+    }
+
+    suspend fun friendlySettings(providerId: String): Map<String, JsonElement> = backend.call { manager ->
+        val provider = MornyeProviderJson.providers(manager.installed()).firstOrNull { it.id == providerId }
+        val allowed = provider?.friendlySettings?.map { it.key }?.toSet().orEmpty()
+        MornyeProviderJson.settings(manager.environment().use { it.settings(providerId) })
+            .filterKeys { it in allowed }
+    }
+
+    suspend fun updateFriendlySetting(providerId: String, key: String, value: JsonElement) = mutation {
+        require(key in ALLOWED_SETTINGS) { "Unsupported provider preference" }
+        backend.call { manager ->
+            val settings = manager.environment().use {
+                MornyeProviderJson.settings(it.settings(providerId))
+            }.toMutableMap()
+            settings[key] = value
+            manager.updateSettings(providerId, JsonObject(settings).toString())
+        }
+    }
+
+    suspend fun pendingAuth(providerId: String): MornyePendingAuth = backend.call { manager ->
+        val raw = manager.getExtensionPendingAuthJson(providerId)
+        require(raw.isNotBlank() && raw != "null") { "Verification is not required right now" }
+        val pending = MornyeProviderJson.json.decodeFromString<MornyePendingAuth>(raw)
+        require(pending.authUrl.startsWith("https://")) { "Unsafe verification address" }
+        pending.copy(state = pending.state.ifBlank { queryParameter(pending.authUrl, "state").orEmpty() })
+    }
+
+    /** Completes both signed-session grants and ordinary OAuth authorization-code callbacks. */
+    suspend fun completeVerification(providerId: String, callback: MornyeAuthCallback) {
+        backend.call { manager ->
+            manager.environment().use { environment ->
+                if (callback.sessionGrant) {
+                    val owner = environment.resolveCallbackState(callback.state)
+                    require(owner == providerId) { "Verification session does not match this service" }
+                    environment.setSessionGrant(owner, callback.credential)
+                    val result = manager.invokeAction(owner, "completeGrant")
+                    requireActionSucceeded(result)
+                } else {
+                    val owner = environment.consumeCallbackState(callback.state)
+                    require(owner == providerId) { "Verification session does not match this service" }
+                    environment.setAuthCode(owner, callback.credential)
+                    val action = if (owner == "spotify-web") "completeSpotifyLogin" else "completeGrant"
+                    requireActionSucceeded(manager.invokeAction(owner, action))
+                }
+            }
+        }
+        preferences.edit().putStringSet(
+            KEY_VERIFIED,
+            _state.value.verifiedProviderIds + providerId,
+        ).apply()
+        _state.update { it.copy(verifiedProviderIds = it.verifiedProviderIds + providerId) }
+    }
+
+    suspend fun resetAccount(providerId: String) = mutation {
+        backend.resetBundledProvider(providerId)
+        val verified = _state.value.verifiedProviderIds - providerId
+        preferences.edit().putStringSet(KEY_VERIFIED, verified).apply()
+        _state.update { it.copy(verifiedProviderIds = verified) }
+    }
+
+    private suspend fun mutation(block: suspend () -> Unit) {
+        _state.update { it.copy(updating = true, friendlyError = null) }
+        try {
+            block()
+            refresh()
+        } catch (error: Exception) {
+            Timber.w(error, "Music service preference update failed")
+            _state.update {
+                it.copy(friendlyError = "That change couldn't be saved. Please try again.")
+            }
+        } finally {
+            _state.update { it.copy(updating = false) }
+        }
+    }
+
+    private fun readQualities(): Map<String, HostQuality> = buildMap {
+        BUNDLED_PROVIDER_IDS.forEach { id ->
+            val saved = preferences.getString("$KEY_QUALITY$id", null)
+            val quality = saved?.let { runCatching { HostQuality.valueOf(it) }.getOrNull() }
+                ?: HostQuality.HIGH
+            put(id, quality)
+        }
+    }
+
+    private fun requireActionSucceeded(raw: String) {
+        val result = runCatching {
+            MornyeProviderJson.json.parseToJsonElement(raw).jsonObject
+        }.getOrNull() ?: error("Verification could not be completed")
+        val succeeded = result["success"]?.jsonPrimitive?.booleanOrNull == true ||
+            result["ok"]?.jsonPrimitive?.booleanOrNull == true
+        require(succeeded) { "Verification could not be completed" }
+    }
+
+    private fun queryParameter(url: String, name: String): String? = runCatching {
+        URI(url).rawQuery?.split('&')?.firstNotNullOfOrNull { part ->
+            val (key, value) = part.split('=', limit = 2).let {
+                if (it.size == 2) it[0] to it[1] else return@firstNotNullOfOrNull null
+            }
+            if (key == name) URLDecoder.decode(value, Charsets.UTF_8.name()) else null
+        }
+    }.getOrNull()
+
+    companion object {
+        private const val KEY_VERIFIED = "verified"
+        private const val KEY_QUALITY = "quality_"
+        private val ALLOWED_SETTINGS = setOf(
+            "storefront", "homeCountry", "countryCode", "lang", "preferExplicit",
+        )
+        private val BUNDLED_PROVIDER_IDS = listOf(
+            "apple-music", "tidal-web", "qobuz-web", "amazon", "deezer",
+            "ytmusic-spotiflac", "soundcloud", "jiosaavn", "beatport", "spotify-web",
+            "bugs-music", "melon-music", "genie-music",
+        )
+        private val PROVIDER_ORDER = BUNDLED_PROVIDER_IDS
+    }
+}
