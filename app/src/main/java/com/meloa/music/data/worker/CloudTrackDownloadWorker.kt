@@ -30,6 +30,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -91,8 +92,25 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
 
         val result = try {
             if (MornyeSongUri.isMornye(sourceUri)) {
-                val finalFile = mornyeDownloads.download(entity) { copied, total ->
-                    kotlinx.coroutines.runBlocking { publishProgress(downloadId, attemptId, copied, total) }
+                val finalFile = kotlinx.coroutines.coroutineScope {
+                    var finished = false
+                    val watcher = launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
+                        try {
+                            kotlinx.coroutines.awaitCancellation()
+                        } finally {
+                            if (!finished) {
+                                withContext(NonCancellable) { mornyeDownloads.cancel(downloadId) }
+                            }
+                        }
+                    }
+                    try {
+                        mornyeDownloads.download(entity) { copied, total ->
+                            kotlinx.coroutines.runBlocking { publishProgress(downloadId, attemptId, copied, total) }
+                        }
+                    } finally {
+                        finished = true
+                        watcher.cancel()
+                    }
                 }
                 finalizedFile = finalFile
                 coroutineContext.ensureActive()
@@ -231,13 +249,6 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
         }
         completedFile?.let { file -> finishExport(entity, file, resumeInterruptedCopy = false) }
         result
-    }
-
-    override fun onStopped() {
-        inputData.getString(KEY_DOWNLOAD_ID)?.let { downloadId ->
-            kotlinx.coroutines.runBlocking(Dispatchers.IO) { mornyeDownloads.cancel(downloadId) }
-        }
-        super.onStopped()
     }
 
     private suspend fun finishExport(

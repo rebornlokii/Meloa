@@ -57,6 +57,8 @@ class MornyeProviderRepository @Inject constructor(
 ) {
     private val preferences: SharedPreferences =
         context.getSharedPreferences("mornye_provider_ui", Context.MODE_PRIVATE)
+    private val accountPreferences: SharedPreferences =
+        context.getSharedPreferences("mornye_account_state", Context.MODE_PRIVATE)
     private val started = AtomicBoolean(false)
     private val _state = MutableStateFlow(MornyeProviderUiState())
     val state: StateFlow<MornyeProviderUiState> = _state.asStateFlow()
@@ -64,7 +66,7 @@ class MornyeProviderRepository @Inject constructor(
     init {
         _state.update {
             it.copy(
-                verifiedProviderIds = preferences.getStringSet(KEY_VERIFIED, emptySet()).orEmpty(),
+                verifiedProviderIds = accountPreferences.getStringSet(KEY_VERIFIED, emptySet()).orEmpty(),
                 qualities = readQualities(),
                 downloadPriority = readDownloadPriority(),
             )
@@ -190,7 +192,7 @@ class MornyeProviderRepository @Inject constructor(
                 }
             }
         }
-        preferences.edit().putStringSet(
+        accountPreferences.edit().putStringSet(
             KEY_VERIFIED,
             _state.value.verifiedProviderIds + providerId,
         ).apply()
@@ -200,7 +202,7 @@ class MornyeProviderRepository @Inject constructor(
     suspend fun resetAccount(providerId: String) = mutation {
         backend.resetBundledProvider(providerId)
         val verified = _state.value.verifiedProviderIds - providerId
-        preferences.edit().putStringSet(KEY_VERIFIED, verified).apply()
+        accountPreferences.edit().putStringSet(KEY_VERIFIED, verified).apply()
         _state.update { it.copy(verifiedProviderIds = verified) }
     }
 
