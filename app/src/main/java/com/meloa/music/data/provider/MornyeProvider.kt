@@ -26,11 +26,28 @@ data class MornyeProvider(
     @SerialName("has_download_provider") val hasDownloads: Boolean = false,
     @SerialName("has_lyrics_provider") val hasLyrics: Boolean = false,
     @SerialName("quality_options") val qualityOptions: List<MornyeManifestQualityOption> = emptyList(),
+    @SerialName("search_behavior") val searchBehavior: MornyeSearchBehavior? = null,
     val capabilities: Map<String, JsonElement> = emptyMap(),
     val settings: List<MornyeProviderSetting> = emptyList(),
 ) {
     val catalogOnly: Boolean get() = hasMetadata && !hasDownloads
+    val supportsCustomSearch: Boolean get() = searchBehavior?.enabled == true
     val supportsVerification: Boolean get() = id in VERIFYING_PROVIDERS
+
+    fun searchFilterId(kind: MornyeCatalogKind): String? {
+        val filters = searchBehavior?.filters.orEmpty().map { it.id.trim().lowercase() }
+        if (filters.isEmpty()) return null
+        val matches = when (kind) {
+            MornyeCatalogKind.SONGS -> setOf("tracks", "track", "songs", "song")
+            MornyeCatalogKind.ALBUMS -> setOf("albums", "album", "releases", "release")
+            MornyeCatalogKind.ARTISTS -> setOf("artists", "artist")
+            MornyeCatalogKind.PLAYLISTS -> setOf("playlists", "playlist")
+        }
+        return filters.firstOrNull { it in matches }
+    }
+
+    fun supportsSearchKind(kind: MornyeCatalogKind): Boolean =
+        supportsCustomSearch && (searchBehavior?.filters.isNullOrEmpty() || searchFilterId(kind) != null)
     val fallbackTier: String
         get() = capabilities["downloadFallbackTier"]?.jsonPrimitive?.contentOrNull.orEmpty()
     val iconAsset: String
@@ -73,6 +90,18 @@ data class MornyeProvider(
         )
     }
 }
+
+@Serializable
+data class MornyeSearchBehavior(
+    val enabled: Boolean = false,
+    val filters: List<MornyeSearchFilter> = emptyList(),
+)
+
+@Serializable
+data class MornyeSearchFilter(
+    val id: String,
+    val label: String = "",
+)
 
 @Serializable
 data class MornyeManifestQualityOption(

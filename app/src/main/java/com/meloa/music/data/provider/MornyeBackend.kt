@@ -259,7 +259,6 @@ class MornyeBackend @Inject constructor(
             "ytmusic-spotiflac",
             "jiosaavn",
             "soundcloud",
-            "jellyfin",
         )
     }
 }

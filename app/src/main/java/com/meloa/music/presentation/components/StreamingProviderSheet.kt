@@ -144,7 +144,13 @@ fun StreamingProviderSheet(
                         }
                     )
 
-                    mornyeState?.providers?.filter { it.hasDownloads }?.forEach { provider ->
+                    val streamingProviders = mornyeState?.providers
+                        ?.filter { it.hasDownloads }
+                        .orEmpty()
+                    val catalogProviders = mornyeState?.providers
+                        ?.filter { it.catalogOnly }
+                        .orEmpty()
+                    streamingProviders.forEach { provider ->
                         Surface(
                             modifier = Modifier.fillMaxWidth().clip(providerSegmentItemShape)
                                 .clickable { managedProvider = provider },
@@ -159,6 +165,34 @@ fun StreamingProviderSheet(
                                 },
                                 leadingContent = { MornyeProviderIcon(provider) },
                             )
+                        }
+                    }
+                    if (catalogProviders.isNotEmpty()) {
+                        Text(
+                            text = "Catalog only",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 2.dp),
+                        )
+                        catalogProviders.forEach { provider ->
+                            Surface(
+                                modifier = Modifier.fillMaxWidth().clip(providerSegmentItemShape)
+                                    .clickable { managedProvider = provider },
+                                shape = providerSegmentItemShape,
+                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            ) {
+                                ListItem(
+                                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                                    headlineContent = { Text(provider.displayName, fontFamily = RoundedSans) },
+                                    supportingContent = {
+                                        Text(
+                                            if (mornyeState.isVerified(provider.id)) "Verified · Catalog only"
+                                            else "Catalog only · plays through a streaming service"
+                                        )
+                                    },
+                                    leadingContent = { MornyeProviderIcon(provider) },
+                                )
+                            }
                         }
                     }
                 }
