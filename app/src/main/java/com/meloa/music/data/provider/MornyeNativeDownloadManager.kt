@@ -120,9 +120,7 @@ class MornyeNativeDownloadManager @Inject constructor(
             ?.takeIf { it.isFile && it.length() > 0L }
             ?: throw IOException("The music service returned an empty download")
         val finalized = finalizeAudio(source, root)
-        val extension = finalized.extension.ifBlank {
-            root["actual_extension"]?.jsonPrimitive?.contentOrNull.orEmpty().trimStart('.')
-        }.ifBlank { "m4a" }.sanitizeExtension()
+        val extension = finalOutputExtension(root, source, finalized != source && finalized.extension == "flac")
         val destination = CloudOfflineRepository.downloadDirectory(context)
             .resolve("${CloudOfflineRepository.attemptFileStem(entity.downloadId, entity.attemptId)}.$extension")
         destination.delete()
@@ -149,22 +147,27 @@ class MornyeNativeDownloadManager @Inject constructor(
 
     private fun finalizeAudio(input: File, result: JsonObject): File {
         val decryption = result["decryption"] as? JsonObject
-        val key = decryption?.get("key")?.jsonPrimitive?.contentOrNull
-            ?: result["decryption_key"]?.jsonPrimitive?.contentOrNull
+        val legacyKey = result["decryption_key"]?.jsonPrimitive?.contentOrNull?.trim().orEmpty()
+        val strategy = decryption?.get("strategy")?.jsonPrimitive?.contentOrNull?.trim().orEmpty()
+        if (decryption != null && strategy.isNotBlank() && strategy.lowercase() !in MOV_KEY_STRATEGIES) {
+            throw IOException("Downloaded audio couldn't be prepared for playback")
+        }
+        val key = when {
+            decryption == null -> legacyKey
+            strategy.isBlank() || strategy.lowercase() in MOV_KEY_STRATEGIES ->
+                decryption["key"]?.jsonPrimitive?.contentOrNull?.trim()?.ifBlank { null } ?: legacyKey
+            else -> throw IOException("Downloaded audio couldn't be prepared for playback")
+        }
         val convert = result["requires_container_conversion"]?.jsonPrimitive?.booleanOrNull == true
-        if (key.isNullOrBlank() && !convert) return input
+        if (key.isBlank() && !convert) return input
 
-        val extension = decryption?.get("output_extension")?.jsonPrimitive?.contentOrNull
-            ?.trimStart('.')?.sanitizeExtension()
-            ?: result["actual_extension"]?.jsonPrimitive?.contentOrNull
-                ?.trimStart('.')?.sanitizeExtension()
-            ?: input.extension.sanitizeExtension().ifBlank { "m4a" }
+        val extension = finalOutputExtension(result, input, convert)
         val output = File(input.parentFile, "${input.nameWithoutExtension}.final.$extension")
         val arguments = buildList {
             add("-y")
-            if (!key.isNullOrBlank()) {
+            if (key.isNotBlank()) {
                 val inputFormat = decryption?.get("input_format")?.jsonPrimitive?.contentOrNull
-                    ?.ifBlank { "mov" } ?: "mov"
+                    ?.trim()?.ifBlank { "mov" } ?: "mov"
                 add("-f")
                 add(inputFormat)
                 add("-decryption_key")
@@ -174,8 +177,15 @@ class MornyeNativeDownloadManager @Inject constructor(
             add(input.absolutePath)
             add("-map")
             add("0:a:0")
-            add("-c")
-            add("copy")
+            if (convert) {
+                add("-map_metadata")
+                add("0")
+                add("-c:a")
+                add("flac")
+            } else {
+                add("-c")
+                add("copy")
+            }
             add(output.absolutePath)
         }.toTypedArray()
         val session = FFmpegKit.executeWithArguments(arguments)
@@ -184,6 +194,31 @@ class MornyeNativeDownloadManager @Inject constructor(
             throw IOException("Downloaded audio couldn't be prepared for playback")
         }
         return output
+    }
+
+    /** Mirrors the native result contract: actual extension, requested output, container, then path. */
+    private fun finalOutputExtension(result: JsonObject, input: File, converted: Boolean): String {
+        if (converted) return "flac"
+        fun field(name: String) = result[name]?.jsonPrimitive?.contentOrNull?.trim().orEmpty()
+        val container = field("actual_container").trimStart('.').lowercase()
+            .takeIf { it in KNOWN_CONTAINERS }.orEmpty()
+        val decryption = result["decryption"] as? JsonObject
+        val candidates = listOf(
+            field("actual_extension"),
+            field("output_extension"),
+            decryption?.get("output_extension")?.jsonPrimitive?.contentOrNull.orEmpty(),
+            container,
+            File(field("file_path")).extension,
+            input.extension,
+        )
+        val extension = candidates
+            .map { it.trim().trimStart('.').lowercase() }
+            .firstOrNull { it.isNotBlank() && !it.contains('/') && !it.contains('\\') && it != "download" }
+            ?.sanitizeExtension()
+            .orEmpty()
+            .ifBlank { container.ifBlank { "m4a" } }
+        val normalized = if (extension == "flac" && container.isNotBlank()) container else extension
+        return if (normalized == "mp4") "m4a" else normalized
     }
 
     private fun pumpFfmpeg(commands: com.mornye.backend.FfmpegCommands, raw: String) {
@@ -220,6 +255,19 @@ class MornyeNativeDownloadManager @Inject constructor(
         .filter { it.isLetterOrDigit() }
         .take(8)
         .ifBlank { "m4a" }
+
+    companion object {
+        private val MOV_KEY_STRATEGIES = setOf(
+            "ffmpeg.mov_key",
+            "ffmpeg_mov_key",
+            "mov_decryption_key",
+            "mp4_decryption_key",
+            "ffmpeg.mp4_decryption_key",
+        )
+        private val KNOWN_CONTAINERS = setOf(
+            "flac", "m4a", "mp4", "mp3", "opus", "ogg", "aac", "wav", "aiff", "aif", "aifc",
+        )
+    }
 
     @Serializable
     private data class NativeFfmpegCommand(
