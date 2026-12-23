@@ -14,7 +14,12 @@ object MornyeAuthCallbackParser {
     private const val MAX_STATE = 4096
     private const val MAX_CREDENTIAL = 16384
     private val NESTED_KEYS = listOf("cb", "callback", "callback_url", "redirect_uri")
-    private val URL_IN_TEXT = Regex("(?:mornye|https?)://[^\\s<>\"']+", RegexOption.IGNORE_CASE)
+    private val URL_IN_TEXT = Regex(
+        "(?:mornye|spotify-callback|https?)://[^\\s<>\"']+",
+        RegexOption.IGNORE_CASE,
+    )
+    private val ALLOWED_SCHEMES = setOf("mornye", "spotify-callback", "https")
+    private val RECOGNIZED_HOSTS = setOf("session-grant", "callback", "spotify-callback")
 
     fun parse(input: String): MornyeAuthCallback? {
         val candidate = URL_IN_TEXT.find(input.trim())?.value
@@ -28,21 +33,25 @@ object MornyeAuthCallbackParser {
         val uri = runCatching { URI(raw) }.getOrNull() ?: return null
         val scheme = uri.scheme?.lowercase() ?: return null
         val host = uri.host?.lowercase().orEmpty()
-        if (scheme != "mornye" && scheme != "https" && scheme != "http") return null
+        val path = uri.rawPath?.lowercase().orEmpty()
+        if (scheme !in ALLOWED_SCHEMES) return null
 
-        val recognized = scheme == "mornye" && host in setOf(
-            "session-grant",
-            "callback",
-            "spotify-callback",
-        )
-        // Top-level browser/paste input and unrecognized custom schemes are not credentials.
-        if (scheme == "mornye" && !recognized) return null
-        if (scheme != "mornye" && depth == 0) return null
-
-        val query = queryParameters(uri.rawQuery) + queryParameters(uri.rawFragment?.substringAfter('?'))
+        val fragmentQuery = uri.rawFragment?.let { it.substringAfter('?', it) }
+        val query = queryParameters(uri.rawQuery) + queryParameters(fragmentQuery)
         val nested = NESTED_KEYS.firstNotNullOfOrNull { query[it] }
         val nestedResult = nested?.let { parse(it, depth + 1) }
         if (nestedResult != null) return nestedResult
+
+        val recognizedMornye = scheme == "mornye" &&
+            (host in RECOGNIZED_HOSTS || path.contains("callback"))
+        val recognizedSpotify = scheme == "spotify-callback"
+        val httpsCallback = scheme == "https" && (
+            path.contains("callback") ||
+                (depth > 0 && (query.containsKey("state") || query.containsKey("code") || query.containsKey("grant")))
+            )
+        // Top-level browser/paste input and unrecognized custom schemes are not credentials.
+        if (!recognizedMornye && !recognizedSpotify && !httpsCallback) return null
+
         val state = query["state"]?.trim().orEmpty()
         val grant = query["grant"]?.trim().orEmpty()
         val code = grant.ifBlank { query["code"]?.trim().orEmpty() }
@@ -61,13 +70,14 @@ object MornyeAuthCallbackParser {
         return raw.split('&').mapNotNull { part ->
             val split = part.indexOf('=')
             if (split <= 0) return@mapNotNull null
-            val key = part.substring(0, split).decode()
-            val value = part.substring(split + 1).decode()
+            val key = part.substring(0, split).decodePercent()
+            val value = part.substring(split + 1).decodePercent()
             if (key.isBlank()) null else key to value
         }.toMap()
     }
 
-    private fun String.decode(): String = runCatching {
-        URLDecoder.decode(this, Charsets.UTF_8.name())
+    /** Percent-decodes like URLComponents/Rust: a literal '+' stays a plus. */
+    private fun String.decodePercent(): String = runCatching {
+        URLDecoder.decode(replace("+", "%2B"), Charsets.UTF_8.name())
     }.getOrDefault(this)
 }

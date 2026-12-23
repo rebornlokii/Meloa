@@ -7,6 +7,7 @@ import com.meloa.music.data.provider.MornyePendingAuth
 import com.meloa.music.data.provider.MornyeProviderRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -29,15 +30,32 @@ class MornyeVerificationViewModel @Inject constructor(
     private val _state = MutableStateFlow(MornyeVerificationUiState())
     val state: StateFlow<MornyeVerificationUiState> = _state.asStateFlow()
     private var providerId: String = ""
+    private var startJob: Job? = null
 
     fun start(id: String) {
-        if (providerId == id && (_state.value.pending != null || _state.value.complete)) return
+        if (providerId == id && (
+                _state.value.loading || _state.value.pending != null || _state.value.complete
+                )
+        ) {
+            return
+        }
         providerId = id
+        startJob?.cancel()
         _state.value = MornyeVerificationUiState()
-        viewModelScope.launch {
+        startJob = viewModelScope.launch {
             runCatching { repository.pendingAuth(id) }
-                .onSuccess { pending -> _state.update { it.copy(loading = false, pending = pending) } }
+                .onSuccess { pending ->
+                    if (_state.value.completing || _state.value.complete) return@onSuccess
+                    if (pending == null) {
+                        // A usable stored session means there is nothing left to ask the user.
+                        repository.markVerified(id)
+                        _state.update { it.copy(loading = false, pending = null, complete = true) }
+                    } else {
+                        _state.update { it.copy(loading = false, pending = pending) }
+                    }
+                }
                 .onFailure { error ->
+                    if (_state.value.completing || _state.value.complete) return@onFailure
                     Timber.w(error, "Verification could not be started")
                     _state.update {
                         it.copy(

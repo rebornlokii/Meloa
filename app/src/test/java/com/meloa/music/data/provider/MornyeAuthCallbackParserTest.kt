@@ -57,8 +57,56 @@ class MornyeAuthCallbackParserTest {
     }
 
     @Test
+    fun parsesRedirectCallbackVariants() {
+        assertThat(
+            MornyeAuthCallbackParser.parse(
+                "spotify-callback://callback?state=spotify-state&code=spotify-code",
+            ),
+        ).isEqualTo(
+            MornyeAuthCallback("spotify-state", "spotify-code", sessionGrant = false),
+        )
+        assertThat(
+            MornyeAuthCallbackParser.parse(
+                "https://accounts.example.com/oauth/callback?state=https-state&code=https-code",
+            ),
+        ).isEqualTo(
+            MornyeAuthCallback("https-state", "https-code", sessionGrant = false),
+        )
+        assertThat(
+            MornyeAuthCallbackParser.parse(
+                "mornye://provider/callback?state=path-state&grant=path-grant",
+            ),
+        ).isEqualTo(
+            MornyeAuthCallback("path-state", "path-grant", sessionGrant = true),
+        )
+        assertThat(
+            MornyeAuthCallbackParser.parse(
+                "mornye://callback#state=fragment-state&grant=fragment-grant",
+            ),
+        ).isEqualTo(
+            MornyeAuthCallback("fragment-state", "fragment-grant", sessionGrant = true),
+        )
+    }
+
+    @Test
+    fun parsesNestedHttpsCallbackWithoutCorruptingPlusSigns() {
+        val nested = "https://accounts.example.com/callback?state=nested-https&grant=grant%2Bvalue"
+        val encoded = URLEncoder.encode(nested, Charsets.UTF_8.name())
+        val result = MornyeAuthCallbackParser.parse(
+            "https://app.example.com/finish?callback=$encoded",
+        )
+        assertThat(result).isEqualTo(
+            MornyeAuthCallback("nested-https", "grant+value", sessionGrant = true),
+        )
+        assertThat(
+            MornyeAuthCallbackParser.parse("mornye://callback?state=s&code=a%2Bb+c")?.credential,
+        ).isEqualTo("a+b+c")
+    }
+
+    @Test
     fun rejectsArbitraryUrlsAndCustomHosts() {
         assertThat(MornyeAuthCallbackParser.parse("https://example.com/?state=a&code=b")).isNull()
+        assertThat(MornyeAuthCallbackParser.parse("https://example.com/oauth/callback?state=a")).isNull()
         assertThat(MornyeAuthCallbackParser.parse("mornye://unknown?state=a&code=b")).isNull()
         assertThat(MornyeAuthCallbackParser.parse("javascript:alert(1)")).isNull()
     }

@@ -165,12 +165,30 @@ class MornyeProviderRepository @Inject constructor(
         }
     }
 
-    suspend fun pendingAuth(providerId: String): MornyePendingAuth = backend.call { manager ->
+    /**
+     * Returns the pending browser challenge, or null when the provider is already signed in.
+     * Signed-session preflight returns no challenge for a usable stored session.
+     */
+    suspend fun pendingAuth(providerId: String): MornyePendingAuth? = backend.call { manager ->
         val raw = manager.getExtensionPendingAuthJson(providerId)
-        require(raw.isNotBlank() && raw != "null") { "Verification is not required right now" }
+        if (raw.isBlank() || raw.trim() == "null") return@call null
         val pending = MornyeProviderJson.json.decodeFromString<MornyePendingAuth>(raw)
+        require(pending.extensionId.isBlank() || pending.extensionId == providerId) {
+            "Verification session does not match this service"
+        }
         require(pending.authUrl.startsWith("https://")) { "Unsafe verification address" }
-        pending.copy(state = pending.state.ifBlank { queryParameter(pending.authUrl, "state").orEmpty() })
+        pending.copy(
+            state = pending.state.ifBlank {
+                extractState(pending.authUrl) ?: extractState(pending.callbackUrl).orEmpty()
+            },
+        )
+    }
+
+    /** Marks an account verified after native confirmation or a reusable existing session. */
+    fun markVerified(providerId: String) {
+        val verified = _state.value.verifiedProviderIds + providerId
+        accountPreferences.edit().putStringSet(KEY_VERIFIED, verified).apply()
+        _state.update { it.copy(verifiedProviderIds = verified) }
     }
 
     /** Completes both signed-session grants and ordinary OAuth authorization-code callbacks. */
@@ -192,11 +210,7 @@ class MornyeProviderRepository @Inject constructor(
                 }
             }
         }
-        accountPreferences.edit().putStringSet(
-            KEY_VERIFIED,
-            _state.value.verifiedProviderIds + providerId,
-        ).apply()
-        _state.update { it.copy(verifiedProviderIds = it.verifiedProviderIds + providerId) }
+        markVerified(providerId)
     }
 
     suspend fun resetAccount(providerId: String) = mutation {
@@ -245,19 +259,38 @@ class MornyeProviderRepository @Inject constructor(
         require(succeeded) { "Verification could not be completed" }
     }
 
-    private fun queryParameter(url: String, name: String): String? = runCatching {
-        URI(url).rawQuery?.split('&')?.firstNotNullOfOrNull { part ->
-            val (key, value) = part.split('=', limit = 2).let {
-                if (it.size == 2) it[0] to it[1] else return@firstNotNullOfOrNull null
-            }
-            if (key == name) URLDecoder.decode(value, Charsets.UTF_8.name()) else null
+    private fun extractState(url: String, depth: Int = 0): String? {
+        if (url.isBlank() || depth > 3) return null
+        val uri = runCatching { URI(url) }.getOrNull() ?: return null
+        val fragmentQuery = uri.rawFragment?.let { it.substringAfter('?', it) }
+        val query = queryParameters(uri.rawQuery) + queryParameters(fragmentQuery)
+        query["state"]?.trim()?.takeIf { it.isNotEmpty() }?.let { return it }
+        for (key in NESTED_CALLBACK_KEYS) {
+            query[key]?.let { nested -> extractState(nested, depth + 1)?.let { return it } }
         }
-    }.getOrNull()
+        return null
+    }
+
+    private fun queryParameters(raw: String?): Map<String, String> {
+        if (raw.isNullOrBlank()) return emptyMap()
+        return raw.split('&').mapNotNull { part ->
+            val split = part.indexOf('=')
+            if (split <= 0) return@mapNotNull null
+            val key = part.substring(0, split).decodePercent()
+            val value = part.substring(split + 1).decodePercent()
+            if (key.isBlank()) null else key to value
+        }.toMap()
+    }
+
+    private fun String.decodePercent(): String = runCatching {
+        URLDecoder.decode(replace("+", "%2B"), Charsets.UTF_8.name())
+    }.getOrDefault(this)
 
     companion object {
         private const val KEY_VERIFIED = "verified"
         private const val KEY_QUALITY = "quality_"
         private const val KEY_DOWNLOAD_PRIORITY = "download_priority"
+        private val NESTED_CALLBACK_KEYS = listOf("cb", "callback", "callback_url", "redirect_uri")
         private val ALLOWED_SETTINGS = setOf(
             "storefront", "homeCountry", "countryCode", "lang", "preferExplicit",
         )

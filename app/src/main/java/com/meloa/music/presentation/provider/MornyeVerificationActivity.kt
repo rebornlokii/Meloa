@@ -143,7 +143,13 @@ fun MornyeVerificationScreen(
             contentAlignment = Alignment.Center,
         ) {
             when {
-                state.loading -> CircularProgressIndicator()
+                state.loading -> Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    CircularProgressIndicator()
+                    Text("Connecting to $providerName…")
+                }
                 state.pending != null -> {
                     AndroidView(
                         modifier = Modifier.fillMaxSize(),
@@ -154,7 +160,9 @@ fun MornyeVerificationScreen(
                         },
                         update = { view ->
                             val url = state.pending?.authUrl.orEmpty()
-                            if (url.isNotBlank() && view.url != url && !state.completing) {
+                            // Load each challenge once; state changes or page redirects must not reset it.
+                            if (url.isNotBlank() && view.tag != url && !state.completing) {
+                                view.tag = url
                                 view.loadUrl(url)
                             }
                         },
@@ -167,13 +175,13 @@ fun MornyeVerificationScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Text(state.error ?: "Sign-in is not required right now.")
+                        Text(state.error ?: "Sign-in couldn't be opened for $providerName.")
                         Button(onClick = { viewModel.start(providerId) }) { Text("Try again") }
                     }
                 }
             }
 
-            state.error?.takeIf { state.pending != null }?.let { message ->
+            state.error?.takeIf { state.pending != null && !state.completing }?.let { message ->
                 Text(
                     text = message,
                     color = MaterialTheme.colorScheme.error,
@@ -200,7 +208,7 @@ fun MornyeVerificationScreen(
         }
     }
 
-    if (state.pending != null) {
+    if (!state.complete) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
             OutlinedButton(
                 onClick = { showPaste = true },
@@ -263,13 +271,29 @@ private fun createVerificationWebView(
         setAcceptThirdPartyCookies(owner, true)
     }
     webViewClient = object : WebViewClient() {
+        private fun handleCallback(url: String): Boolean {
+            if (com.meloa.music.data.provider.MornyeAuthCallbackParser.parse(url) == null) return false
+            onCallback(url)
+            return true
+        }
+
         override fun shouldOverrideUrlLoading(view: WebView, request: android.webkit.WebResourceRequest): Boolean {
             val url = request.url.toString()
-            if (request.url.scheme.equals("mornye", ignoreCase = true)) {
-                onCallback(url)
-                return true
-            }
+            if (handleCallback(url)) return true
             return !request.url.scheme.equals("https", ignoreCase = true)
+        }
+
+        @Suppress("DEPRECATION")
+        override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean {
+            if (handleCallback(url)) return true
+            return !url.startsWith("https://", ignoreCase = true)
+        }
+
+        override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
+            super.onPageStarted(view, url, favicon)
+            if (view != null && url != null && handleCallback(url)) {
+                view.stopLoading()
+            }
         }
     }
 }
