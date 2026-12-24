@@ -6,18 +6,6 @@
 
 -keep class com.kyant.taglib.** { *; }
 
-# UniFFI resolves generated FFI methods, callbacks and structure fields by name.
--keep class com.sun.jna.** { *; }
--keep class com.mornye.backend.UniffiLib { *; }
--keep class com.mornye.backend.UniffiLib$* { *; }
--keep class com.mornye.backend.* implements com.sun.jna.Structure$ByValue { *; }
--keep class com.mornye.backend.* extends com.sun.jna.Structure { *; }
--keep class com.mornye.backend.* implements com.sun.jna.Callback { *; }
--dontwarn java.awt.Component
--dontwarn java.awt.GraphicsEnvironment
--dontwarn java.awt.HeadlessException
--dontwarn java.awt.Window
-
 -keep class org.jaudiotagger.tag.** { *; }
 -dontwarn org.jaudiotagger.**
 

@@ -808,7 +808,6 @@ fun HomeScreen(
     if (showStreamingProviderSheet) {
         val isNavidromeLoggedIn by streamingLoginViewModel.isNavidromeLoggedIn.collectAsStateWithLifecycle()
         val isJellyfinLoggedIn by streamingLoginViewModel.isJellyfinLoggedIn.collectAsStateWithLifecycle()
-        val mornyeProviderState by streamingLoginViewModel.mornyeProviders.collectAsStateWithLifecycle()
         StreamingProviderSheet(
             onDismissRequest = { showStreamingProviderSheet = false },
             isNavidromeLoggedIn = isNavidromeLoggedIn,
@@ -818,13 +817,7 @@ fun HomeScreen(
             isJellyfinLoggedIn = isJellyfinLoggedIn,
             onNavigateToJellyfinDashboard = {
                 navController.navigateSafely(Screen.JellyfinDashboard.route)
-            },
-            mornyeState = mornyeProviderState,
-            mornyeRepository = streamingLoginViewModel.mornyeProviderRepository,
-            onBrowse = { provider ->
-                showStreamingProviderSheet = false
-                navController.navigateSafely(Screen.MornyeBrowse.createRoute(provider.id))
-            },
+            }
         )
     }
     songForOptions?.let { (song, queueSongs, queueName, playFromLibrary) ->

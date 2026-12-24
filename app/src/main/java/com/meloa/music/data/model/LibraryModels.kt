@@ -14,9 +14,7 @@ data class Album(
     val dateAdded: Long,
     val albumArtUriString: String?,
     val songCount: Int,
-    val albumArtist: String? = null,
-    val providerId: String? = null,
-    val remoteId: String? = null,
+    val albumArtist: String? = null
 ) : Parcelable {
     companion object {
         fun empty() = Album(
@@ -39,9 +37,7 @@ data class Artist(
     val name: String,
     val songCount: Int,
     val imageUrl: String? = null,
-    val customImageUri: String? = null,
-    val providerId: String? = null,
-    val remoteId: String? = null,
+    val customImageUri: String? = null
 ) : Parcelable {
     companion object {
         fun empty() = Artist(

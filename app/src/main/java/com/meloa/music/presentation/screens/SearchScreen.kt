@@ -1329,21 +1329,11 @@ fun SearchResultsList(
                             }
 
                             is SearchResultItem.AlbumItem -> {
-                                val remoteTarget = item.album.providerId?.let { providerId ->
-                                    item.album.remoteId?.let { remoteId -> providerId to remoteId }
-                                }
                                 val onPlayClick = remember(item.album, playerViewModel, onItemSelected) {
                                     {
-                                        if (remoteTarget != null) {
-                                            val (providerId, remoteId) = remoteTarget
-                                            playerViewModel.playMornyeCollection(
-                                                providerId, "album", remoteId, item.album.title
-                                            )
-                                        } else {
-                                            Timber.tag("SearchScreen")
-                                                .d("Album clicked: ${item.album.title}")
-                                            playerViewModel.playAlbum(item.album)
-                                        }
+                                        Timber.tag("SearchScreen")
+                                            .d("Album clicked: ${item.album.title}")
+                                        playerViewModel.playAlbum(item.album)
                                         onItemSelected()
                                     }
                                 }
@@ -1352,51 +1342,31 @@ fun SearchResultsList(
                                     playerViewModel, onItemSelected
                                 ) {
                                     {
-                                        if (remoteTarget != null) {
-                                            val (providerId, remoteId) = remoteTarget
-                                            navController.navigateSafely(
-                                                Screen.MornyeCollection.createRoute(
-                                                    providerId, "album", remoteId
-                                                )
-                                            )
-                                        } else {
-                                            navController.navigateSafelyReplacing(
-                                                route = Screen.AlbumDetail.createRoute(item.album.id),
-                                                patternToPop = Screen.AlbumDetail.route
-                                            )
-                                        }
+                                        navController.navigateSafelyReplacing(
+                                            route = Screen.AlbumDetail.createRoute(item.album.id),
+                                            patternToPop = Screen.AlbumDetail.route
+                                        )
                                         onItemSelected()
                                     }
                                 }
-                                val isRemote = remoteTarget != null
                                 SearchResultAlbumItem(
                                     album = item.album,
                                     onPlayClick = onPlayClick,
                                     onOpenClick = onOpenClick,
-                                    isSelected = !isRemote && item.album.id in selectedAlbumIds,
-                                    selectionIndex = if (isRemote) null else getAlbumSelectionIndex(item.album.id),
-                                    isSelectionMode = !isRemote && isAlbumSelectionMode,
-                                    onLongPress = { if (!isRemote) onAlbumLongPress(item.album) },
-                                    onSelectionToggle = { if (!isRemote) onAlbumSelectionToggle(item.album) }
+                                    isSelected = item.album.id in selectedAlbumIds,
+                                    selectionIndex = getAlbumSelectionIndex(item.album.id),
+                                    isSelectionMode = isAlbumSelectionMode,
+                                    onLongPress = { onAlbumLongPress(item.album) },
+                                    onSelectionToggle = { onAlbumSelectionToggle(item.album) }
                                 )
                             }
 
                             is SearchResultItem.ArtistItem -> {
-                                val remoteTarget = item.artist.providerId?.let { providerId ->
-                                    item.artist.remoteId?.let { remoteId -> providerId to remoteId }
-                                }
                                 val onPlayClick = remember(item.artist, playerViewModel, onItemSelected) {
                                     {
-                                        if (remoteTarget != null) {
-                                            val (providerId, remoteId) = remoteTarget
-                                            playerViewModel.playMornyeCollection(
-                                                providerId, "artist", remoteId, item.artist.name
-                                            )
-                                        } else {
-                                            Timber.tag("SearchScreen")
-                                                .d("Artist clicked: ${item.artist.name}")
-                                            playerViewModel.playArtist(item.artist)
-                                        }
+                                        Timber.tag("SearchScreen")
+                                            .d("Artist clicked: ${item.artist.name}")
+                                        playerViewModel.playArtist(item.artist)
                                         onItemSelected()
                                     }
                                 }
@@ -1405,19 +1375,10 @@ fun SearchResultsList(
                                     playerViewModel, onItemSelected
                                 ) {
                                     {
-                                        if (remoteTarget != null) {
-                                            val (providerId, remoteId) = remoteTarget
-                                            navController.navigateSafely(
-                                                Screen.MornyeCollection.createRoute(
-                                                    providerId, "artist", remoteId
-                                                )
-                                            )
-                                        } else {
-                                            navController.navigateSafelyReplacing(
-                                                route = Screen.ArtistDetail.createRoute(item.artist.id),
-                                                patternToPop = Screen.ArtistDetail.route
-                                            )
-                                        }
+                                        navController.navigateSafelyReplacing(
+                                            route = Screen.ArtistDetail.createRoute(item.artist.id),
+                                            patternToPop = Screen.ArtistDetail.route
+                                        )
                                         onItemSelected()
                                     }
                                 }
@@ -1429,87 +1390,47 @@ fun SearchResultsList(
                             }
 
                             is SearchResultItem.PlaylistItem -> {
-                                val remoteTarget = item.playlist.providerId?.let { providerId ->
-                                    item.playlist.remoteId?.let { remoteId -> providerId to remoteId }
-                                }
-                                if (remoteTarget != null) {
-                                    val (providerId, remoteId) = remoteTarget
-                                    val onPlayClick = remember(
-                                        item.playlist, playerViewModel, onItemSelected
-                                    ) {
-                                        {
-                                            playerViewModel.playMornyeCollection(
-                                                providerId, "playlist", remoteId, item.playlist.name
+                                val playlistSongs by remember(item.playlist.songIds, playerViewModel) {
+                                    playerViewModel.observeSongs(item.playlist.songIds)
+                                        .map { it.toImmutableList() }
+                                }.collectAsStateWithLifecycle(initialValue = persistentListOf())
+                                val coroutineScope = rememberCoroutineScope()
+                                val onPlayClick: () -> Unit = {
+                                    coroutineScope.launch {
+                                        val songs = playerViewModel.getSongs(item.playlist.songIds)
+                                        if (songs.isNotEmpty()) {
+                                            playerViewModel.playSongs(
+                                                songs,
+                                                songs.first(),
+                                                item.playlist.name
                                             )
-                                            onItemSelected()
+                                            if (playerStableState.isShuffleEnabled) playerViewModel.toggleShuffle()
+                                        } else {
+                                            playerViewModel.sendToast("Empty playlist")
                                         }
+                                        onItemSelected()
                                     }
-                                    val onOpenClick = remember(
-                                        item.playlist, playerViewModel, onItemSelected
-                                    ) {
-                                        {
-                                            navController.navigateSafely(
-                                                Screen.MornyeCollection.createRoute(
-                                                    providerId, "playlist", remoteId
-                                                )
-                                            )
-                                            onItemSelected()
-                                        }
-                                    }
-                                    SearchResultPlaylistItem(
-                                        playlist = item.playlist,
-                                        playlistSongs = persistentListOf(),
-                                        onPlayClick = onPlayClick,
-                                        onOpenClick = onOpenClick,
-                                        isSelected = false,
-                                        selectionIndex = null,
-                                        isSelectionMode = false,
-                                        onLongPress = {},
-                                        onSelectionToggle = {}
-                                    )
-                                } else {
-                                    val playlistSongs by remember(item.playlist.songIds, playerViewModel) {
-                                        playerViewModel.observeSongs(item.playlist.songIds)
-                                            .map { it.toImmutableList() }
-                                    }.collectAsStateWithLifecycle(initialValue = persistentListOf())
-                                    val coroutineScope = rememberCoroutineScope()
-                                    val onPlayClick: () -> Unit = {
-                                        coroutineScope.launch {
-                                            val songs = playerViewModel.getSongs(item.playlist.songIds)
-                                            if (songs.isNotEmpty()) {
-                                                playerViewModel.playSongs(
-                                                    songs,
-                                                    songs.first(),
-                                                    item.playlist.name
-                                                )
-                                                if (playerStableState.isShuffleEnabled) playerViewModel.toggleShuffle()
-                                            } else {
-                                                playerViewModel.sendToast("Empty playlist")
-                                            }
-                                            onItemSelected()
-                                        }
-                                    }
-                                    val onOpenClick = remember(
-                                        item.playlist,
-                                        playerViewModel, onItemSelected
-                                    ) {
-                                        {
-                                            navController.navigateSafely(Screen.PlaylistDetail.createRoute(item.playlist.id))
-                                            onItemSelected()
-                                        }
-                                    }
-                                    SearchResultPlaylistItem(
-                                        playlist = item.playlist,
-                                        playlistSongs = playlistSongs,
-                                        onPlayClick = onPlayClick,
-                                        onOpenClick = onOpenClick,
-                                        isSelected = item.playlist.id in selectedPlaylistIds,
-                                        selectionIndex = getPlaylistSelectionIndex(item.playlist.id),
-                                        isSelectionMode = isPlaylistSelectionMode,
-                                        onLongPress = { onPlaylistLongPress(item.playlist) },
-                                        onSelectionToggle = { onPlaylistSelectionToggle(item.playlist) }
-                                    )
                                 }
+                                val onOpenClick = remember(
+                                    item.playlist,
+                                    playerViewModel, onItemSelected
+                                ) {
+                                    {
+                                        navController.navigateSafely(Screen.PlaylistDetail.createRoute(item.playlist.id))
+                                        onItemSelected()
+                                    }
+                                }
+                                SearchResultPlaylistItem(
+                                    playlist = item.playlist,
+                                    playlistSongs = playlistSongs,
+                                    onPlayClick = onPlayClick,
+                                    onOpenClick = onOpenClick,
+                                    isSelected = item.playlist.id in selectedPlaylistIds,
+                                    selectionIndex = getPlaylistSelectionIndex(item.playlist.id),
+                                    isSelectionMode = isPlaylistSelectionMode,
+                                    onLongPress = { onPlaylistLongPress(item.playlist) },
+                                    onSelectionToggle = { onPlaylistSelectionToggle(item.playlist) }
+                                )
                             }
                         }
                     }
@@ -1688,7 +1609,7 @@ fun SearchResultArtistItem(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = if (artist.providerId != null) "Artist" else formatSongCount(artist.songCount),
+                    text = formatSongCount(artist.songCount),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1778,7 +1699,7 @@ fun SearchResultPlaylistItem(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = if (playlist.providerId != null) "Playlist" else formatSongCount(playlist.songIds.size),
+                        text = formatSongCount(playlist.songIds.size),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

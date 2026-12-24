@@ -18,7 +18,7 @@ internal suspend fun <T> resolvePreferredCloudPlaybackValue(
     return resolveRemote()?.also(onRemoteResolved) ?: original
 }
 
-private val CANONICAL_CLOUD_SCHEMES = setOf("navidrome", "jellyfin", "mornye")
+private val CANONICAL_CLOUD_SCHEMES = setOf("navidrome", "jellyfin")
 
 /**
  * Keeps queue and persisted snapshot URIs independent from process-local proxy ports and from

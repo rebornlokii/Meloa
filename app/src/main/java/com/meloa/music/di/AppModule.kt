@@ -30,7 +30,6 @@ import com.meloa.music.data.database.MIGRATION_3_4
 import com.meloa.music.data.database.MIGRATION_4_5
 import com.meloa.music.data.database.MIGRATION_5_6
 import com.meloa.music.data.database.MIGRATION_6_7
-import com.meloa.music.data.database.MIGRATION_7_8
 import com.meloa.music.data.database.MusicDao
 import com.meloa.music.data.database.OfflineTrackDao
 import com.meloa.music.data.database.MeloaMusicDatabase
@@ -143,7 +142,6 @@ object AppModule {
                 MIGRATION_4_5,
                 MIGRATION_5_6,
                 MIGRATION_6_7,
-                MIGRATION_7_8,
             )
             .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
 

@@ -16,9 +16,7 @@ import kotlinx.coroutines.flow.StateFlow
 class StreamingProviderLoginViewModel @Inject constructor(
     navidromeRepository: NavidromeRepository,
     jellyfinRepository: JellyfinRepository,
-    val mornyeProviderRepository: com.meloa.music.data.provider.MornyeProviderRepository,
 ) : ViewModel() {
     val isNavidromeLoggedIn: StateFlow<Boolean> = navidromeRepository.isLoggedInFlow
     val isJellyfinLoggedIn: StateFlow<Boolean> = jellyfinRepository.isLoggedInFlow
-    val mornyeProviders = mornyeProviderRepository.state
 }

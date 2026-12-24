@@ -100,7 +100,6 @@ internal fun LicenseNotice.licenseTextAssetPath(): String? {
     val license = licenseName.lowercase()
     if (category == LicenseCategory.CONTRIBUTORS && "mit" in license) return ContributorsNoticeAssetPath
     val fileName = when {
-        "lgpl-3" in license -> "LGPL-3.0.txt"
         "lgpl" in license -> "LGPL-2.1.txt"
         "gpl" in license -> "GPL-3.0.txt"
         "apache" in license -> "Apache-2.0.txt"

@@ -60,19 +60,6 @@ sealed class Screen(val route: String) {
         fun createRoute(artistId: Long) = "artist_detail/$artistId"
     }
 
-    object MornyeCollection : Screen(
-        "mornye_collection?providerId={providerId}&kind={kind}&resourceId={resourceId}"
-    ) {
-        fun createRoute(providerId: String, kind: String, resourceId: String): String {
-            fun enc(value: String) = Uri.encode(value)
-            return "mornye_collection?providerId=${enc(providerId)}&kind=${enc(kind)}&resourceId=${enc(resourceId)}"
-        }
-    }
-
-    object MornyeBrowse : Screen("mornye_browse/{providerId}") {
-        fun createRoute(providerId: String) = "mornye_browse/${Uri.encode(providerId)}"
-    }
-
     object EditTransition : Screen("edit_transition?playlistId={playlistId}") {
         fun createRoute(playlistId: String?) =
             if (playlistId != null) "edit_transition?playlistId=$playlistId" else "edit_transition"

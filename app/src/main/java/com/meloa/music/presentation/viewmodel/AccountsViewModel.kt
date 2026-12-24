@@ -84,11 +84,8 @@ class AccountsViewModel @Inject constructor(
     private val navidromeRepository: NavidromeRepository,
     private val jellyfinRepository: JellyfinRepository,
     private val listenBrainzRepository: ListenBrainzRepository,
-    private val listenBrainzPreferences: ListenBrainzPreferencesRepository,
-    val mornyeProviderRepository: com.meloa.music.data.provider.MornyeProviderRepository,
+    private val listenBrainzPreferences: ListenBrainzPreferencesRepository
 ) : ViewModel() {
-
-    val mornyeProviders = mornyeProviderRepository.state
 
     private val loggingOutServices = MutableStateFlow<Set<ExternalServiceAccount>>(emptySet())
 

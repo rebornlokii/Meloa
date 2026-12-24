@@ -4,7 +4,6 @@ import com.meloa.music.data.model.SearchFilterType
 import com.meloa.music.data.model.SearchHistoryItem
 import com.meloa.music.data.model.SearchResultItem
 import com.meloa.music.data.repository.MusicRepository
-import com.meloa.music.data.provider.MornyeCatalogRepository
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -18,8 +17,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -40,7 +37,6 @@ import kotlinx.coroutines.FlowPreview
 @Singleton
 class SearchStateHolder @Inject constructor(
     private val musicRepository: MusicRepository,
-    private val mornyeCatalogRepository: MornyeCatalogRepository? = null,
 ) {
     private companion object {
         const val SEARCH_DEBOUNCE_MS = 300L
@@ -103,11 +99,7 @@ class SearchStateHolder @Inject constructor(
                     }
 
                     try {
-                        combine(
-                            musicRepository.searchAll(normalizedQuery, request.filter),
-                            mornyeCatalogRepository?.search(normalizedQuery, request.filter)
-                                ?: flowOf(emptyList<SearchResultItem>()),
-                        ) { local, remote -> local + remote }.collect { resultsList ->
+                        musicRepository.searchAll(normalizedQuery, request.filter).collect { resultsList ->
                             val sortedResults = resultsList.sortedWith(
                                 compareBy { result ->
                                     when (result) {

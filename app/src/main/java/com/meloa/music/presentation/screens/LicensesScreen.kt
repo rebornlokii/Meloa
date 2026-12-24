@@ -113,7 +113,6 @@ import timber.log.Timber
 import kotlin.math.roundToInt
 
 private const val NoticesAssetPath = "licenses/THIRD_PARTY_NOTICES.md"
-private const val MornyeNoticeAssetPath = "licenses/MORNYE_NOTICE.txt"
 
 private enum class LicenseTab(
     @StringRes val titleRes: Int,
@@ -165,10 +164,9 @@ fun LicensesScreen(
             val noticesMarkdown = context.readAssetText(NoticesAssetPath)
             val notices = parseThirdPartyNotices(noticesMarkdown)
             val contributorsNotice = context.readAssetText(ContributorsNoticeAssetPath)
-            val mornyeNotice = context.readAssetText(MornyeNoticeAssetPath)
             LicensesContent(
                 notices = notices,
-                rawParagraphs = (contributorsNotice.split("\n\n") + mornyeNotice.split("\n\n") + noticesMarkdown.split("\n\n"))
+                rawParagraphs = (contributorsNotice.split("\n\n") + noticesMarkdown.split("\n\n"))
                     .map { it.trimEnd() }
                     .filter { it.isNotBlank() },
                 licenseTexts = notices

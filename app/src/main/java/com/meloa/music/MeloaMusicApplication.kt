@@ -83,9 +83,6 @@ class MeloaMusicApplication : Application(), ImageLoaderFactory, Configuration.P
     @Inject
     lateinit var songMetadataEditor: dagger.Lazy<SongMetadataEditor>
 
-    @Inject
-    lateinit var mornyeProviderRepository: dagger.Lazy<com.meloa.music.data.provider.MornyeProviderRepository>
-
     private val startupScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     companion object {
@@ -149,8 +146,6 @@ class MeloaMusicApplication : Application(), ImageLoaderFactory, Configuration.P
         m3uSyncCoordinator.get().start()
 
         updateCheckScheduler.get().start()
-
-        mornyeProviderRepository.get().start(startupScope)
 
         advancedPerformanceDiagnosticsController.get().start(startupScope)
 

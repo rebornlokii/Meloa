@@ -389,7 +389,7 @@ private fun DownloadItemCard(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = cloudProviderDisplayName(download.provider),
+                    text = download.provider.replaceFirstChar { it.uppercase() },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1
@@ -504,25 +504,6 @@ private fun OfflineDownloadStatus.visual(): DownloadVisual = when (this) {
         { MaterialTheme.colorScheme.errorContainer },
         { MaterialTheme.colorScheme.onErrorContainer }
     )
-}
-
-private fun cloudProviderDisplayName(provider: String): String = when (provider) {
-    "navidrome" -> "Subsonic"
-    "jellyfin" -> "Jellyfin"
-    "apple-music" -> "Apple Music"
-    "tidal-web" -> "Tidal"
-    "qobuz-web" -> "Qobuz"
-    "amazon" -> "Amazon Music"
-    "deezer" -> "Deezer"
-    "ytmusic-spotiflac" -> "YouTube Music"
-    "soundcloud" -> "SoundCloud"
-    "jiosaavn" -> "JioSaavn"
-    "beatport" -> "Beatport"
-    "spotify-web" -> "Spotify"
-    "bugs-music" -> "Bugs Music"
-    "melon-music" -> "Melon Music"
-    "genie-music" -> "Genie Music"
-    else -> provider.replaceFirstChar { it.uppercase() }
 }
 
 @Composable

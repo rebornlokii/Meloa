@@ -12,7 +12,6 @@ import androidx.work.workDataOf
 import com.meloa.music.data.database.OfflineTrackDao
 import com.meloa.music.data.database.OfflineTrackEntity
 import com.meloa.music.data.model.Song
-import com.meloa.music.data.provider.MornyeSongUri
 import com.meloa.music.data.worker.CloudTrackDownloadWorker
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
@@ -223,7 +222,6 @@ class CloudOfflineRepository @Inject constructor(
         ) {
             "navidrome" -> "navidrome"
             "jellyfin" -> "jellyfin"
-            "mornye" -> MornyeSongUri.providerId(sourceUri).ifBlank { null }
             else -> null
         }
 

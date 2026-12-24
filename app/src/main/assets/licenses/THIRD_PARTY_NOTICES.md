@@ -47,10 +47,6 @@ The full text of every license listed here is bundled in `licenses/texts/`.
 | Jellyfin FFmpeg decoder (`libffmpegJNI.so`) | Jellyfin · `https://github.com/jellyfin/jellyfin-androidx-media` | GPL-3.0 |
 | pinyin4j | Li Min and pinyin4j contributors | BSD 3-Clause |
 | JDOM 2 | Jason Hunter & Brett McLaughlin | JDOM License |
-| Mornye backend (`libmornye_mobile.so`) | zarzet · `https://github.com/mornyeapp/Mornye` | LGPL-3.0 |
-| Mornye Extension packages | zarzet · `https://github.com/mornyeapp/Mornye-Extension` | LGPL-3.0 |
-| Java Native Access (JNA) | Java Native Access contributors · `https://github.com/java-native-access/jna` | LGPL-2.1 |
-| FFmpegKit (audio) and FFmpeg libraries | Anton Karpenko · `https://github.com/arthenica/ffmpeg-kit` · FFmpeg authors · `https://ffmpeg.org` | LGPL-3.0 |
 
 ## Bundled fonts
 
