@@ -67,6 +67,7 @@ import javax.inject.Singleton
 import kotlin.coroutines.resume
 
 import com.meloa.music.data.navidrome.NavidromeStreamProxy
+import com.meloa.music.data.provider.MornyeStreamResolver
 
 data class ActiveDecoderInfo(
     val name: String,
@@ -262,7 +263,8 @@ class DualPlayerEngine @Inject constructor(
     private val navidromeStreamProxy: NavidromeStreamProxy,
     private val jellyfinStreamProxy: com.meloa.music.data.jellyfin.JellyfinStreamProxy,
     private val cloudOfflineRepository: CloudOfflineRepository,
-    private val equalizerManager: EqualizerManager
+    private val equalizerManager: EqualizerManager,
+    private val mornyeStreamResolver: MornyeStreamResolver? = null,
 ) {
     private companion object {
         // A local file reaches READY in ~100ms with a working output path, so 1.5s of
@@ -276,8 +278,8 @@ class DualPlayerEngine @Inject constructor(
         private const val BEAT_LOCK_STEP_MS = 16L
         private const val MAX_AUXILIARY_TIMELINE_ITEMS = QueueWindowPolicy.MAX_AUXILIARY_TIMELINE_ITEMS
         private val LOCAL_MEDIA_SCHEMES = setOf("content", "file", "android.resource")
-        private val REMOTE_MEDIA_SCHEMES = setOf("http", "https", "navidrome", "jellyfin")
-        private val CLOUD_PROXY_SCHEMES = setOf("navidrome", "jellyfin")
+        private val REMOTE_MEDIA_SCHEMES = setOf("http", "https", "navidrome", "jellyfin", "mornye")
+        private val CLOUD_PROXY_SCHEMES = setOf("navidrome", "jellyfin", "mornye")
     }
 
     data class TransitionTarget(
@@ -1520,6 +1522,7 @@ class DualPlayerEngine @Inject constructor(
                 when (uri.scheme) {
                     "navidrome" -> resolveNavidromeUriAsync(uriString)
                     "jellyfin" -> resolveJellyfinUriAsync(uriString)
+                    "mornye" -> mornyeStreamResolver?.resolve(uriString)
                     else -> null
                 }
             },

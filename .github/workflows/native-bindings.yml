@@ -1,0 +1,73 @@
+name: Native Backend Bindings
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - "feat/**"
+    paths:
+      - "rust_backend/**"
+      - "scripts/build_native.sh"
+      - ".github/workflows/native-bindings.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-bindings-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Android libraries and Kotlin bindings
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Activate pinned Rust toolchain
+        working-directory: rust_backend
+        run: rustup show
+
+      - name: Install binding generator dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libclang-dev
+
+      - name: Cache Cargo registry and build output
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            rust_backend/target
+          key: cargo-${{ runner.os }}-rust-${{ hashFiles('rust_backend/rust-toolchain.toml') }}-${{ hashFiles('rust_backend/Cargo.lock') }}
+          restore-keys: cargo-${{ runner.os }}-rust-${{ hashFiles('rust_backend/rust-toolchain.toml') }}-
+
+      - name: Cache Android NDK
+        uses: actions/cache@v6.1.0
+        with:
+          path: /usr/local/lib/android/sdk/ndk/30.0.16248370
+          key: ndk-30.0.16248370
+
+      - name: Install Android NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;30.0.16248370"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
+
+      - name: Build Rust backend for Android and generate Kotlin bindings
+        run: bash scripts/build_native.sh android
+
+      - name: Upload Kotlin bindings and Android libraries
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: mornye-native-android
+          path: |
+            rust_backend/target/bindings/kotlin
+            rust_backend/target/android/jniLibs
+          if-no-files-found: error
+          retention-days: 14

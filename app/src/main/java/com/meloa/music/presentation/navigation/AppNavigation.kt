@@ -52,6 +52,8 @@ import com.meloa.music.presentation.screens.GenreDetailScreen
 import com.meloa.music.presentation.screens.HomeScreen
 import com.meloa.music.presentation.screens.LibraryScreen
 import com.meloa.music.presentation.screens.MashupScreen
+import com.meloa.music.presentation.screens.MornyeBrowseScreen
+import com.meloa.music.presentation.screens.MornyeCollectionScreen
 import com.meloa.music.presentation.screens.NavBarCornerRadiusScreen
 import com.meloa.music.presentation.screens.PaletteStyleSettingsScreen
 import com.meloa.music.presentation.screens.PlaylistDetailScreen
@@ -247,6 +249,9 @@ fun AppNavigation(
                         },
                         onOpenJellyfinDashboard = {
                             navController.navigateSafely(Screen.JellyfinDashboard.route)
+                        },
+                        onBrowseProvider = { provider ->
+                            navController.navigateSafely(Screen.MornyeBrowse.createRoute(provider.id))
                         }
                     )
                 }
@@ -492,6 +497,52 @@ fun AppNavigation(
                             playerViewModel = playerViewModel
                         )
                     }
+                }
+            }
+            composable(
+                route = Screen.MornyeCollection.route,
+                arguments = listOf(
+                    navArgument("providerId") { type = NavType.StringType },
+                    navArgument("kind") { type = NavType.StringType },
+                    navArgument("resourceId") { type = NavType.StringType },
+                ),
+                enterTransition = { enterTransition() },
+                exitTransition = { exitTransition() },
+                popEnterTransition = { popEnterTransition() },
+                popExitTransition = { popExitTransition() },
+            ) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                    MornyeCollectionScreen(
+                        playerViewModel = playerViewModel,
+                        onBackClick = { navController.popBackStack() },
+                        onOpenAlbum = { providerId, resourceId ->
+                            navController.navigateSafely(
+                                Screen.MornyeCollection.createRoute(providerId, "album", resourceId)
+                            )
+                        },
+                    )
+                }
+            }
+            composable(
+                route = Screen.MornyeBrowse.route,
+                arguments = listOf(
+                    navArgument("providerId") { type = NavType.StringType },
+                ),
+                enterTransition = { enterTransition() },
+                exitTransition = { exitTransition() },
+                popEnterTransition = { popEnterTransition() },
+                popExitTransition = { popExitTransition() },
+            ) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                    MornyeBrowseScreen(
+                        playerViewModel = playerViewModel,
+                        onBackClick = { navController.popBackStack() },
+                        onOpenCollection = { providerId, kind, resourceId ->
+                            navController.navigateSafely(
+                                Screen.MornyeCollection.createRoute(providerId, kind, resourceId)
+                            )
+                        },
+                    )
                 }
             }
             composable(

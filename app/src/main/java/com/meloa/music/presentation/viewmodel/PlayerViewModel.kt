@@ -49,7 +49,9 @@ import com.meloa.music.data.model.SearchFilterType
 import com.meloa.music.data.model.Song
 import com.meloa.music.data.model.SortOption
 import com.meloa.music.data.model.toLibraryTabIdOrNull
+import com.meloa.music.data.provider.MornyeCatalogRepository
 import com.meloa.music.data.provider.SharedArtworkContentProvider
+import com.meloa.music.data.provider.toSong
 import com.meloa.music.data.preferences.CarouselStyle
 import com.meloa.music.data.preferences.LibraryNavigationMode
 import com.meloa.music.data.preferences.NavBarStyle
@@ -301,7 +303,8 @@ class PlayerViewModel @Inject constructor(
     val playlistSelectionStateHolder: PlaylistSelectionStateHolder,
     private val sessionToken: SessionToken,
     private val mediaControllerFactory: com.meloa.music.data.media.MediaControllerFactory,
-    private val dispatchers: DispatcherProvider
+    private val dispatchers: DispatcherProvider,
+    private val mornyeCatalogRepository: MornyeCatalogRepository? = null,
 ) : ViewModel() {
 
     private val _playerUiState = MutableStateFlow(PlayerUiState())
@@ -2129,6 +2132,36 @@ class PlayerViewModel @Inject constructor(
                 }
             } catch (e: Exception) {
                 Timber.tag("PlayerViewModel").e(e, "Error playing album ${album.title}")
+            }
+        }
+    }
+
+    fun playMornyeCollection(
+        providerId: String,
+        kind: String,
+        resourceId: String,
+        fallbackTitle: String = ""
+    ) {
+        viewModelScope.launch {
+            try {
+                val repository = mornyeCatalogRepository ?: return@launch
+                val collection = repository.collection(providerId, kind, resourceId)
+                val songs = collection.tracks
+                    .filter { it.id.isNotBlank() }
+                    .map { it.toSong(providerId) }
+                if (songs.isNotEmpty()) {
+                    playSongs(
+                        songs,
+                        songs.first(),
+                        collection.title.ifBlank { fallbackTitle.ifBlank { "Music service" } },
+                    )
+                    _isSheetVisible.value = true
+                } else {
+                    sendToast("Nothing to play from this collection")
+                }
+            } catch (e: Exception) {
+                Timber.tag("PlayerViewModel").w(e, "Unable to open music service collection")
+                sendToast("That collection couldn't be opened. Please try again.")
             }
         }
     }

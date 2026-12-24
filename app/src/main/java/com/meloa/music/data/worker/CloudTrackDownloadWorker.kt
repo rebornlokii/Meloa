@@ -18,6 +18,8 @@ import com.meloa.music.data.offline.CloudExportResult
 import com.meloa.music.data.offline.CloudOfflineRepository
 import com.meloa.music.data.offline.OfflineDownloadStatus
 import com.meloa.music.data.stream.CloudStreamSecurity
+import com.meloa.music.data.provider.MornyeNativeDownloadManager
+import com.meloa.music.data.provider.MornyeSongUri
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import java.io.File
@@ -28,6 +30,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -42,6 +45,7 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
     private val navidromeRepository: NavidromeRepository,
     private val jellyfinRepository: JellyfinRepository,
     private val exports: CloudDownloadExports,
+    private val mornyeDownloads: MornyeNativeDownloadManager,
     baseOkHttpClient: OkHttpClient
 ) : CoroutineWorker(appContext, workerParams) {
     private val client = baseOkHttpClient.newBuilder()
@@ -87,6 +91,45 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
         var completedFile: File? = null
 
         val result = try {
+            if (MornyeSongUri.isMornye(sourceUri)) {
+                val finalFile = kotlinx.coroutines.coroutineScope {
+                    var finished = false
+                    val watcher = launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
+                        try {
+                            kotlinx.coroutines.awaitCancellation()
+                        } finally {
+                            if (!finished) {
+                                withContext(NonCancellable) { mornyeDownloads.cancel(downloadId) }
+                            }
+                        }
+                    }
+                    try {
+                        mornyeDownloads.download(entity) { copied, total ->
+                            kotlinx.coroutines.runBlocking { publishProgress(downloadId, attemptId, copied, total) }
+                        }
+                    } finally {
+                        finished = true
+                        watcher.cancel()
+                    }
+                }
+                finalizedFile = finalFile
+                coroutineContext.ensureActive()
+                withContext(NonCancellable) {
+                    val completed = dao.updateState(
+                        downloadId = downloadId,
+                        attemptId = attemptId,
+                        state = OfflineDownloadStatus.COMPLETE.storageValue,
+                        bytesDownloaded = finalFile.length(),
+                        totalBytes = finalFile.length(),
+                        localPath = finalFile.absolutePath,
+                        errorMessage = null,
+                        updatedAt = System.currentTimeMillis()
+                    )
+                    if (completed == 0) finalFile.delete() else completedFile = finalFile
+                    finalizedFile = null
+                }
+                Result.success()
+            } else {
             val source = resolveSource(sourceUri)
             val requestBuilder = Request.Builder().url(source.url)
             source.headers.forEach { (name, value) -> requestBuilder.header(name, value) }
@@ -162,6 +205,7 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
                     finalizedFile = null
                 }
                 Result.success()
+            }
             }
         } catch (cancelled: CancellationException) {
             tempFile.delete()
