@@ -32,6 +32,10 @@ data class MornyeProvider(
 ) {
     val catalogOnly: Boolean get() = hasMetadata && !hasDownloads
     val supportsCustomSearch: Boolean get() = searchBehavior?.enabled == true
+    val supportsHomeFeed: Boolean
+        get() = capabilities["homeFeed"]?.let {
+            runCatching { it.jsonPrimitive.booleanOrNull }.getOrNull()
+        } == true
     val supportsVerification: Boolean get() = id in VERIFYING_PROVIDERS
 
     fun searchFilterId(kind: MornyeCatalogKind): String? {

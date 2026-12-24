@@ -121,6 +121,7 @@ fun AccountsScreen(
     onBackClick: () -> Unit,
     onOpenNavidromeDashboard: () -> Unit = {},
     onOpenJellyfinDashboard: () -> Unit = {},
+    onBrowseProvider: (MornyeProvider) -> Unit = {},
     viewModel: AccountsViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
@@ -329,6 +330,10 @@ fun AccountsScreen(
                 state = mornyeProviderState,
                 repository = viewModel.mornyeProviderRepository,
                 onDismiss = { managedProvider = null },
+                onBrowse = {
+                    managedProvider = null
+                    onBrowseProvider(current)
+                },
             )
         }
 

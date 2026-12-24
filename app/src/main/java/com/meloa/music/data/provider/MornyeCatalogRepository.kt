@@ -14,13 +14,17 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.longOrNull
 import kotlinx.serialization.json.put
 import timber.log.Timber
 
@@ -75,6 +79,17 @@ data class MornyeCollection(
     val description: String = "",
     val tracks: List<MornyeTrack> = emptyList(),
     val albums: List<MornyeTrack> = emptyList(),
+)
+
+data class MornyeHomeFeed(
+    val greeting: String = "",
+    val sections: List<MornyeHomeSection> = emptyList(),
+)
+
+data class MornyeHomeSection(
+    val title: String = "",
+    val uri: String = "",
+    val items: List<MornyeTrack> = emptyList(),
 )
 
 /** Converts native provider metadata into Meloa's existing Song/Search models. */
@@ -179,8 +194,128 @@ class MornyeCatalogRepository @Inject constructor(
             .also { trackCache[MornyeSongUri.create(providerId, trackId)] = it }
     }
 
-    suspend fun homeFeed(providerId: String): JsonElement = backend.call {
-        MornyeProviderJson.json.parseToJsonElement(it.getExtensionHomeFeedJson(providerId, null))
+    suspend fun homeFeed(providerId: String): MornyeHomeFeed = backend.call { manager ->
+        parseHomeFeed(manager.getExtensionHomeFeedJson(providerId, null), providerId)
+    }
+
+    private fun parseHomeFeed(raw: String, providerId: String): MornyeHomeFeed {
+        val root = runCatching {
+            MornyeProviderJson.json.parseToJsonElement(raw)
+        }.getOrNull() ?: return MornyeHomeFeed()
+        val rootObject = root as? JsonObject
+        if (rootObject != null) {
+            val success = rootObject["success"]?.let {
+                runCatching { it.jsonPrimitive.booleanOrNull }.getOrNull()
+            }
+            if (success == false) {
+                error(rootObject.string("error").ifBlank { "This music service isn't available right now." })
+            }
+        }
+        val sections = mutableListOf<MornyeHomeSection>()
+        val sectionArray = rootObject?.get("sections") as? JsonArray
+        if (sectionArray != null) {
+            for (element in sectionArray) {
+                val sectionObject = element as? JsonObject ?: continue
+                val items = parseHomeItems(sectionObject["items"], providerId)
+                if (items.isEmpty()) continue
+                sections += MornyeHomeSection(
+                    title = sectionObject.string("title").ifBlank { sectionObject.string("name") },
+                    uri = sectionObject.string("uri"),
+                    items = items,
+                )
+            }
+        }
+        if (sections.isEmpty()) {
+            val looseItems = if (rootObject != null) {
+                parseHomeItems(rootObject["items"] ?: root, providerId)
+            } else {
+                parseHomeItems(root, providerId)
+            }
+            if (looseItems.isNotEmpty()) sections += MornyeHomeSection(items = looseItems)
+        }
+        return MornyeHomeFeed(
+            greeting = rootObject?.string("greeting").orEmpty(),
+            sections = sections,
+        )
+    }
+
+    private fun parseHomeItems(element: JsonElement?, providerId: String): List<MornyeTrack> {
+        val array = element as? JsonArray ?: return emptyList()
+        return array.mapNotNull { item ->
+            val objectValue = item as? JsonObject ?: return@mapNotNull null
+            val entry = if (
+                objectValue["id"] == null &&
+                objectValue["name"] == null &&
+                objectValue["title"] == null
+            ) {
+                objectValue["data"] as? JsonObject ?: objectValue
+            } else {
+                objectValue
+            }
+            parseHomeEntry(entry, providerId).takeIf {
+                it.id.isNotBlank() && it.name.isNotBlank()
+            }
+        }
+    }
+
+    private fun parseHomeEntry(obj: JsonObject, providerId: String): MornyeTrack {
+        val albumObject = obj["album"] as? JsonObject
+        val artistObject = obj["artist"] as? JsonObject
+        val albumArtistObject = obj["album_artist"] as? JsonObject
+        val uri = obj.string("uri")
+        val rawType = listOf("item_type", "type", "kind").firstNotNullOfOrNull { key ->
+            obj.string(key).takeIf { it.isNotBlank() }
+        }
+        val id = listOf("id", "track_id", "album_id", "artist_id", "playlist_id")
+            .firstNotNullOfOrNull { key -> obj.string(key).takeIf { it.isNotBlank() } }
+            ?: uri.substringAfterLast(':').substringAfterLast('/')
+        val itemType = rawType ?: when {
+            uri.contains(":album:") || uri.startsWith("spotify:album") -> "album"
+            uri.contains(":artist:") -> "artist"
+            uri.contains(":playlist:") -> "playlist"
+            else -> "track"
+        }
+        val cover = listOf(
+            obj.string("cover_url"),
+            obj.string("image_url"),
+            obj.string("cover"),
+            imageUrlText(obj["images"]),
+            imageUrlText(obj["image"]),
+        ).firstOrNull { it.isNotBlank() }.orEmpty()
+        val artists = jsonLabel(obj["artists"])
+            .ifBlank { artistObject?.string("name").orEmpty() }
+            .ifBlank { obj.string("artist_name") }
+            .ifBlank { obj.string("artist") }
+        val albumArtist = albumArtistObject?.string("name").orEmpty()
+            .ifBlank { obj.string("album_artist") }
+        return MornyeTrack(
+            id = id,
+            name = obj.string("name").ifBlank { obj.string("title") },
+            artists = artists,
+            albumName = obj.string("album_name")
+                .ifBlank { albumObject?.string("name").orEmpty() }
+                .ifBlank { obj.string("album") },
+            albumId = obj.string("album_id").ifBlank { albumObject?.string("id").orEmpty() },
+            artistId = obj.string("artist_id").ifBlank { artistObject?.string("id").orEmpty() },
+            albumArtist = albumArtist,
+            coverUrl = cover,
+            images = cover,
+            imageUrl = cover,
+            durationMs = obj.longValue("duration_ms").takeIf { it > 0 }
+                ?: obj.longValue("duration"),
+            trackNumber = obj.intValue("track_number"),
+            totalTracks = obj.intValue("total_tracks"),
+            discNumber = obj.intOrNull("disc_number"),
+            releaseDate = obj.string("release_date").ifBlank { obj.string("year") },
+            explicit = obj["explicit"]?.let {
+                runCatching { it.jsonPrimitive.booleanOrNull }.getOrNull()
+            } ?: false,
+            isrc = obj.string("isrc"),
+            providerId = providerId,
+            itemType = itemType,
+            previewUrl = obj.string("preview_url"),
+            spotifyId = obj.string("spotify_id"),
+        )
     }
 
     suspend fun collection(providerId: String, kind: String, id: String): MornyeCollection =
@@ -295,8 +430,41 @@ private fun JsonElement?.asObject(): JsonObject = this as? JsonObject ?: JsonObj
 private fun JsonObject.string(name: String): String =
     this[name]?.let { value -> runCatching { value.jsonPrimitive.contentOrNull }.getOrNull() }.orEmpty()
 
-private fun JsonObject.integer(name: String): Int =
-    this[name]?.let { value -> runCatching { value.jsonPrimitive.intOrNull }.getOrNull() } ?: 0
+private fun JsonObject.intOrNull(name: String): Int? =
+    this[name]?.let { value -> runCatching { value.jsonPrimitive.intOrNull }.getOrNull() }
+
+private fun JsonObject.intValue(name: String): Int = intOrNull(name) ?: 0
+
+private fun JsonObject.longValue(name: String): Long =
+    this[name]?.let { value -> runCatching { value.jsonPrimitive.longOrNull }.getOrNull() } ?: 0L
+
+private fun jsonLabel(element: JsonElement?): String = when (element) {
+    is JsonPrimitive -> element.contentOrNull.orEmpty()
+    is JsonArray -> element.mapNotNull { item ->
+        when (item) {
+            is JsonPrimitive -> item.contentOrNull
+            is JsonObject -> item.string("name")
+            else -> null
+        }
+    }.filter { it.isNotBlank() }.joinToString(", ")
+    is JsonObject -> element.string("name")
+    else -> ""
+}
+
+private fun imageUrlText(element: JsonElement?): String = when (element) {
+    is JsonPrimitive -> element.contentOrNull.orEmpty()
+    is JsonArray -> element.firstNotNullOfOrNull { item ->
+        when (item) {
+            is JsonPrimitive -> item.contentOrNull?.takeIf { it.isNotBlank() }
+            is JsonObject -> item.string("url")
+                .ifBlank { item.string("src") }
+                .takeIf { it.isNotBlank() }
+            else -> null
+        }
+    }.orEmpty()
+    is JsonObject -> element.string("url").ifBlank { element.string("src") }
+    else -> ""
+}
 
 private fun MornyeTrack.artworkUrl(): String? =
     listOf(coverUrl, images, imageUrl).firstOrNull { it.isNotBlank() }?.takeIf { it.isNotBlank() }

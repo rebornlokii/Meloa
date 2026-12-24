@@ -157,6 +157,7 @@ fun MornyeProviderManagementSheet(
     state: MornyeProviderUiState,
     repository: MornyeProviderRepository,
     onDismiss: () -> Unit,
+    onBrowse: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -185,6 +186,16 @@ fun MornyeProviderManagementSheet(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                    }
+                }
+            }
+            if (provider.supportsHomeFeed && provider.enabled && onBrowse != null) {
+                item {
+                    OutlinedButton(
+                        onClick = onBrowse,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text("Browse ${provider.displayName}")
                     }
                 }
             }

@@ -821,6 +821,10 @@ fun HomeScreen(
             },
             mornyeState = mornyeProviderState,
             mornyeRepository = streamingLoginViewModel.mornyeProviderRepository,
+            onBrowse = { provider ->
+                showStreamingProviderSheet = false
+                navController.navigateSafely(Screen.MornyeBrowse.createRoute(provider.id))
+            },
         )
     }
     songForOptions?.let { (song, queueSongs, queueName, playFromLibrary) ->

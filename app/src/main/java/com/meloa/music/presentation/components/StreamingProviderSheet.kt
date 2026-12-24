@@ -53,6 +53,7 @@ fun StreamingProviderSheet(
     onNavigateToJellyfinDashboard: () -> Unit = {},
     mornyeState: MornyeProviderUiState? = null,
     mornyeRepository: MornyeProviderRepository? = null,
+    onBrowse: (MornyeProvider) -> Unit = {},
     sheetState: SheetState = rememberModalSheetState(
         skipPartiallyExpanded = true
     )
@@ -161,7 +162,7 @@ fun StreamingProviderSheet(
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                                 headlineContent = { Text(provider.displayName, fontFamily = RoundedSans) },
                                 supportingContent = {
-                                    Text(if (mornyeState.isVerified(provider.id)) "Verified · Streaming & downloads" else "Streaming & downloads")
+                                    Text(if (mornyeState?.isVerified(provider.id) == true) "Verified · Streaming & downloads" else "Streaming & downloads")
                                 },
                                 leadingContent = { MornyeProviderIcon(provider) },
                             )
@@ -186,7 +187,7 @@ fun StreamingProviderSheet(
                                     headlineContent = { Text(provider.displayName, fontFamily = RoundedSans) },
                                     supportingContent = {
                                         Text(
-                                            if (mornyeState.isVerified(provider.id)) "Verified · Catalog only"
+                                            if (mornyeState?.isVerified(provider.id) == true) "Verified · Catalog only"
                                             else "Catalog only · plays through a streaming service"
                                         )
                                     },
@@ -202,11 +203,16 @@ fun StreamingProviderSheet(
 
     if (mornyeState != null && mornyeRepository != null) {
         managedProvider?.let { selected ->
+            val current = mornyeState.provider(selected.id) ?: selected
             MornyeProviderManagementSheet(
-                provider = mornyeState.provider(selected.id) ?: selected,
+                provider = current,
                 state = mornyeState,
                 repository = mornyeRepository,
                 onDismiss = { managedProvider = null },
+                onBrowse = {
+                    managedProvider = null
+                    onBrowse(current)
+                },
             )
         }
     }

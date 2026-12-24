@@ -69,6 +69,10 @@ sealed class Screen(val route: String) {
         }
     }
 
+    object MornyeBrowse : Screen("mornye_browse/{providerId}") {
+        fun createRoute(providerId: String) = "mornye_browse/${Uri.encode(providerId)}"
+    }
+
     object EditTransition : Screen("edit_transition?playlistId={playlistId}") {
         fun createRoute(playlistId: String?) =
             if (playlistId != null) "edit_transition?playlistId=$playlistId" else "edit_transition"
