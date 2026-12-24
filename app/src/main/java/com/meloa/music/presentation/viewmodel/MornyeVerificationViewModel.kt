@@ -57,10 +57,15 @@ class MornyeVerificationViewModel @Inject constructor(
                 .onFailure { error ->
                     if (_state.value.completing || _state.value.complete) return@onFailure
                     Timber.w(error, "Verification could not be started")
+                    val disabled = error is IllegalArgumentException && error.message == "This music service is turned off."
                     _state.update {
                         it.copy(
                             loading = false,
-                            error = "Sign-in couldn't be started. Check your connection and try again.",
+                            error = if (disabled) {
+                                "Turn on this music service in Accounts, then try again."
+                            } else {
+                                "Sign-in couldn't be started. Check your connection and try again."
+                            },
                         )
                     }
                 }

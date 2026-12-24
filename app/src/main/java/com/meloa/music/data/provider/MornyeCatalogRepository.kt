@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -68,6 +69,8 @@ data class MornyeTrack(
     @SerialName("item_type") val itemType: String = "track",
     @SerialName("preview_url") val previewUrl: String = "",
     @SerialName("spotify_id") val spotifyId: String = "",
+    /** Nested tracks carried by home-feed chart/virtual albums. */
+    @Transient val virtualTracks: List<MornyeTrack> = emptyList(),
 )
 
 data class MornyeCollection(
@@ -99,6 +102,7 @@ class MornyeCatalogRepository @Inject constructor(
     private val providers: MornyeProviderRepository,
 ) {
     private val trackCache = java.util.concurrent.ConcurrentHashMap<String, MornyeTrack>()
+    private val virtualCollections = java.util.concurrent.ConcurrentHashMap<String, MornyeCollection>()
 
     fun search(query: String, filter: SearchFilterType): Flow<List<SearchResultItem>> = flow {
         if (query.isBlank() || filter == SearchFilterType.LYRICS) {
@@ -218,6 +222,10 @@ class MornyeCatalogRepository @Inject constructor(
                 val sectionObject = element as? JsonObject ?: continue
                 val items = parseHomeItems(sectionObject["items"], providerId)
                 if (items.isEmpty()) continue
+                items.forEach {
+                    cacheTrack(providerId, it)
+                    registerVirtualCollection(it, providerId)
+                }
                 sections += MornyeHomeSection(
                     title = sectionObject.string("title").ifBlank { sectionObject.string("name") },
                     uri = sectionObject.string("uri"),
@@ -230,6 +238,10 @@ class MornyeCatalogRepository @Inject constructor(
                 parseHomeItems(rootObject["items"] ?: root, providerId)
             } else {
                 parseHomeItems(root, providerId)
+            }
+            looseItems.forEach {
+                cacheTrack(providerId, it)
+                registerVirtualCollection(it, providerId)
             }
             if (looseItems.isNotEmpty()) sections += MornyeHomeSection(items = looseItems)
         }
@@ -275,6 +287,18 @@ class MornyeCatalogRepository @Inject constructor(
             uri.contains(":playlist:") -> "playlist"
             else -> "track"
         }
+        val normalizedKind = MornyeCatalogKind.fromItemType(itemType)
+        val virtualTracks = if (
+            obj["tracks"] is JsonArray &&
+            normalizedKind != null &&
+            normalizedKind != MornyeCatalogKind.SONGS
+        ) {
+            parseEntries(obj["tracks"], providerId, "track")
+                .filter { it.id.isNotBlank() }
+                .map { it.copy(providerId = providerId, itemType = "track") }
+        } else {
+            emptyList()
+        }
         val cover = listOf(
             obj.string("cover_url"),
             obj.string("image_url"),
@@ -315,15 +339,48 @@ class MornyeCatalogRepository @Inject constructor(
             itemType = itemType,
             previewUrl = obj.string("preview_url"),
             spotifyId = obj.string("spotify_id"),
+            virtualTracks = virtualTracks,
         )
     }
 
-    suspend fun collection(providerId: String, kind: String, id: String): MornyeCollection =
-        backend.call { manager ->
+    private fun registerVirtualCollection(track: MornyeTrack, providerId: String) {
+        if (track.virtualTracks.isEmpty()) return
+        val kind = when (MornyeCatalogKind.fromItemType(track.itemType)) {
+            MornyeCatalogKind.ALBUMS -> "album"
+            MornyeCatalogKind.PLAYLISTS -> "playlist"
+            MornyeCatalogKind.ARTISTS -> "artist"
+            else -> return
+        }
+        val id = track.id.takeIf { it.isNotBlank() } ?: return
+        track.virtualTracks.forEach { cacheTrack(providerId, it) }
+        virtualCollections[virtualCollectionKey(providerId, kind, id)] = MornyeCollection(
+            providerId = providerId,
+            kind = kind,
+            title = track.name,
+            subtitle = track.artists,
+            artworkUrl = track.artworkUrl(),
+            description = "",
+            tracks = track.virtualTracks,
+        )
+    }
+
+    private fun cacheTrack(providerId: String, track: MornyeTrack) {
+        if (track.id.isNotBlank()) {
+            trackCache[MornyeSongUri.create(providerId, track.id)] = track
+        }
+    }
+
+    private fun virtualCollectionKey(providerId: String, kind: String, id: String): String =
+        "$providerId:$kind:$id"
+
+    suspend fun collection(providerId: String, kind: String, id: String): MornyeCollection {
+        virtualCollections[virtualCollectionKey(providerId, kind, id)]?.let { return it }
+        return backend.call { manager ->
             require(kind in COLLECTION_KINDS) { "Unsupported collection" }
             val raw = manager.getProviderMetadataJson(providerId, kind, id, null)
             parseCollection(providerId, kind, id, MornyeProviderJson.json.parseToJsonElement(raw).asObject())
         }
+    }
 
     suspend fun handleUrl(url: String): JsonElement = backend.call {
         MornyeProviderJson.json.parseToJsonElement(it.handleUrlJson(url))

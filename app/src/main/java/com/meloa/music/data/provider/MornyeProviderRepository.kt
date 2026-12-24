@@ -170,6 +170,10 @@ class MornyeProviderRepository @Inject constructor(
      * Signed-session preflight returns no challenge for a usable stored session.
      */
     suspend fun pendingAuth(providerId: String): MornyePendingAuth? = backend.call { manager ->
+        val provider = MornyeProviderJson.providers(manager.installed())
+            .firstOrNull { it.id == providerId }
+            ?: error("Unknown music service")
+        require(provider.enabled) { "This music service is turned off." }
         val raw = manager.getExtensionPendingAuthJson(providerId)
         if (raw.isBlank() || raw.trim() == "null") return@call null
         val pending = MornyeProviderJson.json.decodeFromString<MornyePendingAuth>(raw)

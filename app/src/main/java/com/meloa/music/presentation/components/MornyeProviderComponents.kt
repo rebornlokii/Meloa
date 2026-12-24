@@ -207,7 +207,8 @@ fun MornyeProviderManagementSheet(
                     Column(Modifier.weight(1f)) {
                         Text("Use this music source", fontWeight = FontWeight.SemiBold)
                         Text(
-                            "Included in search and downloads",
+                            if (provider.catalogOnly) "Used for search and matching"
+                            else "Included in search and downloads",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -248,18 +249,26 @@ fun MornyeProviderManagementSheet(
             if (provider.supportsVerification) {
                 item {
                     HorizontalDivider()
-                    OutlinedButton(
-                        onClick = {
-                            context.startActivity(
-                                Intent(context, MornyeVerificationActivity::class.java).apply {
-                                    putExtra(MornyeVerificationActivity.EXTRA_PROVIDER_ID, provider.id)
-                                    putExtra(MornyeVerificationActivity.EXTRA_PROVIDER_NAME, provider.displayName)
-                                },
-                            )
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(if (state.isVerified(provider.id)) "Verify account again" else "Verify account")
+                    if (provider.enabled) {
+                        OutlinedButton(
+                            onClick = {
+                                context.startActivity(
+                                    Intent(context, MornyeVerificationActivity::class.java).apply {
+                                        putExtra(MornyeVerificationActivity.EXTRA_PROVIDER_ID, provider.id)
+                                        putExtra(MornyeVerificationActivity.EXTRA_PROVIDER_NAME, provider.displayName)
+                                    },
+                                )
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(if (state.isVerified(provider.id)) "Verify account again" else "Verify account")
+                        }
+                    } else {
+                        Text(
+                            "Turn on this music source to verify your account.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 }
             }
