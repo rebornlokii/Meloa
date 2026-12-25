@@ -9,7 +9,13 @@ import com.meloa.music.data.model.Lyrics
 import com.meloa.music.R
 import com.meloa.music.presentation.utils.ScreenAwakeCoordinator
 import androidx.activity.compose.BackHandler
+import com.meloa.music.presentation.components.player.playPauseButtonColors
 import com.meloa.music.presentation.components.scoped.LyricsPredictiveBackHandler
+import com.meloa.music.presentation.share.LyricsShareSelectionBar
+import com.meloa.music.presentation.share.lyricsShareHighlight
+import com.meloa.music.presentation.share.rememberLyricLineToggler
+import com.meloa.music.presentation.share.rememberLyricsShareSelectionState
+import com.meloa.music.presentation.share.shareLineText
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.ui.zIndex
 import androidx.compose.foundation.layout.heightIn
@@ -128,12 +134,12 @@ import android.content.Intent
 import android.content.IntentFilter
 import androidx.compose.ui.platform.LocalView
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.map
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.meloa.music.data.preferences.BlurPreferences
 import com.meloa.music.data.preferences.dataStore
 import com.meloa.music.data.preferences.DEFAULT_LYRICS_DUET_LAYOUT_ENABLED
 import com.meloa.music.data.preferences.DEFAULT_LYRICS_FONT_SIZE_SP
@@ -148,7 +154,6 @@ import com.meloa.music.data.preferences.sanitizeLyricsFontSize
 import kotlin.math.abs
 import kotlin.math.pow
 import kotlin.math.roundToInt
-import kotlin.math.roundToLong
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.FilledTonalIconButton
@@ -157,13 +162,56 @@ import androidx.compose.ui.text.style.TextGeometricTransform
 import androidx.compose.ui.text.style.TextOverflow
 import com.meloa.music.presentation.components.subcomps.PlayingEqIcon
 import com.meloa.music.utils.MultiLangRomanizer
+import com.meloa.music.utils.OnDemandIpadicTokenizer
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.withContext
 import androidx.compose.runtime.produceState
 import kotlin.coroutines.cancellation.CancellationException
 import timber.log.Timber
+
+internal data class LyricsDisplayPrefs(
+    val lyricsAlignment: String = "left",
+    val showLyricsTranslation: Boolean = true,
+    val showLyricsRomanization: Boolean = true,
+    val useAnimatedLyrics: Boolean = false,
+    val playbackSpeed: Float = 1f,
+    val animatedLyricsBlurEnabled: Boolean = true,
+    val animatedLyricsBlurStrength: Float = 2.5f,
+    val lyricsWordHighlightStyle: LyricsWordHighlightStyle = LyricsWordHighlightStyle.DEFAULT,
+    val lyricsDuetLayoutEnabled: Boolean = DEFAULT_LYRICS_DUET_LAYOUT_ENABLED,
+    val showLyricsBackgroundVocals: Boolean = DEFAULT_SHOW_LYRICS_BACKGROUND_VOCALS,
+    val lyricsFontSizeSp: Float = DEFAULT_LYRICS_FONT_SIZE_SP,
+    val keepScreenOn: Boolean = false
+)
+
+internal fun androidx.datastore.preferences.core.Preferences.toLyricsDisplayPrefs(): LyricsDisplayPrefs =
+    LyricsDisplayPrefs(
+        lyricsAlignment = this[stringPreferencesKey("lyrics_alignment")] ?: "left",
+        showLyricsTranslation = this[booleanPreferencesKey("show_lyrics_translation")] ?: true,
+        showLyricsRomanization = this[booleanPreferencesKey("show_lyrics_romanization")] ?: true,
+        useAnimatedLyrics = this[booleanPreferencesKey("use_animated_lyrics")] ?: false,
+        playbackSpeed = this[floatPreferencesKey("playback_speed")] ?: 1f,
+        // The master blur switch turns the lyric blur off along with every other blur.
+        animatedLyricsBlurEnabled = (this[booleanPreferencesKey("animated_lyrics_blur_enabled")] ?: true) &&
+            this[BlurPreferences.DISABLE_BLUR_ALL_OVER] != true,
+        animatedLyricsBlurStrength = this[floatPreferencesKey("animated_lyrics_blur_strength")] ?: 2.5f,
+        lyricsWordHighlightStyle = LyricsWordHighlightStyle.fromStorage(this[LYRICS_WORD_HIGHLIGHT_STYLE_KEY]),
+        lyricsDuetLayoutEnabled = this[LYRICS_DUET_LAYOUT_KEY] ?: DEFAULT_LYRICS_DUET_LAYOUT_ENABLED,
+        showLyricsBackgroundVocals = this[SHOW_LYRICS_BACKGROUND_VOCALS_KEY] ?: DEFAULT_SHOW_LYRICS_BACKGROUND_VOCALS,
+        lyricsFontSizeSp = sanitizeLyricsFontSize(this[LYRICS_FONT_SIZE_SP_KEY] ?: DEFAULT_LYRICS_FONT_SIZE_SP),
+        keepScreenOn = this[booleanPreferencesKey("keep_screen_on_lyrics")] ?: false
+    )
+
+private data class LyricsPlayerSlice(
+    val isLoadingLyrics: Boolean = false,
+    val lyrics: Lyrics? = null,
+    val isPlaying: Boolean = false,
+    val currentSong: Song? = null,
+    val totalDuration: Long = 0L
+)
 
 internal data class LyricsSheetColors(
     val container: Color,
@@ -185,6 +233,8 @@ internal fun lyricsSheetColors(colorScheme: ColorScheme): LyricsSheetColors {
     val accent = colorScheme.primary
     val accentContent = colorScheme.onPrimary
 
+    val playPause = playPauseButtonColors(colorScheme, background = container)
+
     return LyricsSheetColors(
         container = container,
         content = content,
@@ -197,8 +247,8 @@ internal fun lyricsSheetColors(colorScheme: ColorScheme): LyricsSheetColors {
             preferred = accent,
             fallback = content
         ),
-        playPauseContainer = colorScheme.tertiaryFixedDim,
-        playPauseContent = colorScheme.onTertiaryFixed,
+        playPauseContainer = playPause.container,
+        playPauseContent = playPause.content,
         syncButtonContainer = colorScheme.secondaryFixedDim,
         syncButtonContent = colorScheme.onSecondaryFixed
     )
@@ -252,7 +302,7 @@ private fun linearizedChannel(channel: Int): Double {
 internal fun lyricsSheetCornerRadius(progress: Float): Dp? =
     if (progress > 0f) 32.dp * progress else null
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LyricsSheet(
     stablePlayerStateFlow: StateFlow<StablePlayerState>,
@@ -288,7 +338,8 @@ fun LyricsSheet(
     swipeThreshold: Dp = 100.dp,
     highlightZoneFraction: Float = 0.08f,
     highlightOffsetDp: Dp = 32.dp,
-    autoscrollAnimationSpec: AnimationSpec<Float>? = null
+    autoscrollAnimationSpec: AnimationSpec<Float>? = null,
+    currentSongPlaybackSpeedFlow: StateFlow<Float?>? = null
 ) {
     var backProgress by remember { mutableFloatStateOf(1f) }
 
@@ -311,7 +362,19 @@ fun LyricsSheet(
         onBack = onBackClick
     )
 
-    val stablePlayerState by stablePlayerStateFlow.collectAsStateWithLifecycle()
+    val lyricsPlayerSlice by remember(stablePlayerStateFlow) {
+        stablePlayerStateFlow
+            .map { state ->
+                LyricsPlayerSlice(
+                    isLoadingLyrics = state.isLoadingLyrics,
+                    lyrics = state.lyrics,
+                    isPlaying = state.isPlaying,
+                    currentSong = state.currentSong,
+                    totalDuration = state.totalDuration
+                )
+            }
+            .distinctUntilChanged()
+    }.collectAsStateWithLifecycle(initialValue = LyricsPlayerSlice())
     val sheetColors = remember(colorScheme) { lyricsSheetColors(colorScheme) }
     val backgroundColor = sheetColors.controlContainer
     val onBackgroundColor = sheetColors.controlContent
@@ -323,10 +386,10 @@ fun LyricsSheet(
     val playPauseColor = sheetColors.playPauseContainer
     val onPlayPauseColor = sheetColors.playPauseContent
 
-    val isLoadingLyrics by remember(stablePlayerState) { derivedStateOf { stablePlayerState.isLoadingLyrics } }
-    val lyrics by remember(stablePlayerState) { derivedStateOf { stablePlayerState.lyrics } }
-    val isPlaying by remember(stablePlayerState) { derivedStateOf { stablePlayerState.isPlaying } }
-    val currentSong by remember(stablePlayerState) { derivedStateOf { stablePlayerState.currentSong } }
+    val isLoadingLyrics = lyricsPlayerSlice.isLoadingLyrics
+    val lyrics = lyricsPlayerSlice.lyrics
+    val isPlaying = lyricsPlayerSlice.isPlaying
+    val currentSong = lyricsPlayerSlice.currentSong
 
     val hasTranslatedLyrics = remember(lyrics) {
         lyrics?.synced?.any { !it.translation.isNullOrBlank() } == true
@@ -342,72 +405,32 @@ fun LyricsSheet(
 
     val context = LocalContext.current
 
-    val lyricsAlignmentFlow = remember(context) {
-        context.dataStore.data.map { it[stringPreferencesKey("lyrics_alignment")] ?: "left" }
-    }
-    val lyricsAlignment by lyricsAlignmentFlow.collectAsStateWithLifecycle(initialValue = "left")
+    val lyricsPrefs by remember(context) {
+        context.dataStore.data
+            .map { it.toLyricsDisplayPrefs() }
+            .distinctUntilChanged()
+    }.collectAsStateWithLifecycle(initialValue = LyricsDisplayPrefs())
 
-    val showLyricsTranslationFlow = remember(context) {
-        context.dataStore.data.map { it[booleanPreferencesKey("show_lyrics_translation")] ?: true }
-    }
-    val showLyricsTranslation by showLyricsTranslationFlow.collectAsStateWithLifecycle(initialValue = true)
-
-    val showLyricsRomanizationFlow = remember(context) {
-        context.dataStore.data.map { it[booleanPreferencesKey("show_lyrics_romanization")] ?: true }
-    }
-    val showLyricsRomanization by showLyricsRomanizationFlow.collectAsStateWithLifecycle(initialValue = true)
-
-    val useAnimatedLyricsFlow = remember(context) {
-        context.dataStore.data.map { it[booleanPreferencesKey("use_animated_lyrics")] ?: false }
-    }
-    val useAnimatedLyrics by useAnimatedLyricsFlow.collectAsStateWithLifecycle(initialValue = false)
-
-    val playbackSpeedFlow = remember(context) {
-        context.dataStore.data.map { it[floatPreferencesKey("playback_speed")] ?: 1f }
-    }
-    val playbackSpeed by playbackSpeedFlow.collectAsStateWithLifecycle(initialValue = 1f)
-
-    val animatedLyricsBlurEnabledFlow = remember(context) {
-        context.dataStore.data.map { it[booleanPreferencesKey("animated_lyrics_blur_enabled")] ?: true }
-    }
-    val animatedLyricsBlurEnabled by animatedLyricsBlurEnabledFlow.collectAsStateWithLifecycle(initialValue = true)
-
-    val animatedLyricsBlurStrengthFlow = remember(context) {
-        context.dataStore.data.map { it[androidx.datastore.preferences.core.floatPreferencesKey("animated_lyrics_blur_strength")] ?: 2.5f }
-    }
-    val animatedLyricsBlurStrength by animatedLyricsBlurStrengthFlow.collectAsStateWithLifecycle(initialValue = 2.5f)
-
-    val lyricsWordHighlightStyleFlow = remember(context) {
-        context.dataStore.data.map { LyricsWordHighlightStyle.fromStorage(it[LYRICS_WORD_HIGHLIGHT_STYLE_KEY]) }
-    }
-    val lyricsWordHighlightStyle by lyricsWordHighlightStyleFlow.collectAsStateWithLifecycle(
-        initialValue = LyricsWordHighlightStyle.DEFAULT
-    )
-
-    val lyricsDuetLayoutEnabledFlow = remember(context) {
-        context.dataStore.data.map { it[LYRICS_DUET_LAYOUT_KEY] ?: DEFAULT_LYRICS_DUET_LAYOUT_ENABLED }
-    }
-    val lyricsDuetLayoutEnabled by lyricsDuetLayoutEnabledFlow.collectAsStateWithLifecycle(
-        initialValue = DEFAULT_LYRICS_DUET_LAYOUT_ENABLED
-    )
-
-    val showLyricsBackgroundVocalsFlow = remember(context) {
-        context.dataStore.data.map { it[SHOW_LYRICS_BACKGROUND_VOCALS_KEY] ?: DEFAULT_SHOW_LYRICS_BACKGROUND_VOCALS }
-    }
-    val showLyricsBackgroundVocals by showLyricsBackgroundVocalsFlow.collectAsStateWithLifecycle(
-        initialValue = DEFAULT_SHOW_LYRICS_BACKGROUND_VOCALS
-    )
+    val lyricsAlignment = lyricsPrefs.lyricsAlignment
+    val showLyricsTranslation = lyricsPrefs.showLyricsTranslation
+    val showLyricsRomanization = lyricsPrefs.showLyricsRomanization
+    val useAnimatedLyrics = lyricsPrefs.useAnimatedLyrics
+    val currentSongPlaybackSpeed by (
+        currentSongPlaybackSpeedFlow?.collectAsStateWithLifecycle()
+            ?: remember { mutableStateOf<Float?>(null) }
+        )
+    val playbackSpeed = currentSongPlaybackSpeed ?: lyricsPrefs.playbackSpeed
+    val animatedLyricsBlurEnabled = lyricsPrefs.animatedLyricsBlurEnabled
+    val animatedLyricsBlurStrength = lyricsPrefs.animatedLyricsBlurStrength
+    val lyricsWordHighlightStyle = lyricsPrefs.lyricsWordHighlightStyle
+    val lyricsDuetLayoutEnabled = lyricsPrefs.lyricsDuetLayoutEnabled
+    val showLyricsBackgroundVocals = lyricsPrefs.showLyricsBackgroundVocals
     // Copying follows what the synced view shows, backing vocals included only while they're shown.
     val canCopyLyrics = remember(lyrics, showLyricsBackgroundVocals) {
         LyricsClipboardText.hasCopyableText(lyrics, includeBackground = showLyricsBackgroundVocals)
     }
 
-    val lyricsFontSizeFlow = remember(context) {
-        context.dataStore.data.map {
-            sanitizeLyricsFontSize(it[LYRICS_FONT_SIZE_SP_KEY] ?: DEFAULT_LYRICS_FONT_SIZE_SP)
-        }
-    }
-    val lyricsFontSizeSp by lyricsFontSizeFlow.collectAsStateWithLifecycle(initialValue = DEFAULT_LYRICS_FONT_SIZE_SP)
+    val lyricsFontSizeSp = lyricsPrefs.lyricsFontSizeSp
     val sizedLyricsTextStyle = remember(lyricsTextStyle, lyricsFontSizeSp) {
         lyricsTextStyle.withLyricsFontSize(lyricsFontSizeSp)
     }
@@ -415,10 +438,12 @@ fun LyricsSheet(
     // Plain lyrics are stored without romanization; derive it off the main thread only
     // while the romanization toggle is on.
     val shouldRomanizePlainLyrics = showLyricsRomanization && hasRomanizedLyrics
+    val kanjiDictionaryInstalledNow by OnDemandIpadicTokenizer.installedNow.collectAsStateWithLifecycle()
     val plainLyricsRomanization by produceState<List<String?>?>(
         initialValue = null,
         lyrics?.plain,
-        shouldRomanizePlainLyrics
+        shouldRomanizePlainLyrics,
+        kanjiDictionaryInstalledNow
     ) {
         val plainLines = lyrics?.plain
         value = if (!shouldRomanizePlainLyrics || plainLines.isNullOrEmpty()) {
@@ -428,12 +453,9 @@ fun LyricsSheet(
         }
     }
 
-    val keepScreenOnFlow = remember(context) {
-        context.dataStore.data.map { it[booleanPreferencesKey("keep_screen_on_lyrics")] ?: false }
-    }
-    var keepScreenOn by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        keepScreenOnFlow.collect { keepScreenOn = it }
+    var keepScreenOn by remember { mutableStateOf(lyricsPrefs.keepScreenOn) }
+    LaunchedEffect(lyricsPrefs.keepScreenOn) {
+        keepScreenOn = lyricsPrefs.keepScreenOn
     }
     val coroutineScope = rememberCoroutineScope()
 
@@ -485,14 +507,8 @@ fun LyricsSheet(
         }
     }
 
-    val resolvedAutoscrollSpec = autoscrollAnimationSpec ?: if (useAnimatedLyrics) {
-        spring(
-            stiffness = Spring.StiffnessMediumLow,
-            dampingRatio = Spring.DampingRatioLowBouncy
-        )
-    } else {
-        tween(durationMillis = 450, easing = FastOutSlowInEasing)
-    }
+    val resolvedAutoscrollSpec = autoscrollAnimationSpec
+        ?: tween(durationMillis = 450, easing = FastOutSlowInEasing)
 
     var showFetchLyricsDialog by remember { mutableStateOf(false) }
     var wasResetTriggered by remember { mutableStateOf(false) }
@@ -513,6 +529,11 @@ fun LyricsSheet(
     val hasSyncedLyrics = remember(lyrics) {
         !lyrics?.synced.isNullOrEmpty()
     }
+
+    // Picking lines for a share card; indices belong to the list shown, so a switch starts over.
+    val shareSelection = rememberLyricsShareSelectionState(lyrics, showSyncedLyrics)
+    val toggleShareLine = rememberLyricLineToggler(shareSelection)
+    val shareHighlightColor = lyricHighlightColor.copy(alpha = 0.18f)
 
     var immersiveMode by remember { mutableStateOf(false) }
     var lastInteractionTime by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -547,8 +568,8 @@ fun LyricsSheet(
         onDispose { context.unregisterReceiver(receiver) }
     }
 
-    LaunchedEffect(immersiveLyricsEnabled, lastInteractionTime, showSyncedLyrics, isImmersiveTemporarilyDisabled) {
-        if (immersiveLyricsEnabled && showSyncedLyrics == true && !isImmersiveTemporarilyDisabled) {
+    LaunchedEffect(immersiveLyricsEnabled, lastInteractionTime, showSyncedLyrics, isImmersiveTemporarilyDisabled, shareSelection.isActive) {
+        if (immersiveLyricsEnabled && showSyncedLyrics == true && !isImmersiveTemporarilyDisabled && !shareSelection.isActive) {
             delay(immersiveLyricsTimeout)
             immersiveMode = true
         } else {
@@ -834,7 +855,7 @@ fun LyricsSheet(
                             SyncedLyricsList(
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .padding(horizontal = 24.dp),
+                                    .padding(horizontal = 26.dp - SyncedLineInset),
                                 contentPadding = PaddingValues(top = 130.dp, bottom = 100.dp),
                                 lines = syncedLines,
                                 listState = syncedListState,
@@ -846,13 +867,26 @@ fun LyricsSheet(
                                 accentColor = lyricHighlightColor,
                                 textStyle = scaledTextStyle,
                                 onLineClick = { syncedLine -> 
-                                    onSeekTo(
-                                        resolveSeekPositionMs(
-                                            lineTimeMs = syncedLine.time.toLong(),
-                                            lyricsSyncOffsetMs = lyricsSyncOffset
+                                    if (shareSelection.isActive) {
+                                        val index = syncedLines.indexOf(syncedLine)
+                                        toggleShareLine(index, lyrics?.shareLineText(index, synced = true) != null)
+                                    } else {
+                                        onSeekTo(
+                                            resolveSeekPositionMs(
+                                                lineTimeMs = syncedLine.time.toLong(),
+                                                lyricsSyncOffsetMs = lyricsSyncOffset
+                                            )
                                         )
-                                    )
+                                    }
                                     resetImmersiveTimer()
+                                },
+                                autoScrollEnabled = !shareSelection.isActive,
+                                lineModifier = { index ->
+                                    if (shareSelection.isActive) {
+                                        Modifier.lyricsShareHighlight(index in shareSelection.selected, shareHighlightColor)
+                                    } else {
+                                        Modifier
+                                    }
                                 },
                                 onLineLongClick = { syncedLine ->
                                     resetImmersiveTimer()
@@ -869,9 +903,9 @@ fun LyricsSheet(
                                 highlightOffsetDp = highlightOffsetDp,
                                 autoscrollAnimationSpec = resolvedAutoscrollSpec,
                                 useAnimatedLyrics = useAnimatedLyrics,
-                                animatedLyricsBlurEnabled = animatedLyricsBlurEnabled,
+                                // Selected lines far from the sung one must stay legible.
+                                animatedLyricsBlurEnabled = animatedLyricsBlurEnabled && !shareSelection.isActive,
                                 animatedLyricsBlurStrength = animatedLyricsBlurStrength,
-                                immersiveMode = immersiveMode,
                                 lyricsAlignment = lyricsAlignment,
                                 showTranslation = showLyricsTranslation,
                                 showRomanization = showLyricsRomanization,
@@ -911,7 +945,8 @@ fun LyricsSheet(
                             ) {
                                 itemsIndexed(
                                     items = plain,
-                                    key = { index, line -> "$index-$line" }
+                                    key = { index, line -> "$index-$line" },
+                                    contentType = { _, _ -> "plain_lyrics_line" }
                                 ) { index, line ->
                                     PlainLyricsLine(
                                         line = line,
@@ -920,12 +955,25 @@ fun LyricsSheet(
                                         lyricsAlignment = lyricsAlignment,
                                         showTranslation = if (hasTranslatedLyrics) showLyricsTranslation else true,
                                         showRomanization = if (hasRomanizedLyrics) showLyricsRomanization else true,
-                                        modifier = Modifier.fillMaxWidth(),
-                                        onLongClick = {
-                                            copyLyricsToClipboard(
-                                                LyricsClipboardText.plainLine(line),
-                                                lineCopiedMessage
-                                            )
+                                        modifier = if (shareSelection.isActive) {
+                                            Modifier
+                                                .fillMaxWidth()
+                                                .lyricsShareHighlight(index in shareSelection.selected, shareHighlightColor)
+                                                .clickable {
+                                                    toggleShareLine(index, lyrics?.shareLineText(index, synced = false) != null)
+                                                }
+                                        } else {
+                                            Modifier.fillMaxWidth()
+                                        },
+                                        onLongClick = if (shareSelection.isActive) {
+                                            null
+                                        } else {
+                                            {
+                                                copyLyricsToClipboard(
+                                                    LyricsClipboardText.plainLine(line),
+                                                    lineCopiedMessage
+                                                )
+                                            }
                                         },
                                         onLongClickLabel = copyLineActionLabel
                                     )
@@ -1054,7 +1102,7 @@ fun LyricsSheet(
                         backgroundColor = backgroundColor,
                         onBackgroundColor = onBackgroundColor,
                         accentColor = accentColor,
-                        totalDuration = stablePlayerState.totalDuration,
+                        totalDuration = lyricsPlayerSlice.totalDuration,
                         onSeekTo = onSeekTo,
                         onSeekPreviewChange = { previewSeekPositionMs = it },
                         isPlaying = isPlaying
@@ -1063,21 +1111,38 @@ fun LyricsSheet(
                 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                LyricsFloatingToolbar(
-                    modifier = Modifier.padding(horizontal = 0.dp),
-                    showSyncedLyrics = showSyncedLyrics,
-                    hasSyncedLyrics = hasSyncedLyrics,
-                    onShowSyncedLyricsChange = { showSyncedLyrics = it },
-                    onNavigateBack = {
-                        onBackClick()
-                    },
-                    onMoreClick = { showMoreSheet = true },
-                    backgroundColor = backgroundColor,
-                    onBackgroundColor = onBackgroundColor,
-                    accentColor = accentColor,
-                    onAccentColor = onAccentColor,
-                    backProgressProvider = { backProgressProvider.value },
-                )
+                if (shareSelection.isActive) {
+                    LyricsShareSelectionBar(
+                        state = shareSelection,
+                        onShare = {
+                            val song = currentSong
+                            val shownLyrics = lyrics
+                            if (song != null && shownLyrics != null) {
+                                shareSelection.openEditor(song, shownLyrics, synced = showSyncedLyrics == true)
+                            }
+                        },
+                        containerColor = backgroundColor,
+                        contentColor = onBackgroundColor,
+                        accentColor = accentColor,
+                        onAccentColor = onAccentColor,
+                    )
+                } else {
+                    LyricsFloatingToolbar(
+                        modifier = Modifier.padding(horizontal = 0.dp),
+                        showSyncedLyrics = showSyncedLyrics,
+                        hasSyncedLyrics = hasSyncedLyrics,
+                        onShowSyncedLyricsChange = { showSyncedLyrics = it },
+                        onNavigateBack = {
+                            onBackClick()
+                        },
+                        onMoreClick = { showMoreSheet = true },
+                        backgroundColor = backgroundColor,
+                        onBackgroundColor = onBackgroundColor,
+                        accentColor = accentColor,
+                        onAccentColor = onAccentColor,
+                        backProgressProvider = { backProgressProvider.value },
+                    )
+                }
              }
             }
         }
@@ -1096,6 +1161,23 @@ fun LyricsSheet(
                     isSyncControlsVisible = showSyncControls,
                     onSaveLyricsAsLrc = { showSaveLyricsDialog = true },
                     canCopyLyrics = canCopyLyrics,
+                    onShareLyrics = if (showSyncedLyrics != null && currentSong != null) {
+                        {
+                            resetImmersiveTimer()
+                            // Start from the line being sung, when it has text.
+                            val currentIndex = if (showSyncedLyrics == true) {
+                                resolveCurrentLineIndex(
+                                    lines = lyrics?.synced.orEmpty(),
+                                    position = (playbackPositionFlow.value + lyricsSyncOffset).coerceAtLeast(0L)
+                                ).takeIf { lyrics?.shareLineText(it, synced = true) != null }
+                            } else {
+                                null
+                            }
+                            shareSelection.start(currentIndex)
+                        }
+                    } else {
+                        null
+                    },
                     onCopyLyrics = {
                         copyLyricsToClipboard(
                             LyricsClipboardText.fullLyrics(
@@ -1255,13 +1337,13 @@ private fun LyricsPlaybackSeekBar(
     isPlaying: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val playbackPosition by playbackPositionFlow.collectAsStateWithLifecycle()
+    val playbackPositionState = playbackPositionFlow.collectAsStateWithLifecycle()
 
     PlayerSeekBar(
         backgroundColor = backgroundColor,
         onBackgroundColor = onBackgroundColor,
         primaryColor = accentColor,
-        currentPosition = playbackPosition,
+        currentPositionProvider = { playbackPositionState.value },
         totalDuration = totalDuration,
         onSeek = onSeekTo,
         onSeekPreview = onSeekPreviewChange,
@@ -1269,6 +1351,12 @@ private fun LyricsPlaybackSeekBar(
         modifier = modifier
     )
 }
+
+/** Room inside a synced line's bounds for the glow of its words, which are clipped to them. */
+internal val SyncedLineInset = 12.dp
+
+/** How far a line may trail the scroll, so a long jump does not tear the list apart. */
+private val MaxCascadeOffset = 96.dp
 
 @OptIn(ExperimentalSnapperApi::class)
 @Composable
@@ -1285,13 +1373,15 @@ fun SyncedLyricsList(
     onLineClick: (SyncedLine) -> Unit,
     onLineLongClick: ((SyncedLine) -> Unit)? = null,
     lineLongClickLabel: String? = null,
+    // Off while lines are being picked, so the list stays where the user scrolled it.
+    autoScrollEnabled: Boolean = true,
+    lineModifier: (index: Int) -> Modifier = { Modifier },
     highlightZoneFraction: Float,
     highlightOffsetDp: Dp,
     autoscrollAnimationSpec: AnimationSpec<Float>,
     useAnimatedLyrics: Boolean = false,
     animatedLyricsBlurEnabled: Boolean = true,
     animatedLyricsBlurStrength: Float = 2.5f,
-    immersiveMode: Boolean = false,
     lyricsAlignment: String = "left",
     showTranslation: Boolean = true,
     showRomanization: Boolean = true,
@@ -1309,11 +1399,14 @@ fun SyncedLyricsList(
     val hasWordTimings = remember(lines) {
         lines.any { !it.words.isNullOrEmpty() || !it.background?.words.isNullOrEmpty() }
     }
-    val interpolatedPosition = rememberInterpolatedPlaybackPosition(
+    val interpolatedPosition = rememberLyricsPosition(
         sampledPosition = sampledPlaybackPosition,
-        isPlaying = isPlaying && hasWordTimings,
+        lines = lines,
+        syncOffsetMs = lyricsSyncOffset,
+        isPlaying = isPlaying,
         playbackSpeed = playbackSpeed,
-        positionOverrideMs = positionOverrideMs
+        positionOverrideMs = positionOverrideMs,
+        everyFrame = hasWordTimings
     )
     val currentSyncOffset by rememberUpdatedState(lyricsSyncOffset)
     val currentPositionOverride by rememberUpdatedState(positionOverrideMs)
@@ -1343,10 +1436,15 @@ fun SyncedLyricsList(
     }
     var hasAlignedInitialLine by remember(lines) { mutableStateOf(false) }
     var lastAutoScrolledLineIndex by remember(lines) { mutableIntStateOf(-1) }
+    val autoScroll = remember(listState) { LyricsAutoScroll() }
+    val cascade = remember(listState) { LyricsScrollCascade() }
+    val cascadeEnabled = useAnimatedLyrics && ValueAnimator.areAnimatorsEnabled()
+    val maxCascadeOffsetPx = with(density) { MaxCascadeOffset.toPx() }
+    if (cascadeEnabled) LyricsScrollCascadeEffect(cascade)
 
     BoxWithConstraints(modifier = modifier) {
-        // The list follows the last line being sung.
-        val currentLineIndex = litLines.last
+        // The list follows the last line being sung, and waits at the first one before it starts.
+        val currentLineIndex = litLines.last.coerceAtLeast(0)
         val metrics = remember(maxHeight, highlightZoneFraction, highlightOffsetDp) {
             calculateHighlightMetrics(maxHeight, highlightZoneFraction, highlightOffsetDp)
         }
@@ -1361,8 +1459,8 @@ fun SyncedLyricsList(
         )
         val flingBehavior = rememberSnapperFlingBehavior(layoutInfo = snapperLayoutInfo)
 
-        LaunchedEffect(currentLineIndex, lines.size, metrics, isPreviewSeeking) {
-            if (lines.isEmpty()) return@LaunchedEffect
+        LaunchedEffect(currentLineIndex, lines.size, metrics, isPreviewSeeking, autoScrollEnabled) {
+            if (lines.isEmpty() || !autoScrollEnabled) return@LaunchedEffect
             if (currentLineIndex !in lines.indices) return@LaunchedEffect
             if (listState.layoutInfo.totalItemsCount == 0) {
                 snapshotFlow { listState.layoutInfo.totalItemsCount }.first { it > 0 }
@@ -1380,7 +1478,8 @@ fun SyncedLyricsList(
                 return@LaunchedEffect
             }
 
-            if (listState.isScrollInProgress && !isPreviewSeeking) return@LaunchedEffect
+            val isUserScrolling = listState.isScrollInProgress && !autoScroll.isRunning
+            if (isUserScrolling && !isPreviewSeeking) return@LaunchedEffect
 
             val lineJumpDistance = if (lastAutoScrolledLineIndex >= 0) {
                 abs(currentLineIndex - lastAutoScrolledLineIndex)
@@ -1397,36 +1496,33 @@ fun SyncedLyricsList(
                         targetIndex = currentLineIndex
                     )
                 } else {
-                    animateToSnapIndex(
-                        listState = listState,
-                        layoutInfo = snapperLayoutInfo,
-                        targetIndex = currentLineIndex,
-                        animationSpec = tween(durationMillis = 110, easing = FastOutSlowInEasing)
-                    )
+                    autoScroll.run {
+                        animateToSnapIndex(
+                            listState = listState,
+                            layoutInfo = snapperLayoutInfo,
+                            targetIndex = currentLineIndex,
+                            animationSpec = tween(durationMillis = 110, easing = FastOutSlowInEasing)
+                        )
+                    }
                 }
                 lastAutoScrolledLineIndex = currentLineIndex
                 return@LaunchedEffect
             }
 
-            val dynamicAnimationSpec = if (useAnimatedLyrics) {
-                val currentLineTime = lines.getOrNull(currentLineIndex)?.time ?: 0
-                val nextLineTime = lines.getOrNull(currentLineIndex + 1)?.time ?: (currentLineTime + 1000)
-                val timeDiff = (nextLineTime - currentLineTime).coerceIn(250, 2000)
-                
-                tween<Float>(
-                    durationMillis = timeDiff,
-                    easing = FastOutSlowInEasing
-                )
-            } else {
-                autoscrollAnimationSpec
+            cascade.focusOn(currentLineIndex)
+            autoScroll.run {
+                // The distance to a line off screen is an estimate, so measure again on arrival.
+                repeat(2) {
+                    animateToSnapIndex(
+                        listState = listState,
+                        layoutInfo = snapperLayoutInfo,
+                        targetIndex = currentLineIndex,
+                        animationSpec = if (useAnimatedLyrics) LyricsScrollSpring else autoscrollAnimationSpec,
+                        initialVelocity = cascade.velocity,
+                        onScroll = if (cascadeEnabled) cascade::onScroll else null
+                    )
+                }
             }
-
-            animateToSnapIndex(
-                listState = listState,
-                layoutInfo = snapperLayoutInfo,
-                targetIndex = currentLineIndex,
-                animationSpec = dynamicAnimationSpec
-            )
             lastAutoScrolledLineIndex = currentLineIndex
         }
 
@@ -1439,7 +1535,14 @@ fun SyncedLyricsList(
             ) {
                 itemsIndexed(
                     items = lines,
-                    key = { index, item -> "${item.time}_$index" }
+                    key = { index, item -> "${item.time}_$index" },
+                    contentType = { _, item ->
+                        if (item.line.isNotBlank() || (showBackgroundVocals && item.background?.text?.isNotBlank() == true)) {
+                            "lyric_line"
+                        } else {
+                            "bubbles"
+                        }
+                    }
                 ) { index, line ->
                     val lineEndTimeMs = lineEndTimesMs.getOrElse(index) { line.time + 1L }
                     val distanceFromCurrent = litLines.distanceTo(index)
@@ -1447,20 +1550,11 @@ fun SyncedLyricsList(
                         showBackgroundVocals &&
                         line.background?.text?.isNotBlank() == true
 
-                    val parallaxModifier = if (useAnimatedLyrics) {
-                        Modifier.graphicsLayer {
-                            val currentLayoutInfo = listState.layoutInfo
-                            val lineItemInfo = currentLayoutInfo.visibleItemsInfo.find { it.index == index }
-                            val itemCenter = lineItemInfo?.let { it.offset + (it.size / 2f) }
-                            val viewportCenter = currentLayoutInfo.viewportEndOffset / 2f
-                            
-                            val distanceFromCenter = itemCenter?.let { it - viewportCenter } ?: 0f
-                            
-                            val maxTranslation = 40f 
-                            val distanceRatio = (distanceFromCenter / viewportCenter).coerceIn(-1f, 1f)
-                            translationY = distanceRatio * distanceRatio * distanceRatio * maxTranslation 
-                        }
-                    } else Modifier
+                    val cascadeModifier = if (cascadeEnabled) {
+                        Modifier.graphicsLayer { translationY = cascade.offsetPx(index, maxCascadeOffsetPx) }
+                    } else {
+                        Modifier
+                    }
 
                     // A line that only holds backing vocals (after an instrumental marker, or a TTML
                     // paragraph sung entirely in the background) shows them instead of the bubbles.
@@ -1473,7 +1567,6 @@ fun SyncedLyricsList(
                             useAnimatedLyrics = useAnimatedLyrics,
                             animatedLyricsBlurEnabled = animatedLyricsBlurEnabled,
                             animatedLyricsBlurStrength = animatedLyricsBlurStrength,
-                            immersiveMode = immersiveMode,
                             lyricsAlignment = resolveLineAlignment(
                                 voice = line.voice,
                                 userAlignment = lyricsAlignment,
@@ -1485,7 +1578,8 @@ fun SyncedLyricsList(
                             wordHighlightStyle = effectiveHighlightStyle,
                             accentColor = accentColor,
                             style = textStyle,
-                            modifier = parallaxModifier
+                            modifier = cascadeModifier
+                                .then(lineModifier(index))
                                 .fillMaxWidth()
                                 .testTag("synced_line_${line.time}"),
                             onLongClick = if (onLineLongClick != null) {
@@ -1498,13 +1592,12 @@ fun SyncedLyricsList(
                         )
                     } else {
                         BubblesLine(
-                            positionFlow = playbackPositionFlow,
-                            time = line.time,
+                            isCurrent = distanceFromCurrent == 0,
+                            isPlaying = isPlaying,
                             color = LocalContentColor.current.copy(alpha = 0.6f),
-                            nextTime = lineEndTimeMs.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),
-                            modifier = parallaxModifier
+                            modifier = cascadeModifier
                                 .fillMaxWidth()
-                                .padding(vertical = 8.dp)
+                                .padding(vertical = 8.dp, horizontal = SyncedLineInset)
                         )
                     }
                 }
@@ -1524,7 +1617,6 @@ fun LyricLineRow(
     useAnimatedLyrics: Boolean = false,
     animatedLyricsBlurEnabled: Boolean = true,
     animatedLyricsBlurStrength: Float = 2.5f,
-    immersiveMode: Boolean = false,
     lyricsAlignment: String = "left",
     showTranslation: Boolean = true,
     showRomanization: Boolean = true,
@@ -1552,67 +1644,67 @@ fun LyricLineRow(
     val unhighlightedColor = LocalContentColor.current.copy(alpha = 0.45f)
     // Words not sung yet sit a little dimmer when decorative motion is on.
     val unsungWordColor = if (decorativeMotionEnabled) {
-        unhighlightedColor.copy(alpha = unhighlightedColor.alpha * 0.55f)
+        unhighlightedColor.copy(alpha = unhighlightedColor.alpha * 0.8f)
     } else {
         unhighlightedColor
     }
-    val lineColor by animateColorAsState(
-        targetValue = if (isCurrentLine) accentColor else unhighlightedColor,
-        animationSpec = tween(
-            durationMillis = if (decorativeMotionEnabled) 90 else 160,
-            easing = FastOutSlowInEasing
-        ),
-        label = "lineColor"
-    )
+    // Word-by-word lines without plain text/romanization/translation never read lineColor;
+    // skipping animateColorAsState avoids recomposing SyncedWordFlow across every line transition.
+    val needsAnimatedLineColor = wordClusters.isNullOrEmpty() ||
+        (showRomanization && !line.romanization.isNullOrBlank()) ||
+        (showTranslation && !line.translation.isNullOrBlank()) ||
+        (backgroundClusters.isNullOrEmpty() && backgroundText.isNotBlank())
+    val lineColor = if (needsAnimatedLineColor) {
+        animateColorAsState(
+            targetValue = if (isCurrentLine) accentColor else unhighlightedColor,
+            animationSpec = if (decorativeMotionEnabled) {
+                tween(durationMillis = LINE_FOCUS_MS, easing = LineFocusEasing)
+            } else {
+                tween(durationMillis = 160, easing = FastOutSlowInEasing)
+            },
+            label = "lineColor"
+        ).value
+    } else {
+        if (isCurrentLine) accentColor else unhighlightedColor
+    }
 
-    val targetScale = if (decorativeMotionEnabled) when (focusDistance) {
-        0 -> if (immersiveMode) 1.02f else 1.07f; 1 -> 0.97f; else -> 0.92f
-    } else 1f
+    // The enhanced view keeps one weight: turning a line bold as it starts makes every letter jump.
+    val lineWeight = if (useAnimatedLyrics || isCurrentLine) FontWeight.Bold else FontWeight.Normal
+    val targetScale = if (decorativeMotionEnabled && focusDistance > 0) 0.94f else 1f
     val targetAlpha = if (decorativeMotionEnabled) when (focusDistance) {
-        0 -> 1.0f; 1 -> 0.6f; else -> 0.3f
+        0 -> 1f; 1 -> 0.75f; 2 -> 0.6f; else -> 0.5f
     } else 1f
-
-    val scale by animateFloatAsState(
-        targetValue = targetScale,
-        animationSpec = tween(durationMillis = 160, easing = FastOutSlowInEasing),
-        label = "lineScale"
-    )
-    val alpha by animateFloatAsState(
-        targetValue = targetAlpha,
-        animationSpec = tween(durationMillis = 140, easing = FastOutSlowInEasing),
-        label = "lineAlpha"
-    )
-
     val targetBlur = if (decorativeMotionEnabled && animatedLyricsBlurEnabled && focusDistance > 0) {
         (focusDistance * animatedLyricsBlurStrength).coerceAtMost(10f).dp
     } else 0.dp
-
-    val blurRadius by animateDpAsState(
-        targetValue = targetBlur,
-        animationSpec = tween(durationMillis = 180, easing = FastOutSlowInEasing),
-        label = "lineBlur"
-    )
-    val lineBlurEffectCache = remember { BlurEffectCache() }
 
     // Keep line height stable while the visual focus moves. Scaling happens in a graphics layer,
     // so neither the word pulse nor the active-line transition can make the lazy list jump.
     val verticalPadding = if (useAnimatedLyrics) 16.dp else 12.dp
 
-    val baseModifier = if (useAnimatedLyrics && !immersiveMode) {
-        when (lyricsAlignment) {
-            "center" -> modifier.padding(horizontal = 36.dp)
-            "right" -> modifier.padding(start = 36.dp)
-            else -> modifier.padding(end = 36.dp)
-        }
-    } else {
-        modifier
-    }
     val animatedModifier = if (useAnimatedLyrics) {
-        baseModifier
+        val scaleState = animateFloatAsState(
+            targetValue = targetScale,
+            animationSpec = tween(durationMillis = LINE_FOCUS_MS, easing = LineFocusEasing),
+            label = "lineScale"
+        )
+        val alphaState = animateFloatAsState(
+            targetValue = targetAlpha,
+            animationSpec = tween(durationMillis = LINE_FOCUS_MS, easing = LineFocusEasing),
+            label = "lineAlpha"
+        )
+        val blurRadiusState = animateDpAsState(
+            targetValue = targetBlur,
+            animationSpec = tween(durationMillis = LINE_FOCUS_MS, easing = LineFocusEasing),
+            label = "lineBlur"
+        )
+        val lineBlurEffectCache = remember { BlurEffectCache() }
+        modifier
             .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-                this.alpha = alpha
+                val s = scaleState.value
+                scaleX = s
+                scaleY = s
+                this.alpha = alphaState.value
                 transformOrigin = TransformOrigin(
                     pivotFractionX = when (lyricsAlignment) {
                         "center" -> 0.5f
@@ -1625,7 +1717,7 @@ fun LyricLineRow(
                 // recompose every visible line each frame. The radius is quantized to whole
                 // pixels and the RenderEffect (API 31+) is cached between frames.
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    val radiusPx = blurRadius.toPx()
+                    val radiusPx = blurRadiusState.value.toPx()
                     renderEffect = if (radiusPx > 0.5f) {
                         lineBlurEffectCache.get(radiusPx.roundToInt().toFloat())
                     } else {
@@ -1633,7 +1725,7 @@ fun LyricLineRow(
                     }
                 }
             }
-    } else baseModifier
+    } else modifier
 
     val translationText = line.translation
     val romanizationText = line.romanization
@@ -1682,7 +1774,7 @@ fun LyricLineRow(
                 onLongClick = onLongClick,
                 onClick = onClick
             )
-            .padding(vertical = verticalPadding, horizontal = 2.dp),
+            .padding(vertical = verticalPadding, horizontal = SyncedLineInset),
         horizontalAlignment = horizontalAlignment
     ) {
         if (!wordClusters.isNullOrEmpty()) {
@@ -1693,28 +1785,30 @@ fun LyricLineRow(
                 rangeStartMs = lineStartTime,
                 rangeEndMs = lineEndTimeMs,
                 style = style,
-                fontWeight = if (isCurrentLine) FontWeight.Bold else FontWeight.Normal,
-                reserveBoldWidth = true,
+                fontWeight = lineWeight,
+                reserveBoldWidth = !useAnimatedLyrics,
                 highlightedColor = accentColor,
                 unhighlightedColor = unsungWordColor,
                 highlightStyle = wordHighlightStyle,
-                emphasisEnabled = decorativeMotionEnabled,
+                motionEnabled = decorativeMotionEnabled,
                 lyricsAlignment = lyricsAlignment
             )
         } else if (sanitizedLine.isNotBlank()) {
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = boxAlignment) {
-                Text(
-                    text = sanitizedLine,
-                    style = style,
-                    color = Color.Transparent,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = textAlign
-                )
+                if (!useAnimatedLyrics) {
+                    Text(
+                        text = sanitizedLine,
+                        style = style,
+                        color = Color.Transparent,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = textAlign
+                    )
+                }
                 Text(
                     text = sanitizedLine,
                     style = style,
                     color = lineColor,
-                    fontWeight = if (isCurrentLine) FontWeight.Bold else FontWeight.Normal,
+                    fontWeight = lineWeight,
                     textAlign = textAlign
                 )
             }
@@ -1742,7 +1836,7 @@ fun LyricLineRow(
                 highlightedColor = accentColor.copy(alpha = accentColor.alpha * BACKGROUND_VOCALS_HIGHLIGHT_ALPHA),
                 unhighlightedColor = unsungWordColor,
                 highlightStyle = wordHighlightStyle,
-                emphasisEnabled = false,
+                motionEnabled = false,
                 lyricsAlignment = lyricsAlignment,
                 modifier = Modifier.padding(top = 4.dp)
             )
@@ -1944,6 +2038,7 @@ internal fun sanitizeSyncedWords(words: List<SyncedWord>): List<SyncedWord> =
         }
     }
 
+@androidx.compose.runtime.Immutable
 internal data class SyncedWordCluster(
     val startIndex: Int,
     val words: List<SyncedWord>
@@ -1983,41 +2078,6 @@ internal fun normalizeWordEndTime(
     val minEnd = currentWordTimeMs + 1L
     val boundedLineEnd = lineEndTimeMs.coerceAtLeast(minEnd)
     return nextWordTimeMs.coerceIn(minEnd, boundedLineEnd)
-}
-
-@Composable
-private fun rememberInterpolatedPlaybackPosition(
-    sampledPosition: State<Long>,
-    isPlaying: Boolean,
-    playbackSpeed: Float,
-    positionOverrideMs: Long?
-): State<Long> {
-    val interpolatedPosition = remember {
-        mutableLongStateOf(positionOverrideMs ?: sampledPosition.value)
-    }
-
-    LaunchedEffect(sampledPosition, isPlaying, playbackSpeed, positionOverrideMs) {
-        positionOverrideMs?.let {
-            interpolatedPosition.longValue = it.coerceAtLeast(0L)
-            return@LaunchedEffect
-        }
-
-        val safePlaybackSpeed = playbackSpeed.takeIf { it.isFinite() && it > 0f } ?: 1f
-        snapshotFlow { sampledPosition.value }.collectLatest { sampledPositionMs ->
-            val anchorPositionMs = sampledPositionMs.coerceAtLeast(0L)
-            interpolatedPosition.longValue = anchorPositionMs
-            if (!isPlaying) return@collectLatest
-
-            val anchorFrameNanos = withFrameNanos { it }
-            while (true) {
-                val frameNanos = withFrameNanos { it }
-                val elapsedMs = ((frameNanos - anchorFrameNanos) / 1_000_000L).coerceAtLeast(0L)
-                interpolatedPosition.longValue = anchorPositionMs + (elapsedMs * safePlaybackSpeed).roundToLong()
-            }
-        }
-    }
-
-    return interpolatedPosition
 }
 
 /**
@@ -2121,19 +2181,22 @@ internal suspend fun animateToSnapIndex(
     listState: LazyListState,
     layoutInfo: SnapperLayoutInfo,
     targetIndex: Int,
-    animationSpec: AnimationSpec<Float>
+    animationSpec: AnimationSpec<Float>,
+    initialVelocity: Float = 0f,
+    onScroll: ((frameNanos: Long, consumedPx: Float, velocity: Float) -> Unit)? = null
 ) {
     val distance = layoutInfo.distanceToIndexSnap(targetIndex)
     if (distance == 0) return
 
     listState.scroll {
         var previous = 0f
-        AnimationState(initialValue = 0f).animateTo(
+        AnimationState(initialValue = 0f, initialVelocity = initialVelocity).animateTo(
             targetValue = distance.toFloat(),
             animationSpec = animationSpec
         ) {
             val delta = value - previous
             val consumed = scrollBy(delta)
+            onScroll?.invoke(lastFrameTimeNanos, consumed, velocity)
             previous = value
             if (abs(delta - consumed) > 0.5f) cancelAnimation()
         }
@@ -2163,9 +2226,12 @@ internal fun resolveCurrentLineIndex(
  * [last] is the line the list follows; every lit line keeps full focus.
  */
 internal data class LitLyricLines(val first: Int, val last: Int) {
-    /** How many lines [index] is away from the lit ones; 0 inside them, large when none is lit. */
+    /**
+     * How many lines [index] is away from the lit ones; 0 inside them. None is lit only before
+     * the first line starts, which then counts as the next one.
+     */
     fun distanceTo(index: Int): Int = when {
-        last < 0 -> NOTHING_LIT_DISTANCE
+        last < 0 -> index + 1
         index < first -> first - index
         index > last -> index - last
         else -> 0
@@ -2173,7 +2239,6 @@ internal data class LitLyricLines(val first: Int, val last: Int) {
 
     companion object {
         val None = LitLyricLines(first = -1, last = -1)
-        private const val NOTHING_LIT_DISTANCE = 100
     }
 }
 
@@ -2238,7 +2303,8 @@ private fun LyricsTrackInfo(
                     rotationZ = currentRotation.value % 360f
                 }
                 .clip(albumShape),
-            contentScale = ContentScale.Crop
+            contentScale = ContentScale.Crop,
+            targetSize = coil.size.Size(180, 180)
         )
 
         Column(

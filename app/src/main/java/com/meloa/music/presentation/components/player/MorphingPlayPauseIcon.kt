@@ -3,7 +3,6 @@ package com.meloa.music.presentation.components.player
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -55,7 +54,6 @@ private val RIGHT_MORPH = Morph(
  * A play/pause glyph that morphs between its two states by interpolating shape geometry
  * (YouTube-style) instead of crossfading two icons.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MorphingPlayPauseIcon(
     isPlaying: Boolean,
@@ -63,7 +61,7 @@ fun MorphingPlayPauseIcon(
     size: Dp,
     modifier: Modifier = Modifier,
 ) {
-    val progress by animateFloatAsState(
+    val progressState = animateFloatAsState(
         targetValue = if (isPlaying) 1f else 0f,
         animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
         label = "playPauseMorph"
@@ -84,10 +82,10 @@ fun MorphingPlayPauseIcon(
             .size(size)
             .semantics { contentDescription = contentDesc }
     ) {
-        val fraction = progress.coerceIn(0f, 1f)
+        val fraction = progressState.value.coerceIn(0f, 1f)
         LEFT_MORPH.toPath(fraction, leftAndroidPath)
         RIGHT_MORPH.toPath(fraction, rightAndroidPath)
-        glyphPath.reset()
+        glyphPath.rewind()
         glyphPath.addPath(leftPath)
         glyphPath.addPath(rightPath)
         scale(this.size.minDimension, pivot = Offset.Zero) {

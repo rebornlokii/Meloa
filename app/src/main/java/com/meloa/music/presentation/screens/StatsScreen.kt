@@ -77,7 +77,6 @@ import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ContainedLoadingIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
@@ -112,15 +111,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
@@ -152,6 +148,7 @@ import com.meloa.music.R
 import com.meloa.music.data.stats.PlaybackStatsRepository
 import com.meloa.music.data.stats.PlaybackStatsRepository.PlaybackStatsSummary
 import com.meloa.music.data.stats.StatsTimeRange
+import com.meloa.music.presentation.share.StatsShareCardButton
 import com.meloa.music.presentation.components.CollapsibleCommonTopBar
 import com.meloa.music.presentation.components.MiniPlayerHeight
 import com.meloa.music.presentation.components.SmartImage
@@ -174,6 +171,7 @@ import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
+import com.meloa.music.presentation.components.rememberCollapsibleTopBarState
 
 private const val PULL_TO_REFRESH_MIN_DURATION_MS = 3500L
 private const val HEAVY_ROTATION_LIMIT = 5
@@ -181,7 +179,7 @@ private const val HEAVY_ROTATION_LIMIT = 5
 private val SectionSpacing = 20.dp
 private val ScreenGutter = 20.dp
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class, ExperimentalFoundationApi::class)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun StatsScreen(
     navController: NavController,
@@ -200,57 +198,15 @@ fun StatsScreen(
     val minTopBarHeight = 62.dp + statusBarHeight
     val maxTopBarHeight = 176.dp
 
-    val minTopBarHeightPx = with(density) { minTopBarHeight.toPx() }
-    val maxTopBarHeightPx = with(density) { maxTopBarHeight.toPx() }
+    val topBarState = rememberCollapsibleTopBarState(
+        lazyListState = lazyListState,
+        minHeight = minTopBarHeight,
+        maxHeight = maxTopBarHeight
+    )
+    val collapseFraction = topBarState.collapseFraction
+    val nestedScrollConnection = topBarState.nestedScrollConnection
 
-    val topBarHeight = remember { Animatable(maxTopBarHeightPx) }
-    var collapseFraction by remember { mutableStateOf(0f) }
-
-    LaunchedEffect(topBarHeight.value) {
-        collapseFraction = 1f - ((topBarHeight.value - minTopBarHeightPx) / (maxTopBarHeightPx - minTopBarHeightPx)).coerceIn(0f, 1f)
-    }
-
-    val nestedScrollConnection = remember {
-        object : NestedScrollConnection {
-            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                val delta = available.y
-                val scrollingDown = delta < 0
-
-                if (!scrollingDown && (lazyListState.firstVisibleItemIndex > 0 || lazyListState.firstVisibleItemScrollOffset > 0)) {
-                    return Offset.Zero
-                }
-
-                val previousHeight = topBarHeight.value
-                val newHeight = (previousHeight + delta).coerceIn(minTopBarHeightPx, maxTopBarHeightPx)
-                val consumed = newHeight - previousHeight
-
-                if (consumed.roundToInt() != 0) {
-                    coroutineScope.launch {
-                        topBarHeight.snapTo(newHeight)
-                    }
-                }
-
-                val canConsume = !(scrollingDown && newHeight == minTopBarHeightPx)
-                return if (canConsume) Offset(0f, consumed) else Offset.Zero
-            }
-        }
-    }
-
-    LaunchedEffect(lazyListState.isScrollInProgress) {
-        if (!lazyListState.isScrollInProgress) {
-            val shouldExpand = topBarHeight.value > (minTopBarHeightPx + maxTopBarHeightPx) / 2
-            val canExpand = lazyListState.firstVisibleItemIndex == 0 && lazyListState.firstVisibleItemScrollOffset == 0
-            val target = if (shouldExpand && canExpand) maxTopBarHeightPx else minTopBarHeightPx
-
-            if (topBarHeight.value != target) {
-                coroutineScope.launch {
-                    topBarHeight.animateTo(target, spring(stiffness = Spring.StiffnessMedium))
-                }
-            }
-        }
-    }
-
-    val currentTopBarHeightDp = with(density) { topBarHeight.value.toDp() }
+    val currentTopBarHeightDp = with(density) { topBarState.heightPx.toDp() }
     val tabsHeight = 62.dp
     val showRangeTabIndicator = false
     val tabIndicatorExtraSpacing = if (showRangeTabIndicator) 8.dp else 0.dp
@@ -311,7 +267,7 @@ fun StatsScreen(
         }
     }
 
-    val heavyRotationQueueName = stringResource(R.string.stats_section_heavy_rotation)
+    val heavyRotationQueueName = stringResource(R.string.presentation_batch_g_stats_section_heavy_rotation)
     // Stats only carry display names for artists, albums and genres, so each tap resolves the
     // library entity first; entries that no longer resolve (deleted songs, the synthetic
     // "unknown" buckets) are silently ignored rather than opening a broken detail screen.
@@ -322,7 +278,7 @@ fun StatsScreen(
                 RotationDimension.Tracks -> {
                     val queue = statsViewModel.resolveSongs(playedSongIds.ifEmpty { listOf(entry.key) })
                     val song = queue.firstOrNull { it.id == entry.key } ?: return@launch
-                    playerViewModel.showAndPlaySong(song, queue, queueName = heavyRotationQueueName)
+                    playerViewModel.onSongListTap(song, queue, queueName = heavyRotationQueueName)
                 }
 
                 RotationDimension.Artists -> statsViewModel.resolveArtistId(entry.title)?.let { artistId ->
@@ -381,7 +337,8 @@ fun StatsScreen(
                         item(key = "recap_entry", contentType = "recap_entry") {
                             RecapStatsCard(
                                 entries = recapEntries,
-                                onOpen = { year -> navController.navigateSafely(Screen.Recap.createRoute(year)) },
+                                onOpen = { period -> navController.navigateSafely(Screen.Recap.createRoute(period)) },
+                                onOpenHub = { navController.navigateSafely(Screen.RecapHub.route) },
                                 modifier = Modifier
                                     .animateItem()
                                     .padding(horizontal = ScreenGutter)
@@ -392,8 +349,8 @@ fun StatsScreen(
                         item(key = "empty", contentType = "empty") {
                             StatsEmptyState(
                                 icon = Icons.Outlined.GraphicEq,
-                                title = stringResource(R.string.stats_empty_no_timeline_title),
-                                subtitle = stringResource(R.string.stats_empty_no_timeline_subtitle),
+                                title = stringResource(R.string.presentation_batch_g_stats_empty_no_timeline_title),
+                                subtitle = stringResource(R.string.presentation_batch_g_stats_empty_no_timeline_subtitle),
                                 modifier = Modifier.padding(horizontal = ScreenGutter)
                             )
                         }
@@ -453,12 +410,16 @@ fun StatsScreen(
                         .padding(bottom = 8.dp)
                 ) {
                     CollapsibleCommonTopBar(
-                        title = stringResource(R.string.stats_title),
+                        title = stringResource(R.string.presentation_batch_g_stats_title),
                         collapseFraction = collapseFraction,
                         headerHeight = currentTopBarHeightDp,
                         onBackClick = { navController.popBackStack() },
                         containerColor = Color.Transparent,
                         actions = {
+                            StatsShareCardButton(
+                                summary = summary,
+                                modifier = Modifier.padding(end = 8.dp)
+                            )
                             FilledIconButton(
                                 modifier = Modifier
                                     .padding(end = 12.dp),
@@ -471,7 +432,7 @@ fun StatsScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.Refresh,
-                                    contentDescription = stringResource(R.string.stats_cd_refresh)
+                                    contentDescription = stringResource(R.string.presentation_batch_g_stats_cd_refresh)
                                 )
                             }
                         }
@@ -492,21 +453,10 @@ fun StatsScreen(
 
 // region Shared building blocks
 
-@OptIn(ExperimentalTextApi::class)
 @Composable
 private fun rememberStatsFlexFont(weight: Int, width: Float, rond: Float = 100f): FontFamily =
     rememberDisplayFont(weight, width, rond) {
-        FontFamily(
-            Font(
-                resId = R.font.gflex_variable,
-                weight = FontWeight(weight),
-                variationSettings = FontVariation.Settings(
-                    FontVariation.weight(weight),
-                    FontVariation.width(width.coerceIn(25f, 151f)),
-                    FontVariation.Setting("ROND", rond)
-                )
-            )
-        )
+        com.meloa.music.ui.theme.cachedGflexFont(weight = weight, width = width, rond = rond)
     }
 
 @Composable
@@ -600,7 +550,7 @@ private fun StatsHeroSection(
         pluralStringResource(R.plurals.stats_sessions_count, summary.totalSessions, summary.totalSessions)
     } else {
         stringResource(
-            R.string.stats_hero_per_day,
+            R.string.presentation_batch_g_stats_hero_per_day,
             formatListeningDurationCompact(summary.averageDailyDurationMs)
         )
     }
@@ -613,7 +563,7 @@ private fun StatsHeroSection(
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         HeroVitalCard(
-            label = stringResource(R.string.stats_hero_listening),
+            label = stringResource(R.string.presentation_batch_g_stats_hero_listening),
             value = formatListeningDurationCompact(summary.totalDurationMs),
             footer = listeningFooter,
             icon = Icons.Rounded.Headphones,
@@ -625,7 +575,7 @@ private fun StatsHeroSection(
             modifier = Modifier.weight(1f)
         )
         HeroVitalCard(
-            label = stringResource(R.string.stats_hero_plays),
+            label = stringResource(R.string.presentation_batch_g_stats_hero_plays),
             value = playsValue,
             footer = pluralStringResource(R.plurals.stats_tracks_count, summary.uniqueSongs, summary.uniqueSongs),
             icon = Icons.Rounded.MusicNote,
@@ -859,7 +809,7 @@ private fun ListeningHabitsGrid(
     summary: PlaybackStatsSummary,
     modifier: Modifier = Modifier
 ) {
-    val emDash = stringResource(R.string.stats_em_dash)
+    val emDash = stringResource(R.string.presentation_batch_g_stats_em_dash)
     // In the day and week views the timeline above already names the peak slot, so the
     // second tile offers the streak instead of repeating it.
     val timelineShowsPeakDay = summary.range == StatsTimeRange.DAY || summary.range == StatsTimeRange.WEEK
@@ -869,7 +819,7 @@ private fun ListeningHabitsGrid(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         StatsSectionHeader(
-            title = stringResource(R.string.stats_section_listening_habits),
+            title = stringResource(R.string.presentation_batch_g_stats_section_listening_habits),
             subtitle = null
         )
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -883,7 +833,7 @@ private fun ListeningHabitsGrid(
                     iconContainer = MaterialTheme.colorScheme.primaryContainer,
                     onIconContainer = MaterialTheme.colorScheme.onPrimaryContainer,
                     value = formatListeningDurationCompact(summary.averageSessionDurationMs),
-                    label = stringResource(R.string.stats_habit_avg_session),
+                    label = stringResource(R.string.presentation_batch_g_stats_habit_avg_session),
                     supporting = pluralStringResource(R.plurals.stats_sessions_count, summary.totalSessions, summary.totalSessions),
                     shape = bentoShape(0),
                     modifier = Modifier
@@ -897,7 +847,7 @@ private fun ListeningHabitsGrid(
                         iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                         onIconContainer = MaterialTheme.colorScheme.onSecondaryContainer,
                         value = pluralStringResource(R.plurals.stats_days_count, summary.longestStreakDays, summary.longestStreakDays),
-                        label = stringResource(R.string.stats_habit_longest_streak),
+                        label = stringResource(R.string.presentation_batch_g_stats_habit_longest_streak),
                         supporting = null,
                         shape = bentoShape(1),
                         modifier = Modifier
@@ -911,11 +861,11 @@ private fun ListeningHabitsGrid(
                         iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                         onIconContainer = MaterialTheme.colorScheme.onSecondaryContainer,
                         value = summary.peakDayLabel?.replaceFirstChar { it.titlecase(Locale.getDefault()) } ?: emDash,
-                        label = stringResource(R.string.stats_habit_most_active_day),
+                        label = stringResource(R.string.presentation_batch_g_stats_habit_most_active_day),
                         supporting = if (summary.peakDayDurationMs > 0L) {
                             formatListeningDurationCompact(summary.peakDayDurationMs)
                         } else {
-                            stringResource(R.string.stats_habit_no_playback_yet)
+                            stringResource(R.string.presentation_batch_g_stats_habit_no_playback_yet)
                         },
                         shape = bentoShape(1),
                         modifier = Modifier
@@ -938,7 +888,7 @@ private fun ListeningHabitsGrid(
                     } else {
                         emDash
                     },
-                    label = stringResource(R.string.stats_habit_longest_session),
+                    label = stringResource(R.string.presentation_batch_g_stats_habit_longest_session),
                     supporting = null,
                     shape = bentoShape(2),
                     modifier = Modifier
@@ -951,7 +901,7 @@ private fun ListeningHabitsGrid(
                     iconContainer = MaterialTheme.colorScheme.primaryContainer,
                     onIconContainer = MaterialTheme.colorScheme.onPrimaryContainer,
                     value = String.format(LocalConfiguration.current.locales[0], "%.1f", summary.averageSessionsPerDay),
-                    label = stringResource(R.string.stats_habit_sessions_per_day),
+                    label = stringResource(R.string.presentation_batch_g_stats_habit_sessions_per_day),
                     supporting = pluralStringResource(R.plurals.stats_active_days_count, summary.activeDays, summary.activeDays),
                     shape = bentoShape(3),
                     modifier = Modifier
@@ -1083,18 +1033,18 @@ private enum class TimelineMetric(
     val extractValue: (PlaybackStatsRepository.TimelineEntry) -> Double,
 ) {
     ListeningTime(
-        displayNameRes = R.string.stats_timeline_metric_listening_time,
-        descriptionRes = R.string.stats_timeline_metric_listening_time_desc,
+        displayNameRes = R.string.presentation_batch_g_stats_timeline_metric_listening_time,
+        descriptionRes = R.string.presentation_batch_g_stats_timeline_metric_listening_time_desc,
         extractValue = { it.totalDurationMs.toDouble() },
     ),
     PlayCount(
-        displayNameRes = R.string.stats_timeline_metric_play_count,
-        descriptionRes = R.string.stats_timeline_metric_play_count_desc,
+        displayNameRes = R.string.presentation_batch_g_stats_timeline_metric_play_count,
+        descriptionRes = R.string.presentation_batch_g_stats_timeline_metric_play_count_desc,
         extractValue = { it.playCount.toDouble() },
     ),
     AverageSession(
-        displayNameRes = R.string.stats_timeline_metric_avg_session,
-        descriptionRes = R.string.stats_timeline_metric_avg_session_desc,
+        displayNameRes = R.string.presentation_batch_g_stats_timeline_metric_avg_session,
+        descriptionRes = R.string.presentation_batch_g_stats_timeline_metric_avg_session_desc,
         extractValue = { entry ->
             if (entry.playCount > 0) entry.totalDurationMs.toDouble() / entry.playCount.toDouble() else 0.0
         },
@@ -1104,7 +1054,7 @@ private enum class TimelineMetric(
 @Composable
 private fun TimelineMetric.formatEntryValue(entry: PlaybackStatsRepository.TimelineEntry): String = when (this) {
     TimelineMetric.ListeningTime -> formatListeningDurationCompact(entry.totalDurationMs)
-    TimelineMetric.PlayCount -> stringResource(R.string.stats_n_plays, entry.playCount)
+    TimelineMetric.PlayCount -> pluralStringResource(R.plurals.presentation_batch_g_stats_n_plays, entry.playCount, entry.playCount)
     TimelineMetric.AverageSession -> {
         val average = if (entry.playCount > 0) entry.totalDurationMs / entry.playCount else 0L
         formatListeningDurationCompact(average)
@@ -1173,20 +1123,14 @@ private fun rememberStatsAxisLabelStyle(range: StatsTimeRange): TextStyle {
     }.withInterfaceFont()
 }
 
-@OptIn(ExperimentalTextApi::class)
 @Composable
 private fun rememberStatsMetricValueStyle(compact: Boolean): TextStyle {
     return remember(compact) {
         TextStyle(
-            fontFamily = FontFamily(
-                Font(
-                    resId = R.font.genre_variable,
-                    variationSettings = FontVariation.Settings(
-                        FontVariation.weight(650),
-                        FontVariation.width(95f),
-                        FontVariation.grade(30)
-                    )
-                )
+            fontFamily = com.meloa.music.ui.theme.cachedGenreFont(
+                weight = 650,
+                width = 95f,
+                grade = 30
             ),
             fontWeight = FontWeight(650),
             fontSize = if (compact) 10.sp else 12.sp,
@@ -1207,7 +1151,7 @@ private fun ListeningTimelineSection(
     val timeline = remember(summary) { summary?.timeline.orEmpty().toImmutableList() }
     val hasTimeline = timeline.isNotEmpty() && timeline.any { it.totalDurationMs > 0L || it.playCount > 0 }
     val sectionTitleStyle = rememberStatsSectionTitleStyle()
-    val emDash = stringResource(R.string.stats_em_dash)
+    val emDash = stringResource(R.string.presentation_batch_g_stats_em_dash)
     val use24Hour = AndroidDateFormat.is24HourFormat(LocalContext.current)
 
     Column(
@@ -1219,7 +1163,7 @@ private fun ListeningTimelineSection(
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Text(
-                text = stringResource(R.string.stats_section_listening_timeline),
+                text = stringResource(R.string.presentation_batch_g_stats_section_listening_timeline),
                 style = sectionTitleStyle,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -1258,8 +1202,8 @@ private fun ListeningTimelineSection(
         if (!hasTimeline) {
             StatsEmptyState(
                 icon = Icons.Outlined.PlayCircleOutline,
-                title = stringResource(R.string.stats_empty_no_timeline_title),
-                subtitle = stringResource(R.string.stats_empty_no_timeline_subtitle)
+                title = stringResource(R.string.presentation_batch_g_stats_empty_no_timeline_title),
+                subtitle = stringResource(R.string.presentation_batch_g_stats_empty_no_timeline_subtitle)
             )
         } else {
             val cardColor = when (range) {
@@ -1289,11 +1233,11 @@ private fun ListeningTimelineSection(
                         ) {
                             Text(
                                 text = when (range) {
-                                    StatsTimeRange.DAY -> stringResource(R.string.stats_rhythm_daily)
-                                    StatsTimeRange.WEEK -> stringResource(R.string.stats_rhythm_weekly)
-                                    StatsTimeRange.MONTH -> stringResource(R.string.stats_rhythm_monthly)
-                                    StatsTimeRange.YEAR -> stringResource(R.string.stats_rhythm_year)
-                                    StatsTimeRange.ALL -> stringResource(R.string.stats_rhythm_all_time)
+                                    StatsTimeRange.DAY -> stringResource(R.string.presentation_batch_g_stats_rhythm_daily)
+                                    StatsTimeRange.WEEK -> stringResource(R.string.presentation_batch_g_stats_rhythm_weekly)
+                                    StatsTimeRange.MONTH -> stringResource(R.string.presentation_batch_g_stats_rhythm_monthly)
+                                    StatsTimeRange.YEAR -> stringResource(R.string.presentation_batch_g_stats_rhythm_year)
+                                    StatsTimeRange.ALL -> stringResource(R.string.presentation_batch_g_stats_rhythm_all_time)
                                 },
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold,
@@ -1301,11 +1245,11 @@ private fun ListeningTimelineSection(
                             )
                             Text(
                                 text = when (range) {
-                                    StatsTimeRange.DAY -> stringResource(R.string.stats_grouped_4h)
-                                    StatsTimeRange.WEEK -> stringResource(R.string.stats_grouped_dow)
-                                    StatsTimeRange.MONTH -> stringResource(R.string.stats_grouped_week_of_month)
-                                    StatsTimeRange.YEAR -> stringResource(R.string.stats_grouped_by_month)
-                                    StatsTimeRange.ALL -> stringResource(R.string.stats_grouped_by_year)
+                                    StatsTimeRange.DAY -> stringResource(R.string.presentation_batch_g_stats_grouped_4h)
+                                    StatsTimeRange.WEEK -> stringResource(R.string.presentation_batch_g_stats_grouped_dow)
+                                    StatsTimeRange.MONTH -> stringResource(R.string.presentation_batch_g_stats_grouped_week_of_month)
+                                    StatsTimeRange.YEAR -> stringResource(R.string.presentation_batch_g_stats_grouped_by_month)
+                                    StatsTimeRange.ALL -> stringResource(R.string.presentation_batch_g_stats_grouped_by_year)
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1326,11 +1270,11 @@ private fun ListeningTimelineSection(
 
             summary?.peakTimeline?.let { peak ->
                 HighlightRow(
-                    title = stringResource(R.string.stats_peak_segment),
+                    title = stringResource(R.string.presentation_batch_g_stats_peak_segment),
                     value = formatTimelineLabelForRange(peak.label, range, emDash, use24Hour),
                     supporting = when (selectedMetric) {
                         TimelineMetric.ListeningTime -> formatListeningDurationCompact(peak.totalDurationMs)
-                        TimelineMetric.PlayCount -> stringResource(R.string.stats_n_plays, peak.playCount)
+                        TimelineMetric.PlayCount -> pluralStringResource(R.plurals.presentation_batch_g_stats_n_plays, peak.playCount, peak.playCount)
                         TimelineMetric.AverageSession -> {
                             val average = if (peak.playCount > 0) peak.totalDurationMs / peak.playCount else 0L
                             formatListeningDurationCompact(average)
@@ -1452,7 +1396,8 @@ private fun VerticalTimelineBarChart(
                 ) {
                     itemsIndexed(
                         items = entries,
-                        key = { index, entry -> "${entry.label}-$index" }
+                        key = { index, entry -> "${entry.label}-$index" },
+                        contentType = { _, _ -> "stats_entry" }
                     ) { _, entry ->
                         val value = metric.extractValue(entry).coerceAtLeast(0.0)
                         val progress = if (maxMetricValue > 0.0) (value / maxMetricValue).toFloat().coerceIn(0f, 1f) else 0f
@@ -1592,11 +1537,11 @@ private fun timelineSupportingCopy(
 ): String {
     val rangeCopy = stringResource(
         when (range) {
-            StatsTimeRange.DAY -> R.string.stats_timeline_support_day
-            StatsTimeRange.WEEK -> R.string.stats_timeline_support_week
-            StatsTimeRange.MONTH -> R.string.stats_timeline_support_month
-            StatsTimeRange.YEAR -> R.string.stats_timeline_support_year
-            StatsTimeRange.ALL -> R.string.stats_timeline_support_all
+            StatsTimeRange.DAY -> R.string.presentation_batch_g_stats_timeline_support_day
+            StatsTimeRange.WEEK -> R.string.presentation_batch_g_stats_timeline_support_week
+            StatsTimeRange.MONTH -> R.string.presentation_batch_g_stats_timeline_support_month
+            StatsTimeRange.YEAR -> R.string.presentation_batch_g_stats_timeline_support_year
+            StatsTimeRange.ALL -> R.string.presentation_batch_g_stats_timeline_support_all
         }
     )
     return stringResource(selectedMetric.descriptionRes) + " " + rangeCopy
@@ -1629,9 +1574,21 @@ private fun formatTimelineLabelForRange(
  *
  * If nothing matches the original trimmed label is returned unchanged.
  */
+private val AmPmHourLabelRegex = Regex("(?i)^(\\d{1,2})(?::(\\d{2}))?\\s*(am|pm)$")
+private val Hour24LabelRegex = Regex("^(\\d{1,2}):(\\d{2})$")
+private val Hour12FormattersByLocale = java.util.concurrent.ConcurrentHashMap<Locale, java.time.format.DateTimeFormatter>()
+
+private fun format12HourLabel(hour24: Int, locale: Locale): String {
+    val formatter = Hour12FormattersByLocale.computeIfAbsent(locale) {
+        java.time.format.DateTimeFormatter.ofPattern("h a", it)
+    }
+    return java.time.LocalTime.of(hour24, 0).format(formatter)
+}
+
 private fun convertHourLabel(label: String, use24Hour: Boolean): String {
+    val locale = Locale.getDefault()
     // --- attempt 1: "H am/pm" or "H:MM am/pm" ---
-    val amPmMatch = Regex("(?i)^(\\d{1,2})(?::(\\d{2}))?\\s*(am|pm)$").matchEntire(label)
+    val amPmMatch = AmPmHourLabelRegex.matchEntire(label)
     if (amPmMatch != null) {
         val hour12 = amPmMatch.groupValues[1].toIntOrNull() ?: return label
         val isPm = amPmMatch.groupValues[3].equals("pm", ignoreCase = true)
@@ -1641,24 +1598,20 @@ private fun convertHourLabel(label: String, use24Hour: Boolean): String {
             else -> hour12
         }
         return if (use24Hour) {
-            String.format(Locale.getDefault(), "%02d:00", hour24)
+            String.format(locale, "%02d:00", hour24)
         } else {
-            val time = java.time.LocalTime.of(hour24, 0)
-            val formatter = java.time.format.DateTimeFormatter.ofPattern("h a", Locale.getDefault())
-            time.format(formatter)
+            format12HourLabel(hour24, locale)
         }
     }
 
     // --- attempt 2: already "HH:MM" 24h format ---
-    val h24Match = Regex("^(\\d{1,2}):(\\d{2})$").matchEntire(label)
+    val h24Match = Hour24LabelRegex.matchEntire(label)
     if (h24Match != null) {
         val hour24 = h24Match.groupValues[1].toIntOrNull() ?: return label
         return if (use24Hour) {
-            String.format(Locale.getDefault(), "%02d:00", hour24)
+            String.format(locale, "%02d:00", hour24)
         } else {
-            val time = java.time.LocalTime.of(hour24, 0)
-            val formatter = java.time.format.DateTimeFormatter.ofPattern("h a", Locale.getDefault())
-            time.format(formatter)
+            format12HourLabel(hour24, locale)
         }
     }
 
@@ -1666,11 +1619,9 @@ private fun convertHourLabel(label: String, use24Hour: Boolean): String {
     val bareHour = label.toIntOrNull()
     if (bareHour != null && bareHour in 0..23) {
         return if (use24Hour) {
-            String.format(Locale.getDefault(), "%02d:00", bareHour)
+            String.format(locale, "%02d:00", bareHour)
         } else {
-            val time = java.time.LocalTime.of(bareHour, 0)
-            val formatter = java.time.format.DateTimeFormatter.ofPattern("h a", Locale.getDefault())
-            time.format(formatter)
+            format12HourLabel(bareHour, locale)
         }
     }
 
@@ -1757,24 +1708,24 @@ private enum class RotationDimension(
     @StringRes val emptySubtitleRes: Int,
 ) {
     Tracks(
-        R.string.stats_tab_tracks,
-        R.string.stats_empty_no_tracks_title,
-        R.string.stats_empty_no_tracks_subtitle
+        R.string.presentation_batch_g_stats_tab_tracks,
+        R.string.presentation_batch_g_stats_empty_no_tracks_title,
+        R.string.presentation_batch_g_stats_empty_no_tracks_subtitle
     ),
     Artists(
-        R.string.stats_tab_artists,
-        R.string.stats_empty_no_artists_title,
-        R.string.stats_empty_no_artists_subtitle
+        R.string.presentation_batch_g_stats_tab_artists,
+        R.string.presentation_batch_g_stats_empty_no_artists_title,
+        R.string.presentation_batch_g_stats_empty_no_artists_subtitle
     ),
     Albums(
-        R.string.stats_tab_albums,
-        R.string.stats_empty_no_albums_title,
-        R.string.stats_empty_no_albums_subtitle
+        R.string.presentation_batch_g_stats_tab_albums,
+        R.string.presentation_batch_g_stats_empty_no_albums_title,
+        R.string.presentation_batch_g_stats_empty_no_albums_subtitle
     ),
     Genres(
-        R.string.stats_tab_genres,
-        R.string.stats_empty_no_category_title,
-        R.string.stats_empty_no_category_subtitle
+        R.string.presentation_batch_g_stats_tab_genres,
+        R.string.presentation_batch_g_stats_empty_no_category_title,
+        R.string.presentation_batch_g_stats_empty_no_category_subtitle
     );
 
     val emptyIcon: ImageVector
@@ -1896,8 +1847,8 @@ private fun HeavyRotationSection(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         StatsSectionHeader(
-            title = stringResource(R.string.stats_section_heavy_rotation),
-            subtitle = stringResource(R.string.stats_heavy_rotation_subtitle)
+            title = stringResource(R.string.presentation_batch_g_stats_section_heavy_rotation),
+            subtitle = stringResource(R.string.presentation_batch_g_stats_heavy_rotation_subtitle)
         )
 
         RotationTabSelector(
@@ -2127,7 +2078,7 @@ private fun RotationSpotlightCard(
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             Text(
-                text = stringResource(R.string.stats_top_pick),
+                text = stringResource(R.string.presentation_batch_g_stats_top_pick),
                 style = MaterialTheme.typography.labelMedium,
                 fontFamily = rememberStatsFlexFont(weight = 650, width = 110f),
                 color = content.copy(alpha = 0.76f)
@@ -2325,7 +2276,7 @@ private fun MonogramArtwork(
     large: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val placeholder = stringResource(R.string.stats_avatar_placeholder)
+    val placeholder = stringResource(R.string.presentation_batch_g_stats_avatar_placeholder)
     val initials = remember(text, placeholder) {
         text.split(" ")
             .filter { it.isNotBlank() }
@@ -2366,9 +2317,9 @@ private fun varietySlices(summary: PlaybackStatsSummary): List<VarietySlice> {
     val topTwoThree = durations.drop(1).take(2).sum()
     val others = (total - topOne - topTwoThree).coerceAtLeast(0L)
     return listOf(
-        VarietySlice(R.string.stats_slice_top_1, topOne, topOne.toFloat() / total),
-        VarietySlice(R.string.stats_slice_top_2_3, topTwoThree, topTwoThree.toFloat() / total),
-        VarietySlice(R.string.stats_slice_others, others, others.toFloat() / total),
+        VarietySlice(R.string.presentation_batch_g_stats_slice_top_1, topOne, topOne.toFloat() / total),
+        VarietySlice(R.string.presentation_batch_g_stats_slice_top_2_3, topTwoThree, topTwoThree.toFloat() / total),
+        VarietySlice(R.string.presentation_batch_g_stats_slice_others, others, others.toFloat() / total),
     ).filter { it.durationMs > 0L }
 }
 
@@ -2389,21 +2340,21 @@ private fun ListeningVarietyCard(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         StatsSectionHeader(
-            title = stringResource(R.string.stats_section_listening_variety),
-            subtitle = stringResource(R.string.stats_track_concentration_subtitle)
+            title = stringResource(R.string.presentation_batch_g_stats_section_listening_variety),
+            subtitle = stringResource(R.string.presentation_batch_g_stats_track_concentration_subtitle)
         )
 
         if (slices.isEmpty()) {
             StatsEmptyState(
                 icon = Icons.Outlined.AutoGraph,
-                title = stringResource(R.string.stats_empty_no_concentration_title),
-                subtitle = stringResource(R.string.stats_empty_no_concentration_subtitle)
+                title = stringResource(R.string.presentation_batch_g_stats_empty_no_concentration_title),
+                subtitle = stringResource(R.string.presentation_batch_g_stats_empty_no_concentration_subtitle)
             )
             return@Column
         }
 
         val topThreeShare = slices
-            .filter { it.labelRes != R.string.stats_slice_others }
+            .filter { it.labelRes != R.string.presentation_batch_g_stats_slice_others }
             .sumOf { it.share.toDouble() }
             .toFloat()
         val playCount = if (summary.totalPlayCount > 0) summary.totalPlayCount else summary.songs.sumOf { it.playCount }
@@ -2452,8 +2403,8 @@ private fun ListeningVarietyCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 VarietyMetricPill(
-                    value = stringResource(R.string.stats_percent, (topThreeShare * 100f).roundToInt()),
-                    label = stringResource(R.string.stats_top_three_share_label),
+                    value = stringResource(R.string.presentation_batch_g_stats_percent, (topThreeShare * 100f).roundToInt()),
+                    label = stringResource(R.string.presentation_batch_g_stats_top_three_share_label),
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier
@@ -2462,7 +2413,7 @@ private fun ListeningVarietyCard(
                 )
                 VarietyMetricPill(
                     value = String.format(LocalConfiguration.current.locales[0], "%.1f", averagePlaysPerTrack),
-                    label = stringResource(R.string.stats_avg_plays_per_track),
+                    label = stringResource(R.string.presentation_batch_g_stats_avg_plays_per_track),
                     containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                     contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
                     modifier = Modifier

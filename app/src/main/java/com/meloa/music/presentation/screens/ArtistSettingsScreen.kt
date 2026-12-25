@@ -3,9 +3,6 @@ package com.meloa.music.presentation.screens
 import com.meloa.music.presentation.navigation.navigateSafely
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -52,7 +49,6 @@ import androidx.compose.material.icons.rounded.UnfoldLess
 import androidx.compose.material.icons.rounded.ViewAgenda
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.FilledIconButton
@@ -77,9 +73,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
@@ -99,16 +92,15 @@ import com.meloa.music.presentation.settings.search.LocalSettingsHighlightTarget
 import com.meloa.music.presentation.settings.search.settingHighlight
 import com.meloa.music.presentation.viewmodel.ArtistSettingsViewModel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlin.math.roundToInt
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import com.meloa.music.presentation.components.rememberCollapsibleTopBarState
 
 // LazyColumn indices of the sections below that settings search can point into.
 private const val ARTIST_SETTINGS_LIBRARY_ORG_ITEM_INDEX = 2
 private const val ARTIST_SETTINGS_ARTIST_PAGE_ITEM_INDEX = 3
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ArtistSettingsScreen(
     navController: NavController,
@@ -124,56 +116,13 @@ fun ArtistSettingsScreen(
     val minTopBarHeight = 64.dp + statusBarHeight
     val maxTopBarHeight = 180.dp
 
-    val minTopBarHeightPx = with(density) { minTopBarHeight.toPx() }
-    val maxTopBarHeightPx = with(density) { maxTopBarHeight.toPx() }
-
-    val topBarHeight = remember { Animatable(maxTopBarHeightPx) }
-    var collapseFraction by remember { mutableStateOf(0f) }
-
-    LaunchedEffect(topBarHeight.value) {
-        collapseFraction = 1f - ((topBarHeight.value - minTopBarHeightPx) / (maxTopBarHeightPx - minTopBarHeightPx)).coerceIn(0f, 1f)
-    }
-
-    val nestedScrollConnection = remember {
-        object : NestedScrollConnection {
-            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                val delta = available.y
-                val isScrollingDown = delta < 0
-
-                if (!isScrollingDown && (lazyListState.firstVisibleItemIndex > 0 || lazyListState.firstVisibleItemScrollOffset > 0)) {
-                    return Offset.Zero
-                }
-
-                val previousHeight = topBarHeight.value
-                val newHeight = (previousHeight + delta).coerceIn(minTopBarHeightPx, maxTopBarHeightPx)
-                val consumed = newHeight - previousHeight
-
-                if (consumed.roundToInt() != 0) {
-                    coroutineScope.launch {
-                        topBarHeight.snapTo(newHeight)
-                    }
-                }
-
-                val canConsumeScroll = !(isScrollingDown && newHeight == minTopBarHeightPx)
-                return if (canConsumeScroll) Offset(0f, consumed) else Offset.Zero
-            }
-        }
-    }
-
-    LaunchedEffect(lazyListState.isScrollInProgress) {
-        if (!lazyListState.isScrollInProgress) {
-            val shouldExpand = topBarHeight.value > (minTopBarHeightPx + maxTopBarHeightPx) / 2
-            val canExpand = lazyListState.firstVisibleItemIndex == 0 && lazyListState.firstVisibleItemScrollOffset == 0
-
-            val targetValue = if (shouldExpand && canExpand) maxTopBarHeightPx else minTopBarHeightPx
-
-            if (topBarHeight.value != targetValue) {
-                coroutineScope.launch {
-                    topBarHeight.animateTo(targetValue, spring(stiffness = Spring.StiffnessMedium))
-                }
-            }
-        }
-    }
+    val topBarState = rememberCollapsibleTopBarState(
+        lazyListState = lazyListState,
+        minHeight = minTopBarHeight,
+        maxHeight = maxTopBarHeight
+    )
+    val collapseFraction = topBarState.collapseFraction
+    val nestedScrollConnection = topBarState.nestedScrollConnection
 
     // The sections live in separate lazy items, and on a short or landscape screen the lower
     // ones start below the viewport, so they are never composed and their row cannot scroll
@@ -196,7 +145,7 @@ fun ArtistSettingsScreen(
             .nestedScroll(nestedScrollConnection)
             .fillMaxSize()
     ) {
-        val currentTopBarHeightDp = with(density) { topBarHeight.value.toDp() }
+        val currentTopBarHeightDp = with(density) { topBarState.heightPx.toDp() }
 
         LazyColumn(
             state = lazyListState,
@@ -219,7 +168,7 @@ fun ArtistSettingsScreen(
 
             item {
                 SettingsSection(
-                    title = stringResource(R.string.artist_section_multi_parsing),
+                    title = stringResource(R.string.presentation_batch_g_artist_section_multi_parsing),
                     icon = {
                         Icon(
                             imageVector = Icons.Outlined.Person,
@@ -233,9 +182,9 @@ fun ArtistSettingsScreen(
                         verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
                         SettingsItem(
-                            title = stringResource(R.string.artist_item_char_delimiters),
+                            title = stringResource(R.string.presentation_batch_g_artist_item_char_delimiters),
                             subtitle = stringResource(
-                                R.string.artist_item_char_delimiters_current,
+                                R.string.presentation_batch_g_artist_item_char_delimiters_current,
                                 uiState.artistDelimiters.joinToString(", ")
                             ),
                             leadingIcon = {
@@ -248,7 +197,7 @@ fun ArtistSettingsScreen(
                             trailingIcon = {
                                 Icon(
                                     imageVector = Icons.Rounded.ChevronRight,
-                                    contentDescription = stringResource(R.string.artist_cd_configure),
+                                    contentDescription = stringResource(R.string.presentation_batch_g_artist_cd_configure),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             },
@@ -259,14 +208,14 @@ fun ArtistSettingsScreen(
                         )
 
                         SettingsItem(
-                            title = stringResource(R.string.artist_item_word_delimiters),
+                            title = stringResource(R.string.presentation_batch_g_artist_item_word_delimiters),
                             subtitle = if (uiState.wordDelimiters.isEmpty()) {
-                                stringResource(R.string.artist_word_none)
+                                stringResource(R.string.presentation_batch_g_artist_word_none)
                             } else {
                                 val preview = uiState.wordDelimiters.take(5).joinToString(", ") +
                                     if (uiState.wordDelimiters.size > 5) "..." else ""
                                 stringResource(
-                                    R.string.artist_word_current_prefix,
+                                    R.string.presentation_batch_g_artist_word_current_prefix,
                                     preview
                                 )
                             },
@@ -280,7 +229,7 @@ fun ArtistSettingsScreen(
                             trailingIcon = {
                                 Icon(
                                     imageVector = Icons.Rounded.ChevronRight,
-                                    contentDescription = stringResource(R.string.artist_cd_configure),
+                                    contentDescription = stringResource(R.string.presentation_batch_g_artist_cd_configure),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             },
@@ -291,8 +240,8 @@ fun ArtistSettingsScreen(
                         )
 
                         SwitchSettingItem(
-                            title = stringResource(R.string.artist_extract_from_title),
-                            subtitle = stringResource(R.string.artist_extract_from_title_sub),
+                            title = stringResource(R.string.presentation_batch_g_artist_extract_from_title),
+                            subtitle = stringResource(R.string.presentation_batch_g_artist_extract_from_title_sub),
                             checked = uiState.extractArtistsFromTitle,
                             onCheckedChange = { viewModel.setExtractArtistsFromTitle(it) },
                             leadingIcon = {
@@ -310,7 +259,7 @@ fun ArtistSettingsScreen(
 
             item {
                 SettingsSection(
-                    title = stringResource(R.string.artist_section_library_org),
+                    title = stringResource(R.string.presentation_batch_g_artist_section_library_org),
                     icon = {
                         Icon(
                             imageVector = Icons.Rounded.LibraryMusic,
@@ -321,8 +270,8 @@ fun ArtistSettingsScreen(
                 ) {
                     Column(modifier = Modifier.clip(shape = RoundedCornerShape(24.dp))) {
                         SwitchSettingItem(
-                            title = stringResource(R.string.artist_group_by_album_artist),
-                            subtitle = stringResource(R.string.artist_group_by_album_artist_sub),
+                            title = stringResource(R.string.presentation_batch_g_artist_group_by_album_artist),
+                            subtitle = stringResource(R.string.presentation_batch_g_artist_group_by_album_artist_sub),
                             checked = uiState.groupByAlbumArtist,
                             onCheckedChange = { viewModel.setGroupByAlbumArtist(it) },
                             leadingIcon = {
@@ -371,19 +320,19 @@ fun ArtistSettingsScreen(
 
             item {
                 InfoCard(
-                    title = stringResource(R.string.artist_info_title),
-                    content = stringResource(R.string.artist_info_body)
+                    title = stringResource(R.string.presentation_batch_g_artist_info_title),
+                    content = stringResource(R.string.presentation_batch_g_artist_info_body)
                 )
             }
 
             item {
                 ExamplesCard(
                     examples = persistentListOf(
-                        stringResource(R.string.artist_ex_1_in) to stringResource(R.string.artist_ex_1_out),
-                        stringResource(R.string.artist_ex_2_in) to stringResource(R.string.artist_ex_2_out),
-                        stringResource(R.string.artist_ex_3_in) to stringResource(R.string.artist_ex_3_out),
-                        stringResource(R.string.artist_ex_4_in) to stringResource(R.string.artist_ex_4_out),
-                        stringResource(R.string.artist_ex_5_in) to stringResource(R.string.artist_ex_5_out)
+                        stringResource(R.string.presentation_batch_g_artist_ex_1_in) to stringResource(R.string.presentation_batch_g_artist_ex_1_out),
+                        stringResource(R.string.presentation_batch_g_artist_ex_2_in) to stringResource(R.string.presentation_batch_g_artist_ex_2_out),
+                        stringResource(R.string.presentation_batch_g_artist_ex_3_in) to stringResource(R.string.presentation_batch_g_artist_ex_3_out),
+                        stringResource(R.string.presentation_batch_g_artist_ex_4_in) to stringResource(R.string.presentation_batch_g_artist_ex_4_out),
+                        stringResource(R.string.presentation_batch_g_artist_ex_5_in) to stringResource(R.string.presentation_batch_g_artist_ex_5_out)
                     )
                 )
             }
@@ -428,13 +377,13 @@ private fun RescanRequiredBanner(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = stringResource(R.string.artist_rescan_banner_title),
+                    text = stringResource(R.string.presentation_batch_g_artist_rescan_banner_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onTertiaryContainer
                 )
                 Text(
-                    text = stringResource(R.string.artist_rescan_banner_body),
+                    text = stringResource(R.string.presentation_batch_g_artist_rescan_banner_body),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.8f)
                 )
@@ -466,9 +415,9 @@ private fun RescanRequiredBanner(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = if (isResyncing) {
-                        stringResource(R.string.artist_rescan_scanning)
+                        stringResource(R.string.presentation_batch_g_artist_rescan_scanning)
                     } else {
-                        stringResource(R.string.artist_rescan)
+                        stringResource(R.string.presentation_batch_g_artist_rescan)
                     },
                     style = MaterialTheme.typography.labelMedium
                 )
@@ -544,7 +493,7 @@ private fun ExamplesCard(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = stringResource(R.string.artist_examples_title),
+                    text = stringResource(R.string.presentation_batch_g_artist_examples_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -559,7 +508,7 @@ private fun ExamplesCard(
                     modifier = Modifier.padding(vertical = 4.dp)
                 ) {
                     Text(
-                        text = stringResource(R.string.artist_example_bullet),
+                        text = stringResource(R.string.presentation_batch_h_artist_example_bullet),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.tertiary,
                         modifier = Modifier.padding(end = 8.dp)
@@ -571,7 +520,7 @@ private fun ExamplesCard(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = stringResource(R.string.artist_example_arrow),
+                        text = stringResource(R.string.presentation_batch_g_artist_example_arrow),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

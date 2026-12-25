@@ -2,11 +2,18 @@ package com.meloa.music.data.database
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.google.gson.annotations.SerializedName
 import com.meloa.music.data.model.SearchHistoryItem
 
-@Entity(tableName = "search_history")
+@Entity(
+    tableName = "search_history",
+    indices = [
+        Index(value = ["timestamp"]),
+        Index(value = ["query"])
+    ]
+)
 data class SearchHistoryEntity(
     @PrimaryKey(autoGenerate = true)
     @SerializedName("id")

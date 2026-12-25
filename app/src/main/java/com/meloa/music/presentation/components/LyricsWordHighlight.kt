@@ -1,8 +1,8 @@
 package com.meloa.music.presentation.components
 
-import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -19,8 +20,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
@@ -74,10 +77,10 @@ internal fun buildLyricClusters(words: List<SyncedWord>?): List<LyricClusterText
         ?.let(::clusterSyncedWords)
         ?.map { buildClusterText(it.words) }
 
-internal enum class LyricWordPhase {
-    Future,
-    Active,
-    Completed
+private enum class LyricWordPhase {
+    Pending,
+    Moving,
+    Settled
 }
 
 /** Where the highlight is inside a word: the syllable being sung and how far through it. */
@@ -94,28 +97,23 @@ internal data class ClusterHighlightFrame(
 
 /** How long the last syllable of a line sweeps when the file gives no end for it. */
 internal const val MAX_TRAILING_SYLLABLE_SWEEP_MS = 1_200L
-/** Meloa's animated-lyrics word pop: the word being sung scales up by this much. */
-private const val ACTIVE_WORD_SCALE = 1.10f
 
 /** Width of the soft sweep edge, relative to the font size. */
 private const val SWEEP_FEATHER_EM = 0.5f
 
+/** Room between words, about as wide as a space, relative to the font size. */
+private const val WORD_GAP_EM = 0.22f
+
+/** How far a sung word rises and how wide a held word glows, relative to the font size. */
+private const val WORD_LIFT_EM = 0.06f
+private const val WORD_GLOW_RADIUS_EM = 0.4f
+private const val WORD_GLOW_ALPHA = 0.7f
+
+/** How long the highlight of a sung line takes to fade when the enhanced motion is off. */
+private const val PLAIN_HIGHLIGHT_FADE_MS = 160
+
 /** Singer numbers from this value up sing together (Apple Music's `v1000`) and stay centered. */
 internal const val GROUP_VOICE = 1_000
-
-/**
- * Index of the word being sung: the last one that has started, or -1 outside
- * [rangeStartMs]..<[rangeEndMs]. Completed words are those before it.
- */
-internal fun resolveActiveClusterIndex(
-    clusterStartTimes: List<Long>,
-    positionMs: Long,
-    rangeStartMs: Long,
-    rangeEndMs: Long
-): Int {
-    if (positionMs < rangeStartMs || positionMs >= rangeEndMs) return -1
-    return clusterStartTimes.indexOfLast { it <= positionMs }
-}
 
 internal fun resolveSyllableEndMs(
     words: List<SyncedWord>,
@@ -181,9 +179,29 @@ internal fun hasMultipleVoices(lines: List<SyncedLine>): Boolean {
 }
 
 /**
+ * The position a line is drawn for. Once the playback has left the line the highlight fades as it
+ * was: complete when the line ended, or wherever a seek back interrupted it.
+ */
+private class SungLine(
+    private val positionProvider: () -> Long,
+    private val startMs: Long,
+    private val endMs: Long
+) {
+    private var lastSungMs = Long.MIN_VALUE
+
+    val isBeingSung: Boolean get() = positionProvider() in startMs until endMs
+
+    fun positionMs(): Long {
+        val positionMs = positionProvider()
+        if (positionMs >= startMs) lastSungMs = positionMs
+        return lastSungMs
+    }
+}
+
+/**
  * Lays out the words of a line (or of its backing vocals) and highlights them as they are
- * sung. Only the word being sung reads the playback position, and only in its layer and draw
- * blocks, so playback does not recompose the line every frame.
+ * sung. Only words in motion read the playback position, and only in their layer and draw
+ * blocks, so playback does not recompose the line.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -198,44 +216,56 @@ internal fun SyncedWordFlow(
     highlightedColor: Color,
     unhighlightedColor: Color,
     highlightStyle: LyricsWordHighlightStyle,
-    emphasisEnabled: Boolean,
+    motionEnabled: Boolean,
     lyricsAlignment: String,
     modifier: Modifier = Modifier
 ) {
-    val clusterStartTimes = remember(clusters) { clusters.map { it.startTimeMs } }
     // A word wider than the row (a whole CJK line has no spaces) wraps inside its own text.
     val textAlign = when (lyricsAlignment) {
         "center" -> TextAlign.Center
         "right" -> TextAlign.Right
         else -> TextAlign.Left
     }
-    val activeClusterIndex by remember(clusterStartTimes, rangeStartMs, rangeEndMs, positionProvider) {
-        derivedStateOf {
-            resolveActiveClusterIndex(clusterStartTimes, positionProvider(), rangeStartMs, rangeEndMs)
+    val sungLine = remember(positionProvider, rangeStartMs, rangeEndMs) {
+        SungLine(positionProvider, rangeStartMs, rangeEndMs)
+    }
+    val isBeingSung by remember(sungLine) { derivedStateOf { sungLine.isBeingSung } }
+    // The first word is sung as the line starts, so only the end of a line fades.
+    val highlightAlpha = animateFloatAsState(
+        targetValue = if (isBeingSung) 1f else 0f,
+        animationSpec = when {
+            isBeingSung -> snap()
+            motionEnabled -> tween(LINE_FOCUS_MS, easing = LineFocusEasing)
+            else -> tween(PLAIN_HIGHLIGHT_FADE_MS, easing = FastOutSlowInEasing)
+        },
+        label = "lineHighlight"
+    )
+    val density = LocalDensity.current
+    // Words that reserve their bold width already have room around them.
+    val wordGap = remember(style.fontSize, density, reserveBoldWidth) {
+        if (reserveBoldWidth || !style.fontSize.isSpecified) {
+            3.dp
+        } else {
+            with(density) { (style.fontSize * WORD_GAP_EM).toDp() }
         }
     }
 
     FlowRow(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = when (lyricsAlignment) {
-            "center" -> Arrangement.spacedBy(3.dp, Alignment.CenterHorizontally)
-            "right" -> Arrangement.spacedBy(3.dp, Alignment.End)
-            else -> Arrangement.spacedBy(3.dp, Alignment.Start)
+            "center" -> Arrangement.spacedBy(wordGap, Alignment.CenterHorizontally)
+            "right" -> Arrangement.spacedBy(wordGap, Alignment.End)
+            else -> Arrangement.spacedBy(wordGap, Alignment.Start)
         },
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         clusters.forEachIndexed { index, cluster ->
-            val phase = when {
-                activeClusterIndex < 0 || index > activeClusterIndex -> LyricWordPhase.Future
-                index < activeClusterIndex -> LyricWordPhase.Completed
-                else -> LyricWordPhase.Active
-            }
             key(index) {
                 LyricWordCluster(
                     cluster = cluster,
-                    phase = phase,
-                    positionProvider = positionProvider,
-                    nextClusterStartMs = clusterStartTimes.getOrNull(index + 1),
+                    sungLine = sungLine,
+                    highlightAlpha = highlightAlpha,
+                    nextClusterStartMs = clusters.getOrNull(index + 1)?.startTimeMs,
                     lineEndMs = rangeEndMs,
                     style = style,
                     fontWeight = fontWeight,
@@ -243,7 +273,7 @@ internal fun SyncedWordFlow(
                     highlightedColor = highlightedColor,
                     unhighlightedColor = unhighlightedColor,
                     highlightStyle = highlightStyle,
-                    emphasisEnabled = emphasisEnabled,
+                    motionEnabled = motionEnabled,
                     textAlign = textAlign
                 )
             }
@@ -253,13 +283,34 @@ internal fun SyncedWordFlow(
 
 private class TextLayoutHolder {
     var layout: TextLayoutResult? = null
+    private var cachedSpanLayout: TextLayoutResult? = null
+    private var cachedSyllableStart: Int = -1
+    private var cachedSyllableEnd: Int = -1
+    private var cachedSpan: SyllableSpan? = null
+
+    fun resolveSpan(layout: TextLayoutResult, syllableStart: Int, syllableEnd: Int): SyllableSpan {
+        val existing = cachedSpan
+        if (existing != null &&
+            cachedSpanLayout === layout &&
+            cachedSyllableStart == syllableStart &&
+            cachedSyllableEnd == syllableEnd
+        ) {
+            return existing
+        }
+        return resolveSyllableSpan(layout, syllableStart, syllableEnd).also {
+            cachedSpanLayout = layout
+            cachedSyllableStart = syllableStart
+            cachedSyllableEnd = syllableEnd
+            cachedSpan = it
+        }
+    }
 }
 
 @Composable
 private fun LyricWordCluster(
     cluster: LyricClusterText,
-    phase: LyricWordPhase,
-    positionProvider: () -> Long,
+    sungLine: SungLine,
+    highlightAlpha: State<Float>,
     nextClusterStartMs: Long?,
     lineEndMs: Long,
     style: TextStyle,
@@ -268,54 +319,94 @@ private fun LyricWordCluster(
     highlightedColor: Color,
     unhighlightedColor: Color,
     highlightStyle: LyricsWordHighlightStyle,
-    emphasisEnabled: Boolean,
+    motionEnabled: Boolean,
     textAlign: TextAlign
 ) {
-    val isActive = phase == LyricWordPhase.Active
     val density = LocalDensity.current
-    val featherPx = remember(style.fontSize, density) {
-        with(density) { if (style.fontSize.isSpecified) style.fontSize.toPx() * SWEEP_FEATHER_EM else 8.dp.toPx() }
+    val fontSizePx = remember(style.fontSize, density) {
+        with(density) { if (style.fontSize.isSpecified) style.fontSize.toPx() else 16.dp.toPx() }
+    }
+    val featherPx = fontSizePx * SWEEP_FEATHER_EM
+    val startMs = cluster.startTimeMs
+    val endMs = remember(cluster, nextClusterStartMs, lineEndMs) {
+        resolveSyllableEndMs(cluster.words, cluster.words.lastIndex, nextClusterStartMs, lineEndMs)
+    }
+    // Without an end in the file the last word of a line only looks held.
+    val canGlow = motionEnabled && highlightStyle == LyricsWordHighlightStyle.WIPE &&
+        endMs - startMs > GLOW_MIN_HOLD_MS &&
+        (nextClusterStartMs != null || cluster.words.last().endTime != null)
+    val phase = remember(sungLine, startMs, endMs, motionEnabled, canGlow) {
+        val movesFromMs = if (motionEnabled) startMs - WORD_LIFT_LEAD_MS else startMs
+        val highlightEndMs = if (canGlow) endMs + GLOW_FADE_MS else endMs
+        val settlesAtMs = if (motionEnabled) maxOf(movesFromMs + WORD_LIFT_MS, highlightEndMs) else highlightEndMs
+        derivedStateOf {
+            val positionMs = sungLine.positionMs()
+            when {
+                positionMs < movesFromMs -> LyricWordPhase.Pending
+                positionMs < settlesAtMs -> LyricWordPhase.Moving
+                else -> LyricWordPhase.Settled
+            }
+        }
+    }
+    val sweepColors = remember(highlightedColor) {
+        listOf(highlightedColor, highlightedColor.copy(alpha = 0f))
     }
     val layoutHolder = remember { TextLayoutHolder() }
 
-    val emphasisScale by animateFloatAsState(
-        targetValue = if (emphasisEnabled && isActive) ACTIVE_WORD_SCALE else 1f,
-        animationSpec = if (emphasisEnabled) {
-            spring<Float>(
-                stiffness = Spring.StiffnessVeryLow,
-                dampingRatio = Spring.DampingRatioMediumBouncy
-            )
-        } else {
-            tween<Float>(durationMillis = 200)
-        },
-        label = "wordScale"
-    )
-
-    val emphasisModifier = if (emphasisEnabled) {
+    val liftModifier = if (motionEnabled) {
         Modifier.graphicsLayer {
-            scaleX = emphasisScale
-            scaleY = emphasisScale
+            // The word comes back down as the highlight of its line fades.
+            val lineAlpha = highlightAlpha.value
+            val lift = when {
+                lineAlpha == 0f || phase.value == LyricWordPhase.Pending -> 0f
+                phase.value == LyricWordPhase.Settled -> 1f
+                else -> resolveWordLift(sungLine.positionMs(), startMs)
+            }
+            translationY = -fontSizePx * WORD_LIFT_EM * lift * lineAlpha
         }
     } else {
         Modifier
     }
-    val sweepModifier = if (isActive) {
-        Modifier.drawWithContent {
-            drawContent()
-            val layout = layoutHolder.layout ?: return@drawWithContent
-            val frame = resolveClusterHighlightFrame(
-                words = cluster.words,
-                positionMs = positionProvider(),
-                nextClusterStartMs = nextClusterStartMs,
-                lineEndMs = lineEndMs
-            )
-            drawSungPortion(layout, cluster, frame, highlightStyle, highlightedColor, featherPx)
+    val sweepModifier = Modifier.drawWithContent {
+        drawContent()
+        val lineAlpha = highlightAlpha.value
+        if (lineAlpha == 0f || phase.value == LyricWordPhase.Pending) return@drawWithContent
+        val layout = layoutHolder.layout ?: return@drawWithContent
+        if (layout.layoutInput.text.text != cluster.text) return@drawWithContent
+        if (phase.value == LyricWordPhase.Settled) {
+            drawText(layout, color = highlightedColor, alpha = lineAlpha)
+            return@drawWithContent
         }
-    } else {
-        Modifier
+
+        val positionMs = sungLine.positionMs()
+        val glow = if (canGlow) resolveWordGlow(positionMs, startMs, endMs) else 0f
+        if (positionMs >= endMs && glow == 0f) {
+            drawText(layout, color = highlightedColor, alpha = lineAlpha)
+            return@drawWithContent
+        }
+        drawSungPortion(
+            layout = layout,
+            layoutHolder = layoutHolder,
+            cluster = cluster,
+            frame = resolveClusterHighlightFrame(cluster.words, positionMs, nextClusterStartMs, lineEndMs),
+            style = highlightStyle,
+            color = highlightedColor,
+            alpha = lineAlpha,
+            sweepColors = sweepColors,
+            featherPx = featherPx,
+            glow = if (glow > 0f) {
+                Shadow(
+                    color = highlightedColor.copy(alpha = highlightedColor.alpha * WORD_GLOW_ALPHA * glow * lineAlpha),
+                    offset = Offset.Zero,
+                    blurRadius = fontSizePx * WORD_GLOW_RADIUS_EM
+                )
+            } else {
+                null
+            }
+        )
     }
 
-    Box(modifier = emphasisModifier, contentAlignment = Alignment.Center) {
+    Box(modifier = liftModifier, contentAlignment = Alignment.Center) {
         if (reserveBoldWidth) {
             // The line turns bold while it is sung; reserving the bold width keeps it from rewrapping.
             Text(
@@ -330,7 +421,7 @@ private fun LyricWordCluster(
         Text(
             text = cluster.text,
             style = style,
-            color = if (phase == LyricWordPhase.Completed) highlightedColor else unhighlightedColor,
+            color = unhighlightedColor,
             fontWeight = fontWeight,
             textAlign = textAlign,
             onTextLayout = { layoutHolder.layout = it },
@@ -341,48 +432,72 @@ private fun LyricWordCluster(
 
 /**
  * Paints the sung part of a word over its dim base in [color]. Visual lines before the syllable
- * being sung are fully lit; the [style] decides how the syllable itself lights up.
+ * being sung are fully lit; the [style] decides how the syllable itself lights up. The [glow] is
+ * masked by the sweep like the letters, so unsung ones never light up early.
  */
 private fun DrawScope.drawSungPortion(
     layout: TextLayoutResult,
+    layoutHolder: TextLayoutHolder,
     cluster: LyricClusterText,
     frame: ClusterHighlightFrame,
     style: LyricsWordHighlightStyle,
     color: Color,
-    featherPx: Float
+    alpha: Float,
+    sweepColors: List<Color>,
+    featherPx: Float,
+    glow: Shadow?
 ) {
     val syllable = frame.syllableIndex
-    if (syllable < 0 || layout.layoutInput.text.text != cluster.text) return
+    if (syllable < 0) return
     val syllableStart = cluster.syllableStarts[syllable]
     val syllableEnd = cluster.syllableEnd(syllable)
     if (syllableEnd <= syllableStart) return
 
-    val span = resolveSyllableSpan(layout, syllableStart, syllableEnd)
+    val span = layoutHolder.resolveSpan(layout, syllableStart, syllableEnd)
     if (style != LyricsWordHighlightStyle.WIPE) {
         // Instant and Fade light the whole syllable together, on every line it wraps over.
         val syllableAlpha = if (style == LyricsWordHighlightStyle.FADE) frame.fraction else 1f
-        forEachLitPart(span, syllableAlpha) { line, left, right, alpha ->
+        forEachLitPart(span, syllableAlpha) { line, left, right, partAlpha ->
             clipLine(layout, line) {
-                clipBetween(left, right) { drawText(layout, color = color, alpha = alpha) }
+                clipBetween(left, right) { drawText(layout, color = color, alpha = partAlpha * alpha) }
             }
         }
         return
     }
 
-    val edge = resolveSweepEdge(layout, span, syllableStart, syllableEnd, frame.fraction, featherPx)
-    for (line in 0 until edge.line) {
-        clipLine(layout, line) { drawText(layout, color = color) }
+    val edgeLine: Int
+    val edgeX: Float
+    if (span.startLine != span.endLine) {
+        val position = syllableStart + frame.fraction * (syllableEnd - syllableStart)
+        val charIndex = position.toInt().coerceIn(syllableStart, syllableEnd - 1)
+        val box = layout.getBoundingBox(charIndex)
+        val charFraction = position - charIndex
+        edgeLine = layout.getLineForOffset(charIndex)
+        edgeX = if (span.rtl) lerp(box.right, box.left, charFraction) else lerp(box.left, box.right, charFraction)
+    } else {
+        val outward = if (span.rtl) -featherPx / 2f else featherPx / 2f
+        val startsLine = syllableStart == 0 || layout.getLineForOffset(syllableStart - 1) != span.startLine
+        val endsLine = syllableEnd >= layout.layoutInput.text.length ||
+            layout.getLineForOffset(syllableEnd) != span.startLine
+        val sweepFromX = if (startsLine) span.fromX - outward else span.fromX
+        val sweepToX = if (endsLine) span.toX + outward else span.toX
+        edgeLine = span.startLine
+        edgeX = lerp(sweepFromX, sweepToX, frame.fraction)
+    }
+
+    for (line in 0 until edgeLine) {
+        clipLine(layout, line) { drawText(layout, color = color, alpha = alpha, shadow = glow) }
     }
     val litTowardsLeft = !span.rtl
     val half = featherPx / 2f
     val brush = Brush.horizontalGradient(
-        colors = listOf(color, color.copy(alpha = 0f)),
-        startX = if (litTowardsLeft) edge.x - half else edge.x + half,
-        endX = if (litTowardsLeft) edge.x + half else edge.x - half
+        colors = sweepColors,
+        startX = if (litTowardsLeft) edgeX - half else edgeX + half,
+        endX = if (litTowardsLeft) edgeX + half else edgeX - half
     )
-    clipLine(layout, edge.line) {
+    clipLine(layout, edgeLine) {
         // Without an explicit alpha the brush takes the dim base text's alpha.
-        drawText(layout, brush = brush, alpha = 1f)
+        drawText(layout, brush = brush, alpha = alpha, shadow = glow)
     }
 }
 
@@ -447,38 +562,6 @@ internal inline fun forEachLitPart(
     } else {
         part(span.endLine, -open, span.toX, syllableAlpha)
     }
-}
-
-/** Where the soft edge of the gradient sweep sits: on [line], at [x]. */
-private class SweepEdge(val line: Int, val x: Float)
-
-private fun resolveSweepEdge(
-    layout: TextLayoutResult,
-    span: SyllableSpan,
-    syllableStart: Int,
-    syllableEnd: Int,
-    fraction: Float,
-    featherPx: Float
-): SweepEdge {
-    if (span.startLine != span.endLine) {
-        // A syllable broken over lines: follow it character by character.
-        val position = syllableStart + fraction * (syllableEnd - syllableStart)
-        val charIndex = position.toInt().coerceIn(syllableStart, syllableEnd - 1)
-        val box = layout.getBoundingBox(charIndex)
-        val charFraction = position - charIndex
-        val x = if (span.rtl) lerp(box.right, box.left, charFraction) else lerp(box.left, box.right, charFraction)
-        return SweepEdge(layout.getLineForOffset(charIndex), x)
-    }
-
-    // At the outer edges of a word the soft edge runs fully off the glyphs, so the word
-    // starts fully dim and ends fully lit instead of snapping when the next word starts.
-    val outward = if (span.rtl) -featherPx / 2f else featherPx / 2f
-    val startsLine = syllableStart == 0 || layout.getLineForOffset(syllableStart - 1) != span.startLine
-    val endsLine = syllableEnd >= layout.layoutInput.text.length ||
-        layout.getLineForOffset(syllableEnd) != span.startLine
-    val sweepFromX = if (startsLine) span.fromX - outward else span.fromX
-    val sweepToX = if (endsLine) span.toX + outward else span.toX
-    return SweepEdge(span.startLine, lerp(sweepFromX, sweepToX, fraction))
 }
 
 /** Clips to one visual line; the first and last lines stay open so tall accents are not cut. */

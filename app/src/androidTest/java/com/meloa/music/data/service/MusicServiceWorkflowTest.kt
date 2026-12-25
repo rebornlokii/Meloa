@@ -19,13 +19,8 @@ import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
 import com.meloa.music.data.database.AlbumEntity
 import com.meloa.music.data.database.ArtistEntity
-import com.meloa.music.data.database.MIGRATION_1_2
-import com.meloa.music.data.database.MIGRATION_2_3
-import com.meloa.music.data.database.MIGRATION_3_4
-import com.meloa.music.data.database.MIGRATION_4_5
-import com.meloa.music.data.database.MIGRATION_5_6
 import com.meloa.music.data.database.MusicDao
-import com.meloa.music.data.database.MeloaMusicDatabase
+import com.meloa.music.data.database.PixelPlayerDatabase
 import com.meloa.music.data.database.SongEntity
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -51,7 +46,7 @@ import java.util.concurrent.TimeUnit
 class MusicServiceWorkflowTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private lateinit var database: MeloaMusicDatabase
+    private lateinit var database: PixelPlayerDatabase
     private lateinit var musicDao: MusicDao
     private lateinit var controller: MediaController
     private lateinit var wavFile: File
@@ -71,17 +66,10 @@ class MusicServiceWorkflowTest {
         // MusicService will still exercise its real production Hilt graph and DAO.
         database = Room.databaseBuilder(
             context.applicationContext,
-            MeloaMusicDatabase::class.java,
+            PixelPlayerDatabase::class.java,
             DATABASE_NAME,
         )
-            .addCallback(MeloaMusicDatabase.createRuntimeArtifactsCallback())
-            .addMigrations(
-                MIGRATION_1_2,
-                MIGRATION_2_3,
-                MIGRATION_3_4,
-                MIGRATION_4_5,
-                MIGRATION_5_6,
-            )
+            .addCallback(PixelPlayerDatabase.createRuntimeArtifactsCallback())
             .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
             .fallbackToDestructiveMigration(dropAllTables = true)
             .build()
@@ -360,7 +348,7 @@ class MusicServiceWorkflowTest {
     }
 
     private companion object {
-        const val DATABASE_NAME = "meloa_database"
+        const val DATABASE_NAME = "pixelplayer_database"
         const val CONNECT_TIMEOUT_SECONDS = 15L
         const val COMMAND_TIMEOUT_SECONDS = 10L
         const val TEST_ARTIST_ID = -9_000_000_000_000_001L

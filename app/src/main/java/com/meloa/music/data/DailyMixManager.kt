@@ -4,6 +4,7 @@ import android.content.Context
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import com.google.gson.annotations.SerializedName
 import com.google.gson.reflect.TypeToken
 import com.meloa.music.data.database.EngagementDao
 import com.meloa.music.data.database.SongEngagementEntity
@@ -22,10 +23,20 @@ import javax.inject.Singleton
 @Singleton
 class DailyMixManager @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val engagementDao: EngagementDao
+    private val engagementDao: EngagementDao,
+    private val gsonProvider: dagger.Lazy<Gson>
 ) {
+    constructor(
+        context: Context,
+        engagementDao: EngagementDao
+    ) : this(
+        context = context,
+        engagementDao = engagementDao,
+        gsonProvider = dagger.Lazy { Gson() }
+    )
 
-    private val gson = Gson()
+    private val gson: Gson
+        get() = gsonProvider.get()
     private val legacyScoresFile = File(context.filesDir, "song_scores.json")
     private val fileLock = Any()
     private val statsType = object : TypeToken<MutableMap<String, SongEngagementStats>>() {}.type
@@ -35,10 +46,11 @@ class DailyMixManager @Inject constructor(
     @Volatile
     private var legacyMigrationComplete = false
 
+    // `alternate` holds the short keys R8-renamed release builds wrote; see PlaybackEvent.
     data class SongEngagementStats(
-        val playCount: Int = 0,
-        val totalPlayDurationMs: Long = 0L,
-        val lastPlayedTimestamp: Long = 0L
+        @SerializedName("playCount", alternate = ["a"]) val playCount: Int = 0,
+        @SerializedName("totalPlayDurationMs", alternate = ["b"]) val totalPlayDurationMs: Long = 0L,
+        @SerializedName("lastPlayedTimestamp", alternate = ["c"]) val lastPlayedTimestamp: Long = 0L
     )
 
     private suspend fun ensureLegacyDataMigrated() {

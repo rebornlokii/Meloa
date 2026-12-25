@@ -89,11 +89,11 @@ class PlayerSheetSemanticsTest {
         val english = resourcesFor("values")
 
         assertEquals(
-            "Meloa player sheet collapsed, Bones",
+            "PixelPlayer player sheet collapsed, Bones",
             playerSheetContentDescription(english, PlayerSheetState.COLLAPSED, "Bones"),
         )
         assertEquals(
-            "Meloa player sheet expanded, Bones",
+            "PixelPlayer player sheet expanded, Bones",
             playerSheetContentDescription(english, PlayerSheetState.EXPANDED, "Bones"),
         )
     }
@@ -103,11 +103,11 @@ class PlayerSheetSemanticsTest {
         val english = resourcesFor("values")
 
         assertEquals(
-            "Meloa player sheet collapsed",
+            "PixelPlayer player sheet collapsed",
             playerSheetContentDescription(english, PlayerSheetState.COLLAPSED, null),
         )
         assertEquals(
-            "Meloa player sheet expanded",
+            "PixelPlayer player sheet expanded",
             playerSheetContentDescription(english, PlayerSheetState.EXPANDED, "  "),
         )
     }
@@ -120,7 +120,7 @@ class PlayerSheetSemanticsTest {
             "Bones",
         )
 
-        assertEquals("Meloa 播放器面板已收起，Bones", description)
+        assertEquals("PixelPlayer 播放器面板已收起，Bones", description)
     }
 
     @Test
@@ -207,9 +207,9 @@ class PlayerSheetSemanticsTest {
         val FORMAT_ARG = Regex("""%\d+\$[a-z]""")
         val RESOURCE_ID_SAFE = Regex("[a-z_]+")
 
-        const val COMPONENTS_DIR = "com/meloa/music/presentation/components"
+        const val COMPONENTS_DIR = "com/pixel/player/presentation/components"
         const val BENCHMARK_SOURCE =
-            "src/main/java/com/meloa/music/baselineprofile/PlayerSheetAnimationBenchmarks.kt"
+            "src/main/java/com/pixel/player/baselineprofile/PlayerSheetAnimationBenchmarks.kt"
 
         /** A label or TalkBack text given as an English literal: `contentDesc = "Shuffle"`, `isX -> "Loading…"`. */
         val HARDCODED_LABEL = Regex(

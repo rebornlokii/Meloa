@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
-
 package com.meloa.music.presentation.components
 
 import androidx.compose.animation.AnimatedContent
@@ -35,6 +33,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.automirrored.rounded.DirectionsRun
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
@@ -104,7 +103,7 @@ private val RequestBottomPadding = 12.dp
  * Shared composer, hosted in a floating card. Sending a request expands the card to the full
  * screen; it stays expanded through thinking and the preview, and settles back on Edit.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MixComposerSheet(
     isDailyMix: Boolean,
@@ -504,6 +503,10 @@ private fun MixPreviewList(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
+    var explainedSong by remember(preview.requestId) { mutableStateOf<com.meloa.music.data.model.Song?>(null) }
+    explainedSong?.let { song ->
+        WhyThisSongDialog(song, preview.reasons[song.id].orEmpty(), onDismiss = { explainedSong = null })
+    }
     LazyColumn(
         modifier, contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = bottomPadding),
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -533,7 +536,7 @@ private fun MixPreviewList(
                 Spacer(Modifier.height(4.dp))
             }
         }
-        itemsIndexed(preview.songs, key = { _, song -> song.id }) { index, song ->
+        itemsIndexed(preview.songs, key = { _, song -> song.id }, contentType = { _, _ -> "mix_song" }) { index, song ->
             val trackShape = RoundedCornerShape(
                 topStart = if (index == 0) 24.dp else 8.dp, topEnd = if (index == 0) 24.dp else 8.dp,
                 bottomStart = if (index == preview.songs.lastIndex) 24.dp else 8.dp,
@@ -545,6 +548,12 @@ private fun MixPreviewList(
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(song.title, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Text(song.displayArtist, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
+                if (preview.reasons.containsKey(song.id)) {
+                    IconButton(onClick = { explainedSong = song }) {
+                        Icon(Icons.Outlined.Info, contentDescription = stringResource(R.string.why_this_song_action),
+                            tint = colors.onSurfaceVariant)
+                    }
                 }
             }
         }
@@ -625,7 +634,6 @@ private fun MixPreviewActionBar(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun MixSuggestionRows(
     suggestions: List<List<MixSuggestion>>, request: String, visible: Boolean, enabled: Boolean, onChoose: (String) -> Unit,

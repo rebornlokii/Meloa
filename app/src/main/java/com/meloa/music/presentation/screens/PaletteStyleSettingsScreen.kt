@@ -29,7 +29,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
@@ -69,12 +68,13 @@ import com.meloa.music.presentation.components.rememberSyncedSliderState
 import com.meloa.music.presentation.viewmodel.ColorSchemePair
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
 import com.meloa.music.presentation.viewmodel.SettingsViewModel
-import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
+import com.meloa.music.ui.theme.LocalPixelPlayerDarkTheme
 import com.meloa.music.ui.theme.generateColorSchemeFromSeed
 import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 
 @androidx.annotation.OptIn(UnstableApi::class)
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PaletteStyleSettingsScreen(
     playerViewModel: PlayerViewModel,
@@ -82,8 +82,15 @@ fun PaletteStyleSettingsScreen(
     onBackClick: () -> Unit
 ) {
     val uiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
-    val stablePlayerState by playerViewModel.stablePlayerState.collectAsStateWithLifecycle()
-    val isDarkTheme = LocalMeloaMusicDarkTheme.current
+    val initialCurrentSong = remember(playerViewModel) {
+        playerViewModel.stablePlayerState.value.currentSong
+    }
+    val currentSong by remember(playerViewModel.stablePlayerState) {
+        playerViewModel.stablePlayerState
+            .map { it.currentSong }
+            .distinctUntilChanged()
+    }.collectAsStateWithLifecycle(initialValue = initialCurrentSong)
+    val isDarkTheme = LocalPixelPlayerDarkTheme.current
     val albumSchemePair by playerViewModel.currentAlbumArtColorSchemePair.collectAsStateWithLifecycle()
 
     val baseScheme = MaterialTheme.colorScheme
@@ -91,7 +98,6 @@ fun PaletteStyleSettingsScreen(
         albumSchemePair?.let { pair -> if (isDarkTheme) pair.dark else pair.light } ?: baseScheme
     }
 
-    val currentSong = stablePlayerState.currentSong
     val isMiniPlayerVisible = currentSong != null
     val seedKey = currentSong?.albumArtUriString ?: currentSong?.id ?: "system"
     var seedColor by remember(seedKey) { mutableStateOf<Color?>(null) }
@@ -208,13 +214,13 @@ fun PaletteStyleSettingsScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(
-                        text = stringResource(R.string.palette_style_heading),
+                        text = stringResource(R.string.presentation_batch_f_palette_style_heading),
                         style = MaterialTheme.typography.titleLarge,
                         color = previewScheme.onSurface,
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
-                        text = stringResource(R.string.palette_style_subtitle),
+                        text = stringResource(R.string.presentation_batch_f_palette_style_subtitle),
                         style = MaterialTheme.typography.bodyMedium,
                         color = previewScheme.onSurfaceVariant
                     )
@@ -299,14 +305,14 @@ private fun PaletteStyleHeader(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Close,
-                    contentDescription = stringResource(R.string.create_playlist_cd_close)
+                    contentDescription = stringResource(R.string.presentation_batch_f_cd_close)
                 )
             }
 
             Spacer(modifier = Modifier.width(12.dp))
 
             Text(
-                text = stringResource(R.string.colors_title),
+                text = stringResource(R.string.presentation_batch_f_colors_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = scheme.onSurface,
                 modifier = Modifier.weight(1f)
@@ -325,7 +331,7 @@ private fun PaletteStyleHeader(
                 )
             ) {
                 Text(
-                    text = stringResource(R.string.apply),
+                    text = stringResource(R.string.presentation_batch_f_apply),
                     style = MaterialTheme.typography.titleMedium
                 )
             }
@@ -532,7 +538,6 @@ private fun MiniFullPlayerSkeletonPreview(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PaletteSwatchSquare(
     scheme: ColorScheme,
@@ -615,7 +620,6 @@ private fun PaletteSwatchSquare(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PaletteAccuracySlider(
     scheme: ColorScheme,
@@ -644,13 +648,13 @@ private fun PaletteAccuracySlider(
                 modifier = Modifier.weight(1f)
             ) {
                 Text(
-                    text = stringResource(R.string.color_accuracy_title),
+                    text = stringResource(R.string.presentation_batch_f_color_accuracy_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = scheme.onSurface,
                     fontWeight = FontWeight.Medium
                 )
                 Text(
-                    text = stringResource(R.string.color_accuracy_subtitle),
+                    text = stringResource(R.string.presentation_batch_f_color_accuracy_subtitle),
                     style = MaterialTheme.typography.bodyMedium,
                     color = scheme.onSurfaceVariant
                 )
@@ -706,12 +710,12 @@ private fun PaletteAccuracySlider(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = stringResource(R.string.accuracy_current),
+                text = stringResource(R.string.presentation_batch_f_accuracy_current),
                 style = MaterialTheme.typography.bodySmall,
                 color = scheme.onSurfaceVariant
             )
             Text(
-                text = stringResource(R.string.accuracy_more_accurate),
+                text = stringResource(R.string.presentation_batch_f_accuracy_more_accurate),
                 style = MaterialTheme.typography.bodySmall,
                 color = scheme.onSurfaceVariant
             )
@@ -723,21 +727,21 @@ private fun PaletteAccuracySlider(
 private fun albumArtPaletteStyleDescription(style: AlbumArtPaletteStyle): String =
     stringResource(
         when (style) {
-            AlbumArtPaletteStyle.TONAL_SPOT -> R.string.palette_style_tonal_spot_desc
-            AlbumArtPaletteStyle.VIBRANT -> R.string.palette_style_vibrant_desc
-            AlbumArtPaletteStyle.EXPRESSIVE -> R.string.palette_style_expressive_desc
-            AlbumArtPaletteStyle.FRUIT_SALAD -> R.string.palette_style_fruit_salad_desc
+            AlbumArtPaletteStyle.TONAL_SPOT -> R.string.presentation_batch_f_palette_style_tonal_spot_desc
+            AlbumArtPaletteStyle.VIBRANT -> R.string.presentation_batch_f_palette_style_vibrant_desc
+            AlbumArtPaletteStyle.EXPRESSIVE -> R.string.presentation_batch_f_palette_style_expressive_desc
+            AlbumArtPaletteStyle.FRUIT_SALAD -> R.string.presentation_batch_f_palette_style_fruit_salad_desc
         }
     )
 
 @Composable
-private fun albumArtPaletteStyleLabel(style: AlbumArtPaletteStyle): String =
+internal fun albumArtPaletteStyleLabel(style: AlbumArtPaletteStyle): String =
     stringResource(
         when (style) {
-            AlbumArtPaletteStyle.TONAL_SPOT -> R.string.palette_label_tonal_spot
-            AlbumArtPaletteStyle.VIBRANT -> R.string.palette_label_vibrant
-            AlbumArtPaletteStyle.EXPRESSIVE -> R.string.palette_label_expressive
-            AlbumArtPaletteStyle.FRUIT_SALAD -> R.string.palette_label_fruit_salad
+            AlbumArtPaletteStyle.TONAL_SPOT -> R.string.presentation_batch_f_palette_label_tonal_spot
+            AlbumArtPaletteStyle.VIBRANT -> R.string.presentation_batch_f_palette_label_vibrant
+            AlbumArtPaletteStyle.EXPRESSIVE -> R.string.presentation_batch_f_palette_label_expressive
+            AlbumArtPaletteStyle.FRUIT_SALAD -> R.string.presentation_batch_f_palette_label_fruit_salad
         }
     )
 
@@ -745,9 +749,9 @@ private fun albumArtPaletteStyleLabel(style: AlbumArtPaletteStyle): String =
 private fun accuracySummaryText(value: Int): String {
     val clamped = AlbumArtColorAccuracy.clamp(value)
     return when {
-        clamped == 0 -> stringResource(R.string.accuracy_summary_current)
-        clamped in 1..3 -> stringResource(R.string.accuracy_summary_subtle, clamped)
-        clamped in 4..7 -> stringResource(R.string.accuracy_summary_balanced, clamped)
-        else -> stringResource(R.string.accuracy_summary_precise, clamped)
+        clamped == 0 -> stringResource(R.string.presentation_batch_f_accuracy_summary_current)
+        clamped in 1..3 -> stringResource(R.string.presentation_batch_f_accuracy_summary_subtle, clamped)
+        clamped in 4..7 -> stringResource(R.string.presentation_batch_f_accuracy_summary_balanced, clamped)
+        else -> stringResource(R.string.presentation_batch_f_accuracy_summary_precise, clamped)
     }
 }

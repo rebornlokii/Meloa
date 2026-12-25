@@ -12,8 +12,8 @@ import com.meloa.music.data.stream.CloudMusicUtils
     tableName = "jellyfin_songs",
     indices = [
         Index(value = ["jellyfin_id"]),
-        Index(value = ["playlist_id"]),
-        Index(value = ["playlist_id", "date_added"])
+        Index(value = ["playlist_id", "date_added"]),
+        Index(value = ["date_added"])
     ]
 )
 data class JellyfinSongEntity(

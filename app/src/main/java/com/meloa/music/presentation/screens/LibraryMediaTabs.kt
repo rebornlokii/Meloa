@@ -1,8 +1,4 @@
-@file:OptIn(
-    ExperimentalMaterial3ExpressiveApi::class,
-    ExperimentalMaterial3Api::class,
-    kotlinx.coroutines.FlowPreview::class
-)
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class, kotlinx.coroutines.FlowPreview::class)
 
 package com.meloa.music.presentation.screens
 
@@ -22,7 +18,6 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -193,7 +188,7 @@ fun LibraryAlbumsTab(
                                 album?.albumArtUriString?.let { uri ->
                                     val request = ImageRequest.Builder(context)
                                         .data(uri)
-                                        .size(Size(256, 256))
+                                        .size(Size(384, 384))
                                         .build()
                                     imageLoader.enqueue(request)
                                 }
@@ -242,7 +237,7 @@ fun LibraryAlbumsTab(
                     contentPadding = PaddingValues(bottom = bottomBarHeight + MiniPlayerHeight + ListExtraBottomGap + 4.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    items(8, key = { "skeleton_album_list_$it" }) { index ->
+                    items(8, key = { "skeleton_album_list_$it" }, contentType = { "skeleton_album_list" }) { index ->
                         AlbumListItem(
                             album = Album.empty(),
                             albumColorSchemePairFlow = EmptyColorSchemePairFlow,
@@ -263,7 +258,7 @@ fun LibraryAlbumsTab(
                     verticalArrangement = Arrangement.spacedBy(AlbumGridSpacing),
                     horizontalArrangement = Arrangement.spacedBy(AlbumGridSpacing)
                 ) {
-                    items(8, key = { "skeleton_album_grid_$it" }) { index ->
+                    items(8, key = { "skeleton_album_grid_$it" }, contentType = { "skeleton_album_grid" }) { index ->
                         val itemShape = remember(index) {
                             getSegmentedGridItemShape(
                                 index = index,
@@ -288,7 +283,8 @@ fun LibraryAlbumsTab(
             LibraryExpressiveEmptyState(
                 tabId = LibraryTabId.ALBUMS,
                 storageFilter = storageFilter,
-                bottomBarHeight = bottomBarHeight
+                bottomBarHeight = bottomBarHeight,
+                onRescan = onRefresh
             )
         }
 
@@ -311,9 +307,14 @@ fun LibraryAlbumsTab(
                     Box(modifier = Modifier.fillMaxSize()) {
                         if (isListView) {
                             val activeListState = if (albums.itemCount > 0) listState else dummyListState
+                            val showScrollbar by remember(activeListState) {
+                                androidx.compose.runtime.derivedStateOf {
+                                    activeListState.canScrollForward || activeListState.canScrollBackward
+                                }
+                            }
                             LazyColumn(
                                 modifier = Modifier
-                                    .padding(start = 14.dp, end = animatedScrollbarInset(LocalShowScrollbar.current && (activeListState.canScrollForward || activeListState.canScrollBackward), 24.dp, 14.dp), bottom = 6.dp)
+                                    .padding(start = 14.dp, end = animatedScrollbarInset(LocalShowScrollbar.current && showScrollbar, 24.dp, 14.dp), bottom = 6.dp)
                                     .clip(SegmentedItemShapeDefaults.LibraryContainerShape),
                                 state = activeListState,
                                 contentPadding = PaddingValues(bottom = bottomBarHeight + MiniPlayerHeight + ListExtraBottomGap + 4.dp),
@@ -327,8 +328,9 @@ fun LibraryAlbumsTab(
                                     val album = albums[index]
                                     val itemShape = getSegmentedItemShape(index, albums.itemCount)
                                     if (album != null) {
-                                        val albumSpecificColorSchemeFlow =
+                                        val albumSpecificColorSchemeFlow = remember(album.albumArtUriString, playerViewModel) {
                                             playerViewModel.themeStateHolder.getAlbumColorSchemeFlow(album.albumArtUriString ?: "")
+                                        }
                                         val rememberedOnClick = remember(album.id, onAlbumClick) {
                                             { onAlbumClick(album.id) }
                                         }
@@ -362,11 +364,7 @@ fun LibraryAlbumsTab(
                                     }
                                 }
                             }
-                            val hasActiveSong by remember {
-                                playerViewModel.stablePlayerState
-                                    .map { it.currentSong != null && it.currentSong != Song.emptySong() }
-                                    .distinctUntilChanged()
-                            }.collectAsStateWithLifecycle(initialValue = false)
+                            val hasActiveSong by playerViewModel.hasCurrentSongState.collectAsStateWithLifecycle()
                             val bottomPadding = if (hasActiveSong)
                                 bottomBarHeight + MiniPlayerHeight + 16.dp
                             else
@@ -381,9 +379,14 @@ fun LibraryAlbumsTab(
                             )
                         } else {
                             val activeGridState = if (albums.itemCount > 0) gridState else dummyGridState
+                            val showGridScrollbar by remember(activeGridState) {
+                                androidx.compose.runtime.derivedStateOf {
+                                    activeGridState.canScrollForward || activeGridState.canScrollBackward
+                                }
+                            }
                             LazyVerticalGrid(
                                 modifier = Modifier
-                                    .padding(start = 14.dp, end = animatedScrollbarInset(LocalShowScrollbar.current && (activeGridState.canScrollForward || activeGridState.canScrollBackward), 24.dp, 14.dp), bottom = 6.dp)
+                                    .padding(start = 14.dp, end = animatedScrollbarInset(LocalShowScrollbar.current && showGridScrollbar, 24.dp, 14.dp), bottom = 6.dp)
                                     .clip(SegmentedItemShapeDefaults.LibraryContainerShape),
                                 state = activeGridState,
                                 columns = GridCells.Fixed(albumGridColumns),
@@ -407,8 +410,9 @@ fun LibraryAlbumsTab(
                                         )
                                     }
                                     if (album != null) {
-                                        val albumSpecificColorSchemeFlow =
+                                        val albumSpecificColorSchemeFlow = remember(album.albumArtUriString, playerViewModel) {
                                             playerViewModel.themeStateHolder.getAlbumColorSchemeFlow(album.albumArtUriString ?: "")
+                                        }
                                         val rememberedOnClick = remember(album.id, onAlbumClick) {
                                             { onAlbumClick(album.id) }
                                         }
@@ -443,11 +447,7 @@ fun LibraryAlbumsTab(
                                 }
                             }
 
-                            val hasActiveSong by remember {
-                                playerViewModel.stablePlayerState
-                                    .map { it.currentSong != null && it.currentSong != Song.emptySong() }
-                                    .distinctUntilChanged()
-                            }.collectAsStateWithLifecycle(initialValue = false)
+                            val hasActiveSong by playerViewModel.hasCurrentSongState.collectAsStateWithLifecycle()
                             val bottomPadding = if (hasActiveSong)
                                 bottomBarHeight + MiniPlayerHeight + 16.dp
                             else
@@ -539,7 +539,7 @@ fun LibraryArtistsTab(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 contentPadding = PaddingValues(bottom = bottomBarHeight + MiniPlayerHeight + ListExtraBottomGap)
             ) {
-                items(10, key = { "skeleton_artist_$it" }) { index ->
+                items(10, key = { "skeleton_artist_$it" }, contentType = { "skeleton_artist" }) { index ->
                     ArtistListItem(
                         artist = Artist.empty(),
                         onClick = {},
@@ -554,7 +554,8 @@ fun LibraryArtistsTab(
             LibraryExpressiveEmptyState(
                 tabId = LibraryTabId.ARTISTS,
                 storageFilter = storageFilter,
-                bottomBarHeight = bottomBarHeight
+                bottomBarHeight = bottomBarHeight,
+                onRescan = onRefresh
             )
         }
 
@@ -578,9 +579,14 @@ fun LibraryArtistsTab(
                 ) {
                     Box(modifier = Modifier.fillMaxSize()) {
                         val activeListState = if (artists.itemCount > 0) listState else dummyListState
+                        val showScrollbar by remember(activeListState) {
+                            androidx.compose.runtime.derivedStateOf {
+                                activeListState.canScrollForward || activeListState.canScrollBackward
+                            }
+                        }
                         LazyColumn(
                             modifier = Modifier
-                                .padding(start = 12.dp, end = animatedScrollbarInset(LocalShowScrollbar.current && (activeListState.canScrollForward || activeListState.canScrollBackward), 22.dp, 12.dp), bottom = 6.dp)
+                                .padding(start = 12.dp, end = animatedScrollbarInset(LocalShowScrollbar.current && showScrollbar, 22.dp, 12.dp), bottom = 6.dp)
                                 .clip(SegmentedItemShapeDefaults.LibraryContainerShape),
                             state = activeListState,
                             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -624,11 +630,7 @@ fun LibraryArtistsTab(
                             }
                         }
 
-                        val hasActiveSong by remember {
-                            playerViewModel.stablePlayerState
-                                .map { it.currentSong != null && it.currentSong != Song.emptySong() }
-                                .distinctUntilChanged()
-                        }.collectAsStateWithLifecycle(initialValue = false)
+                        val hasActiveSong by playerViewModel.hasCurrentSongState.collectAsStateWithLifecycle()
                         val bottomPadding = if (hasActiveSong)
                             bottomBarHeight + MiniPlayerHeight + 16.dp
                         else
@@ -663,7 +665,8 @@ fun LibraryPlaylistsTab(
     onPlaylistLongPress: (com.meloa.music.data.model.Playlist) -> Unit = {},
     onPlaylistSelectionToggle: (com.meloa.music.data.model.Playlist) -> Unit = {},
     onPlaylistOptionsClick: () -> Unit = {},
-    isGridView: Boolean = false
+    isGridView: Boolean = false,
+    onCreatePlaylist: (() -> Unit)? = null
 ) {
     PlaylistContainer(
         playlistUiState = playlistUiState,
@@ -678,6 +681,7 @@ fun LibraryPlaylistsTab(
         selectedPlaylistIds = selectedPlaylistIds,
         onPlaylistLongPress = onPlaylistLongPress,
         onPlaylistSelectionToggle = onPlaylistSelectionToggle,
-        isGridView = isGridView
+        isGridView = isGridView,
+        onCreatePlaylist = onCreatePlaylist
     )
 }

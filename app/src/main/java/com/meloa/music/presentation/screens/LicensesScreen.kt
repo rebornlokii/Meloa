@@ -7,14 +7,11 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.widget.Toast
 import androidx.annotation.StringRes
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.MutableTransitionState
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDp
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.rememberTransition
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -72,21 +69,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -103,14 +95,13 @@ import androidx.compose.ui.window.DialogProperties
 import com.meloa.music.R
 import com.meloa.music.presentation.components.CollapsibleCommonTopBar
 import com.meloa.music.presentation.components.MiniPlayerHeight
+import com.meloa.music.presentation.components.rememberCollapsibleTopBarState
 import com.meloa.music.presentation.components.subcomps.SineWaveLine
 import com.meloa.music.ui.theme.ExpTitleTypography
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 import timber.log.Timber
-import kotlin.math.roundToInt
 
 private const val NoticesAssetPath = "licenses/THIRD_PARTY_NOTICES.md"
 
@@ -197,18 +188,17 @@ fun LicensesScreen(
     }
     val transition = rememberTransition(transitionState, label = "LicensesAppearTransition")
 
-    val contentAlpha by transition.animateFloat(
+    val contentAlphaState = transition.animateFloat(
         label = "ContentAlpha",
         transitionSpec = { tween(durationMillis = 500) },
     ) { if (it) 1f else 0f }
 
-    val contentOffset by transition.animateDp(
+    val contentOffsetState = transition.animateDp(
         label = "ContentOffset",
         transitionSpec = { tween(durationMillis = 400, easing = FastOutSlowInEasing) },
     ) { if (it) 0.dp else 40.dp }
 
     val density = LocalDensity.current
-    val coroutineScope = rememberCoroutineScope()
     val lazyListState = rememberLazyListState()
 
     val statusBarHeight = WindowInsets.statusBars
@@ -217,78 +207,24 @@ fun LicensesScreen(
     val minTopBarHeight = 64.dp + statusBarHeight
     val maxTopBarHeight = 170.dp
 
-    val minTopBarHeightPx = with(density) { minTopBarHeight.toPx() }
-    val maxTopBarHeightPx = with(density) { maxTopBarHeight.toPx() }
-
-    val topBarHeight = remember { Animatable(maxTopBarHeightPx) }
-
-    // A hidden status bar shrinks minTopBarHeightPx; pull the bar back into range when it returns.
-    LaunchedEffect(minTopBarHeightPx, maxTopBarHeightPx) {
-        val clamped = topBarHeight.value.coerceIn(minTopBarHeightPx, maxTopBarHeightPx)
-        if (clamped != topBarHeight.value) topBarHeight.snapTo(clamped)
-    }
-    val collapseFraction by remember(minTopBarHeightPx, maxTopBarHeightPx) {
-        derivedStateOf {
-            1f - (
-                (topBarHeight.value - minTopBarHeightPx) / (maxTopBarHeightPx - minTopBarHeightPx)
-                ).coerceIn(0f, 1f)
-        }
-    }
-
-    val nestedScrollConnection = remember(minTopBarHeightPx, maxTopBarHeightPx) {
-        object : NestedScrollConnection {
-            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                val delta = available.y
-                val isScrollingDown = delta < 0
-
-                if (
-                    !isScrollingDown &&
-                    (lazyListState.firstVisibleItemIndex > 0 || lazyListState.firstVisibleItemScrollOffset > 0)
-                ) {
-                    return Offset.Zero
-                }
-
-                val previousHeight = topBarHeight.value
-                val newHeight = (previousHeight + delta).coerceIn(minTopBarHeightPx, maxTopBarHeightPx)
-                val consumed = newHeight - previousHeight
-
-                if (consumed.roundToInt() != 0) {
-                    coroutineScope.launch {
-                        topBarHeight.snapTo(newHeight)
-                    }
-                }
-
-                val canConsumeScroll = !(isScrollingDown && newHeight == minTopBarHeightPx)
-                return if (canConsumeScroll) Offset(0f, consumed) else Offset.Zero
-            }
-        }
-    }
-
-    LaunchedEffect(lazyListState.isScrollInProgress) {
-        if (!lazyListState.isScrollInProgress) {
-            val shouldExpand = topBarHeight.value > (minTopBarHeightPx + maxTopBarHeightPx) / 2
-            val canExpand =
-                lazyListState.firstVisibleItemIndex == 0 && lazyListState.firstVisibleItemScrollOffset == 0
-            val targetValue = if (shouldExpand && canExpand) maxTopBarHeightPx else minTopBarHeightPx
-
-            if (topBarHeight.value != targetValue) {
-                coroutineScope.launch {
-                    topBarHeight.animateTo(targetValue, spring(stiffness = Spring.StiffnessMedium))
-                }
-            }
-        }
-    }
+    val topBarState = rememberCollapsibleTopBarState(
+        lazyListState = lazyListState,
+        minHeight = minTopBarHeight,
+        maxHeight = maxTopBarHeight
+    )
+    val collapseFraction = topBarState.collapseFraction
+    val nestedScrollConnection = topBarState.nestedScrollConnection
 
     Box(
         modifier = Modifier
             .nestedScroll(nestedScrollConnection)
             .fillMaxSize()
             .graphicsLayer {
-                alpha = contentAlpha
-                translationY = contentOffset.toPx()
+                alpha = contentAlphaState.value
+                translationY = contentOffsetState.value.toPx()
             },
     ) {
-        val currentTopBarHeightDp = with(density) { topBarHeight.value.toDp() }
+        val currentTopBarHeightDp = with(density) { topBarState.heightPx.toDp() }
 
         val loadedContent = content
         if (loadedContent == null) {
@@ -365,7 +301,7 @@ fun LicensesScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         contentPadding = PaddingValues(horizontal = 16.dp),
                     ) {
-                        items(availableTabs, key = { it.name }) { tab ->
+                        items(availableTabs, key = { it.name }, contentType = { "license_tab" }) { tab ->
                             FilterChip(
                                 selected = selectedTab == tab,
                                 onClick = { selectedTab = tab },
@@ -438,6 +374,7 @@ fun LicensesScreen(
                     itemsIndexed(
                         items = loadedContent.rawParagraphs,
                         key = { index, _ -> "raw_para_$index" },
+                        contentType = { _, _ -> "raw_paragraph" },
                     ) { _, paragraph ->
                         Surface(
                             shape = AbsoluteSmoothCornerShape(14.dp, 60),
@@ -479,6 +416,7 @@ fun LicensesScreen(
                     itemsIndexed(
                         items = filteredItems,
                         key = { _, item -> item.id },
+                        contentType = { _, _ -> "license_card" },
                     ) { index, item ->
                         LicenseCardRow(
                             item = item,

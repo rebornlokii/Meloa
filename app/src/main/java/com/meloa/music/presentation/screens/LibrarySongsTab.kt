@@ -13,7 +13,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -64,7 +63,7 @@ import com.meloa.music.presentation.utils.getSegmentedItemShape
 
 
 @androidx.annotation.OptIn(UnstableApi::class)
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun LibrarySongsTab(
     songs: LazyPagingItems<Song>,
@@ -208,6 +207,7 @@ fun LibrarySongsTab(
     val refreshState = songs.loadState.refresh
     val reachedEndOfPagination = songs.loadState.append.endOfPaginationReached
     val shouldShowInitialLoading = songs.itemCount == 0 && isLoading
+    val playbackHighlightState = playerViewModel.playbackHighlightState.collectAsStateWithLifecycle()
 
     when {
         refreshState is LoadState.Error && songs.itemCount == 0 -> {
@@ -241,7 +241,7 @@ fun LibrarySongsTab(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 contentPadding = PaddingValues(bottom = bottomBarHeight + MiniPlayerHeight + ListExtraBottomGap)
             ) {
-                items(12, key = { "skeleton_song_$it" }) { index ->
+                items(12, key = { "skeleton_song_$it" }, contentType = { "skeleton_song" }) { index ->
                     EnhancedSongListItem(
                         song = Song.emptySong(),
                         isPlaying = false,
@@ -258,7 +258,8 @@ fun LibrarySongsTab(
             LibraryExpressiveEmptyState(
                 tabId = LibraryTabId.SONGS,
                 storageFilter = storageFilter,
-                bottomBarHeight = bottomBarHeight
+                bottomBarHeight = bottomBarHeight,
+                onRescan = onRefresh
             )
         }
         else -> {
@@ -278,9 +279,14 @@ fun LibrarySongsTab(
                 ) {
                     Box(modifier = Modifier.fillMaxSize()) {
                         val activeListState = if (songs.itemCount > 0) listState else dummyListState
+                        val showScrollbar by remember(activeListState) {
+                            androidx.compose.runtime.derivedStateOf {
+                                activeListState.canScrollForward || activeListState.canScrollBackward
+                            }
+                        }
                         LazyColumn(
                             modifier = Modifier
-                                .padding(start = 12.dp, end = animatedScrollbarInset(LocalShowScrollbar.current && (activeListState.canScrollForward || activeListState.canScrollBackward), 22.dp, 12.dp), bottom = 6.dp)
+                                .padding(start = 12.dp, end = animatedScrollbarInset(LocalShowScrollbar.current && showScrollbar, 22.dp, 12.dp), bottom = 6.dp)
                                 .clip(SegmentedItemShapeDefaults.LibraryContainerShape)
                                 .dragToSelect(
                                     state = dragSelectState,
@@ -315,7 +321,7 @@ fun LibrarySongsTab(
                                         if (isSelectionMode) {
                                             { onSongSelectionToggle(song) }
                                         } else {
-                                            { playerViewModel.showAndPlaySongFromLibrary(song) }
+                                            { playerViewModel.onSongListTapFromLibrary(song) }
                                         }
                                     }
                                     
@@ -328,7 +334,7 @@ fun LibrarySongsTab(
 
                                     LibraryPlaybackAwareSongItem(
                                         song = song,
-                                        playerViewModel = playerViewModel,
+                                        playbackHighlightState = playbackHighlightState,
                                         isSelected = isSelected,
                                         isSelectionMode = isSelectionMode,
                                         selectionIndex = if (isSelectionMode) getSelectionIndex(song.id) else null,

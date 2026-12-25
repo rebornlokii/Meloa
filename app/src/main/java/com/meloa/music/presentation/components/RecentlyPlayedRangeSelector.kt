@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
-
 package com.meloa.music.presentation.components
 
 import androidx.compose.animation.animateColorAsState
@@ -20,7 +18,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.History
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -33,12 +30,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.meloa.music.data.stats.StatsTimeRange
+import com.meloa.music.presentation.stats.displayNameRes
 import androidx.compose.foundation.lazy.items
 
 private val RecentlyPlayedRangeChipHeight = 44.dp
@@ -59,9 +58,9 @@ fun RecentlyPlayedRangeSelector(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         contentPadding = PaddingValues(horizontal = 16.dp)
     ) {
-        items(StatsTimeRange.entries, key = { it.name }) { range ->
+        items(StatsTimeRange.entries, key = { it.name }, contentType = { "range_chip" }) { range ->
             RecentlyPlayedRangeChip(
-                label = range.displayName,
+                label = stringResource(range.displayNameRes()),
                 selected = selected == range,
                 onClick = { onRangeSelected(range) },
                 modifier = Modifier.animateItem(
@@ -103,12 +102,12 @@ private fun RecentlyPlayedRangeChip(
         animationSpec = motionScheme.defaultSpatialSpec(),
         label = "RecentlyPlayedRangeChipIconSlotWidth"
     )
-    val iconAlpha by animateFloatAsState(
+    val iconAlphaState = animateFloatAsState(
         targetValue = if (selected) 1f else 0f,
         animationSpec = motionScheme.fastEffectsSpec(),
         label = "RecentlyPlayedRangeChipIconAlpha"
     )
-    val iconScale by animateFloatAsState(
+    val iconScaleState = animateFloatAsState(
         targetValue = if (selected) 1f else 0.82f,
         animationSpec = motionScheme.defaultSpatialSpec(),
         label = "RecentlyPlayedRangeChipIconScale"
@@ -151,9 +150,10 @@ private fun RecentlyPlayedRangeChip(
                     modifier = Modifier
                         .size(FilterChipDefaults.IconSize)
                         .graphicsLayer {
-                            alpha = iconAlpha
-                            scaleX = iconScale
-                            scaleY = iconScale
+                            alpha = iconAlphaState.value
+                            val s = iconScaleState.value
+                            scaleX = s
+                            scaleY = s
                         }
                 )
             }

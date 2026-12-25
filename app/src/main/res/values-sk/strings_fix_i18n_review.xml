@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <plurals name="cloud_download_selected_started">
+        <item quantity="one">Pripravuje sa %1$d skladba z cloudu na prehrávanie offline</item>
+        <item quantity="few">Pripravujú sa %1$d skladby z cloudu na prehrávanie offline</item>
+        <item quantity="many">Pripravuje sa %1$d skladby z cloudu na prehrávanie offline</item>
+        <item quantity="other">Pripravuje sa %1$d skladieb z cloudu na prehrávanie offline</item>
+    </plurals>
+</resources>

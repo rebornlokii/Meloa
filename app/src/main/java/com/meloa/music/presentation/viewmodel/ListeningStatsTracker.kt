@@ -5,6 +5,7 @@ import androidx.media3.common.C
 import com.meloa.music.data.DailyMixManager
 import com.meloa.music.data.listenbrainz.ScrobbleManager
 import com.meloa.music.data.model.Song
+import com.meloa.music.data.radio.RadioStationMedia
 import com.meloa.music.data.stats.PlaybackStatsRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -102,7 +103,7 @@ class ListeningStatsTracker @Inject constructor(
         isPlaying: Boolean
     ) {
         finalizeCurrentSession()
-        val safeSongId = songId?.takeIf { it.isNotBlank() }
+        val safeSongId = songId?.takeIf { it.isNotBlank() && RadioStationMedia.countsTowardListeningStats(it) }
         if (safeSongId == null) {
             return
         }
@@ -195,7 +196,7 @@ class ListeningStatsTracker @Inject constructor(
         fallbackDurationMs: Long,
         isPlaying: Boolean
     ) {
-        val safeSongId = songId?.takeIf { it.isNotBlank() }
+        val safeSongId = songId?.takeIf { it.isNotBlank() && RadioStationMedia.countsTowardListeningStats(it) }
         if (safeSongId == null) {
             finalizeCurrentSession()
             return

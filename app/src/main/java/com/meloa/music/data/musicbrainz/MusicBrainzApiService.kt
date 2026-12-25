@@ -37,8 +37,8 @@ class MusicBrainzApiService @Inject constructor(
                 chain.request().newBuilder()
                     .header(
                         "User-Agent",
-                        "Meloa/${BuildConfig.VERSION_NAME} " +
-                            "(https://github.com/rebornlokii/Meloa)"
+                        "PixelPlayer/${BuildConfig.VERSION_NAME} " +
+                            "(https://github.com/PixelPlayerHQ/PixelPlayer)"
                     )
                     .header("Accept", "application/json")
                     .build()

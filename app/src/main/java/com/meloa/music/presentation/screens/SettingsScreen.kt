@@ -3,14 +3,12 @@ package com.meloa.music.presentation.screens
 import com.meloa.music.presentation.navigation.navigateSafely
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.MutableTransitionState
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDp
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.rememberTransition
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -18,6 +16,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -46,7 +47,6 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -67,15 +67,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -95,18 +94,17 @@ import com.meloa.music.presentation.components.MiniPlayerHeight
 import com.meloa.music.presentation.model.SettingsCategory
 import com.meloa.music.presentation.settings.search.SettingsFuzzySearchEngine
 import com.meloa.music.presentation.settings.search.SettingsRegistry
+import com.meloa.music.presentation.settings.search.SettingsSearchIdleContent
 import com.meloa.music.presentation.settings.search.SettingsSearchResultsContent
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
 import com.meloa.music.presentation.viewmodel.SettingsViewModel
-import kotlin.math.roundToInt
-import kotlinx.coroutines.launch
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.media3.common.util.UnstableApi
 import androidx.navigation.NavController
 import com.meloa.music.data.preferences.LaunchTab
+import com.meloa.music.presentation.components.rememberCollapsibleTopBarState
 
 @androidx.annotation.OptIn(UnstableApi::class)
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
         navController: NavController,
@@ -140,71 +138,17 @@ fun SettingsScreen(
     val minTopBarHeight = 64.dp + statusBarHeight
     val maxTopBarHeight = 180.dp 
 
-    val minTopBarHeightPx = with(density) { minTopBarHeight.toPx() }
-    val maxTopBarHeightPx = with(density) { maxTopBarHeight.toPx() }
-
+    val topBarState = rememberCollapsibleTopBarState(
+        lazyListState = lazyListState,
+        minHeight = minTopBarHeight,
+        maxHeight = maxTopBarHeight
+    )
+    val collapseFraction = topBarState.collapseFraction
+    val nestedScrollConnection = topBarState.nestedScrollConnection
     val uiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
     val launchTab = uiState.launchTab
     val useSmoothCorners by settingsViewModel.useSmoothCorners.collectAsStateWithLifecycle()
-
     var showCornerRadiusOverlay by remember { mutableStateOf(false) }
-
-    val topBarHeight = remember { Animatable(maxTopBarHeightPx) }
-    var collapseFraction by remember { mutableStateOf(0f) }
-
-    LaunchedEffect(topBarHeight.value) {
-        collapseFraction =
-                1f -
-                        ((topBarHeight.value - minTopBarHeightPx) /
-                                        (maxTopBarHeightPx - minTopBarHeightPx))
-                                .coerceIn(0f, 1f)
-    }
-
-    val nestedScrollConnection = remember {
-        object : NestedScrollConnection {
-            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                val delta = available.y
-                val isScrollingDown = delta < 0
-
-                if (!isScrollingDown &&
-                                (lazyListState.firstVisibleItemIndex > 0 ||
-                                        lazyListState.firstVisibleItemScrollOffset > 0)
-                ) {
-                    return Offset.Zero
-                }
-
-                val previousHeight = topBarHeight.value
-                val newHeight =
-                        (previousHeight + delta).coerceIn(minTopBarHeightPx, maxTopBarHeightPx)
-                val consumed = newHeight - previousHeight
-
-                if (consumed.roundToInt() != 0) {
-                    coroutineScope.launch { topBarHeight.snapTo(newHeight) }
-                }
-
-                val canConsumeScroll = !(isScrollingDown && newHeight == minTopBarHeightPx)
-                return if (canConsumeScroll) Offset(0f, consumed) else Offset.Zero
-            }
-        }
-    }
-
-    LaunchedEffect(lazyListState.isScrollInProgress) {
-        if (!lazyListState.isScrollInProgress) {
-            val shouldExpand = topBarHeight.value > (minTopBarHeightPx + maxTopBarHeightPx) / 2
-            val canExpand =
-                    lazyListState.firstVisibleItemIndex == 0 &&
-                            lazyListState.firstVisibleItemScrollOffset == 0
-
-            val targetValue =
-                    if (shouldExpand && canExpand) maxTopBarHeightPx else minTopBarHeightPx
-
-            if (topBarHeight.value != targetValue) {
-                coroutineScope.launch {
-                    topBarHeight.animateTo(targetValue, spring(stiffness = Spring.StiffnessMedium))
-                }
-            }
-        }
-    }
 
     val context = LocalContext.current
     // Kept as a TextFieldValue so the caret survives navigating into a result and back;
@@ -214,6 +158,8 @@ fun SettingsScreen(
     }
     val searchQuery = searchFieldValue.text
     var isSearchActive by rememberSaveable { mutableStateOf(false) }
+    val searchHistory by settingsViewModel.settingsSearchHistory.collectAsStateWithLifecycle()
+    val keyboardController = LocalSoftwareKeyboardController.current
 
     val searchFocusRequester = remember { FocusRequester() }
     LaunchedEffect(isSearchActive) {
@@ -248,7 +194,7 @@ fun SettingsScreen(
                         translationY = contentOffset.toPx()
                     }
     ) {
-        val currentTopBarHeightDp = with(density) { topBarHeight.value.toDp() }
+        val currentTopBarHeightDp = with(density) { topBarState.heightPx.toDp() }
         LazyColumn(
                 state = lazyListState,
                 contentPadding = PaddingValues(
@@ -381,6 +327,11 @@ fun SettingsScreen(
                                     )
                                 },
                                 singleLine = true,
+                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                                keyboardActions = KeyboardActions(onSearch = {
+                                    settingsViewModel.recordSettingsSearch(searchQuery)
+                                    keyboardController?.hide()
+                                }),
                                 colors = TextFieldDefaults.colors(
                                     focusedContainerColor = Color.Transparent,
                                     unfocusedContainerColor = Color.Transparent,
@@ -404,27 +355,49 @@ fun SettingsScreen(
                         }
                     }
 
-                    SettingsSearchResultsContent(
-                        query = searchQuery,
-                        results = searchResults,
-                        uiState = uiState,
-                        settingsViewModel = settingsViewModel,
-                        navController = navController,
-                        contentPadding = PaddingValues(
-                            top = 16.dp,
-                            bottom = 16.dp + MiniPlayerHeight,
-                            start = 16.dp,
-                            end = 16.dp
-                        ),
-                        modifier = Modifier.weight(1f)
+                    val searchContentPadding = PaddingValues(
+                        top = 16.dp,
+                        bottom = 16.dp + MiniPlayerHeight,
+                        start = 16.dp,
+                        end = 16.dp
                     )
+                    // Nothing typed yet: the blank area offers past searches and ideas instead.
+                    Crossfade(
+                        targetState = searchQuery.isBlank(),
+                        modifier = Modifier.weight(1f),
+                        label = "settings_search_content"
+                    ) { idle ->
+                        if (idle) {
+                            SettingsSearchIdleContent(
+                                history = searchHistory,
+                                onPick = { picked ->
+                                    searchFieldValue = TextFieldValue(picked, TextRange(picked.length))
+                                    settingsViewModel.recordSettingsSearch(picked)
+                                },
+                                onRemove = settingsViewModel::removeSettingsSearch,
+                                onClearHistory = settingsViewModel::clearSettingsSearchHistory,
+                                contentPadding = searchContentPadding,
+                            )
+                        } else {
+                            SettingsSearchResultsContent(
+                                query = searchQuery,
+                                results = searchResults,
+                                uiState = uiState,
+                                settingsViewModel = settingsViewModel,
+                                navController = navController,
+                                contentPadding = searchContentPadding,
+                                modifier = Modifier.fillMaxSize(),
+                                onResultClick = { settingsViewModel.recordSettingsSearch(searchQuery) }
+                            )
+                        }
+                    }
                 }
             }
         }
 
         var isTransitioning by remember { mutableStateOf(true) }
         LaunchedEffect(Unit) {
-            kotlinx.coroutines.delay(com.meloa.music.presentation.navigation.TRANSITION_DURATION.toLong())
+            kotlinx.coroutines.delay(com.meloa.music.presentation.navigation.SCREEN_OPEN_DURATION.toLong())
             isTransitioning = false
         }
 
@@ -456,11 +429,11 @@ fun ExpressiveNavigationItem(
         onClick = onClick,
         shape = shape,
         color = MaterialTheme.colorScheme.surfaceContainer,
-        modifier = Modifier.fillMaxWidth().height(88.dp)
+        modifier = Modifier.fillMaxWidth().heightIn(min = 88.dp)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(16.dp).fillMaxSize()
+            modifier = Modifier.padding(16.dp).fillMaxWidth()
         ) {
             Box(
                 contentAlignment = Alignment.Center,
@@ -492,7 +465,7 @@ fun ExpressiveNavigationItem(
                     text = subtitle,
                     overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2
                 )
             }
@@ -511,11 +484,11 @@ fun ExpressiveCategoryItem(
         onClick = onClick,
         shape = shape,
         color = MaterialTheme.colorScheme.surfaceContainer,
-        modifier = Modifier.fillMaxWidth().height(88.dp) 
+        modifier = Modifier.fillMaxWidth().heightIn(min = 88.dp) 
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(16.dp).fillMaxSize()
+            modifier = Modifier.padding(16.dp).fillMaxWidth()
         ) {
             Box(
                 contentAlignment = Alignment.Center,
@@ -556,7 +529,7 @@ fun ExpressiveCategoryItem(
                     text = stringResource(category.subtitleRes),
                     overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2
                 )
             }
@@ -567,14 +540,3 @@ fun ExpressiveCategoryItem(
     }
 }
 
-@Composable
-fun ExpressiveSettingsGroup(content: @Composable () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
-            .background(Color.Transparent)
-    ) {
-        content()
-    }
-}

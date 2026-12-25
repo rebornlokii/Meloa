@@ -6,18 +6,17 @@ import com.meloa.music.presentation.navigation.navigateSafelyReplacing
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -29,11 +28,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import com.meloa.music.ui.theme.ShapeCache
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AllInclusive
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Search
@@ -41,16 +43,21 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.DockedSearchBar
+import androidx.compose.material3.RichTooltip
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.TooltipAnchorPosition
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
+import androidx.compose.material3.rememberTooltipState
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.window.core.layout.WindowSizeClass
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -64,10 +71,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -81,12 +91,14 @@ import com.meloa.music.data.model.SearchHistoryItem
 import com.meloa.music.data.model.SearchResultItem
 import com.meloa.music.data.model.Song
 import com.meloa.music.presentation.components.SmartImage
+import com.meloa.music.presentation.components.expressive.ExpressiveEmptyState
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.meloa.music.presentation.components.SmartImageListTargetSize
 import com.meloa.music.presentation.components.SongInfoBottomSheet
 import com.meloa.music.presentation.components.albumTitleMarquee
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
 import com.meloa.music.presentation.viewmodel.sharedPlayerViewModel
-import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
+import com.meloa.music.ui.theme.LocalPixelPlayerDarkTheme
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.PlaylistPlay
 import androidx.compose.material.icons.rounded.History
@@ -170,7 +182,7 @@ private data class SearchUiSlice(
 private const val MAX_ALBUM_MULTI_SELECTION = 6
 
 @androidx.annotation.OptIn(UnstableApi::class)
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchScreen(
     paddingValues: PaddingValues,
@@ -181,11 +193,14 @@ fun SearchScreen(
     cloudDownloadsViewModel: CloudDownloadsViewModel = hiltViewModel()
 ) {
     val searchScreenEnteredAt = remember { android.os.SystemClock.elapsedRealtime() }
+    LaunchedEffect(playerViewModel) {
+        playerViewModel.loadSearchHistory()
+    }
     var searchQuery by rememberSaveable { mutableStateOf(playerViewModel.searchQuery) }
     val statusBarTopInset = WindowInsets.systemBars.asPaddingValues().calculateTopPadding()
     val systemNavBarInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val navBarCompactMode by playerViewModel.navBarCompactMode.collectAsStateWithLifecycle()
-    val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
+    val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
     val useNavigationRail = windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
     val bottomBarHeightDp = resolveNavBarOccupiedHeight(systemNavBarInset, navBarCompactMode, useNavigationRail)
     val bottomGradientHeight = resolveMainScreenBottomGradientHeight(navBarCompactMode, useNavigationRail)
@@ -237,7 +252,7 @@ fun SearchScreen(
 
     val showMaxAlbumsToast: () -> Unit = {
         playerViewModel.sendToast(
-            context.getString(R.string.max_albums_selection, MAX_ALBUM_MULTI_SELECTION)
+            context.getString(R.string.presentation_batch_d_max_albums_selection, MAX_ALBUM_MULTI_SELECTION)
         )
     }
     val toggleAlbumSelection: (Album) -> Unit = { album ->
@@ -267,7 +282,7 @@ fun SearchScreen(
     }.collectAsStateWithLifecycle(initialValue = SearchUiSlice())
     val currentFilter = searchUiState.selectedSearchFilter
     val genres by playerViewModel.genres.collectAsStateWithLifecycle()
-    val stablePlayerState by playerViewModel.stablePlayerState.collectAsStateWithLifecycle()
+    val playbackHighlight by playerViewModel.playbackHighlightState.collectAsStateWithLifecycle()
     val favoriteSongIds by playerViewModel.favoriteSongIds.collectAsStateWithLifecycle()
     val selectedSongForInfo by playerViewModel.selectedSongForInfo.collectAsStateWithLifecycle()
     var showSongInfoBottomSheet by remember { mutableStateOf(false) }
@@ -313,7 +328,7 @@ fun SearchScreen(
 
     val searchbarCornerRadius = 28.dp
 
-    val dm = LocalMeloaMusicDarkTheme.current
+    val dm = LocalPixelPlayerDarkTheme.current
 
     val primaryContainer = MaterialTheme.colorScheme.primaryContainer
     val onPrimaryContainer = MaterialTheme.colorScheme.onPrimaryContainer
@@ -365,7 +380,7 @@ fun SearchScreen(
             ) {
                 val searchBarInputFieldColors = SearchBarDefaults.inputFieldColors(
                     focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
+                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
                     focusedContainerColor = Color.Transparent,
                     unfocusedContainerColor = Color.Transparent,
                     cursorColor = MaterialTheme.colorScheme.primary
@@ -417,12 +432,10 @@ fun SearchScreen(
                                                 searchQuery = ""
                                                 playerViewModel.updateSearchQuery("")
                                             },
-                                            modifier = Modifier
-                                                .size(48.dp)
-                                                .clip(CircleShape)
-                                                .background(
-                                                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f)
-                                                )
+                                            shapes = IconButtonDefaults.shapes(),
+                                            colors = IconButtonDefaults.iconButtonColors(
+                                                containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f)
+                                            )
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Rounded.Close,
@@ -455,28 +468,28 @@ fun SearchScreen(
                         containerColor = MaterialTheme.colorScheme.primaryContainer,
                         contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                     ),
-                    onClick = { navController.navigateSafely(Screen.Settings.route) }
+                    onClick = { navController.navigateSafely(Screen.Settings.route) },
+                    shapes = IconButtonDefaults.shapes()
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.rounded_settings_24),
-                        contentDescription = stringResource(R.string.open_settings_cd)
+                        contentDescription = stringResource(R.string.presentation_batch_d_open_settings_cd)
                     )
                 }
             }
 
-            val showGenreBrowse by remember(searchQuery) { derivedStateOf { searchQuery.isBlank() } }
+            val showGenreBrowse = searchQuery.isBlank()
+            val motionScheme = MaterialTheme.motionScheme
+            val modeSlideDistance = with(LocalDensity.current) { 32.dp.roundToPx() }
             AnimatedContent(
                 targetState = showGenreBrowse,
                 transitionSpec = {
-                    val switchingToGenre = targetState
-                    val enter = fadeIn(animationSpec = tween(durationMillis = 320, delayMillis = 70)) +
-                        slideInVertically(animationSpec = tween(durationMillis = 320)) { fullHeight ->
-                            if (switchingToGenre) -fullHeight / 10 else fullHeight / 10
-                        }
-                    val exit = fadeOut(animationSpec = tween(durationMillis = 220)) +
-                        slideOutVertically(animationSpec = tween(durationMillis = 220)) { fullHeight ->
-                            if (switchingToGenre) fullHeight / 12 else -fullHeight / 12
-                        }
+                    // Results come in from below, browsing comes back from above.
+                    val slideFrom = if (targetState) -modeSlideDistance else modeSlideDistance
+                    val enter = fadeIn(motionScheme.defaultEffectsSpec()) +
+                        slideInVertically(motionScheme.defaultSpatialSpec()) { slideFrom }
+                    val exit = fadeOut(motionScheme.fastEffectsSpec()) +
+                        slideOutVertically(motionScheme.defaultSpatialSpec()) { -slideFrom }
                     (enter togetherWith exit).using(SizeTransform(clip = false))
                 },
                 label = "search_mode_transition"
@@ -528,11 +541,7 @@ fun SearchScreen(
                         }
                     }
                 } else {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(horizontal = 16.dp)
-                    ) {
+                    Column(modifier = Modifier.fillMaxSize()) {
                         val resultSelectionCount = when {
                             isSongSelectionMode -> selectedSongs.size
                             isPlaylistSelectionMode -> selectedPlaylists.size
@@ -543,20 +552,10 @@ fun SearchScreen(
                             showSelectionActions = resultSelectionCount > 0,
                             modifier = Modifier.fillMaxWidth(),
                             filterChips = {
-                                FlowRow(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(vertical = 8.dp, horizontal = 8.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    verticalArrangement = Arrangement.spacedBy(0.dp)
-                                ) {
-                                    SearchFilterChip(SearchFilterType.ALL, currentFilter, playerViewModel)
-                                    SearchFilterChip(SearchFilterType.SONGS, currentFilter, playerViewModel)
-                                    SearchFilterChip(SearchFilterType.ALBUMS, currentFilter, playerViewModel)
-                                    SearchFilterChip(SearchFilterType.ARTISTS, currentFilter, playerViewModel)
-                                    SearchFilterChip(SearchFilterType.PLAYLISTS, currentFilter, playerViewModel)
-                                    SearchFilterChip(SearchFilterType.LYRICS, currentFilter, playerViewModel)
-                                }
+                                SearchFilterRow(
+                                    currentFilter = currentFilter,
+                                    playerViewModel = playerViewModel
+                                )
                             }
                         ) {
                             SelectionActionRow(
@@ -598,13 +597,17 @@ fun SearchScreen(
                                 },
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(vertical = 8.dp, horizontal = 8.dp)
+                                    .padding(vertical = 4.dp, horizontal = 24.dp)
                             )
                         }
-                        Box(modifier = Modifier.fillMaxSize()) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(horizontal = 16.dp)
+                        ) {
                             Crossfade(
                                 targetState = searchResults.isEmpty(),
-                                animationSpec = tween(durationMillis = 190),
+                                animationSpec = motionScheme.defaultEffectsSpec(),
                                 label = "search_results_fade"
                             ) { isEmpty ->
                                 if (isEmpty) {
@@ -623,8 +626,8 @@ fun SearchScreen(
                                                 playerViewModel.onSearchQuerySubmitted(searchQuery)
                                             }
                                         },
-                                        currentPlayingSongId = stablePlayerState.currentSong?.id,
-                                        isPlaying = stablePlayerState.isPlaying,
+                                        currentPlayingSongId = playbackHighlight.currentSongId,
+                                        isPlaying = playbackHighlight.isPlaying,
                                         onSongMoreOptionsClick = handleSongMoreOptionsClick,
                                         navController = navController,
                                         isSongSelectionMode = isSongSelectionMode,
@@ -994,15 +997,60 @@ fun SearchScreen(
     }
 }
 
+/** Turns continuous playback from search on or off; a long press explains what it does. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SearchResultSectionHeader(title: String) {
-    Text(
-        text = title,
-        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+private fun SearchContinuousPlaybackToggle(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+    val haptic = LocalHapticFeedback.current
+    TooltipBox(
+        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Below),
+        tooltip = {
+            RichTooltip(title = { Text(stringResource(R.string.search_continuous_playback)) }) {
+                Text(stringResource(R.string.search_continuous_playback_description))
+            }
+        },
+        // Stays until dismissed: the explanation takes longer to read than a tooltip normally shows.
+        state = rememberTooltipState(isPersistent = true)
+    ) {
+        FilledTonalIconToggleButton(
+            checked = checked,
+            onCheckedChange = { enabled ->
+                haptic.performHapticFeedback(
+                    if (enabled) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff
+                )
+                onCheckedChange(enabled)
+            },
+            shapes = IconButtonDefaults.toggleableShapes()
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.AllInclusive,
+                contentDescription = stringResource(R.string.search_continuous_playback)
+            )
+        }
+    }
+}
+
+@Composable
+fun SearchResultSectionHeader(
+    title: String,
+    trailingContent: (@Composable () -> Unit)? = null
+) {
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 8.dp, horizontal = 4.dp)
-    )
+            .padding(horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleLargeEmphasized,
+            modifier = Modifier
+                .weight(1f)
+                .padding(vertical = 8.dp)
+                .semantics { heading() }
+        )
+        trailingContent?.invoke()
+    }
 }
 
 @Composable
@@ -1092,39 +1140,22 @@ fun SearchHistoryListItem(
 
 @Composable
 fun EmptySearchResults(searchQuery: String, colorScheme: ColorScheme) {
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .padding(horizontal = 24.dp, vertical = 32.dp),
+        contentAlignment = Alignment.Center
     ) {
-        Icon(
-            imageVector = Icons.Rounded.Search,
-            contentDescription = stringResource(R.string.cd_no_search_results),
-            modifier = Modifier
-                .size(80.dp)
-                .padding(bottom = 16.dp),
-            tint = colorScheme.primary.copy(alpha = 0.6f)
-        )
-
-        Text(
-            text = if (searchQuery.isNotBlank()) {
+        ExpressiveEmptyState(
+            icon = rememberVectorPainter(Icons.Rounded.Search),
+            title = if (searchQuery.isNotBlank()) {
                 stringResource(R.string.search_no_results_for_query, searchQuery)
             } else {
                 stringResource(R.string.search_nothing_found)
             },
-            style = MaterialTheme.typography.titleLarge,
-            textAlign = TextAlign.Center,
-            fontWeight = FontWeight.Bold
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text(
-            text = stringResource(R.string.search_try_different_or_filters),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
-            textAlign = TextAlign.Center
+            body = stringResource(R.string.search_try_different_or_filters),
+            containerColor = colorScheme.tertiaryContainer,
+            iconTint = colorScheme.onTertiaryContainer
         )
     }
 }
@@ -1161,16 +1192,23 @@ fun SearchResultsList(
     onPlaylistSelectionToggle: (Playlist) -> Unit = {}
 ) {
     val localDensity = LocalDensity.current
-    val playerStableState by playerViewModel.stablePlayerState.collectAsStateWithLifecycle()
+    val continuousPlayback by playerViewModel.searchContinuousPlayback.collectAsStateWithLifecycle()
+    val hasCurrentSong by playerViewModel.hasCurrentSongState.collectAsStateWithLifecycle()
 
     if (results.isEmpty()) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp),
+                .padding(24.dp),
             contentAlignment = Alignment.Center
         ) {
-            Text(stringResource(R.string.search_no_results_found), style = MaterialTheme.typography.bodyLarge)
+            ExpressiveEmptyState(
+                icon = rememberVectorPainter(Icons.Rounded.Search),
+                title = stringResource(R.string.library_m3e_search_empty_title),
+                body = stringResource(R.string.search_no_results_found),
+                containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                iconTint = MaterialTheme.colorScheme.onTertiaryContainer
+            )
         }
         return
     }
@@ -1204,11 +1242,11 @@ fun SearchResultsList(
                 }
         }
     }
-    val searchQueueName = remember(searchQuery) {
-        searchQuery.trim()
-            .takeIf { it.isNotEmpty() }
-            ?.let { "Search: $it" }
-            ?: "Search Results"
+    val trimmedQuery = searchQuery.trim()
+    val searchQueueName = if (trimmedQuery.isNotEmpty()) {
+        stringResource(R.string.search_queue_name, trimmedQuery)
+    } else {
+        stringResource(R.string.search_queue_name_unnamed)
     }
     val onSongResultClick = remember(playerViewModel, onItemSelected, songResultsQueue, searchQueueName) {
         { song: Song ->
@@ -1217,7 +1255,7 @@ fun SearchResultsList(
             } else {
                 listOf(song)
             }
-            playerViewModel.showAndPlaySong(song, playbackQueue, searchQueueName)
+            playerViewModel.onSearchSongTap(song, playbackQueue, searchQueueName)
             onItemSelected()
         }
     }
@@ -1249,7 +1287,6 @@ fun SearchResultsList(
     val dragSelectSongAt: (Int) -> Song? = remember(dragSelectRows) {
         { index -> dragSelectRows.getOrNull(index) }
     }
-    val hasCurrentSong = playerStableState.currentSong.let { it != null && it != Song.emptySong() }
     // The keyboard, when open, covers the navigation bar and the mini player.
     val dragSelectBottomInset = maxOf(
         with(localDensity) { WindowInsets.ime.getBottom(this).toDp() },
@@ -1284,8 +1321,20 @@ fun SearchResultsList(
             val itemsForSection = groupedResults[filterType] ?: emptyList()
 
             if (itemsForSection.isNotEmpty()) {
-                item(key = "header_${filterType.name}") {
-                    SearchResultSectionHeader(title = stringResource(searchFilterLabelRes(filterType)))
+                item(key = "header_${filterType.name}", contentType = "search_section_header") {
+                    SearchResultSectionHeader(
+                        title = stringResource(searchFilterLabelRes(filterType)),
+                        trailingContent = if (filterType == SearchFilterType.SONGS) {
+                            {
+                                SearchContinuousPlaybackToggle(
+                                    checked = continuousPlayback,
+                                    onCheckedChange = playerViewModel::setSearchContinuousPlayback
+                                )
+                            }
+                        } else {
+                            null
+                        }
+                    )
                 }
 
                 items(
@@ -1390,10 +1439,14 @@ fun SearchResultsList(
                             }
 
                             is SearchResultItem.PlaylistItem -> {
-                                val playlistSongs by remember(item.playlist.songIds, playerViewModel) {
-                                    playerViewModel.observeSongs(item.playlist.songIds)
+                                val previewSongIds = remember(item.playlist.songIds) {
+                                    item.playlist.songIds.take(4)
+                                }
+                                val playlistSongs by remember(previewSongIds, playerViewModel) {
+                                    playerViewModel.observeSongs(previewSongIds)
                                         .map { it.toImmutableList() }
                                 }.collectAsStateWithLifecycle(initialValue = persistentListOf())
+                                val emptyPlaylistMessage = stringResource(R.string.presentation_batch_b_playlist_empty_title)
                                 val coroutineScope = rememberCoroutineScope()
                                 val onPlayClick: () -> Unit = {
                                     coroutineScope.launch {
@@ -1404,9 +1457,9 @@ fun SearchResultsList(
                                                 songs.first(),
                                                 item.playlist.name
                                             )
-                                            if (playerStableState.isShuffleEnabled) playerViewModel.toggleShuffle()
+                                            if (playerViewModel.stablePlayerState.value.isShuffleEnabled) playerViewModel.toggleShuffle()
                                         } else {
-                                            playerViewModel.sendToast("Empty playlist")
+                                            playerViewModel.sendToast(emptyPlaylistMessage)
                                         }
                                         onItemSelected()
                                     }
@@ -1440,7 +1493,6 @@ fun SearchResultsList(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchResultAlbumItem(
     album: Album,
@@ -1465,7 +1517,7 @@ fun SearchResultAlbumItem(
         )
     }
 
-    val selectionScale by animateSelectionScale(isSelected)
+    val selectionScale = animateSelectionScale(isSelected)
     val selectionBorderWidth by animateSelectionBorderWidth(isSelected)
 
     Card(
@@ -1526,7 +1578,7 @@ fun SearchResultAlbumItem(
                 FilledIconButton(
                     onClick = onPlayClick,
                     modifier = Modifier.size(40.dp),
-                    shape = CircleShape,
+                    shapes = IconButtonDefaults.shapes(),
                     colors = IconButtonDefaults.filledIconButtonColors(
                         containerColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.8f),
                         contentColor = MaterialTheme.colorScheme.onSecondary
@@ -1545,7 +1597,6 @@ fun SearchResultAlbumItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchResultArtistItem(
     artist: Artist,
@@ -1617,7 +1668,7 @@ fun SearchResultArtistItem(
             FilledIconButton(
                 onClick = onPlayClick,
                 modifier = Modifier.size(40.dp),
-                shape = CircleShape,
+                shapes = IconButtonDefaults.shapes(),
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.8f),
                     contentColor = MaterialTheme.colorScheme.onTertiary
@@ -1629,7 +1680,6 @@ fun SearchResultArtistItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchResultPlaylistItem(
     playlist: Playlist,
@@ -1655,7 +1705,7 @@ fun SearchResultPlaylistItem(
         )
     }
 
-    val selectionScale by animateSelectionScale(isSelected)
+    val selectionScale = animateSelectionScale(isSelected)
     val selectionBorderWidth by animateSelectionBorderWidth(isSelected)
 
     Card(
@@ -1707,7 +1757,7 @@ fun SearchResultPlaylistItem(
                 FilledIconButton(
                     onClick = onPlayClick,
                     modifier = Modifier.size(40.dp),
-                    shape = CircleShape,
+                    shapes = IconButtonDefaults.shapes(),
                     colors = IconButtonDefaults.filledIconButtonColors(
                         containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.8f),
                         contentColor = MaterialTheme.colorScheme.onPrimary
@@ -1729,20 +1779,20 @@ fun SearchResultPlaylistItem(
 @Composable
 private fun animateSelectionScale(isSelected: Boolean): State<Float> = animateFloatAsState(
     targetValue = if (isSelected) 0.98f else 1f,
-    animationSpec = tween(durationMillis = 200),
+    animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
     label = "searchSelectionScale"
 )
 
 @Composable
 private fun animateSelectionBorderWidth(isSelected: Boolean): State<Dp> = animateDpAsState(
     targetValue = if (isSelected) 2.dp else 0.dp,
-    animationSpec = tween(durationMillis = 200),
+    animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
     label = "searchSelectionBorder"
 )
 
 private fun Modifier.searchResultSelection(
     shape: Shape,
-    scale: Float,
+    scale: State<Float>,
     borderWidth: Dp,
     borderColor: Color,
     isSelected: Boolean,
@@ -1751,7 +1801,10 @@ private fun Modifier.searchResultSelection(
     onLongPress: () -> Unit,
     onSelectionToggle: () -> Unit
 ): Modifier = this
-    .scale(scale)
+    .graphicsLayer {
+        scaleX = scale.value
+        scaleY = scale.value
+    }
     .then(if (isSelected) Modifier.border(borderWidth, borderColor, shape) else Modifier)
     .clip(shape)
     .combinedClickable(
@@ -1783,8 +1836,41 @@ private fun SearchSelectionBadge(
     }
 }
 
+/** The filter chips in one scrolling row, which keeps the selected chip in view. */
+@Composable
+private fun SearchFilterRow(
+    currentFilter: SearchFilterType,
+    playerViewModel: PlayerViewModel,
+    modifier: Modifier = Modifier
+) {
+    val listState = rememberLazyListState()
+    val scrollSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+    LaunchedEffect(currentFilter) {
+        // The selected chip gains a check icon; its new width is only known after the next layout.
+        withFrameNanos { }
+        val index = currentFilter.ordinal
+        fun selectedChip() = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }
+        if (selectedChip() == null) listState.scrollToItem(index)
+        val chip = selectedChip() ?: return@LaunchedEffect
+        val layoutInfo = listState.layoutInfo
+        val contentWidth = layoutInfo.viewportEndOffset - layoutInfo.afterContentPadding
+        // Centred, so the chips on both sides stay reachable; the row stops at its ends.
+        listState.animateScrollBy(chip.offset + (chip.size - contentWidth) / 2f, scrollSpec)
+    }
+    LazyRow(
+        state = listState,
+        modifier = modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = 24.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        items(SearchFilterType.entries, key = { it.name }, contentType = { "search_filter" }) { filterType ->
+            SearchFilterChip(filterType, currentFilter, playerViewModel)
+        }
+    }
+}
+
 @androidx.annotation.OptIn(UnstableApi::class)
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SearchFilterChip(
     filterType: SearchFilterType,
@@ -1808,7 +1894,7 @@ fun SearchFilterChip(
         if (selected) {
             Icon(
                 painter = painterResource(R.drawable.rounded_check_circle_24),
-                contentDescription = stringResource(R.string.cd_selected),
+                contentDescription = stringResource(R.string.presentation_batch_g_cd_selected),
                 modifier = Modifier.size(FilterChipDefaults.IconSize)
             )
             Spacer(Modifier.width(8.dp))
@@ -1821,11 +1907,11 @@ fun SearchFilterChip(
  * The filter chips above the search results, or the selection actions in their place while
  * results are selected.
  *
- * The header keeps the height of the taller of the two either way. The chips can wrap to two
- * rows while the actions take one, and a header that shrank as a long press started a selection
- * would pull the results up under the finger, so the drag that follows the long press would
- * start on the row below. Both stay composed so both can be measured; only the one shown is
- * placed, so the other is neither drawn nor reachable by touch, focus or accessibility.
+ * The header keeps the height of the taller of the two either way: a header that changed height
+ * as a long press started a selection would move the results under the finger, so the drag that
+ * follows the long press would start on another row. Both stay composed so both can be measured;
+ * only the one shown is placed, so the other is neither drawn nor reachable by touch, focus or
+ * accessibility.
  */
 @Composable
 internal fun SearchResultsHeader(

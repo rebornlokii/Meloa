@@ -1,6 +1,7 @@
 package com.meloa.music.presentation.components.scoped
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -8,6 +9,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.util.lerp
 import com.meloa.music.data.model.Song
 import com.meloa.music.data.preferences.ThemePreference
@@ -29,13 +32,15 @@ import com.meloa.music.ui.theme.withAmoledSurfaces
  * reading directly from the [Animatable] expansion fraction during the draw phase.
  * This eliminates per-frame recomposition that the old [Transition]-based approach caused.
  */
+@Stable
 internal data class SheetThemeState(
     val albumColorScheme: ColorScheme,
     val miniPlayerScheme: ColorScheme,
     val isPreparingPlayback: Boolean,
-    val miniReadyAlpha: Float,
-    val miniAppearScale: Float,
-    val playerAreaBackground: Color
+    val miniAppearProgress: Animatable<Float, AnimationVector1D>,
+    val playerAreaBackground: Color,
+    /** What [playerAreaBackground] is animating to. */
+    val targetPlayerAreaBackground: Color
 )
 
 internal fun resolvePlayerSheetTargetScheme(
@@ -44,6 +49,7 @@ internal fun resolvePlayerSheetTargetScheme(
     currentSongActiveScheme: ColorScheme?,
     lastAlbumScheme: ColorScheme?,
     systemColorScheme: ColorScheme,
+    isDarkTheme: Boolean,
     isAmoledTheme: Boolean = false,
 ): ColorScheme {
     val base = when {
@@ -52,8 +58,20 @@ internal fun resolvePlayerSheetTargetScheme(
         lastAlbumScheme != null -> lastAlbumScheme
         else -> systemColorScheme
     }
-    return if (isAmoledTheme) base.withAmoledSurfaces() else base
+    val themed = if (isDarkTheme) base.withDarkPlayerBackground() else base
+    return if (isAmoledTheme) themed.withAmoledSurfaces() else themed
 }
+
+/**
+ * The player fills the screen with primaryContainer. In a grayscale Material scheme that role is
+ * light gray with black text even in the dark theme, so a neutral dark role takes its place.
+ */
+private fun ColorScheme.withDarkPlayerBackground(): ColorScheme =
+    if (primaryContainer.luminance() <= onPrimaryContainer.luminance()) {
+        this
+    } else {
+        copy(primaryContainer = surfaceVariant, onPrimaryContainer = onSurface)
+    }
 
 @Composable
 internal fun rememberSheetThemeState(
@@ -116,6 +134,7 @@ internal fun rememberSheetThemeState(
         currentSongActiveScheme,
         lastAlbumSchemeSnapshot,
         systemColorScheme,
+        isDarkTheme,
         isAmoledTheme
     ) {
         resolvePlayerSheetTargetScheme(
@@ -124,14 +143,13 @@ internal fun rememberSheetThemeState(
             currentSongActiveScheme = currentSongActiveScheme,
             lastAlbumScheme = lastAlbumSchemeSnapshot,
             systemColorScheme = systemColorScheme,
+            isDarkTheme = isDarkTheme,
             isAmoledTheme = isAmoledTheme
         )
     }
 
-    val rawMiniPlayerScheme = rawAlbumColorScheme
-
     val albumColorScheme = rememberBatchAnimatedColorScheme(rawAlbumColorScheme)
-    val miniPlayerScheme = rememberBatchAnimatedColorScheme(rawMiniPlayerScheme)
+    val miniPlayerScheme = albumColorScheme
 
     val miniAppearProgress = remember { Animatable(0f) }
     LaunchedEffect(currentSong?.id) {
@@ -145,17 +163,15 @@ internal fun rememberSheetThemeState(
         }
     }
 
-    val miniReadyAlpha = miniAppearProgress.value
-    val miniAppearScale = lerp(0.985f, 1f, miniAppearProgress.value)
     val playerAreaBackground = miniPlayerScheme.primaryContainer
 
     return SheetThemeState(
         albumColorScheme = albumColorScheme,
         miniPlayerScheme = miniPlayerScheme,
         isPreparingPlayback = isPreparingPlayback,
-        miniReadyAlpha = miniReadyAlpha,
-        miniAppearScale = miniAppearScale,
-        playerAreaBackground = playerAreaBackground
+        miniAppearProgress = miniAppearProgress,
+        playerAreaBackground = playerAreaBackground,
+        targetPlayerAreaBackground = rawAlbumColorScheme.primaryContainer
     )
 }
 

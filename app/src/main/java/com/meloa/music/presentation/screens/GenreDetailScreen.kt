@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -61,7 +60,14 @@ import com.meloa.music.data.model.Song
 import com.meloa.music.data.offline.CloudOfflineRepository
 import com.meloa.music.data.preferences.AlbumArtPaletteStyle
 import com.meloa.music.presentation.components.AutoScrollingTextOnDemand
+import com.meloa.music.presentation.components.CollectionShuffleButton
+import com.meloa.music.presentation.components.HeroPlayState
+import com.meloa.music.presentation.components.expressive.CollectionPlaySplitButton
+import com.meloa.music.presentation.components.expressive.LocateCurrentSongButton
+import com.meloa.music.presentation.components.expressive.rememberCollectionPlayMenuActions
+import com.meloa.music.presentation.components.expressive.rememberCollectionRadioStarter
 import com.meloa.music.presentation.components.EditMultipleSongsSheet
+import com.meloa.music.presentation.components.ExpressiveBackButton
 import com.meloa.music.presentation.components.ExpressiveTopBarContent
 import com.meloa.music.presentation.components.ExpressiveScrollBar
 import com.meloa.music.presentation.components.GenreSortBottomSheet
@@ -85,9 +91,10 @@ import com.meloa.music.presentation.viewmodel.SortOption
 import com.meloa.music.presentation.viewmodel.SectionData
 import com.meloa.music.presentation.viewmodel.AlbumData
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
+import com.meloa.music.presentation.viewmodel.PlaybackQueueSource
 import com.meloa.music.presentation.viewmodel.StablePlayerState
 import com.meloa.music.presentation.viewmodel.UNKNOWN_GENRE_ID
-import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
+import com.meloa.music.ui.theme.LocalPixelPlayerDarkTheme
 import com.meloa.music.ui.theme.LocalShowScrollbar
 import com.meloa.music.utils.GenreParser
 import com.meloa.music.utils.formatDuration
@@ -102,7 +109,7 @@ import androidx.compose.ui.res.stringResource
 import kotlinx.collections.immutable.toImmutableList
 
 @androidx.annotation.OptIn(UnstableApi::class)
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun GenreDetailScreen(
     navController: NavHostController,
@@ -114,7 +121,8 @@ fun GenreDetailScreen(
     cloudDownloadsViewModel: CloudDownloadsViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val stablePlayerState by playerViewModel.stablePlayerState.collectAsStateWithLifecycle()
+    val playbackHighlightState = playerViewModel.playbackHighlightState.collectAsStateWithLifecycle()
+    val isMiniPlayerVisible by playerViewModel.hasCurrentSongState.collectAsStateWithLifecycle()
     val favoriteSongIds by playerViewModel.favoriteSongIds.collectAsStateWithLifecycle()
     val swipeToQueue = rememberSwipeToQueue(playerViewModel)
     val playlistUiState by playlistViewModel.uiState.collectAsStateWithLifecycle()
@@ -181,7 +189,7 @@ fun GenreDetailScreen(
     }
 
     val density = LocalDensity.current
-    val darkMode = LocalMeloaMusicDarkTheme.current
+    val darkMode = LocalPixelPlayerDarkTheme.current
 
     val coroutineScope = rememberCoroutineScope()
     val lazyListState = rememberLazyListState()
@@ -292,12 +300,13 @@ fun GenreDetailScreen(
             }
     }
     val genreDisplayName = themeGenre?.name ?: uiState.genre?.name ?: initialDisplayName
-    val genreShuffleLabel = stringResource(R.string.genre_shuffle_label, genreDisplayName)
+    val genreShuffleLabel = stringResource(R.string.presentation_batch_b_genre_shuffle_label, genreDisplayName)
     val genreFastScrollLabelProvider = remember(uiState.flattenedItems, uiState.sortOption) {
         { index: Int ->
             genreFastScrollLabel(
                 items = uiState.flattenedItems,
-                index = index,
+                // The play actions row sits above the genre's items.
+                index = (index - GenrePlayActionsItemCount).coerceAtLeast(0),
                 sortOption = uiState.sortOption
             )
         }
@@ -310,6 +319,7 @@ fun GenreDetailScreen(
     var showSongOptionsSheet by remember { mutableStateOf<Song?>(null) }
     var showPlaylistBottomSheet by remember { mutableStateOf(false) }
     var playlistSheetSongs by remember { mutableStateOf<ImmutableList<Song>>(persistentListOf()) }
+    val startCollectionRadio = rememberCollectionRadioStarter(playerViewModel)
     var showQuickFillDialog by remember { mutableStateOf(false) }
 
     val isUnknownGenre = remember(decodedGenreId) {
@@ -321,7 +331,6 @@ fun GenreDetailScreen(
     val genrePaletteStyle by playerViewModel.albumArtPaletteStyle.collectAsStateWithLifecycle(
         initialValue = AlbumArtPaletteStyle.default
     )
-    val isMiniPlayerVisible = stablePlayerState.currentSong != null
     val fabBottomPadding by animateDpAsState(
         targetValue = if (isMiniPlayerVisible) MiniPlayerHeight + systemNavBarInset + 16.dp else systemNavBarInset + 16.dp,
         label = "fabPadding"
@@ -345,7 +354,6 @@ fun GenreDetailScreen(
                 .nestedScroll(nestedScrollConnection)
                 .background(MaterialTheme.colorScheme.background)
         ) {
-            val currentTopBarHeightDp = with(density) { topBarHeight.value.toDp() }
             val displayItems = if (isTransitionFinished || uiState.flattenedItems.size < 20) {
                 uiState.flattenedItems
             } else {
@@ -353,8 +361,34 @@ fun GenreDetailScreen(
             }
             // Headers, spacers and dividers share the list with the songs but are not selectable.
             val dragSelectSongAt: (Int) -> Song? = remember(displayItems) {
-                { index -> (displayItems.getOrNull(index) as? GenreDetailListItem.SongItem)?.song }
+                { index ->
+                    (displayItems.getOrNull(index - GenrePlayActionsItemCount) as? GenreDetailListItem.SongItem)?.song
+                }
             }
+            val genreSongs = uiState.sortedSongs
+            val genreSongIds = remember(genreSongs) { genreSongs.mapTo(HashSet()) { it.id } }
+            val genrePlayState by remember(genreSongIds, playbackHighlightState) {
+                derivedStateOf {
+                    val highlight = playbackHighlightState.value
+                    val playingSongId = highlight.currentSongId
+                    when {
+                        playingSongId == null || playingSongId !in genreSongIds -> HeroPlayState.Idle
+                        highlight.isPlaying -> HeroPlayState.Playing
+                        else -> HeroPlayState.Paused
+                    }
+                }
+            }
+            val genreMenuActions = rememberCollectionPlayMenuActions(
+                onPlayNext = { if (genreSongs.isNotEmpty()) playerViewModel.addSelectedAsNext(genreSongs) },
+                onAddToQueue = { if (genreSongs.isNotEmpty()) playerViewModel.addSelectedToQueue(genreSongs) },
+                onStartRadio = { startCollectionRadio(genreSongs, genreDisplayName) },
+                onAddToPlaylist = {
+                    if (genreSongs.isNotEmpty()) {
+                        playlistSheetSongs = genreSongs.toImmutableList()
+                        showPlaylistBottomSheet = true
+                    }
+                }
+            )
 
             LazyColumn(
                 state = lazyListState,
@@ -386,6 +420,53 @@ fun GenreDetailScreen(
                         }
                     )
             ) {
+                item(key = "genre_play_actions", contentType = "genre_play_actions") {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        val playbackEnabled = !isSelectionMode && genreSongs.isNotEmpty()
+                        CollectionShuffleButton(
+                            onClick = {
+                                if (genreSongs.isNotEmpty()) {
+                                    playerViewModel.playSongsShuffled(
+                                        songsToPlay = genreSongs,
+                                        queueName = genreShuffleLabel,
+                                        startAtZero = true,
+                                        source = PlaybackQueueSource.Genre(decodedGenreId)
+                                    )
+                                }
+                            },
+                            enabled = playbackEnabled,
+                            modifier = Modifier
+                                .width(76.dp)
+                                .height(56.dp)
+                        )
+                        CollectionPlaySplitButton(
+                            playState = genrePlayState,
+                            onPlay = {
+                                if (genrePlayState != HeroPlayState.Idle) {
+                                    playerViewModel.playPause()
+                                } else {
+                                    genreSongs.firstOrNull()?.let { first ->
+                                        playerViewModel.showAndPlaySong(
+                                            first,
+                                            genreSongs,
+                                            genreDisplayName,
+                                            source = PlaybackQueueSource.Genre(decodedGenreId)
+                                        )
+                                    }
+                                }
+                            },
+                            menuActions = genreMenuActions,
+                            enabled = playbackEnabled,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
                 items(
                     items = displayItems,
                     key = { it.key },
@@ -400,16 +481,26 @@ fun GenreDetailScreen(
                                 album = item.album,
                                 useArtistStyle = item.useArtistStyle,
                                 onSongClick = { song ->
-                                    playerViewModel.showAndPlaySong(song, uiState.sortedSongs, genreDisplayName)
+                                    playerViewModel.onSongListTap(
+                                        song,
+                                        uiState.sortedSongs,
+                                        genreDisplayName,
+                                        source = PlaybackQueueSource.Genre(decodedGenreId)
+                                    )
                                 }
                             )
                         }
                         is GenreDetailListItem.SongItem -> {
                             GenreSongItemWrapper(
                                 item = item,
-                                stablePlayerState = stablePlayerState,
+                                playbackHighlightState = playbackHighlightState,
                                 onSongClick = { song ->
-                                    playerViewModel.showAndPlaySong(song, uiState.sortedSongs, genreDisplayName)
+                                    playerViewModel.onSongListTap(
+                                        song,
+                                        uiState.sortedSongs,
+                                        genreDisplayName,
+                                        source = PlaybackQueueSource.Genre(decodedGenreId)
+                                    )
                                 },
                                 onMoreOptionsClick = { song -> showSongOptionsSheet = song },
                                 onSwipeToQueue = swipeToQueue,
@@ -460,10 +551,11 @@ fun GenreDetailScreen(
                 )
             }
 
-            GenreCollapsibleTopBar(
+            GenreCollapsibleTopBarHost(
                 title = genreDisplayName,
-                collapseFraction = collapseFraction,
-                headerHeight = currentTopBarHeightDp,
+                topBarHeight = topBarHeight,
+                minTopBarHeightPx = minTopBarHeightPx,
+                maxTopBarHeightPx = maxTopBarHeightPx,
                 onBackPressed = { navController.popBackStack() },
                 startColor = startColor,
                 contentColor = contentColor,
@@ -528,6 +620,29 @@ fun GenreDetailScreen(
                 }
             }
 
+            val playingItemIndex by remember(displayItems, playbackHighlightState) {
+                derivedStateOf {
+                    val playingSongId = playbackHighlightState.value.currentSongId
+                    if (playingSongId == null) {
+                        -1
+                    } else {
+                        displayItems.indexOfFirst {
+                            it is GenreDetailListItem.SongItem && it.song.id == playingSongId
+                        }.let { if (it < 0) -1 else it + GenrePlayActionsItemCount }
+                    }
+                }
+            }
+            LocateCurrentSongButton(
+                listState = lazyListState,
+                targetIndex = playingItemIndex,
+                enabled = !isSelectionMode,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    // Stacked over the options FAB, centred on it.
+                    .padding(bottom = fabBottomPadding + 26.dp + 80.dp + 12.dp, end = 36.dp)
+                    .zIndex(10f)
+            )
+
             if (showSortSheet) {
                 GenreSortBottomSheet(
                     onDismiss = { showSortSheet = false },
@@ -541,7 +656,8 @@ fun GenreDetailScreen(
                             playerViewModel.playSongsShuffled(
                                 songsToPlay = uiState.sortedSongs,
                                 queueName = genreShuffleLabel,
-                                startAtZero = true
+                                startAtZero = true,
+                                source = PlaybackQueueSource.Genre(decodedGenreId)
                             )
                             showSortSheet = false
                         }
@@ -558,7 +674,7 @@ fun GenreDetailScreen(
                                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
                                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                                 ),
-                                shape = racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape(16.dp, 60)
+                                shapes = ButtonDefaults.shapesFor(56.dp)
                             ) {
                                 Icon(Icons.Rounded.AutoFixHigh, contentDescription = null)
                                 Spacer(modifier = Modifier.width(8.dp))
@@ -606,7 +722,12 @@ fun GenreDetailScreen(
                         },
                         onDismiss = { showSongOptionsSheet = null },
                         onPlaySong = {
-                            playerViewModel.showAndPlaySong(song, uiState.sortedSongs, genreDisplayName)
+                            playerViewModel.showAndPlaySong(
+                                song,
+                                uiState.sortedSongs,
+                                genreDisplayName,
+                                source = PlaybackQueueSource.Genre(decodedGenreId)
+                            )
                             showSongOptionsSheet = null
                         },
                         onAddToQueue = {
@@ -784,6 +905,9 @@ fun GenreDetailScreen(
     }
 }
 
+/** Rows above the genre's own items: the shuffle + play split button row. */
+private const val GenrePlayActionsItemCount = 1
+
 private fun genreFastScrollLabel(
     items: List<GenreDetailListItem>,
     index: Int,
@@ -876,19 +1000,15 @@ fun GenreCollapsibleTopBar(
         )
 
         Box(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
-             FilledIconButton(
+            ExpressiveBackButton(
+                onClick = onBackPressed,
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(start = 12.dp, top = 4.dp)
                     .zIndex(10f),
-                onClick = onBackPressed,
-                colors = IconButtonDefaults.filledIconButtonColors(
-                    containerColor = animatedContentColor.copy(alpha = 0.1f),
-                    contentColor = animatedContentColor
-                )
-            ) {
-                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.auth_cd_back), tint = animatedContentColor)
-            }
+                containerColor = animatedContentColor.copy(alpha = 0.1f),
+                contentColor = animatedContentColor
+            )
 
             ExpressiveTopBarContent(
                 title = title,
@@ -919,10 +1039,12 @@ fun GenreArtistHeader(
     }
 
     val context = LocalContext.current
-    val imageRequest = remember(artistImageUrl) {
+    val avatarSizePx = with(LocalDensity.current) { 48.dp.roundToPx().coerceAtLeast(1) }
+    val imageRequest = remember(context, artistImageUrl, avatarSizePx) {
         if (!artistImageUrl.isNullOrEmpty()) {
             ImageRequest.Builder(context)
                 .data(artistImageUrl)
+                .size(avatarSizePx)
                 .crossfade(true)
                 .build()
         } else null
@@ -1062,9 +1184,40 @@ fun GenreAlbumHeader(
 }
 
 @Composable
+private fun GenreCollapsibleTopBarHost(
+    title: String,
+    topBarHeight: Animatable<Float, AnimationVector1D>,
+    minTopBarHeightPx: Float,
+    maxTopBarHeightPx: Float,
+    onBackPressed: () -> Unit,
+    startColor: Color,
+    contentColor: Color,
+    containerColor: Color,
+    collapsedContentColor: Color
+) {
+    val density = LocalDensity.current
+    val currentTopBarHeightDp = with(density) { topBarHeight.value.toDp() }
+    val collapseFraction = remember(minTopBarHeightPx, maxTopBarHeightPx) {
+        derivedStateOf {
+            1f - ((topBarHeight.value - minTopBarHeightPx) / (maxTopBarHeightPx - minTopBarHeightPx)).coerceIn(0f, 1f)
+        }
+    }.value
+    GenreCollapsibleTopBar(
+        title = title,
+        collapseFraction = collapseFraction,
+        headerHeight = currentTopBarHeightDp,
+        onBackPressed = onBackPressed,
+        startColor = startColor,
+        contentColor = contentColor,
+        containerColor = containerColor,
+        collapsedContentColor = collapsedContentColor
+    )
+}
+
+@Composable
 fun GenreSongItemWrapper(
     item: com.meloa.music.presentation.viewmodel.GenreDetailListItem.SongItem,
-    stablePlayerState: StablePlayerState,
+    playbackHighlightState: State<com.meloa.music.presentation.viewmodel.PlaybackHighlightState>,
     onSongClick: (Song) -> Unit,
     onMoreOptionsClick: (Song) -> Unit,
     onSwipeToQueue: ((Song) -> Unit)? = null,
@@ -1111,8 +1264,15 @@ fun GenreSongItemWrapper(
         Column {
             if (!isFirstInAlbum) Spacer(Modifier.height(2.dp))
             
-            val isCurrent = stablePlayerState.currentSong?.id == song.id
-            val isPlaying = stablePlayerState.isPlaying
+            val isCurrent by remember(song.id, playbackHighlightState) {
+                derivedStateOf { playbackHighlightState.value.currentSongId == song.id }
+            }
+            val isPlaying by remember(song.id, playbackHighlightState) {
+                derivedStateOf {
+                    val h = playbackHighlightState.value
+                    h.currentSongId == song.id && h.isPlaying
+                }
+            }
 
             EnhancedSongListItem(
                  song = song,

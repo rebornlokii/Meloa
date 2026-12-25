@@ -53,7 +53,6 @@ import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.SelectableDropdownMenuItem
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MediumExtendedFloatingActionButton
@@ -98,9 +97,9 @@ import androidx.compose.ui.text.style.TextGeometricTransform
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.meloa.music.R
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.meloa.music.presentation.screens.TabAnimation
@@ -112,7 +111,6 @@ import java.io.File
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun FileExplorerDialog(
     visible: Boolean,
@@ -189,7 +187,6 @@ fun FileExplorerDialog(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun FileExplorerContent(
     currentPath: File,
@@ -210,7 +207,7 @@ fun FileExplorerContent(
     onStorageSelected: (Int) -> Unit,
     onDone: () -> Unit,
     onDismiss: () -> Unit,
-    title: String = "Excluded folders",
+    title: String = stringResource(R.string.setup_excluded_folders_title),
     leadingContent: @Composable (() -> Unit)? = null,
     /** Replaces the default close button — a hosting screen passes a back arrow here. */
     navigationIcon: @Composable (() -> Unit)? = null,
@@ -267,20 +264,11 @@ fun FileExplorerContent(
             isLoading || isPriming || !isReady || !isCurrentDirectoryResolved
         )
     }
-    val loadingMessage = remember(isPriming, isReady) {
-        if (isPriming || !isReady) {
-            "Preparing folders…"
-        } else {
-            "Loading folders…"
-        }
-    }
-    val loadingHint = remember(isPriming, isReady) {
-        if (isPriming || !isReady) {
-            "This can take a moment while Meloa Music scans the available subfolders."
-        } else {
-            null
-        }
-    }
+    val isPreparing = isPriming || !isReady
+    val loadingMessage = stringResource(
+        if (isPreparing) R.string.file_explorer_preparing else R.string.file_explorer_loading
+    )
+    val loadingHint = if (isPreparing) stringResource(R.string.file_explorer_preparing_hint) else null
 
     Scaffold(
         modifier = modifier,
@@ -288,13 +276,10 @@ fun FileExplorerContent(
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
-                    Text(
+                    SheetTitle(
                         text = title,
-                        fontFamily = RoundedSans,
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontSize = 22.sp,
-                        ),
-                        color = MaterialTheme.colorScheme.onSurface,
+                        textAlign = TextAlign.Center,
+                        contentPadding = PaddingValues(0.dp)
                     )
                 },
                 navigationIcon = {
@@ -304,6 +289,7 @@ fun FileExplorerContent(
                         FilledIconButton(
                             modifier = Modifier.padding(start = 6.dp),
                             onClick = onDismiss,
+                            shapes = IconButtonDefaults.shapes(),
                             colors = IconButtonDefaults.filledIconButtonColors(
                                 containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
                                 contentColor = MaterialTheme.colorScheme.onSurface
@@ -311,7 +297,7 @@ fun FileExplorerContent(
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Close,
-                                contentDescription = stringResource(R.string.file_explorer_cd_close)
+                                contentDescription = stringResource(R.string.presentation_batch_g_file_explorer_cd_close)
                             )
                         }
                     }
@@ -322,6 +308,7 @@ fun FileExplorerContent(
                         onClick = {
                             if (isShowingAllFolders) onRequestAllFolders(true) else onRefresh()
                         },
+                        shapes = IconButtonDefaults.shapes(),
                         colors = IconButtonDefaults.filledIconButtonColors(
                             containerColor = MaterialTheme.colorScheme.secondaryContainer,
                             contentColor = MaterialTheme.colorScheme.onSecondaryContainer
@@ -329,7 +316,7 @@ fun FileExplorerContent(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Refresh,
-                            contentDescription = stringResource(R.string.file_explorer_cd_refresh)
+                            contentDescription = stringResource(R.string.presentation_batch_g_file_explorer_cd_refresh)
                         )
                     }
                 }
@@ -346,11 +333,11 @@ fun FileExplorerContent(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Done,
-                    contentDescription = stringResource(R.string.file_explorer_cd_done),
+                    contentDescription = stringResource(R.string.presentation_batch_g_file_explorer_cd_done),
                     tint = MaterialTheme.colorScheme.onTertiaryContainer
                 )
                 Spacer(modifier = Modifier.width(10.dp))
-                Text(text = stringResource(R.string.file_explorer_done))
+                Text(text = stringResource(R.string.presentation_batch_g_file_explorer_done))
             }
         }
     ) { innerPadding ->
@@ -379,14 +366,15 @@ fun FileExplorerContent(
                     divider = {}
                 ) {
                     availableStorages.forEachIndexed { index, storage ->
+                        val storageLabel = stringResource(storage.labelRes, storage.labelNumber)
                         TabAnimation(
                             index = index,
-                            title = storage.displayName,
+                            title = storageLabel,
                             selectedIndex = safeSelectedStorageIndex,
                             onClick = { onStorageSelected(index) }
                         ) {
                             Text(
-                                text = storage.displayName,
+                                text = storageLabel,
                                 fontWeight = FontWeight.Bold,
                                 maxLines = 1,
                                 fontFamily = RoundedSans
@@ -397,7 +385,7 @@ fun FileExplorerContent(
             }
 
             Text(
-                text = stringResource(R.string.file_explorer_hint),
+                text = stringResource(R.string.presentation_batch_g_file_explorer_hint),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -458,7 +446,7 @@ fun FileExplorerContent(
                             supportingText = loadingHint
                         )
 
-                        children.isEmpty() -> ExplorerEmptyState(text = stringResource(R.string.file_explorer_empty_folders))
+                        children.isEmpty() -> ExplorerEmptyState(text = stringResource(R.string.presentation_batch_g_file_explorer_empty_folders))
 
                         else -> {
                             LazyColumn(
@@ -477,7 +465,7 @@ fun FileExplorerContent(
                                 verticalArrangement = Arrangement.spacedBy(10.dp),
                                 state = listState
                             ) {
-                                items(children, key = { it.file.absolutePath }) { directoryEntry ->
+                                items(children, key = { it.file.absolutePath }, contentType = { "directory_entry" }) { directoryEntry ->
                                     val displayCount = directoryEntry.totalAudioCount
 
                                     FileExplorerItem(
@@ -531,8 +519,8 @@ private fun FileExplorerModeSwitcher(
     modifier: Modifier = Modifier
 ) {
     val tabs = listOf(
-        stringResource(R.string.file_explorer_mode_folders),
-        stringResource(R.string.file_explorer_mode_all_subfolders)
+        stringResource(R.string.presentation_batch_g_file_explorer_mode_folders),
+        stringResource(R.string.presentation_batch_g_file_explorer_mode_all_subfolders)
     )
     val selectedIndex = if (showAllFolders) 1 else 0
     // Connected Material 3 Expressive button group, so the two modes read as one control.
@@ -610,11 +598,11 @@ private fun AllFoldersList(
 ) {
     when {
         folders.isEmpty() && isLoading -> ExplorerLoadingState(
-            message = stringResource(R.string.file_explorer_loading_all_subfolders)
+            message = stringResource(R.string.presentation_batch_g_file_explorer_loading_all_subfolders)
         )
 
         folders.isEmpty() -> ExplorerEmptyState(
-            text = stringResource(R.string.file_explorer_empty_folders)
+            text = stringResource(R.string.presentation_batch_g_file_explorer_empty_folders)
         )
 
         else -> LazyColumn(
@@ -628,7 +616,7 @@ private fun AllFoldersList(
             verticalArrangement = Arrangement.spacedBy(10.dp),
             state = listState
         ) {
-            items(folders, key = { it.canonicalPath }) { directoryEntry ->
+            items(folders, key = { it.canonicalPath }, contentType = { "folder_entry" }) { directoryEntry ->
                 FileExplorerItem(
                     file = directoryEntry.file,
                     audioCount = directoryEntry.directAudioCount,
@@ -789,10 +777,9 @@ private fun FileExplorerItem(
             ) {
                 Text(
                     text = when {
-                        audioCount < 0 -> "Scanning..."
-                        audioCount == 1 -> "1 song"
-                        audioCount > 99 -> "99+ songs"
-                        else -> "$audioCount songs"
+                        audioCount < 0 -> stringResource(R.string.presentation_batch_g_artist_rescan_scanning)
+                        audioCount > 99 -> stringResource(R.string.file_explorer_song_count_over_99)
+                        else -> pluralStringResource(R.plurals.song_count, audioCount, audioCount)
                     },
                     style = MaterialTheme.typography.labelMedium,
                     color = badgeColor,
@@ -860,11 +847,9 @@ private fun FileExplorerHeader(
         })
     }
 
-    val rootLabel = remember(rootDirectory) {
-        when (rootDirectory.name) {
-            "0", "" -> "Internal storage"
-            else -> rootDirectory.name
-        }
+    val rootLabel = when (rootDirectory.name) {
+        "0", "" -> stringResource(R.string.storage_internal)
+        else -> rootDirectory.name
     }
 
     val showStartFade by remember { derivedStateOf { listState.canScrollBackward } }
@@ -882,13 +867,14 @@ private fun FileExplorerHeader(
             if (!isAtRoot && navigationEnabled) {
                 IconButton(
                     onClick = onNavigateUp,
+                    shapes = IconButtonDefaults.shapes(),
                     colors = IconButtonDefaults.iconButtonColors(
                         containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f)
                     )
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = stringResource(R.string.file_explorer_cd_navigate_up),
+                        contentDescription = stringResource(R.string.presentation_batch_g_file_explorer_cd_navigate_up),
                         tint = MaterialTheme.colorScheme.onSurface
                     )
                 }
@@ -934,7 +920,7 @@ private fun FileExplorerHeader(
                 ) {
                     item { Spacer(modifier = Modifier.width(4.dp)) }
 
-                    items(breadcrumbs.size, key = { breadcrumbs[it].path }) { index ->
+                    items(breadcrumbs.size, key = { breadcrumbs[it].path }, contentType = { "breadcrumb" }) { index ->
                         val file = breadcrumbs[index]
                         val isRoot = file.path == rootDirectory.path
                         val isLast = index == breadcrumbs.lastIndex
@@ -964,7 +950,7 @@ private fun FileExplorerHeader(
                                 if (isRoot) {
                                     Icon(
                                         imageVector = Icons.Rounded.Home,
-                                        contentDescription = stringResource(R.string.file_explorer_cd_go_root),
+                                        contentDescription = stringResource(R.string.presentation_batch_g_file_explorer_cd_go_root),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier
                                             .padding(end = 4.dp)

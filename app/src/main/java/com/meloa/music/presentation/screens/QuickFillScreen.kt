@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
+@file:OptIn(ExperimentalLayoutApi::class)
 
 package com.meloa.music.presentation.screens
 
@@ -17,7 +17,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
@@ -27,19 +26,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextGeometricTransform
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.meloa.music.data.model.Song
+import com.meloa.music.presentation.components.ExpressiveBackButton
 import com.meloa.music.presentation.components.SongPickerList
 import com.meloa.music.presentation.components.SmartImage
 import com.meloa.music.presentation.utils.GenreIconProvider
-import com.meloa.music.ui.theme.RoundedSans
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 import androidx.compose.ui.res.stringResource
 import com.meloa.music.R
@@ -91,39 +90,33 @@ fun QuickFillContent(
         if (step > 0) step-- else onDismiss()
     }
 
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
+    // Each step opens at the top of its own list.
+    LaunchedEffect(step) { scrollBehavior.state.contentOffset = 0f }
+
     Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
-        Column(modifier = Modifier.fillMaxSize()) {
-            CenterAlignedTopAppBar(
+        Column(modifier = Modifier.fillMaxSize().nestedScroll(scrollBehavior.nestedScrollConnection)) {
+            TopAppBar(
                 title = {
                     AnimatedContent(targetState = step, label = "Title") { s ->
                         Text(
-                            if (s == 0) stringResource(R.string.quick_fill_select_songs)
-                            else stringResource(R.string.quick_fill_choose_genre),
-                            style = MaterialTheme.typography.titleLarge.copy(
-                                fontWeight = FontWeight.Bold,
-                                fontFamily = RoundedSans,
-                                textGeometricTransform = TextGeometricTransform(scaleX = 1.1f)
-                            )
+                            if (s == 0) stringResource(R.string.presentation_batch_b_quick_fill_select_songs)
+                            else stringResource(R.string.presentation_batch_b_quick_fill_choose_genre),
+                            style = MaterialTheme.typography.titleLargeEmphasized
                         )
                     }
                 },
                 navigationIcon = {
-                    FilledIconButton(
-                        modifier = Modifier.padding(start = 8.dp),
+                    ExpressiveBackButton(
                         onClick = { if (step > 0) step-- else onDismiss() },
-                        colors = IconButtonDefaults.filledIconButtonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
-                        )
-                    ) {
-                        Icon(
-                            if (step > 0) Icons.AutoMirrored.Rounded.ArrowBack else Icons.Rounded.Close,
-                            contentDescription = stringResource(R.string.auth_cd_back)
-                        )
-                    }
+                        modifier = Modifier.padding(start = 8.dp)
+                    )
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                )
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer
+                ),
+                scrollBehavior = scrollBehavior
             )
 
             AnimatedContent(
@@ -145,10 +138,10 @@ fun QuickFillContent(
                                modifier = Modifier
                                    .fillMaxWidth()
                                    .padding(16.dp),
-                               label = { Text(stringResource(R.string.search_songs_label)) },
+                               label = { Text(stringResource(R.string.presentation_batch_b_search_songs_label)) },
                                leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
                                trailingIcon = if (searchQuery.isNotEmpty()) {
-                                   { IconButton(onClick = { searchQuery = "" }) { Icon(Icons.Rounded.Clear, null) } }
+                                   { IconButton(onClick = { searchQuery = "" }, shapes = IconButtonDefaults.shapes()) { Icon(Icons.Rounded.Clear, null) } }
                                } else null,
                                singleLine = true,
                                shape = RoundedCornerShape(16.dp),
@@ -221,7 +214,7 @@ fun QuickFillContent(
                             contentPadding = PaddingValues(horizontal = 16.dp),
                             modifier = Modifier.fillMaxHeight()
                         ) {
-                            Text(stringResource(R.string.select_all), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(stringResource(R.string.presentation_batch_b_select_all), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         
                         Spacer(modifier = Modifier.width(2.dp))
@@ -235,7 +228,7 @@ fun QuickFillContent(
                             contentPadding = PaddingValues(horizontal = 16.dp),
                             modifier = Modifier.fillMaxHeight()
                         ) {
-                            Text(stringResource(R.string.clear), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(stringResource(R.string.presentation_batch_b_clear), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                     Spacer(modifier = Modifier.weight(1f))
@@ -245,9 +238,9 @@ fun QuickFillContent(
                         text = run {
                             val genre = selectedGenre
                             if (genre != null) {
-                                stringResource(R.string.genre_label_format, genre)
+                                stringResource(R.string.presentation_batch_b_genre_label_format, genre)
                             } else {
-                                stringResource(R.string.select_a_genre)
+                                stringResource(R.string.presentation_batch_b_select_a_genre)
                             }
                         },
                         style = MaterialTheme.typography.bodyMedium,
@@ -275,13 +268,13 @@ fun QuickFillContent(
                         containerColor = MaterialTheme.colorScheme.primary,
                         contentColor = MaterialTheme.colorScheme.onPrimary
                     ),
-                    shape = CircleShape,
+                    shapes = ButtonDefaults.shapes(),
                     modifier = Modifier
                         .height(44.dp)
                 ) {
                     Text(
                         text = if (step == 0) stringResource(R.string.cd_next_step)
-                        else stringResource(R.string.quick_fill),
+                        else stringResource(R.string.presentation_batch_b_quick_fill),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
@@ -307,12 +300,12 @@ fun GenreValidatorContent(
     contentPadding: PaddingValues = PaddingValues(0.dp)
 ) {
     var showCustomDialog by remember { mutableStateOf(false) }
-    val addCustomCd = stringResource(R.string.add_custom_genre)
-    val newGenreLabel = stringResource(R.string.new_genre)
-    val addCustomGenreTitle = stringResource(R.string.add_custom_genre_title)
-    val genreNameLabel = stringResource(R.string.genre_name_label)
-    val selectIconLabel = stringResource(R.string.select_icon)
-    val addLabel = stringResource(R.string.add)
+    val addCustomCd = stringResource(R.string.presentation_batch_b_add_custom_genre)
+    val newGenreLabel = stringResource(R.string.presentation_batch_b_new_genre)
+    val addCustomGenreTitle = stringResource(R.string.presentation_batch_b_add_custom_genre_title)
+    val genreNameLabel = stringResource(R.string.presentation_batch_b_genre_name_label)
+    val selectIconLabel = stringResource(R.string.presentation_batch_b_select_icon)
+    val addLabel = stringResource(R.string.presentation_batch_b_add)
 
     val allGenres = remember(customGenres) {
         (GenreIconProvider.DEFAULT_GENRES + customGenres.toList()).sorted()
@@ -348,7 +341,7 @@ fun GenreValidatorContent(
             }
         }
         
-        items(allGenres, key = { it }) { genre ->
+        items(allGenres, key = { it }, contentType = { "genre_card" }) { genre ->
             val isSelected = selectedGenre == genre
             val containerColor = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh
             val contentColor = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
@@ -375,6 +368,7 @@ fun GenreValidatorContent(
                         SmartImage(
                             model = GenreIconProvider.getGenreImageResource(genre, customGenreIcons),
                             contentDescription = null,
+                            targetSize = com.meloa.music.presentation.components.SmartImageCompactListTargetSize,
                             modifier = Modifier.fillMaxSize().padding(6.dp),
                             colorFilter = ColorFilter.tint(if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface)
                         )
@@ -421,7 +415,7 @@ fun GenreValidatorContent(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.height(200.dp)
                     ) {
-                        items(GenreIconProvider.SELECTABLE_ICONS, key = { it }) { iconRes ->
+                        items(GenreIconProvider.SELECTABLE_ICONS, key = { it }, contentType = { "genre_icon" }) { iconRes ->
                             val isSelected = selectedIcon == iconRes
                             Box(
                                 modifier = Modifier

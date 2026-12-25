@@ -41,10 +41,6 @@ sealed interface UpdateStatus {
     data object Checking : UpdateStatus
     data class UpToDate(val channel: UpdateChannel) : UpdateStatus
 
-    /**
-     * [requiresReinstall] means the release is signed differently from this install (other
-     * channel, or a side-loaded build), so Android refuses to install it over the app.
-     */
     data class Available(val release: AppRelease, val requiresReinstall: Boolean) : UpdateStatus
     data class Downloading(val release: AppRelease, val progress: Float?) : UpdateStatus
     data class AwaitingInstallPermission(val release: AppRelease) : UpdateStatus
@@ -62,11 +58,6 @@ enum class UpdateError {
     INSTALL_FAILED,
 }
 
-/**
- * Checks the selected channel for a newer build and installs same-channel updates through
- * [PackageInstaller]. Cross-channel releases are only reported: github and GitHub builds are
- * signed with different keys, so moving between them needs an uninstall the user drives.
- */
 @Singleton
 class AppUpdateManager @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -81,9 +72,8 @@ class AppUpdateManager @Inject constructor(
     val selectedChannel: Flow<UpdateChannel> =
         preferences.updateChannelFlow.map { it ?: installedChannel }
 
-    /** github already notifies its users, so background checks are opt-in there. */
     val autoCheckEnabled: Flow<Boolean> =
-        preferences.updateAutoCheckFlow.map { it ?: (installedChannel == UpdateChannel.ALPHA) }
+        preferences.updateAutoCheckFlow.map { it ?: false }
 
     private val _status = MutableStateFlow<UpdateStatus>(UpdateStatus.Idle)
     val status: StateFlow<UpdateStatus> = _status.asStateFlow()
@@ -151,7 +141,6 @@ class AppUpdateManager @Inject constructor(
         val release = releaseSource.latest(channel)
             ?: return UpdateStatus.Failed(UpdateError.NOTHING_PUBLISHED, release = null)
         return when {
-            channel != installedChannel -> UpdateStatus.Available(release, requiresReinstall = true)
             release.isNewerThan(installedVersionName, installedVersionCode()) -> UpdateStatus.Available(
                 release,
                 // Debug builds carry an applicationId suffix; the published APK installs beside them.
@@ -390,7 +379,7 @@ class AppUpdateManager @Inject constructor(
     private fun updatesDir() = File(context.cacheDir, UPDATES_DIR)
 
     private fun downloadedApk(release: AppRelease) =
-        File(updatesDir(), "MeloaMusic-${release.versionName}.apk")
+        File(updatesDir(), "PixelPlayer-${release.versionName}.apk")
 
     private companion object {
         const val UPDATES_DIR = "updates"

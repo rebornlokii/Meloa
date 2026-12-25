@@ -1,6 +1,6 @@
 package com.meloa.music.presentation.components
 
-import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.MarqueeSpacing
@@ -17,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
@@ -98,35 +99,42 @@ fun AutoScrollingText(
                     isScrolling = true
                 }
 
-                val animatedLeftGradientStartColor by animateColorAsState(
-                    targetValue = if (isScrolling) Color.Transparent else gradientEdgeColor,
+                val leftFadeProgressState = animateFloatAsState(
+                    targetValue = if (isScrolling) 1f else 0f,
                     animationSpec = tween(durationMillis = fadeAnimationDuration),
-                    label = "LeftGradientStartColor"
+                    label = "LeftGradientFadeProgress"
                 )
 
                 Box(
                     modifier = Modifier
                         .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                        .drawWithContent {
-                            drawContent()
+                        .drawWithCache {
                             val gradientWidthPx = gradientWidth.toPx()
-
-                            drawRect(
-                                brush = Brush.horizontalGradient(
-                                    colors = listOf(animatedLeftGradientStartColor, gradientEdgeColor),
-                                    startX = 0f,
-                                    endX = gradientWidthPx
-                                ),
-                                blendMode = BlendMode.DstIn
+                            val rightBrush = Brush.horizontalGradient(
+                                colors = listOf(gradientEdgeColor, Color.Transparent),
+                                startX = (size.width - gradientWidthPx).coerceAtLeast(0f),
+                                endX = size.width
                             )
-                            drawRect(
-                                brush = Brush.horizontalGradient(
-                                    colors = listOf(gradientEdgeColor, Color.Transparent),
-                                    startX = size.width - gradientWidthPx,
-                                    endX = size.width
-                                ),
-                                blendMode = BlendMode.DstIn
+                            val leftFadeOutBrush = Brush.horizontalGradient(
+                                colors = listOf(Color.Black, Color.Transparent),
+                                startX = 0f,
+                                endX = gradientWidthPx
                             )
+                            onDrawWithContent {
+                                drawContent()
+                                val leftFadeAlpha = leftFadeProgressState.value
+                                if (leftFadeAlpha > 0f) {
+                                    drawRect(
+                                        brush = leftFadeOutBrush,
+                                        alpha = leftFadeAlpha,
+                                        blendMode = BlendMode.DstOut
+                                    )
+                                }
+                                drawRect(
+                                    brush = rightBrush,
+                                    blendMode = BlendMode.DstIn
+                                )
+                            }
                         }
                 ) {
                     Text(
@@ -147,17 +155,20 @@ fun AutoScrollingText(
                     modifier = Modifier
                         .fillMaxWidth()
                         .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                        .drawWithContent {
-                            drawContent()
+                        .drawWithCache {
                             val gradientWidthPx = gradientWidth.toPx()
-                            drawRect(
-                                brush = Brush.horizontalGradient(
-                                    colors = listOf(gradientEdgeColor, Color.Transparent),
-                                    startX = size.width - gradientWidthPx,
-                                    endX = size.width
-                                ),
-                                blendMode = BlendMode.DstIn
+                            val rightBrush = Brush.horizontalGradient(
+                                colors = listOf(gradientEdgeColor, Color.Transparent),
+                                startX = (size.width - gradientWidthPx).coerceAtLeast(0f),
+                                endX = size.width
                             )
+                            onDrawWithContent {
+                                drawContent()
+                                drawRect(
+                                    brush = rightBrush,
+                                    blendMode = BlendMode.DstIn
+                                )
+                            }
                         }
                 ) {
                     Text(

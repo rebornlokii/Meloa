@@ -30,6 +30,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.meloa.music.MainActivity
+import com.meloa.music.R
 import com.meloa.music.data.model.PlayerInfo
 import kotlin.text.ifEmpty
 
@@ -52,8 +53,8 @@ class BarWidget4x1 : GlanceAppWidget() {
         playerInfo: PlayerInfo,
         context: Context
     ) {
-        val title = playerInfo.songTitle.ifEmpty { "Meloa Music" }
-        val artist = playerInfo.artistName.ifEmpty { "Tap to open" }
+        val title = playerInfo.songTitle.ifEmpty { "PixelPlayer" }
+        val artist = playerInfo.artistName.ifEmpty { context.getString(R.string.widget_tap_to_open) }
         val isPlaying = playerInfo.isPlaying
         val albumArtBitmapData = playerInfo.albumArtBitmapData
         val albumArtUri = playerInfo.albumArtUri
@@ -67,6 +68,7 @@ class BarWidget4x1 : GlanceAppWidget() {
 
         Box(
             modifier = GlanceModifier
+                .fillMaxSize()
                 .background(colors.surface)
                 .cornerRadius(widgetCornerRadius)
                 .padding(16.dp)

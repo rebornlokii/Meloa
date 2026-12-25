@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
+import com.meloa.music.R
 import com.meloa.music.data.model.Song
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -55,7 +56,7 @@ object ZipShareHelper {
             cleanupOldZips(zipDir)
             
             val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
-            val zipFile = File(zipDir, "Meloa_Songs_$timestamp.zip")
+            val zipFile = File(zipDir, "PixelPlayer_Songs_$timestamp.zip")
             
             ZipOutputStream(BufferedOutputStream(FileOutputStream(zipFile))).use { zipOut ->
                 val totalSongs = songs.size
@@ -185,11 +186,11 @@ object ZipShareHelper {
         val shareIntent = Intent(Intent.ACTION_SEND).apply {
             type = "application/zip"
             putExtra(Intent.EXTRA_STREAM, zipUri)
-            putExtra(Intent.EXTRA_SUBJECT, "Meloa: $songCount Songs")
+            putExtra(Intent.EXTRA_SUBJECT, "PixelPlayer: ${context.resources.getQuantityString(R.plurals.song_count, songCount, songCount)}")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         
-        val chooserIntent = Intent.createChooser(shareIntent, "Share $songCount songs")
+        val chooserIntent = Intent.createChooser(shareIntent, context.getString(R.string.share_songs_chooser_title))
         chooserIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         context.startActivity(chooserIntent)
     }

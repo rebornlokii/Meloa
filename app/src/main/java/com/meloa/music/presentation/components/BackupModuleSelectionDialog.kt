@@ -37,7 +37,6 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilledIconButton
@@ -82,11 +81,21 @@ import java.util.Locale
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.ui.res.stringResource
 
-@OptIn(
-    ExperimentalAnimationApi::class,
-    ExperimentalMaterial3Api::class,
-    ExperimentalMaterial3ExpressiveApi::class
-)
+private val BackupDialogDateFormatters =
+    java.util.concurrent.ConcurrentHashMap<Locale, java.time.format.DateTimeFormatter>()
+
+private fun formatBackupTimestamp(epochMs: Long): String {
+    val formatter = BackupDialogDateFormatters.computeIfAbsent(Locale.getDefault()) {
+        java.time.format.DateTimeFormatter
+            .ofLocalizedDateTime(java.time.format.FormatStyle.MEDIUM, java.time.format.FormatStyle.SHORT)
+            .withLocale(it)
+    }
+    return java.time.Instant.ofEpochMilli(epochMs)
+        .atZone(java.time.ZoneId.systemDefault())
+        .format(formatter)
+}
+
+@OptIn(ExperimentalAnimationApi::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun BackupModuleSelectionDialog(
     plan: RestorePlan,
@@ -100,8 +109,7 @@ fun BackupModuleSelectionDialog(
     val selectedCount = plan.selectedModules.size
     val availableCount = plan.availableModules.size
     val dateText = remember(plan.manifest.createdAt) {
-        SimpleDateFormat("MMM d, yyyy 'at' h:mm a", Locale.getDefault())
-            .format(Date(plan.manifest.createdAt))
+        formatBackupTimestamp(plan.manifest.createdAt)
     }
     val transitionState = remember { MutableTransitionState(false) }
     var shouldShowDialog by remember { mutableStateOf(true) }
@@ -149,7 +157,7 @@ fun BackupModuleSelectionDialog(
                             CenterAlignedTopAppBar(
                                 title = {
                                     Text(
-                                        text = stringResource(R.string.backup_restore_modules),
+                                        text = stringResource(R.string.presentation_batch_g_backup_restore_modules),
                                         style = MaterialTheme.typography.titleMedium.copy(
                                             fontSize = 24.sp,
                                             textGeometricTransform = TextGeometricTransform(scaleX = 1.2f),
@@ -205,7 +213,7 @@ fun BackupModuleSelectionDialog(
                                         ) {
                                             Icon(
                                                 painter = painterResource(R.drawable.round_select_all_24),
-                                                contentDescription = stringResource(R.string.backup_cd_select_all)
+                                                contentDescription = stringResource(R.string.presentation_batch_g_backup_cd_select_all)
                                             )
                                         }
                                         FilledIconButton(
@@ -218,7 +226,7 @@ fun BackupModuleSelectionDialog(
                                         ) {
                                             Icon(
                                                 painter = painterResource(R.drawable.baseline_deselect_24),
-                                                contentDescription = stringResource(R.string.backup_cd_clear_selection)
+                                                contentDescription = stringResource(R.string.presentation_batch_g_backup_cd_clear_selection)
                                             )
                                         }
                                     }
@@ -236,7 +244,7 @@ fun BackupModuleSelectionDialog(
                                             LoadingIndicator(modifier = Modifier.height(20.dp))
                                             androidx.compose.foundation.layout.Spacer(modifier = Modifier.size(8.dp))
                                             Text(
-                                                text = stringResource(R.string.backup_restoring),
+                                                text = stringResource(R.string.presentation_batch_g_backup_restoring),
                                                 style = MaterialTheme.typography.labelLarge,
                                                 fontWeight = FontWeight.SemiBold
                                             )
@@ -250,7 +258,7 @@ fun BackupModuleSelectionDialog(
                                                     contentDescription = null
                                                 )
                                                 Text(
-                                                    text = stringResource(R.string.backup_restore_selected),
+                                                    text = stringResource(R.string.presentation_batch_g_backup_restore_selected),
                                                     style = MaterialTheme.typography.labelLarge,
                                                     fontWeight = FontWeight.SemiBold
                                                 )
@@ -280,7 +288,7 @@ fun BackupModuleSelectionDialog(
                                     verticalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     Text(
-                                        text = stringResource(R.string.backup_details),
+                                        text = stringResource(R.string.presentation_batch_g_backup_details),
                                         style = MaterialTheme.typography.titleSmall,
                                         color = MaterialTheme.colorScheme.onSurface,
                                         fontWeight = FontWeight.SemiBold
@@ -292,7 +300,7 @@ fun BackupModuleSelectionDialog(
                                     ) {
                                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                             Text(
-                                                text = stringResource(R.string.backup_created),
+                                                text = stringResource(R.string.presentation_batch_g_backup_created),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
@@ -310,19 +318,19 @@ fun BackupModuleSelectionDialog(
                                     ) {
                                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                             Text(
-                                                text = stringResource(R.string.backup_app_version),
+                                                text = stringResource(R.string.presentation_batch_g_backup_app_version),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
                                             Text(
-                                                text = plan.manifest.appVersion.ifEmpty { stringResource(R.string.backup_unknown) },
+                                                text = plan.manifest.appVersion.ifEmpty { stringResource(R.string.presentation_batch_g_backup_unknown) },
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = MaterialTheme.colorScheme.onSurface
                                             )
                                         }
                                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                             Text(
-                                                text = stringResource(R.string.backup_schema),
+                                                text = stringResource(R.string.presentation_batch_g_backup_schema),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
@@ -338,7 +346,7 @@ fun BackupModuleSelectionDialog(
                                         if (plan.manifest.deviceInfo.model.isNotBlank()) {
                                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                                 Text(
-                                                    text = stringResource(R.string.backup_device),
+                                                    text = stringResource(R.string.presentation_batch_g_backup_device),
                                                     style = MaterialTheme.typography.labelSmall,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                                 )
@@ -358,7 +366,7 @@ fun BackupModuleSelectionDialog(
                                     }
 
                                     Text(
-                                        text = stringResource(R.string.backup_modules_selected, selectedCount, availableCount),
+                                        text = stringResource(R.string.presentation_batch_g_backup_modules_selected, selectedCount, availableCount),
                                         style = MaterialTheme.typography.titleSmall,
                                         color = MaterialTheme.colorScheme.primary,
                                         fontWeight = FontWeight.SemiBold
@@ -371,7 +379,7 @@ fun BackupModuleSelectionDialog(
                                         ) {
                                             LoadingIndicator(modifier = Modifier.height(24.dp))
                                             Text(
-                                                text = stringResource(R.string.backup_transfer_progress),
+                                                text = stringResource(R.string.presentation_batch_g_backup_transfer_progress),
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
@@ -398,9 +406,8 @@ fun BackupModuleSelectionDialog(
                                                 tint = MaterialTheme.colorScheme.error,
                                                 modifier = Modifier.size(18.dp)
                                             )
-                                            Text(
-                                                text = warning,
-                                                style = MaterialTheme.typography.bodySmall,
+                                            RestoreIssueText(
+                                                issue = warning,
                                                 color = MaterialTheme.colorScheme.onErrorContainer
                                             )
                                         }
@@ -414,7 +421,7 @@ fun BackupModuleSelectionDialog(
                                 contentPadding = PaddingValues(bottom = 18.dp),
                                 verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                items(plan.availableModules.toList(), key = { it.key }) { section ->
+                                items(plan.availableModules.toList(), key = { it.key }, contentType = { "backup_section" }) { section ->
                                     val isSelected = section in plan.selectedModules
                                     val detail = plan.moduleDetails[section]
                                     BackupSectionSelectableCardShared(
@@ -532,7 +539,7 @@ private fun BackupSectionSelectableCardShared(
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     Text(
-                        text = section.label,
+                        text = stringResource(section.labelRes),
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontFamily = RoundedSans
                         ),
@@ -540,13 +547,13 @@ private fun BackupSectionSelectableCardShared(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = section.description,
+                        text = stringResource(section.descriptionRes),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     if (detail != null && detail.entryCount > 0) {
                         Text(
-                            text = stringResource(R.string.backup_entries_replace_current, detail.entryCount),
+                            text = stringResource(R.string.presentation_batch_g_backup_entries_will_replace, detail.entryCount),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.tertiary
                         )

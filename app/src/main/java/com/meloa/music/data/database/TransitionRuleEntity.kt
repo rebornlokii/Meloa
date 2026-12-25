@@ -23,8 +23,5 @@ data class TransitionRuleEntity(
     val toTrackId: String?,
     @Embedded
     @SerializedName("settings")
-    val settings: TransitionSettings,
-    /** Serialized [com.meloa.music.data.model.MixTransition]; null = no mix authored. */
-    @SerializedName("mixJson")
-    val mixJson: String? = null
+    val settings: TransitionSettings
 )

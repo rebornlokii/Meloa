@@ -3,6 +3,7 @@ package com.meloa.music.presentation.screens
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.longClick
@@ -16,7 +17,7 @@ import com.google.common.truth.Truth.assertThat
 import com.meloa.music.R
 import com.meloa.music.data.model.Song
 import com.meloa.music.presentation.viewmodel.GenreDetailListItem
-import com.meloa.music.presentation.viewmodel.StablePlayerState
+import com.meloa.music.presentation.viewmodel.PlaybackHighlightState
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -56,7 +57,7 @@ class GenreSongItemWrapperSelectionTest {
                 val selecting = isSelectionMode()
                 GenreSongItemWrapper(
                     item = item,
-                    stablePlayerState = StablePlayerState(),
+                    playbackHighlightState = remember { mutableStateOf(PlaybackHighlightState()) },
                     onSongClick = { songClicks++ },
                     onMoreOptionsClick = {},
                     isSelectionMode = selecting,
@@ -109,7 +110,7 @@ class GenreSongItemWrapperSelectionTest {
         var selecting by mutableStateOf(false)
         setItem { selecting }
         val moreOptions = InstrumentationRegistry.getInstrumentation().targetContext
-            .getString(R.string.list_cd_more_for_title, TITLE)
+            .getString(R.string.presentation_batch_g_list_cd_more_for_title, TITLE)
 
         composeRule.onNodeWithContentDescription(moreOptions).assertExists()
 

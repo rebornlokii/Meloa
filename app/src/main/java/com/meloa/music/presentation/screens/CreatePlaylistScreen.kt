@@ -1,9 +1,10 @@
-@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
+@file:OptIn(ExperimentalLayoutApi::class)
 
 package com.meloa.music.presentation.screens
 
 import android.net.Uri
 import java.util.Locale
+import kotlin.math.roundToInt
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -35,6 +36,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -59,13 +62,13 @@ import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.MicExternalOn
 import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Piano
 import androidx.compose.material.icons.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Speaker
 import androidx.compose.material.icons.rounded.Crop
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilledIconButton
@@ -93,6 +96,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -176,10 +180,10 @@ data class Quadruple<A, B, C, D>(val first: A, val second: B, val third: C, val 
 private fun smartPlaylistRuleTitle(rule: SmartPlaylistRule): String =
     stringResource(
         when (rule) {
-            SmartPlaylistRule.TOP_PLAYED -> R.string.smart_rule_top_played_title
-            SmartPlaylistRule.RECENTLY_PLAYED -> R.string.smart_rule_recently_played_title
-            SmartPlaylistRule.FORGOTTEN_FAVORITES -> R.string.smart_rule_forgotten_favorites_title
-            SmartPlaylistRule.NEW_GEMS -> R.string.smart_rule_new_gems_title
+            SmartPlaylistRule.TOP_PLAYED -> R.string.presentation_batch_f_smart_rule_top_played_title
+            SmartPlaylistRule.RECENTLY_PLAYED -> R.string.presentation_batch_f_smart_rule_recently_played_title
+            SmartPlaylistRule.FORGOTTEN_FAVORITES -> R.string.presentation_batch_f_smart_rule_forgotten_favorites_title
+            SmartPlaylistRule.NEW_GEMS -> R.string.presentation_batch_f_smart_rule_new_gems_title
         }
     )
 
@@ -187,10 +191,10 @@ private fun smartPlaylistRuleTitle(rule: SmartPlaylistRule): String =
 private fun smartPlaylistRuleSubtitle(rule: SmartPlaylistRule): String =
     stringResource(
         when (rule) {
-            SmartPlaylistRule.TOP_PLAYED -> R.string.smart_rule_top_played_subtitle
-            SmartPlaylistRule.RECENTLY_PLAYED -> R.string.smart_rule_recently_played_subtitle
-            SmartPlaylistRule.FORGOTTEN_FAVORITES -> R.string.smart_rule_forgotten_favorites_subtitle
-            SmartPlaylistRule.NEW_GEMS -> R.string.smart_rule_new_gems_subtitle
+            SmartPlaylistRule.TOP_PLAYED -> R.string.presentation_batch_f_smart_rule_top_played_subtitle
+            SmartPlaylistRule.RECENTLY_PLAYED -> R.string.presentation_batch_f_smart_rule_recently_played_subtitle
+            SmartPlaylistRule.FORGOTTEN_FAVORITES -> R.string.presentation_batch_f_smart_rule_forgotten_favorites_subtitle
+            SmartPlaylistRule.NEW_GEMS -> R.string.presentation_batch_f_smart_rule_new_gems_subtitle
         }
     )
 
@@ -322,9 +326,11 @@ private fun CreatePlaylistContent(
 
     LaunchedEffect(selectedImageUri) {
          if (selectedImageUri != null) {
-             val loader = ImageLoader(context)
+             val loader = coil.Coil.imageLoader(context)
              val request = ImageRequest.Builder(context)
                  .data(selectedImageUri)
+                 .size(1024, 1024)
+                 .precision(coil.size.Precision.INEXACT)
                  .allowHardware(false)
                  .build()
              
@@ -365,15 +371,15 @@ private fun CreatePlaylistContent(
                     AnimatedContent(targetState = if (showCropUi) 2 else currentStep, label = "Title Animation") { displayStep ->
                         Text(
                             when (displayStep) {
-                                2 -> stringResource(R.string.edit_cover_title)
+                                2 -> stringResource(R.string.presentation_batch_f_edit_cover_title)
                                 0 -> {
                                     if (creationMode == PlaylistCreationMode.SMART) {
-                                        stringResource(R.string.new_smart_playlist)
+                                        stringResource(R.string.presentation_batch_f_new_smart_playlist)
                                     } else {
-                                        stringResource(R.string.new_playlist)
+                                        stringResource(R.string.presentation_batch_f_new_playlist)
                                     }
                                 }
-                                else -> stringResource(R.string.create_playlist_add_songs)
+                                else -> stringResource(R.string.presentation_batch_f_add_songs)
                             },
                             style = MaterialTheme.typography.titleMedium.copy(
                                 fontSize = 24.sp,
@@ -405,7 +411,7 @@ private fun CreatePlaylistContent(
                             } else {
                                 Icons.Rounded.Close
                             },
-                            contentDescription = stringResource(R.string.cd_back_or_cancel)
+                            contentDescription = stringResource(R.string.presentation_batch_f_cd_back_or_cancel)
                         )
                     }
                 },
@@ -420,9 +426,9 @@ private fun CreatePlaylistContent(
                     text = {
                         Text(
                             if (currentStep == 0 && creationMode == PlaylistCreationMode.MANUAL) {
-                                stringResource(R.string.next)
+                                stringResource(R.string.presentation_batch_f_next)
                             } else {
-                                stringResource(R.string.create)
+                                stringResource(R.string.presentation_batch_f_create)
                             }
                         )
                     },
@@ -624,7 +630,7 @@ private fun CreatePlaylistContent(
                     ) {
                         Icon(
                             Icons.Rounded.Check,
-                            contentDescription = stringResource(R.string.create),
+                            contentDescription = stringResource(R.string.presentation_batch_f_create),
                             modifier = Modifier.size(28.dp)
                         )
                     }
@@ -753,9 +759,11 @@ fun EditPlaylistContent(
 
     LaunchedEffect(selectedImageUri) {
          if (selectedImageUri != null) {
-             val loader = ImageLoader(context)
+             val loader = coil.Coil.imageLoader(context)
              val request = ImageRequest.Builder(context)
                  .data(selectedImageUri)
+                 .size(1024, 1024)
+                 .precision(coil.size.Precision.INEXACT)
                  .allowHardware(false)
                  .build()
              val result = loader.execute(request)
@@ -791,7 +799,7 @@ fun EditPlaylistContent(
             CenterAlignedTopAppBar(
                 title = {
                     Text(
-                        stringResource(R.string.create_playlist_edit_title),
+                        stringResource(R.string.presentation_batch_f_edit_playlist),
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontSize = 24.sp,
                             textGeometricTransform = TextGeometricTransform(scaleX = 1.2f),
@@ -813,7 +821,7 @@ fun EditPlaylistContent(
                     ) {
                         Icon(
                             if (showCropUi) Icons.AutoMirrored.Rounded.ArrowBack else Icons.Rounded.Close,
-                            contentDescription = stringResource(if (showCropUi) R.string.cd_back_or_cancel else R.string.create_playlist_cd_close)
+                            contentDescription = stringResource(if (showCropUi) R.string.presentation_batch_f_cd_back_or_cancel else R.string.presentation_batch_f_cd_close)
                         )
                     }
                 },
@@ -825,7 +833,7 @@ fun EditPlaylistContent(
         floatingActionButton = {
             if (!showCropUi) {
                 MediumExtendedFloatingActionButton(
-                    text = { Text(stringResource(R.string.save)) },
+                    text = { Text(stringResource(R.string.presentation_batch_f_save)) },
                     icon = { Icon(Icons.Rounded.Check, contentDescription = null) },
                     onClick = {
                         val imageUriString = if(selectedTab == 1) selectedImageUri?.toString() else null
@@ -970,14 +978,14 @@ private fun PlaylistFormContent(
                  ) {
                      Spacer(Modifier.height(32.dp))
                      Text(
-                         text = stringResource(R.string.adjust_cover_title),
+                         text = stringResource(R.string.presentation_batch_f_adjust_cover_title),
                          style = MaterialTheme.typography.headlineSmall,
                          textAlign = TextAlign.Center,
                          modifier = Modifier.padding(horizontal = 24.dp)
                      )
                      Spacer(Modifier.height(8.dp))
                      Text(
-                         text = stringResource(R.string.adjust_cover_hint),
+                         text = stringResource(R.string.presentation_batch_f_adjust_cover_hint),
                          style = MaterialTheme.typography.bodySmall,
                          color = MaterialTheme.colorScheme.onSurfaceVariant,
                          textAlign = TextAlign.Center,
@@ -1014,7 +1022,7 @@ private fun PlaylistFormContent(
                     ) {
                         Icon(Icons.Rounded.Check, contentDescription = null)
                         Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.done))
+                        Text(stringResource(R.string.presentation_batch_f_done))
                     }
                  }
              } else {
@@ -1063,7 +1071,7 @@ private fun PlaylistFormContent(
                             }
                             Spacer(Modifier.height(16.dp))
                             Text(
-                                stringResource(R.string.auto_generated_collage),
+                                stringResource(R.string.presentation_batch_f_auto_generated_collage),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1099,7 +1107,7 @@ private fun PlaylistFormContent(
                                      ) {
                                          Icon(Icons.Rounded.AddPhotoAlternate, contentDescription = null, modifier = Modifier.size(18.dp))
                                          Spacer(Modifier.width(8.dp))
-                                         Text(stringResource(R.string.change), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                         Text(stringResource(R.string.presentation_batch_f_change), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                      }
                                      Button(
                                          onClick = { onImageUriChange(null) },
@@ -1112,7 +1120,7 @@ private fun PlaylistFormContent(
                                      ) {
                                          Icon(Icons.Rounded.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
                                          Spacer(Modifier.width(8.dp))
-                                         Text(stringResource(R.string.remove), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                         Text(stringResource(R.string.presentation_batch_f_remove), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                      }
                                  }
                              }
@@ -1128,12 +1136,12 @@ private fun PlaylistFormContent(
                                  Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                      Icon(
                                          Icons.Rounded.AddPhotoAlternate,
-                                         contentDescription = stringResource(R.string.cd_add_photo),
+                                         contentDescription = stringResource(R.string.presentation_batch_f_cd_add_photo),
                                          modifier = Modifier.size(56.dp),
                                          tint = MaterialTheme.colorScheme.primary
                                      )
                                      Spacer(Modifier.height(12.dp))
-                                     Text(stringResource(R.string.pick_image), style = MaterialTheme.typography.titleSmall)
+                                     Text(stringResource(R.string.presentation_batch_f_pick_image), style = MaterialTheme.typography.titleSmall)
                                  }
                              }
                          }
@@ -1220,8 +1228,8 @@ private fun PlaylistFormContent(
             OutlinedTextField(
                 value = playlistName,
                 onValueChange = onNameChange,
-                label = { Text(stringResource(R.string.playlist_name_label)) },
-                placeholder = { Text(stringResource(R.string.playlist_name_placeholder)) },
+                label = { Text(stringResource(R.string.presentation_batch_f_playlist_name_label)) },
+                placeholder = { Text(stringResource(R.string.presentation_batch_f_playlist_name_placeholder)) },
                 shape = RoundedCornerShape(16.dp),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1240,8 +1248,8 @@ private fun PlaylistFormContent(
 
             if (showCreationModeSelector) {
                 val creationModes = persistentListOf(
-                    stringResource(R.string.create_playlist_creation_mode_manual),
-                    stringResource(R.string.creation_mode_smart)
+                    stringResource(R.string.presentation_batch_f_creation_mode_manual),
+                    stringResource(R.string.presentation_batch_f_creation_mode_smart)
                 )
                 ConnectedToggleButtonRow(
                     labels = creationModes,
@@ -1265,7 +1273,7 @@ private fun PlaylistFormContent(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = stringResource(R.string.smart_rule),
+                        text = stringResource(R.string.presentation_batch_f_smart_rule),
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1293,9 +1301,9 @@ private fun PlaylistFormContent(
             }
 
             val tabs = persistentListOf(
-                stringResource(R.string.tab_default),
-                stringResource(R.string.tab_image),
-                stringResource(R.string.tab_icon)
+                stringResource(R.string.presentation_batch_f_tab_default),
+                stringResource(R.string.presentation_batch_f_tab_image),
+                stringResource(R.string.presentation_batch_f_tab_icon)
             )
             ConnectedToggleButtonRow(
                 labels = tabs,
@@ -1313,7 +1321,7 @@ private fun PlaylistFormContent(
                  ) {
                      Text(
                          modifier = Modifier.padding(start = 22.dp),
-                         text = stringResource(R.string.background_color),
+                         text = stringResource(R.string.presentation_batch_f_background_color),
                          style = MaterialTheme.typography.titleSmall,
                          color = MaterialTheme.colorScheme.onSurfaceVariant
                      )
@@ -1363,13 +1371,17 @@ private fun PlaylistFormContent(
                                   )
                              }
                          }
+                         CustomCoverColorSwatch(
+                             customColor = selectedColor?.takeIf { it !in colors },
+                             onColorChange = onColorChange
+                         )
                      }
                      
                      Spacer(Modifier.height(8.dp))
 
                      Text(
                          modifier = Modifier.padding(start = 22.dp),
-                         text = stringResource(R.string.icon_symbol),
+                         text = stringResource(R.string.presentation_batch_f_icon_symbol),
                          style = MaterialTheme.typography.titleSmall,
                          color = MaterialTheme.colorScheme.onSurfaceVariant
                      )
@@ -1410,7 +1422,7 @@ private fun PlaylistFormContent(
 
                      Text(
                          modifier = Modifier.padding(start = 22.dp),
-                         text = stringResource(R.string.shape_style),
+                         text = stringResource(R.string.presentation_batch_f_shape_style),
                          style = MaterialTheme.typography.titleSmall,
                          color = MaterialTheme.colorScheme.onSurfaceVariant
                      )
@@ -1469,9 +1481,9 @@ private fun PlaylistFormContent(
                              modifier = Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 8.dp),
                              verticalArrangement = Arrangement.spacedBy(16.dp)
                          ) {
-                             Text(stringResource(R.string.shape_parameters), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                             ShapeParameterCard(stringResource(R.string.corner_radius), smoothRectCornerRadius, 0f..50f, onSmoothRectCornerRadiusChange, { it.toInt().toString() })
-                             ShapeParameterCard(stringResource(R.string.smoothness), smoothRectSmoothness, 0f..100f, onSmoothRectSmoothnessChange, { "${it.toInt()}%" })
+                             Text(stringResource(R.string.presentation_batch_f_shape_parameters), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                             ShapeParameterCard(stringResource(R.string.presentation_batch_f_corner_radius), smoothRectCornerRadius, 0f..50f, onSmoothRectCornerRadiusChange, { it.toInt().toString() })
+                             ShapeParameterCard(stringResource(R.string.presentation_batch_f_smoothness), smoothRectSmoothness, 0f..100f, onSmoothRectSmoothnessChange, { "${it.toInt()}%" })
                          }
                      }
                      
@@ -1480,11 +1492,11 @@ private fun PlaylistFormContent(
                              modifier = Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 8.dp),
                              verticalArrangement = Arrangement.spacedBy(16.dp)
                          ) {
-                             Text(stringResource(R.string.shape_parameters), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                             ShapeParameterCard(stringResource(R.string.sides), starSides.toFloat(), 3f..20f, { onStarSidesChange(it.toInt()) }, { it.toInt().toString() }, steps = 17)
-                             ShapeParameterCard(stringResource(R.string.curve), starCurve.toFloat(), 0f..0.5f, { onStarCurveChange(it.toDouble()) }, { String.format(Locale.US, "%.2f", it) })
-                             ShapeParameterCard(stringResource(R.string.rotation), starRotation, 0f..360f, onStarRotationChange, { "${it.toInt()}°" })
-                             ShapeParameterCard(stringResource(R.string.scale), starScale, 0.5f..1.5f, onStarScaleChange, { String.format(Locale.US, "%.1fx", it) })
+                             Text(stringResource(R.string.presentation_batch_f_shape_parameters), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                             ShapeParameterCard(stringResource(R.string.presentation_batch_f_sides), starSides.toFloat(), 3f..20f, { onStarSidesChange(it.roundToInt().coerceIn(3, 20)) }, { it.roundToInt().toString() }, steps = 16)
+                             ShapeParameterCard(stringResource(R.string.presentation_batch_f_curve), starCurve.toFloat(), 0f..0.5f, { onStarCurveChange(it.toDouble()) }, { String.format(Locale.US, "%.2f", it) })
+                             ShapeParameterCard(stringResource(R.string.presentation_batch_f_rotation), starRotation, 0f..360f, onStarRotationChange, { "${it.toInt()}°" })
+                             ShapeParameterCard(stringResource(R.string.presentation_batch_f_scale), starScale, 0.5f..1.5f, onStarScaleChange, { String.format(Locale.US, "%.1fx", it) })
                          }
                      }
                  }
@@ -1511,7 +1523,6 @@ fun getIconByName(name: String?): ImageVector? {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ShapeParameterCard(
     title: String,
@@ -1597,4 +1608,183 @@ fun ThickSlider(
 
 fun getThemeContentColor(colorArgb: Int, scheme: androidx.compose.material3.ColorScheme): Color {
     return resolvePlaylistCoverContentColor(colorArgb, scheme)
+}
+
+/**
+ * The last swatch of the cover color row: opens [CustomCoverColorDialog], and shows the picked
+ * color while it is [customColor] (a color that is none of the theme swatches).
+ */
+@Composable
+private fun CustomCoverColorSwatch(
+    customColor: Int?,
+    onColorChange: (Int) -> Unit
+) {
+    var showDialog by remember { mutableStateOf(false) }
+    val isSelected = customColor != null
+    val cornerRadius by animateDpAsState(targetValue = if (isSelected) 12.dp else 24.dp, label = "CustomColorCornerRadius")
+    val shape = RoundedCornerShape(cornerRadius)
+    Box(
+        modifier = Modifier
+            .size(52.dp)
+            .clip(shape)
+            .background(customColor?.let { Color(it) } ?: MaterialTheme.colorScheme.surfaceContainer)
+            .border(
+                width = if (isSelected) 3.dp else 1.dp,
+                color = customColor?.let { Color(it) } ?: MaterialTheme.colorScheme.outlineVariant,
+                shape = shape
+            )
+            .clickable { showDialog = true },
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.Palette,
+            contentDescription = stringResource(R.string.oss_playlist_custom_color),
+            tint = customColor?.let { getThemeContentColor(it, MaterialTheme.colorScheme) }
+                ?: MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+    if (showDialog) {
+        CustomCoverColorDialog(
+            initialColorArgb = customColor ?: MaterialTheme.colorScheme.primary.toArgb(),
+            onDismiss = { showDialog = false },
+            onConfirm = { argb ->
+                onColorChange(argb)
+                showDialog = false
+            }
+        )
+    }
+}
+
+private fun hexOf(argb: Int): String = String.format(Locale.US, "%06X", argb and 0xFFFFFF)
+
+/**
+ * HSV sliders and a hex field, kept in sync both ways, for a playlist cover color. Cover colors
+ * are stored as arbitrary ARGB ints, so any color the dialog produces can be saved as-is.
+ */
+@Composable
+private fun CustomCoverColorDialog(
+    initialColorArgb: Int,
+    onDismiss: () -> Unit,
+    onConfirm: (Int) -> Unit
+) {
+    val initialHsv = remember { FloatArray(3).also { android.graphics.Color.colorToHSV(initialColorArgb, it) } }
+    var hue by remember { mutableFloatStateOf(initialHsv[0]) }
+    var saturation by remember { mutableFloatStateOf(initialHsv[1]) }
+    var brightness by remember { mutableFloatStateOf(initialHsv[2]) }
+    var hexText by remember { mutableStateOf(hexOf(initialColorArgb)) }
+    val currentArgb = android.graphics.Color.HSVToColor(floatArrayOf(hue, saturation, brightness))
+    // Until the field holds six hex digits the sliders keep the last valid color, but Done waits.
+    val hexValid = hexText.length == 6
+
+    fun applyHsv(h: Float, s: Float, v: Float) {
+        hue = h
+        saturation = s
+        brightness = v
+        hexText = hexOf(android.graphics.Color.HSVToColor(floatArrayOf(h, s, v)))
+    }
+
+    Dialog(onDismissRequest = onDismiss) {
+        // Bounded by the window so short or landscape windows scroll the body instead of pushing
+        // the actions off-screen.
+        BoxWithConstraints {
+            ElevatedCard(
+                shape = RoundedCornerShape(28.dp),
+                modifier = Modifier.heightIn(max = maxHeight * 0.92f)
+            ) {
+                Column(
+                    modifier = Modifier.padding(24.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.oss_playlist_custom_color),
+                        style = MaterialTheme.typography.titleLarge
+                    )
+                    Column(
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(64.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(Color(currentArgb))
+                        )
+                        ColorChannelSlider(
+                            label = stringResource(R.string.oss_playlist_custom_color_hue),
+                            value = hue,
+                            onValueChange = { applyHsv(it, saturation, brightness) },
+                            valueRange = 0f..360f
+                        )
+                        ColorChannelSlider(
+                            label = stringResource(R.string.oss_playlist_custom_color_saturation),
+                            value = saturation,
+                            onValueChange = { applyHsv(hue, it, brightness) },
+                            valueRange = 0f..1f
+                        )
+                        ColorChannelSlider(
+                            label = stringResource(R.string.oss_playlist_custom_color_brightness),
+                            value = brightness,
+                            onValueChange = { applyHsv(hue, saturation, it) },
+                            valueRange = 0f..1f
+                        )
+                        OutlinedTextField(
+                            value = hexText,
+                            onValueChange = { input ->
+                                hexText = input.filter { it.isDigit() || it in 'a'..'f' || it in 'A'..'F' }
+                                    .take(6)
+                                    .uppercase(Locale.US)
+                                if (hexText.length == 6) {
+                                    val hsv = FloatArray(3)
+                                    android.graphics.Color.colorToHSV(0xFF000000.toInt() or hexText.toInt(16), hsv)
+                                    hue = hsv[0]
+                                    saturation = hsv[1]
+                                    brightness = hsv[2]
+                                }
+                            },
+                            label = { Text(stringResource(R.string.oss_playlist_custom_color_hex)) },
+                            prefix = { Text("#") },
+                            isError = !hexValid,
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End
+                    ) {
+                        TextButton(onClick = onDismiss) {
+                            Text(stringResource(R.string.cancel))
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        Button(
+                            onClick = { onConfirm(currentArgb) },
+                            enabled = hexValid
+                        ) {
+                            Text(stringResource(R.string.presentation_batch_f_done))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ColorChannelSlider(
+    label: String,
+    value: Float,
+    onValueChange: (Float) -> Unit,
+    valueRange: ClosedFloatingPointRange<Float>
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        ThickSlider(value = value, onValueChange = onValueChange, valueRange = valueRange)
+    }
 }

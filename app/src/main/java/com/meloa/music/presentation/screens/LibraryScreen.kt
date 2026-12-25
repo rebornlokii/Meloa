@@ -14,6 +14,7 @@ import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateDp
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
@@ -80,7 +81,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.TabRowDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.window.core.layout.WindowSizeClass
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -110,10 +111,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -133,7 +137,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
+import com.meloa.music.ui.theme.LocalPixelPlayerDarkTheme
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.media3.common.util.UnstableApi
@@ -180,6 +184,7 @@ import com.meloa.music.presentation.components.subcomps.SelectionCountPill
 import com.meloa.music.presentation.viewmodel.ColorSchemePair
 import com.meloa.music.presentation.viewmodel.PlayerUiState
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
+import com.meloa.music.presentation.viewmodel.PlaybackQueueSource
 import com.meloa.music.presentation.viewmodel.CloudDownloadsViewModel
 import com.meloa.music.presentation.viewmodel.sharedPlayerViewModel
 import com.meloa.music.presentation.viewmodel.PlaylistUiState
@@ -194,8 +199,10 @@ import com.meloa.music.data.worker.SyncProgress
 import com.meloa.music.presentation.screens.search.components.GenreTypography
 import com.meloa.music.presentation.utils.SegmentedItemShapeDefaults
 import com.meloa.music.presentation.utils.clipCardCornersFallback
+import com.meloa.music.presentation.utils.endHalfShape
 import com.meloa.music.presentation.utils.getSegmentedItemShape
 import com.meloa.music.presentation.utils.seamlessSelectionScale
+import com.meloa.music.presentation.utils.startHalfShape
 import com.meloa.music.presentation.components.SyncProgressBar
 import com.meloa.music.presentation.viewmodel.LibraryViewModel
 import com.meloa.music.presentation.selection.appendDistinctSelection
@@ -231,7 +238,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextButton
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -259,7 +265,6 @@ import com.meloa.music.presentation.components.subcomps.PlayingEqIcon
 import com.meloa.music.ui.theme.RoundedSans
 import java.util.Locale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLocale
 import android.widget.Toast
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.ui.focus.focusModifier
@@ -346,7 +351,6 @@ private fun PlayerUiState.toLibraryScreenProjection(): LibraryScreenPlayerProjec
     )
 
 @RequiresApi(Build.VERSION_CODES.R)
-@OptIn(ExperimentalPermissionsApi::class, ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @androidx.annotation.OptIn(UnstableApi::class)
 @Composable
 fun LibraryScreen(
@@ -354,7 +358,6 @@ fun LibraryScreen(
     playerViewModel: PlayerViewModel = sharedPlayerViewModel(),
     playlistViewModel: PlaylistViewModel = hiltViewModel(),
     libraryViewModel: LibraryViewModel = hiltViewModel(),
-    songInfoBottomSheetViewModel: SongInfoBottomSheetViewModel = hiltViewModel(),
     cloudDownloadsViewModel: CloudDownloadsViewModel = hiltViewModel(),
     smartMixViewModel: SmartMixViewModel = hiltViewModel()
 ) {
@@ -408,6 +411,23 @@ fun LibraryScreen(
     }.collectAsStateWithLifecycle(initialValue = false)
     var showCreatePlaylistDialog by remember { mutableStateOf(false) }
     var showPlaylistCreationTypeDialog by remember { mutableStateOf(false) }
+    var createPlaylistOnServer by remember { mutableStateOf(false) }
+    var createPlaylistServerAccountId by remember { mutableStateOf<String?>(null) }
+    val serverPlaylistAccounts by playlistViewModel.serverPlaylistAccounts.collectAsStateWithLifecycle()
+    var createPlaylistOnJellyfin by remember { mutableStateOf(false) }
+    val canCreateServerPlaylists by playlistViewModel.canCreateServerPlaylists.collectAsStateWithLifecycle()
+    val canCreateJellyfinPlaylists by playlistViewModel.canCreateJellyfinPlaylists.collectAsStateWithLifecycle()
+
+    // Straight to the playlist editor unless a server could host the playlist instead.
+    val openNewPlaylist: () -> Unit = {
+        if (canCreateServerPlaylists || canCreateJellyfinPlaylists) {
+            showPlaylistCreationTypeDialog = true
+        } else {
+            createPlaylistOnServer = false
+            createPlaylistOnJellyfin = false
+            showCreatePlaylistDialog = true
+        }
+    }
 
     val m3uImportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
@@ -690,6 +710,22 @@ fun LibraryScreen(
         }
     }
 
+    // "Library up to date" confirms a finished sync or pull-to-refresh for a moment.
+    var showLibraryUpToDate by remember { mutableStateOf(false) }
+    var libraryWasBusy by remember { mutableStateOf(false) }
+    val isLibraryBusy = inlineSyncVisible || isRefreshing
+    LaunchedEffect(isLibraryBusy) {
+        if (isLibraryBusy) {
+            libraryWasBusy = true
+            showLibraryUpToDate = false
+        } else if (libraryWasBusy) {
+            libraryWasBusy = false
+            showLibraryUpToDate = true
+            kotlinx.coroutines.delay(LIBRARY_UP_TO_DATE_VISIBLE_MS)
+            showLibraryUpToDate = false
+        }
+    }
+
     val hasSelectionInCurrentTab = when (visibleCurrentTabId) {
         LibraryTabId.PLAYLISTS -> isPlaylistSelectionMode
         LibraryTabId.ALBUMS -> isAlbumSelectionMode
@@ -796,12 +832,12 @@ fun LibraryScreen(
 
     val systemNavBarInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val navBarCompactMode by playerViewModel.navBarCompactMode.collectAsStateWithLifecycle()
-    val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
+    val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
     val useNavigationRail = windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
     val bottomBarHeightDp = resolveNavBarOccupiedHeight(systemNavBarInset, navBarCompactMode, useNavigationRail)
     val bottomGradientHeight = resolveMainScreenBottomGradientHeight(navBarCompactMode, useNavigationRail)
 
-    val dm = LocalMeloaMusicDarkTheme.current
+    val dm = LocalPixelPlayerDarkTheme.current
 
     val iconRotation by transition.animateFloat(
         label = "Action Button Icon Rotation",
@@ -866,7 +902,7 @@ fun LibraryScreen(
                         } else {
                             Text(
                                 modifier = Modifier.padding(start = 8.dp),
-                                text = stringResource(R.string.library_title),
+                                text = stringResource(R.string.presentation_batch_d_library_title),
                                 fontFamily = RoundedSans,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = MaterialTheme.colorScheme.primary,
@@ -902,7 +938,7 @@ fun LibraryScreen(
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.rounded_settings_24),
-                                contentDescription = stringResource(R.string.open_settings_cd)
+                                contentDescription = stringResource(R.string.presentation_batch_d_open_settings_cd)
                             )
                         }
                     },
@@ -948,7 +984,7 @@ fun LibraryScreen(
                                 }
                             ) {
                                 Text(
-                                    text = stringResource(tabId.titleRes).uppercase(LocalLocale.current.platformLocale),
+                                    text = stringResource(tabId.titleRes),
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = if (currentTabIndex == index) FontWeight.Bold else FontWeight.Medium
                                 )
@@ -956,13 +992,13 @@ fun LibraryScreen(
                         }
                         TabAnimation(
                             index = -1,
-                            title = stringResource(R.string.edit_library_tabs_cd),
+                            title = stringResource(R.string.presentation_batch_d_edit_library_tabs_cd),
                             selectedIndex = currentTabIndex,
                             onClick = { showReorderTabsSheet = true }
                         ) {
                             Icon(
                                 Icons.Default.Edit,
-                                contentDescription = stringResource(R.string.reorder_tabs_cd),
+                                contentDescription = stringResource(R.string.presentation_batch_d_reorder_tabs_cd),
                                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f)
                             )
                         }
@@ -992,13 +1028,9 @@ fun LibraryScreen(
         val configuredSecondarySongSort by playerViewModel.secondarySongSortOption.collectAsStateWithLifecycle()
         val secondarySongSort = playerUiState.currentSongSortOption.resolveSecondarySongSort(configuredSecondarySongSort)
         val isLibraryContentEmpty by remember(playerViewModel) {
-            combine(
-                playerViewModel.songCountFlow,
-                playerViewModel.albumsFlow,
-                playerViewModel.artistsFlow
-            ) { songCount, albums, artists ->
-                songCount == 0 && albums.isEmpty() && artists.isEmpty()
-            }.distinctUntilChanged()
+            playerViewModel.songCountFlow
+                .map { songCount -> songCount == 0 }
+                .distinctUntilChanged()
         }.collectAsStateWithLifecycle(initialValue = true)
 
         Box(
@@ -1129,13 +1161,20 @@ fun LibraryScreen(
                                     SelectionActionRow(
                                         selectedCount = selectedAlbums.size,
                                         onSelectAll = {
-                                            multiSelectionState.clearSelection()
-                                            showMultiSelectionSheet = false
-                                            selectedAlbums = appendDistinctSelection(
-                                                current = selectedAlbums,
-                                                candidates = playerViewModel.albumsFlow.value,
-                                                keyOf = Album::id
-                                            ).toImmutableList()
+                                            scope.launch {
+                                                runCatching { playerViewModel.getAlbumsForCurrentLibrarySelection() }
+                                                    .onSuccess { albums ->
+                                                        if (selectedAlbums.isNotEmpty()) {
+                                                            multiSelectionState.clearSelection()
+                                                            showMultiSelectionSheet = false
+                                                            selectedAlbums = appendDistinctSelection(
+                                                                current = selectedAlbums,
+                                                                candidates = albums,
+                                                                keyOf = Album::id
+                                                            ).toImmutableList()
+                                                        }
+                                                    }
+                                            }
                                         },
                                         onDeselect = {
                                             selectedAlbums = persistentListOf()
@@ -1232,7 +1271,6 @@ fun LibraryScreen(
                                         .padding(end = 4.dp),
                                     onMainActionClick = {
                                         when (visibleCurrentTabId) {
-                                            LibraryTabId.PLAYLISTS -> showPlaylistCreationTypeDialog = true
                                             LibraryTabId.LIKED -> playerViewModel.shuffleFavoriteSongs()
                                             LibraryTabId.ALBUMS -> playerViewModel.playRandomAlbum()
                                             LibraryTabId.ARTISTS -> playerViewModel.shuffleRandomArtist()
@@ -1246,26 +1284,53 @@ fun LibraryScreen(
                                     onSortClick = { playerViewModel.showSortingSheet() },
                                     onLocateClick = { locateAction?.invoke() },
                                     isPlaylistTab = visibleCurrentTabId == LibraryTabId.PLAYLISTS,
+                                    // The Playlists FAB menu creates and imports playlists.
+                                    showMainActionButton = visibleCurrentTabId != LibraryTabId.PLAYLISTS,
                                     isFoldersTab = visibleCurrentTabId == LibraryTabId.FOLDERS && (!playerUiState.isFoldersPlaylistView || playerUiState.currentFolder != null),
-                                    onImportM3uClick = { m3uImportLauncher.launch("audio/x-mpegurl") },
                                     currentFolder = playerUiState.currentFolder,
                                     folderRootPath = playerUiState.folderSourceRootPath.ifBlank {
                                         Environment.getExternalStorageDirectory().path
                                     },
-                                    folderRootLabel = playerUiState.folderSource.displayName,
+                                    folderRootLabel = stringResource(playerUiState.folderSource.labelRes),
                                     onFolderClick = { playerViewModel.navigateToFolder(it) },
                                     onNavigateBack = { playerViewModel.navigateBackFolder() },
                                     isShuffleEnabled = isShuffleEnabled,
                                     showStorageFilterButton = visibleCurrentTabId.hasStorageFilterButton(),
                                     currentStorageFilter = playerUiState.currentStorageFilter,
-                                    onStorageFilterClick = { playerViewModel.toggleStorageFilter() }
+                                    onStorageFilterClick = { playerViewModel.toggleStorageFilter() },
+                                    showFolderPlayAllButton = visibleCurrentTabId == LibraryTabId.FOLDERS &&
+                                        (playerUiState.currentFolder?.totalSongCount ?: 0) > 0,
+                                    onFolderPlayAllClick = {
+                                        // Recursive queue: own songs first, then subfolders (DFS),
+                                        // deduplicated by id. playSongs hydrates the tree stubs.
+                                        playerUiState.currentFolder?.let { folder ->
+                                            val songs = folder.collectAllSongs().distinctBy { it.id }
+                                            songs.firstOrNull()?.let { first ->
+                                                playerViewModel.playSongs(
+                                                    songs,
+                                                    first,
+                                                    folder.name,
+                                                    source = PlaybackQueueSource.Folder(folder.path)
+                                                )
+                                            }
+                                        }
+                                    }
                                 )
                             }
                         }
 
-                        LibraryInlineSyncIndicator(
-                            visible = inlineSyncVisible && !isLibraryContentEmpty,
-                            syncManager = syncManager
+                        LibraryStatusChip(
+                            status = if (isLibraryContentEmpty) {
+                                LibraryStatus.Hidden
+                            } else {
+                                resolveLibraryStatus(
+                                    syncing = inlineSyncVisible,
+                                    recentlyFinished = showLibraryUpToDate
+                                )
+                            },
+                            syncManager = syncManager,
+                            // Drawn above the pager that follows in this Column.
+                            modifier = Modifier.zIndex(1f)
                         )
 
                         if (isSortSheetVisible && sanitizedSortOptions.isNotEmpty()) {
@@ -1293,7 +1358,7 @@ fun LibraryScreen(
                             val isGenresTab = currentTabId == LibraryTabId.GENRES
 
                             LibrarySortBottomSheet(
-                                title = stringResource(R.string.sort_by),
+                                title = stringResource(R.string.presentation_batch_d_sort_by),
                                 options = sanitizedSortOptions,
                                 selectedOption = selectedOptionForSheet,
                                 onDismiss = { playerViewModel.hideSortingSheet() },
@@ -1334,8 +1399,8 @@ fun LibraryScreen(
                                     )
                                 },
                                 showViewToggle = isFoldersTab,
-                                viewSectionTitle = stringResource(R.string.view_section_view),
-                                viewToggleLabel = stringResource(R.string.playlist_view),
+                                viewSectionTitle = stringResource(R.string.presentation_batch_d_view_section_view),
+                                viewToggleLabel = stringResource(R.string.presentation_batch_d_playlist_view),
                                 viewToggleChecked = playerUiState.isFoldersPlaylistView,
                                 onViewToggleChange = { isChecked ->
                                     playerViewModel.setFoldersPlaylistView(isChecked)
@@ -1361,7 +1426,7 @@ fun LibraryScreen(
                                                 inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 activeCornerRadius = 32.dp,
                                                 onClick = { playerViewModel.setAlbumsListView(false) },
-                                                text = stringResource(R.string.view_grid),
+                                                text = stringResource(R.string.presentation_batch_d_view_grid),
                                                 imageVector = Icons.Rounded.ViewModule
                                             )
 
@@ -1374,7 +1439,7 @@ fun LibraryScreen(
                                                 inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 activeCornerRadius = 32.dp,
                                                 onClick = { playerViewModel.setAlbumsListView(true) },
-                                                text = stringResource(R.string.view_list),
+                                                text = stringResource(R.string.presentation_batch_d_view_list),
                                                 imageVector = Icons.AutoMirrored.Rounded.ViewList
                                             )
                                         }
@@ -1395,7 +1460,7 @@ fun LibraryScreen(
                                                 inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 activeCornerRadius = 32.dp,
                                                 onClick = { playerViewModel.setGenreGridView(true) },
-                                                text = stringResource(R.string.view_grid),
+                                                text = stringResource(R.string.presentation_batch_d_view_grid),
                                                 imageVector = Icons.Rounded.ViewModule
                                             )
 
@@ -1408,7 +1473,7 @@ fun LibraryScreen(
                                                 inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 activeCornerRadius = 32.dp,
                                                 onClick = { playerViewModel.setGenreGridView(false) },
-                                                text = stringResource(R.string.view_list),
+                                                text = stringResource(R.string.presentation_batch_d_view_list),
                                                 imageVector = Icons.AutoMirrored.Rounded.ViewList
                                             )
                                         }
@@ -1430,7 +1495,7 @@ fun LibraryScreen(
                                                 inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 activeCornerRadius = 32.dp,
                                                 onClick = { playerViewModel.setFoldersSource(FolderSource.INTERNAL) },
-                                                text = stringResource(R.string.storage_internal)
+                                                text = stringResource(R.string.presentation_batch_d_storage_internal)
                                             )
                                             ToggleSegmentButton(
                                                 modifier = Modifier
@@ -1447,12 +1512,12 @@ fun LibraryScreen(
                                                         playerViewModel.setFoldersSource(FolderSource.SD_CARD)
                                                     }
                                                 },
-                                                text = stringResource(R.string.storage_sd_card)
+                                                text = stringResource(R.string.presentation_batch_d_storage_sd_card)
                                             )
                                         }
                                         if (!playerUiState.isSdCardAvailable) {
                                             Text(
-                                                text = stringResource(R.string.sd_card_unavailable),
+                                                text = stringResource(R.string.presentation_batch_d_sd_card_unavailable),
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 modifier = Modifier.padding(top = 8.dp, start = 2.dp)
@@ -1462,12 +1527,8 @@ fun LibraryScreen(
                                 } else null,
                                 extraContent = {
                                     if (currentTabId == LibraryTabId.PLAYLISTS || (isFoldersTab && playerUiState.isFoldersPlaylistView)) {
-                                        Text(
-                                            text = stringResource(R.string.view_section_layout),
-                                            style = MaterialTheme.typography.headlineSmall,
-                                            fontFamily = com.meloa.music.ui.theme.RoundedSans,
-                                            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                                            modifier = Modifier.padding(start = 2.dp, bottom = 8.dp)
+                                        com.meloa.music.presentation.components.SheetSectionLabel(
+                                            stringResource(R.string.presentation_batch_d_view_section_layout)
                                         )
                                         Row(
                                             modifier = Modifier
@@ -1485,7 +1546,7 @@ fun LibraryScreen(
                                                 inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 activeCornerRadius = 32.dp,
                                                 onClick = { playerViewModel.setPlaylistsGridView(false) },
-                                                text = stringResource(R.string.view_list),
+                                                text = stringResource(R.string.presentation_batch_d_view_list),
                                                 imageVector = Icons.AutoMirrored.Rounded.ViewList
                                             )
                                             ToggleSegmentButton(
@@ -1497,7 +1558,7 @@ fun LibraryScreen(
                                                 inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 activeCornerRadius = 32.dp,
                                                 onClick = { playerViewModel.setPlaylistsGridView(true) },
-                                                text = stringResource(R.string.view_grid),
+                                                text = stringResource(R.string.presentation_batch_d_view_grid),
                                                 imageVector = Icons.Rounded.ViewModule
                                             )
                                         }
@@ -1505,20 +1566,16 @@ fun LibraryScreen(
                                     // Genres span every source, so "cloud only" would not change that tab.
                                     if (!isFoldersTab && !isGenresTab) {
                                         Spacer(modifier = Modifier.height(12.dp))
-                                        Text(
-                                            text = stringResource(R.string.cloud_sources_heading),
-                                            style = MaterialTheme.typography.headlineSmall,
-                                            fontFamily = com.meloa.music.ui.theme.RoundedSans,
-                                            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                                            modifier = Modifier.padding(start = 2.dp, bottom = 8.dp)
+                                        com.meloa.music.presentation.components.SheetSectionLabel(
+                                            stringResource(R.string.presentation_batch_d_cloud_sources_heading)
                                         )
                                         com.meloa.music.presentation.components.LibrarySheetToggleCard(
-                                            label = stringResource(R.string.cloud_only),
+                                            label = stringResource(R.string.presentation_batch_d_cloud_only),
                                             checked = playerUiState.hideLocalMedia,
                                             boxBackgroundColor = if (playerUiState.hideLocalMedia)
                                                 MaterialTheme.colorScheme.tertiary
                                             else
-                                                MaterialTheme.colorScheme.surfaceContainerLow,
+                                                MaterialTheme.colorScheme.surfaceContainerHigh,
                                             boxCornerRadius = if (playerUiState.hideLocalMedia) 18.dp else 50.dp,
                                             onCheckedChange = { playerViewModel.setHideLocalMedia(it) }
                                         )
@@ -1647,7 +1704,8 @@ fun LibraryScreen(
                                             onPlaylistLongPress = onPlaylistLongPress,
                                             onPlaylistSelectionToggle = onPlaylistSelectionToggle,
                                             onPlaylistOptionsClick = { showPlaylistMultiSelectionSheet = true },
-                                            isGridView = playerUiState.isPlaylistsGridView
+                                            isGridView = playerUiState.isPlaylistsGridView,
+                                            onCreatePlaylist = openNewPlaylist
                                         )
                                     }
 
@@ -1682,7 +1740,7 @@ fun LibraryScreen(
                                         val folders = playerUiState.musicFolders
                                         val currentFolder = playerUiState.currentFolder
                                         val isLoading = playerUiState.isLoadingLibraryCategories
-                                        val defaultFolderName = stringResource(R.string.folder_name_fallback)
+                                        val defaultFolderName = stringResource(R.string.presentation_batch_d_folder_name_fallback)
 
                                         LibraryFoldersTab(
                                             folders = folders,
@@ -1702,10 +1760,13 @@ fun LibraryScreen(
                                                 )
                                             },
                                             onPlaySong = { song, queue ->
-                                                playerViewModel.showAndPlaySong(
+                                                playerViewModel.onSongListTap(
                                                     song,
                                                     queue,
-                                                    currentFolder?.name ?: defaultFolderName
+                                                    currentFolder?.name ?: defaultFolderName,
+                                                    source = currentFolder?.let {
+                                                        PlaybackQueueSource.Folder(it.path)
+                                                    }
                                                 )
                                             },
                                             onMoreOptionsClick = stableOnMoreOptionsClick,
@@ -1811,6 +1872,32 @@ fun LibraryScreen(
                         )
                 )
             }
+            val playlistsFabSongPresent by remember(playerViewModel) {
+                playerViewModel.stablePlayerState
+                    .map { it.currentSong != null }
+                    .distinctUntilChanged()
+            }.collectAsStateWithLifecycle(initialValue = false)
+            val hasExportablePlaylists by remember(playlistViewModel) {
+                playlistViewModel.uiState
+                    .map { state -> state.playlists.isNotEmpty() }
+                    .distinctUntilChanged()
+            }.collectAsStateWithLifecycle(initialValue = false)
+            LibraryPlaylistsFabMenu(
+                visible = visibleCurrentTabId == LibraryTabId.PLAYLISTS && !isPlaylistSelectionMode,
+                canExport = hasExportablePlaylists,
+                onNewPlaylist = openNewPlaylist,
+                onSmartMix = { smartMixViewModel.open(SmartMixTarget.Library) },
+                onImportM3u = { m3uImportLauncher.launch("audio/x-mpegurl") },
+                onExportAll = {
+                    playlistViewModel.exportPlaylistsAsM3u(playlistViewModel.uiState.value.playlists.map { it.id })
+                },
+                menuPadding = PaddingValues(
+                    end = 4.dp,
+                    // Beside the rail there is no bottom bar, but the gesture bar still is.
+                    bottom = maxOf(bottomBarHeightDp, systemNavBarInset) +
+                        if (playlistsFabSongPresent) MiniPlayerHeight else 0.dp
+                )
+            )
         }
     }
 
@@ -1821,11 +1908,48 @@ fun LibraryScreen(
         onDismiss = { showPlaylistCreationTypeDialog = false },
         onManualSelected = {
             showPlaylistCreationTypeDialog = false
+            createPlaylistOnServer = false
+            createPlaylistOnJellyfin = false
             showCreatePlaylistDialog = true
         },
         onSmartMixSelected = {
             showPlaylistCreationTypeDialog = false
             smartMixViewModel.open(SmartMixTarget.Library)
+        },
+        onImportListSelected = {
+            showPlaylistCreationTypeDialog = false
+            navController.navigateSafely(Screen.PlaylistImport.route)
+        },
+        onServerSelected = if (canCreateServerPlaylists) {
+            {
+                showPlaylistCreationTypeDialog = false
+                createPlaylistOnServer = true
+                createPlaylistServerAccountId = null
+                createPlaylistOnJellyfin = false
+                showCreatePlaylistDialog = true
+            }
+        } else {
+            null
+        },
+        serverAccounts = serverPlaylistAccounts.map { account ->
+            account.id to stringResource(R.string.navidrome_accounts_source_badge, account.displayName, account.serverHost)
+        },
+        onServerAccountSelected = { accountId ->
+            showPlaylistCreationTypeDialog = false
+            createPlaylistOnServer = true
+            createPlaylistServerAccountId = accountId
+            createPlaylistOnJellyfin = false
+            showCreatePlaylistDialog = true
+        },
+        onJellyfinSelected = if (canCreateJellyfinPlaylists) {
+            {
+                showPlaylistCreationTypeDialog = false
+                createPlaylistOnServer = false
+                createPlaylistOnJellyfin = true
+                showCreatePlaylistDialog = true
+            }
+        } else {
+            null
         }
     )
 
@@ -1848,7 +1972,10 @@ fun LibraryScreen(
                 coverShapeDetail2 = d2,
                 coverShapeDetail3 = d3,
                 coverShapeDetail4 = d4,
-                smartRuleKey = smartRuleKey
+                smartRuleKey = smartRuleKey,
+                onServer = createPlaylistOnServer,
+                onJellyfin = createPlaylistOnJellyfin,
+                serverAccountId = createPlaylistServerAccountId
             )
         }
     )
@@ -1937,7 +2064,7 @@ fun LibraryScreen(
                     )
                 },
                 removeFromListTrigger = {},
-                songInfoViewModel = songInfoBottomSheetViewModel
+                songInfoViewModel = hiltViewModel<SongInfoBottomSheetViewModel>()
             )
         }
     }
@@ -2162,22 +2289,22 @@ fun LibraryScreen(
                 pendingMergePlaylistIds = emptyList()
                 mergePlaylistName = ""
             },
-            title = { Text(stringResource(R.string.merge_playlists_title)) },
+            title = { Text(stringResource(R.string.presentation_batch_d_merge_playlists_title)) },
             text = {
                 Column {
-                    Text(stringResource(R.string.merge_playlists_prompt))
+                    Text(stringResource(R.string.presentation_batch_d_merge_playlists_prompt))
                     Spacer(modifier = Modifier.height(12.dp))
                     OutlinedTextField(
                         value = mergePlaylistName,
                         onValueChange = { mergePlaylistName = it },
-                        placeholder = { Text(stringResource(R.string.merge_playlists_placeholder)) },
+                        placeholder = { Text(stringResource(R.string.presentation_batch_d_merge_playlists_placeholder)) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = stringResource(
-                            R.string.merge_playlists_body,
+                            R.string.presentation_batch_d_merge_playlists_body,
                             pendingMergePlaylistIds.size
                         ),
                         style = MaterialTheme.typography.bodySmall,
@@ -2279,74 +2406,7 @@ private fun CompactLibraryPagerIndicator(
     }
 }
 
-/**
- * Slim, non-intrusive indicator for sync work that should not keep the list pulled
- * down: automatic startup syncs, background maintenance, and manual refreshes after
- * the short pull-to-refresh confirmation window. It sits just below
- * [LibraryActionRow] and collapses to zero height when not active.
- *
- * Distinct from [LibrarySyncOverlay], which is reserved for initial empty-library
- * loads. The parent screen also gates this indicator off while the pull spinner is
- * visible, so the two feedback channels do not compete.
- */
-@Composable
-private fun LibraryInlineSyncIndicator(
-    visible: Boolean,
-    syncManager: com.meloa.music.data.worker.SyncManager
-) {
-    AnimatedVisibility(
-        visible = visible,
-        enter = androidx.compose.animation.expandVertically(
-            expandFrom = Alignment.Top,
-            animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing)
-        ) + androidx.compose.animation.fadeIn(animationSpec = tween(180)),
-        exit = androidx.compose.animation.shrinkVertically(
-            shrinkTowards = Alignment.Top,
-            animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing)
-        ) + androidx.compose.animation.fadeOut(animationSpec = tween(160))
-    ) {
-        val syncProgress by syncManager.syncProgress
-            .collectAsStateWithLifecycle(initialValue = SyncProgress())
-
-        val phaseLabel = when (syncProgress.phase) {
-            SyncProgress.SyncPhase.FETCHING_MEDIASTORE ->
-                stringResource(R.string.sync_scanning)
-            SyncProgress.SyncPhase.PROCESSING_FILES,
-            SyncProgress.SyncPhase.SAVING_TO_DATABASE ->
-                stringResource(R.string.sync_processing)
-            SyncProgress.SyncPhase.SCANNING_LRC ->
-                stringResource(R.string.library_background_sync_lyrics)
-            SyncProgress.SyncPhase.CLEANING_CACHE ->
-                stringResource(R.string.library_background_sync_cache)
-            SyncProgress.SyncPhase.SYNCING_CLOUD ->
-                stringResource(R.string.library_background_sync_cloud)
-            else ->
-                stringResource(R.string.sync_in_progress)
-        }
-
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 6.dp)
-        ) {
-            Text(
-                text = phaseLabel,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            LinearWavyProgressIndicator(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(4.dp),
-                color = MaterialTheme.colorScheme.primary,
-                trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
-            )
-        }
-    }
-}
+private const val LIBRARY_UP_TO_DATE_VISIBLE_MS = 1_800L
 
 /**
  * P1-1: Isolated sync/loading overlay composable.
@@ -2558,28 +2618,33 @@ private fun LibraryNavigationCompactTitle(
         }
 
         val titleColor = MaterialTheme.colorScheme.onPrimaryContainer
+        val quantizedWidthAxis = remember(animatedWidthAxis) {
+            kotlin.math.round(animatedWidthAxis.coerceAtLeast(1f))
+        }
+        val variableFontFamily = remember(targetWeight, quantizedWidthAxis) {
+            FontFamily(
+                Font(
+                    resId = R.font.gflex_variable,
+                    variationSettings = FontVariation.Settings(
+                        FontVariation.weight(targetWeight),
+                        FontVariation.width(quantizedWidthAxis),
+                        FontVariation.slant(-10f),
+                        FontVariation.Setting("ROND", rondValue),
+                        FontVariation.Setting("XTRA", 520f),
+                        FontVariation.Setting("YOPQ", 90f),
+                        FontVariation.Setting("YTLC", 505f)
+                    )
+                )
+            )
+        }
         val finalTextStyle = remember(
-            animatedWidthAxis,
+            variableFontFamily,
             targetFontSize,
             targetLetterSpacing,
-            targetWeight,
             titleColor
         ) {
             TextStyle(
-                fontFamily = FontFamily(
-                    Font(
-                        resId = R.font.gflex_variable,
-                        variationSettings = FontVariation.Settings(
-                            FontVariation.weight(targetWeight),
-                            FontVariation.width(animatedWidthAxis.coerceAtLeast(1f)),
-                            FontVariation.slant(-10f),
-                            FontVariation.Setting("ROND", rondValue),
-                            FontVariation.Setting("XTRA", 520f),
-                            FontVariation.Setting("YOPQ", 90f),
-                            FontVariation.Setting("YTLC", 505f)
-                        )
-                    )
-                ),
+                fontFamily = variableFontFamily,
                 fontSize = targetFontSize,
                 lineHeight = targetFontSize,
                 letterSpacing = targetLetterSpacing,
@@ -2597,7 +2662,7 @@ private fun LibraryNavigationCompactTitle(
             shape = CircleShape,
             modifier = Modifier
                 .align(Alignment.CenterStart)
-                .offset(y = verticalOffset)
+                .offset { androidx.compose.ui.unit.IntOffset(0, verticalOffset.roundToPx()) }
         ) {
             Box(
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
@@ -2671,12 +2736,12 @@ private fun LibraryTabSwitcherSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                text = stringResource(R.string.library_tabs_sheet_title),
+                text = stringResource(R.string.presentation_batch_d_library_tabs_sheet_title),
                 style = MaterialTheme.typography.headlineSmall,
                 fontFamily = RoundedSans
             )
             Text(
-                text = stringResource(R.string.library_tabs_sheet_subtitle),
+                text = stringResource(R.string.presentation_batch_d_library_tabs_sheet_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -2725,7 +2790,7 @@ private fun LibraryTabSwitcherSheet(
                                 contentDescription = null
                             )
                             Spacer(modifier = Modifier.width(10.dp))
-                            Text(stringResource(R.string.reorder_tabs_label))
+                            Text(stringResource(R.string.presentation_batch_d_reorder_tabs_label))
                         }
                     }
                 }
@@ -3118,7 +3183,8 @@ fun LibraryFoldersTab(
                     LibraryExpressiveEmptyState(
                         tabId = LibraryTabId.FOLDERS,
                         storageFilter = StorageFilter.OFFLINE,
-                        bottomBarHeight = bottomBarHeight
+                        bottomBarHeight = bottomBarHeight,
+                        onRescan = onRefresh
                     )
                 }
 
@@ -3147,6 +3213,7 @@ fun LibraryFoldersTab(
                 }
 
                 else -> {
+                    val playbackHighlightState = playerViewModel.playbackHighlightState.collectAsStateWithLifecycle()
                     val foldersPullToRefreshState = rememberPullToRefreshState()
                     PullToRefreshBox(
                         isRefreshing = isRefreshing,
@@ -3203,7 +3270,7 @@ fun LibraryFoldersTab(
                                 itemsIndexed(songsToShow, key = { _, song -> song.id }, contentType = { _, _ -> "song" }) { index, song ->
                                     LibraryPlaybackAwareSongItem(
                                         song = song,
-                                        playerViewModel = playerViewModel,
+                                        playbackHighlightState = playbackHighlightState,
                                         customShape = getSegmentedItemShape(index, songsToShow.size),
                                         onMoreOptionsClick = onMoreOptionsClick,
                                         isSelected = selectedSongIds.contains(song.id),
@@ -3384,7 +3451,7 @@ fun FolderListItem(
         Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_folder),
-                contentDescription = stringResource(R.string.cd_folder),
+                contentDescription = stringResource(R.string.presentation_batch_d_cd_folder),
                 modifier = Modifier
                     .size(48.dp)
                     .background(MaterialTheme.colorScheme.primaryContainer, ShapeCache.expressiveClover)
@@ -3448,6 +3515,11 @@ private fun MusicFolder.collectAllSongs(): List<Song> {
     return songs + subFolders.flatMap { it.collectAllSongs() }
 }
 
+private val AlbumGridTargetSize = Size(384, 384)
+private val AlbumListTargetSize = Size(256, 256)
+private val AlbumGridFallbackShape = RoundedCornerShape(20.dp)
+private val ArtistListFallbackShape = RoundedCornerShape(18.dp)
+
 @androidx.annotation.OptIn(UnstableApi::class)
 @Composable
 fun AlbumGridItemRedesigned(
@@ -3464,7 +3536,7 @@ fun AlbumGridItemRedesigned(
     animateTitle: Boolean = false,
 ) {
     val albumColorSchemePair by albumColorSchemePairFlow.collectAsStateWithLifecycle()
-    val systemIsDark = LocalMeloaMusicDarkTheme.current
+    val systemIsDark = LocalPixelPlayerDarkTheme.current
 
     val currentMaterialColorScheme = MaterialTheme.colorScheme
 
@@ -3476,17 +3548,19 @@ fun AlbumGridItemRedesigned(
 
     val gradientBaseColor = itemDesignColorScheme.primaryContainer
     val onGradientColor = itemDesignColorScheme.onPrimaryContainer
-    val cardShape = remember(customShape) { customShape ?: RoundedCornerShape(20.dp) }
-    val selectionScale by animateFloatAsState(
-        targetValue = if (isSelected) 0.985f else 1f,
-        animationSpec = tween(durationMillis = 220),
+    val cardShape = customShape ?: AlbumGridFallbackShape
+    val selectionTransition = androidx.compose.animation.core.updateTransition(
+        targetState = isSelected,
+        label = "albumGridSelection"
+    )
+    val selectionScaleState = selectionTransition.animateFloat(
+        transitionSpec = { tween(durationMillis = 220) },
         label = "albumGridSelectionScale"
-    )
-    val selectionBorderWidth by animateDpAsState(
-        targetValue = if (isSelected) 2.dp else 0.dp,
-        animationSpec = tween(durationMillis = 220),
+    ) { selected -> if (selected) 0.985f else 1f }
+    val selectionBorderWidth by selectionTransition.animateDp(
+        transitionSpec = { tween(durationMillis = 220) },
         label = "albumGridSelectionBorder"
-    )
+    ) { selected -> if (selected) 2.dp else 0.dp }
 
     if (isLoading) {
         Card(
@@ -3539,7 +3613,13 @@ fun AlbumGridItemRedesigned(
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .seamlessSelectionScale(selectionScale)
+                .then(
+                    if (isSelectionMode || isSelected) {
+                        Modifier.seamlessSelectionScale { selectionScaleState.value }
+                    } else {
+                        Modifier
+                    }
+                )
                 .then(
                     if (isSelected) {
                         Modifier.border(
@@ -3573,26 +3653,15 @@ fun AlbumGridItemRedesigned(
                     )
                 ) {
                     Box(contentAlignment = Alignment.BottomStart) {
-                        var isLoadingImage by remember { mutableStateOf(true) }
                         SmartImage(
                             model = album.albumArtUriString,
                             contentDescription = stringResource(R.string.cd_album_art_for_title, album.title),
                             contentScale = ContentScale.Crop,
-                            targetSize = Size(512, 512),
+                            targetSize = AlbumGridTargetSize,
                             modifier = Modifier
                                 .aspectRatio(3f / 2f)
-                                .fillMaxSize(),
-                            onState = { state ->
-                                isLoadingImage = state is AsyncImagePainter.State.Loading
-                            }
+                                .fillMaxSize()
                         )
-                        if (isLoadingImage) {
-                            ShimmerBox(
-                                modifier = Modifier
-                                    .aspectRatio(3f / 2f)
-                                    .fillMaxSize()
-                            )
-                        }
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
@@ -3667,22 +3736,30 @@ fun ArtistListItem(
     onSelectionToggle: () -> Unit = {},
     customShape: androidx.compose.ui.graphics.Shape? = null
 ) {
-    val cardShape = remember(customShape) { customShape ?: RoundedCornerShape(18.dp) }
-    val selectionScale by animateFloatAsState(
-        targetValue = if (isSelected) 0.99f else 1f,
-        animationSpec = tween(durationMillis = 200),
+    val cardShape = customShape ?: ArtistListFallbackShape
+    val selectionTransition = androidx.compose.animation.core.updateTransition(
+        targetState = isSelected,
+        label = "artistSelection"
+    )
+    val selectionScaleState = selectionTransition.animateFloat(
+        transitionSpec = { tween(durationMillis = 200) },
         label = "artistSelectionScale"
-    )
-    val selectionBorderWidth by animateDpAsState(
-        targetValue = if (isSelected) 2.dp else 0.dp,
-        animationSpec = tween(durationMillis = 200),
+    ) { selected -> if (selected) 0.99f else 1f }
+    val selectionBorderWidth by selectionTransition.animateDp(
+        transitionSpec = { tween(durationMillis = 200) },
         label = "artistSelectionBorder"
-    )
+    ) { selected -> if (selected) 2.dp else 0.dp }
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .seamlessSelectionScale(selectionScale)
+            .then(
+                if (isSelectionMode || isSelected) {
+                    Modifier.seamlessSelectionScale { selectionScaleState.value }
+                } else {
+                    Modifier
+                }
+            )
             .then(
                 if (isSelected) {
                     Modifier.border(
@@ -3749,12 +3826,18 @@ fun ArtistListItem(
                             .background(MaterialTheme.colorScheme.primaryContainer),
                         contentAlignment = Alignment.Center
                     ) {
-                        if (!artist.effectiveImageUrl.isNullOrEmpty()) {
-                            AsyncImage(
-                                model = ImageRequest.Builder(LocalContext.current)
-                                    .data(artist.effectiveImageUrl)
+                        val artistImageUrl = artist.effectiveImageUrl
+                        if (!artistImageUrl.isNullOrEmpty()) {
+                            val context = LocalContext.current
+                            val artistImageRequest = remember(context, artistImageUrl) {
+                                ImageRequest.Builder(context)
+                                    .data(artistImageUrl)
+                                    .size(144, 144)
                                     .crossfade(true)
-                                    .build(),
+                                    .build()
+                            }
+                            AsyncImage(
+                                model = artistImageRequest,
                                 contentDescription = artist.name,
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier.fillMaxSize()
@@ -3762,7 +3845,7 @@ fun ArtistListItem(
                         } else {
                             Icon(
                                 painter = painterResource(R.drawable.rounded_artist_24),
-                                contentDescription = stringResource(R.string.cd_artist),
+                                contentDescription = stringResource(R.string.presentation_batch_d_cd_artist),
                                 modifier = Modifier.padding(8.dp),
                                 tint = MaterialTheme.colorScheme.onPrimaryContainer
                             )
@@ -3813,7 +3896,7 @@ fun AlbumListItem(
     animateTitle: Boolean = false,
 ) {
     val albumColorSchemePair by albumColorSchemePairFlow.collectAsStateWithLifecycle()
-    val systemIsDark = LocalMeloaMusicDarkTheme.current
+    val systemIsDark = LocalPixelPlayerDarkTheme.current
     val currentMaterialColorScheme = MaterialTheme.colorScheme
 
     val itemDesignColorScheme = remember(albumColorSchemePair, systemIsDark, currentMaterialColorScheme) {
@@ -3825,16 +3908,30 @@ fun AlbumListItem(
     val gradientBaseColor = itemDesignColorScheme.primaryContainer
     val onGradientColor = itemDesignColorScheme.onPrimaryContainer
     val cardShape = remember(customShape) { customShape ?: RoundedCornerShape(16.dp) }
-    val selectionScale by animateFloatAsState(
-        targetValue = if (isSelected) 0.99f else 1f,
-        animationSpec = tween(durationMillis = 200),
+    // The artwork and the title panel are full-bleed pieces meeting at a straight seam.
+    // Shape each piece to its half of the row instead of leaving both square and relying
+    // on the card's clip for every outer corner: that clip can drop the end side when the
+    // row is wrapped in another clip or layer (the list container clip, the selection
+    // scale), which squared the title panel's corners while the artwork side stayed
+    // rounded. The seam corners stay square, so no rounding appears beside the title.
+    val artworkShape = remember(cardShape) {
+        (cardShape as? RoundedCornerShape)?.startHalfShape() ?: RectangleShape
+    }
+    val titlePanelShape = remember(cardShape) {
+        (cardShape as? RoundedCornerShape)?.endHalfShape() ?: RectangleShape
+    }
+    val selectionTransition = androidx.compose.animation.core.updateTransition(
+        targetState = isSelected,
+        label = "albumListSelection"
+    )
+    val selectionScaleState = selectionTransition.animateFloat(
+        transitionSpec = { tween(durationMillis = 200) },
         label = "albumListSelectionScale"
-    )
-    val selectionBorderWidth by animateDpAsState(
-        targetValue = if (isSelected) 2.dp else 0.dp,
-        animationSpec = tween(durationMillis = 200),
+    ) { selected -> if (selected) 0.99f else 1f }
+    val selectionBorderWidth by selectionTransition.animateDp(
+        transitionSpec = { tween(durationMillis = 200) },
         label = "albumListSelectionBorder"
-    )
+    ) { selected -> if (selected) 2.dp else 0.dp }
 
     if (isLoading) {
         Card(
@@ -3850,6 +3947,7 @@ fun AlbumListItem(
                     modifier = Modifier
                         .aspectRatio(1f)
                         .fillMaxHeight()
+                        .clip(artworkShape)
                 )
                 Column(
                     modifier = Modifier
@@ -3878,7 +3976,13 @@ fun AlbumListItem(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(88.dp)
-                .seamlessSelectionScale(selectionScale)
+                .then(
+                    if (isSelectionMode || isSelected) {
+                        Modifier.seamlessSelectionScale { selectionScaleState.value }
+                    } else {
+                        Modifier
+                    }
+                )
                 .then(
                     if (isSelected) {
                         Modifier.border(
@@ -3906,38 +4010,40 @@ fun AlbumListItem(
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
                 Row(
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier
+                        .fillMaxSize()
+                        // Shaped backstop behind both pieces, as in the grid item, so the
+                        // seam and the outer corners are filled to the row shape even if
+                        // a piece above is clipped short.
+                        .background(color = gradientBaseColor, shape = cardShape)
                 ) {
                     Box(
                         modifier = Modifier
                             .aspectRatio(1f)
                             .fillMaxHeight()
                     ) {
-                        var isLoadingImage by remember { mutableStateOf(true) }
                         SmartImage(
                             model = album.albumArtUriString,
                             contentDescription = stringResource(R.string.cd_album_art_for_title, album.title),
                             contentScale = ContentScale.Crop,
-                            targetSize = Size(512, 512),
-                            modifier = Modifier.fillMaxSize(),
-                            onState = { state ->
-                                isLoadingImage = state is AsyncImagePainter.State.Loading
-                            }
+                            targetSize = AlbumListTargetSize,
+                            shape = artworkShape,
+                            modifier = Modifier.fillMaxSize()
                         )
-                        if (isLoadingImage) {
-                            ShimmerBox(modifier = Modifier.fillMaxSize())
-                        }
 
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .background(
-                                    Brush.horizontalGradient(
-                                        colors = listOf(
-                                            Color.Transparent,
-                                            gradientBaseColor
+                                    brush = remember(gradientBaseColor) {
+                                        Brush.horizontalGradient(
+                                            colors = listOf(
+                                                Color.Transparent,
+                                                gradientBaseColor
+                                            )
                                         )
-                                    )
+                                    },
+                                    shape = artworkShape
                                 )
                         )
                     }
@@ -3946,7 +4052,7 @@ fun AlbumListItem(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .background(gradientBaseColor)
+                            .background(color = gradientBaseColor, shape = titlePanelShape)
                     ) {
                         Column(
                             modifier = Modifier
@@ -3956,11 +4062,12 @@ fun AlbumListItem(
                         ) {
                             val variableTextStyle = remember(album.id, album.title) {
                                 GenreTypography.getGenreStyle(album.id.toString(), album.title)
-                            }
+                                    .copy(fontSize = 22.sp)
+                            }.withInterfaceFont()
 
                             Text(
                                 album.title,
-                                style = variableTextStyle.copy(fontSize = 22.sp).withInterfaceFont(),
+                                style = variableTextStyle,
                                 color = onGradientColor,
                                 modifier = Modifier.albumTitleMarquee(animateTitle),
                                 maxLines = 1,

@@ -8,11 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -24,9 +19,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import com.meloa.music.ui.theme.MeloaMusicStatusBarStyle
-import androidx.compose.ui.res.stringResource
-import com.meloa.music.R
+import com.meloa.music.ui.theme.PixelPlayerStatusBarStyle
 
 @Composable
 fun CollapsibleCommonTopBar(
@@ -62,11 +55,11 @@ fun CollapsibleCommonTopBar(
 ) {
     val solidAlpha = (collapseFraction * 2f).coerceIn(0f, 1f)
     
-    val backgroundColor = containerColor ?: MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = solidAlpha)
+    val backgroundColor = containerColor ?: MaterialTheme.colorScheme.surfaceContainer.copy(alpha = solidAlpha)
     val statusBarFallbackColor = backgroundColor.compositeOver(MaterialTheme.colorScheme.surface)
 
     if (syncStatusBarWithContainer) {
-        MeloaMusicStatusBarStyle(color = statusBarFallbackColor)
+        PixelPlayerStatusBarStyle(color = statusBarFallbackColor)
     }
     
     Box(
@@ -81,22 +74,13 @@ fun CollapsibleCommonTopBar(
                 .fillMaxSize()
                 .statusBarsPadding()
         ) {
-            FilledIconButton(
+            ExpressiveBackButton(
+                onClick = onBackClick,
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(start = 12.dp, top = 4.dp)
-                    .zIndex(1f),
-                onClick = onBackClick,
-                colors = IconButtonDefaults.filledIconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                    contentColor = MaterialTheme.colorScheme.onSurface 
-                )
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                    contentDescription = stringResource(R.string.auth_cd_back)
-                )
-            }
+                    .zIndex(1f)
+            )
 
             androidx.compose.foundation.layout.Row(
                 modifier = Modifier

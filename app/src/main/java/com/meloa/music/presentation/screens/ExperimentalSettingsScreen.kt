@@ -6,14 +6,11 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.MutableTransitionState
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDp
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.rememberTransition
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -59,11 +56,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
@@ -75,11 +69,11 @@ import com.meloa.music.presentation.components.MiniPlayerHeight
 import com.meloa.music.presentation.components.rememberSyncedSliderState
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
 import com.meloa.music.presentation.viewmodel.SettingsViewModel
-import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import androidx.compose.ui.res.stringResource
 import com.meloa.music.R
 import com.meloa.music.data.preferences.AlbumArtQuality
+import com.meloa.music.presentation.components.rememberCollapsibleTopBarState
 
 @OptIn(UnstableApi::class)
 @Composable
@@ -95,12 +89,12 @@ fun ExperimentalSettingsScreen(
     LaunchedEffect(true) { transitionState.targetState = true }
 
     val transition = rememberTransition(transitionState, label = "ExperimentalSettingsAppearTransition")
-    val contentAlpha by transition.animateFloat(
+    val contentAlphaState = transition.animateFloat(
         label = "ContentAlpha",
         transitionSpec = { tween(durationMillis = 500) }
     ) { if (it) 1f else 0f }
 
-    val contentOffset by transition.animateDp(
+    val contentOffsetState = transition.animateDp(
         label = "ContentOffset",
         transitionSpec = { tween(durationMillis = 400, easing = FastOutSlowInEasing) }
     ) { if (it) 0.dp else 40.dp }
@@ -113,67 +107,24 @@ fun ExperimentalSettingsScreen(
     val minTopBarHeight = 64.dp + statusBarHeight
     val maxTopBarHeight = 180.dp
 
-    val minTopBarHeightPx = with(density) { minTopBarHeight.toPx() }
-    val maxTopBarHeightPx = with(density) { maxTopBarHeight.toPx() }
-
-    val topBarHeight = remember { Animatable(maxTopBarHeightPx) }
-    var collapseFraction by remember { mutableStateOf(0f) }
-
-    LaunchedEffect(topBarHeight.value) {
-        collapseFraction = 1f - ((topBarHeight.value - minTopBarHeightPx) / (maxTopBarHeightPx - minTopBarHeightPx)).coerceIn(0f, 1f)
-    }
-
-    val nestedScrollConnection = remember {
-        object : NestedScrollConnection {
-            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                val delta = available.y
-                val isScrollingDown = delta < 0
-
-                if (!isScrollingDown && (lazyListState.firstVisibleItemIndex > 0 || lazyListState.firstVisibleItemScrollOffset > 0)) {
-                    return Offset.Zero
-                }
-
-                val previousHeight = topBarHeight.value
-                val newHeight = (previousHeight + delta).coerceIn(minTopBarHeightPx, maxTopBarHeightPx)
-                val consumed = newHeight - previousHeight
-
-                if (consumed.roundToInt() != 0) {
-                    coroutineScope.launch {
-                        topBarHeight.snapTo(newHeight)
-                    }
-                }
-
-                val canConsumeScroll = !(isScrollingDown && newHeight == minTopBarHeightPx)
-                return if (canConsumeScroll) Offset(0f, consumed) else Offset.Zero
-            }
-        }
-    }
-
-    LaunchedEffect(lazyListState.isScrollInProgress) {
-        if (!lazyListState.isScrollInProgress) {
-            val shouldExpand = topBarHeight.value > (minTopBarHeightPx + maxTopBarHeightPx) / 2
-            val canExpand = lazyListState.firstVisibleItemIndex == 0 && lazyListState.firstVisibleItemScrollOffset == 0
-
-            val targetValue = if (shouldExpand && canExpand) maxTopBarHeightPx else minTopBarHeightPx
-
-            if (topBarHeight.value != targetValue) {
-                coroutineScope.launch {
-                    topBarHeight.animateTo(targetValue, spring(stiffness = Spring.StiffnessMedium))
-                }
-            }
-        }
-    }
+    val topBarState = rememberCollapsibleTopBarState(
+        lazyListState = lazyListState,
+        minHeight = minTopBarHeight,
+        maxHeight = maxTopBarHeight
+    )
+    val collapseFraction = topBarState.collapseFraction
+    val nestedScrollConnection = topBarState.nestedScrollConnection
 
     Box(
         modifier = Modifier
             .nestedScroll(nestedScrollConnection)
             .fillMaxSize()
             .graphicsLayer {
-                alpha = contentAlpha
-                translationY = contentOffset.toPx()
+                alpha = contentAlphaState.value
+                translationY = contentOffsetState.value.toPx()
             }
     ) {
-        val currentTopBarHeightDp = with(density) { topBarHeight.value.toDp() }
+        val currentTopBarHeightDp = with(density) { topBarState.heightPx.toDp() }
 
         LazyColumn(
             state = lazyListState,
@@ -182,7 +133,7 @@ fun ExperimentalSettingsScreen(
         ) {
             item(key = "player_ui_tweaks_section") {
                 SettingsSection(
-                    title = stringResource(R.string.exp_player_ui_tweaks_section),
+                    title = stringResource(R.string.presentation_batch_f_exp_player_ui_tweaks_section),
                     icon = {
                         Icon(
                             imageVector = Icons.Outlined.Style,
@@ -213,8 +164,8 @@ fun ExperimentalSettingsScreen(
                             val canUseTriggerMode = isAnyDelayEnabled && placeholdersEnabled
 
                             SwitchSettingItem(
-                                title = stringResource(R.string.exp_animated_lyrics_title),
-                                subtitle = stringResource(R.string.exp_animated_lyrics_subtitle),
+                                title = stringResource(R.string.presentation_batch_f_exp_animated_lyrics_title),
+                                subtitle = stringResource(R.string.presentation_batch_f_exp_animated_lyrics_subtitle),
                                 checked = uiState.useAnimatedLyrics,
                                 onCheckedChange = settingsViewModel::setUseAnimatedLyrics,
                                 leadingIcon = {
@@ -233,7 +184,7 @@ fun ExperimentalSettingsScreen(
                                     .clip(RoundedCornerShape(10.dp))
                             ) {
                                 Text(
-                                    text = stringResource(R.string.exp_step1_delay_header),
+                                    text = stringResource(R.string.presentation_batch_f_exp_step1_delay_header),
                                     style = MaterialTheme.typography.titleSmall,
                                     color = MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
@@ -241,8 +192,8 @@ fun ExperimentalSettingsScreen(
                             }
 
                             SwitchSettingItem(
-                                title = stringResource(R.string.exp_delay_everything_title),
-                                subtitle = stringResource(R.string.exp_delay_everything_subtitle),
+                                title = stringResource(R.string.presentation_batch_f_exp_delay_everything_title),
+                                subtitle = stringResource(R.string.presentation_batch_f_exp_delay_everything_subtitle),
                                 checked = delayAllEnabled,
                                 onCheckedChange = settingsViewModel::setDelayAllFullPlayerContent,
                                 leadingIcon = {
@@ -261,8 +212,8 @@ fun ExperimentalSettingsScreen(
                             ) {
                                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     SwitchSettingItem(
-                                        title = stringResource(R.string.exp_album_carousel_title),
-                                        subtitle = stringResource(R.string.exp_album_carousel_subtitle),
+                                        title = stringResource(R.string.presentation_batch_f_exp_album_carousel_title),
+                                        subtitle = stringResource(R.string.presentation_batch_f_exp_album_carousel_subtitle),
                                         checked = loadingTweaks.delayAlbumCarousel,
                                         onCheckedChange = settingsViewModel::setDelayAlbumCarousel,
                                         leadingIcon = {
@@ -275,8 +226,8 @@ fun ExperimentalSettingsScreen(
                                     )
 
                                     SwitchSettingItem(
-                                        title = stringResource(R.string.exp_song_metadata_title),
-                                        subtitle = stringResource(R.string.exp_song_metadata_subtitle),
+                                        title = stringResource(R.string.presentation_batch_f_exp_song_metadata_title),
+                                        subtitle = stringResource(R.string.presentation_batch_f_exp_song_metadata_subtitle),
                                         checked = loadingTweaks.delaySongMetadata,
                                         onCheckedChange = settingsViewModel::setDelaySongMetadata,
                                         leadingIcon = {
@@ -289,8 +240,8 @@ fun ExperimentalSettingsScreen(
                                     )
 
                                     SwitchSettingItem(
-                                        title = stringResource(R.string.exp_progress_bar_title),
-                                        subtitle = stringResource(R.string.exp_progress_bar_subtitle),
+                                        title = stringResource(R.string.presentation_batch_f_exp_progress_bar_title),
+                                        subtitle = stringResource(R.string.presentation_batch_f_exp_progress_bar_subtitle),
                                         checked = loadingTweaks.delayProgressBar,
                                         onCheckedChange = settingsViewModel::setDelayProgressBar,
                                         leadingIcon = {
@@ -303,8 +254,8 @@ fun ExperimentalSettingsScreen(
                                     )
 
                                     SwitchSettingItem(
-                                        title = stringResource(R.string.exp_playback_controls_title),
-                                        subtitle = stringResource(R.string.exp_playback_controls_subtitle),
+                                        title = stringResource(R.string.presentation_batch_f_exp_playback_controls_title),
+                                        subtitle = stringResource(R.string.presentation_batch_f_exp_playback_controls_subtitle),
                                         checked = loadingTweaks.delayControls,
                                         onCheckedChange = settingsViewModel::setDelayControls,
                                         leadingIcon = {
@@ -330,7 +281,7 @@ fun ExperimentalSettingsScreen(
                                         .clip(RoundedCornerShape(10.dp))
                                 ) {
                                     Text(
-                                        text = stringResource(R.string.exp_delay_all_active_hint),
+                                        text = stringResource(R.string.presentation_batch_f_exp_delay_all_active_hint),
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
@@ -345,7 +296,7 @@ fun ExperimentalSettingsScreen(
                                     .clip(RoundedCornerShape(10.dp))
                             ) {
                                 Text(
-                                    text = stringResource(R.string.exp_step2_placeholders_header),
+                                    text = stringResource(R.string.presentation_batch_f_exp_step2_placeholders_header),
                                     style = MaterialTheme.typography.titleSmall,
                                     color = MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
@@ -353,8 +304,8 @@ fun ExperimentalSettingsScreen(
                             }
 
                             SwitchSettingItem(
-                                title = stringResource(R.string.exp_use_placeholders_title),
-                                subtitle = stringResource(R.string.exp_use_placeholders_subtitle),
+                                title = stringResource(R.string.presentation_batch_f_exp_use_placeholders_title),
+                                subtitle = stringResource(R.string.presentation_batch_f_exp_use_placeholders_subtitle),
                                 checked = placeholdersEnabled,
                                 onCheckedChange = settingsViewModel::setFullPlayerPlaceholders,
                                 leadingIcon = {
@@ -385,15 +336,15 @@ fun ExperimentalSettingsScreen(
                                             verticalArrangement = Arrangement.spacedBy(12.dp)
                                         ) {
                                             Text(
-                                                text = stringResource(R.string.exp_step3_trigger_header),
+                                                text = stringResource(R.string.presentation_batch_f_exp_step3_trigger_header),
                                                 style = MaterialTheme.typography.titleMedium,
                                                 color = MaterialTheme.colorScheme.onSurface
                                             )
                                             Text(
                                                 text = if (canUseTriggerMode) {
-                                                    stringResource(R.string.exp_trigger_mode_unlocked)
+                                                    stringResource(R.string.presentation_batch_f_exp_trigger_mode_unlocked)
                                                 } else {
-                                                    stringResource(R.string.exp_trigger_mode_locked)
+                                                    stringResource(R.string.presentation_batch_f_exp_trigger_mode_locked)
                                                 },
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -404,16 +355,16 @@ fun ExperimentalSettingsScreen(
                                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                                             ) {
                                                 TriggerModeOptionCard(
-                                                    title = stringResource(R.string.exp_threshold_title),
-                                                    subtitle = stringResource(R.string.exp_threshold_subtitle),
+                                                    title = stringResource(R.string.presentation_batch_f_exp_threshold_title),
+                                                    subtitle = stringResource(R.string.presentation_batch_f_exp_threshold_subtitle),
                                                     selected = !switchOnDragRelease,
                                                     enabled = canUseTriggerMode,
                                                     onClick = { settingsViewModel.setFullPlayerSwitchOnDragRelease(false) },
                                                     modifier = Modifier.weight(1f)
                                                 )
                                                 TriggerModeOptionCard(
-                                                    title = stringResource(R.string.exp_drag_release_title),
-                                                    subtitle = stringResource(R.string.exp_drag_release_subtitle),
+                                                    title = stringResource(R.string.presentation_batch_f_exp_drag_release_title),
+                                                    subtitle = stringResource(R.string.presentation_batch_f_exp_drag_release_subtitle),
                                                     selected = switchOnDragRelease,
                                                     enabled = canUseTriggerMode,
                                                     onClick = { settingsViewModel.setFullPlayerSwitchOnDragRelease(true) },
@@ -453,12 +404,12 @@ fun ExperimentalSettingsScreen(
 
                                                         Column(modifier = Modifier.weight(1f)) {
                                                             Text(
-                                                                text = stringResource(R.string.exp_expand_threshold_title),
+                                                                text = stringResource(R.string.presentation_batch_f_exp_expand_threshold_title),
                                                                 style = MaterialTheme.typography.titleMedium,
                                                                 color = MaterialTheme.colorScheme.onSurface
                                                             )
                                                             Text(
-                                                                text = stringResource(R.string.exp_expand_threshold_subtitle),
+                                                                text = stringResource(R.string.presentation_batch_f_exp_expand_threshold_subtitle),
                                                                 style = MaterialTheme.typography.bodyMedium,
                                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                                                             )
@@ -477,7 +428,7 @@ fun ExperimentalSettingsScreen(
 
                                                     Text(
                                                         text = stringResource(
-                                                            R.string.exp_content_appears_at,
+                                                            R.string.presentation_batch_f_exp_content_appears_at,
                                                             appearThresholdPercent
                                                         ),
                                                         style = MaterialTheme.typography.bodyMedium,
@@ -487,8 +438,8 @@ fun ExperimentalSettingsScreen(
                                             }
 
                                             SwitchSettingItem(
-                                                title = stringResource(R.string.exp_apply_on_close_title),
-                                                subtitle = stringResource(R.string.exp_apply_on_close_subtitle),
+                                                title = stringResource(R.string.presentation_batch_f_exp_apply_on_close_title),
+                                                subtitle = stringResource(R.string.presentation_batch_f_exp_apply_on_close_subtitle),
                                                 checked = loadingTweaks.applyPlaceholdersOnClose,
                                                 onCheckedChange = settingsViewModel::setFullPlayerPlaceholdersOnClose,
                                                 enabled = isAnyDelayEnabled,
@@ -530,12 +481,12 @@ fun ExperimentalSettingsScreen(
 
                                                             Column(modifier = Modifier.weight(1f)) {
                                                                 Text(
-                                                                    text = stringResource(R.string.exp_close_threshold_title),
+                                                                    text = stringResource(R.string.presentation_batch_f_exp_close_threshold_title),
                                                                     style = MaterialTheme.typography.titleMedium,
                                                                     color = MaterialTheme.colorScheme.onSurface
                                                                 )
                                                                 Text(
-                                                                    text = stringResource(R.string.exp_close_threshold_subtitle),
+                                                                    text = stringResource(R.string.presentation_batch_f_exp_close_threshold_subtitle),
                                                                     style = MaterialTheme.typography.bodyMedium,
                                                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                                                 )
@@ -554,7 +505,7 @@ fun ExperimentalSettingsScreen(
 
                                                         Text(
                                                             text = stringResource(
-                                                                R.string.exp_placeholders_after_collapse,
+                                                                R.string.presentation_batch_f_exp_placeholders_after_collapse,
                                                                 closeThresholdPercent
                                                             ),
                                                             style = MaterialTheme.typography.bodyMedium,
@@ -578,7 +529,7 @@ fun ExperimentalSettingsScreen(
                                                 .clip(RoundedCornerShape(10.dp))
                                         ) {
                                             Text(
-                                                text = stringResource(R.string.exp_drag_release_bypass),
+                                                text = stringResource(R.string.presentation_batch_f_exp_drag_release_bypass),
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
@@ -587,8 +538,8 @@ fun ExperimentalSettingsScreen(
                                     }
 
                                     SwitchSettingItem(
-                                        title = stringResource(R.string.exp_transparent_placeholders_title),
-                                        subtitle = stringResource(R.string.exp_transparent_placeholders_subtitle),
+                                        title = stringResource(R.string.presentation_batch_f_exp_transparent_placeholders_title),
+                                        subtitle = stringResource(R.string.presentation_batch_f_exp_transparent_placeholders_subtitle),
                                         checked = loadingTweaks.transparentPlaceholders,
                                         onCheckedChange = settingsViewModel::setTransparentPlaceholders,
                                         leadingIcon = {
@@ -613,7 +564,7 @@ fun ExperimentalSettingsScreen(
                     modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
                 ) {
                      Text(
-                        text = stringResource(R.string.exp_visual_quality),
+                        text = stringResource(R.string.presentation_batch_f_exp_visual_quality),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.weight(1f)
@@ -631,7 +582,7 @@ fun ExperimentalSettingsScreen(
                 val albumArtQuality = uiState.albumArtQuality
                 
                  SettingsSection(
-                    title = stringResource(R.string.exp_album_art_resolution),
+                    title = stringResource(R.string.presentation_batch_f_exp_album_art_resolution),
                     icon = {
                         Icon(
                             imageVector = Icons.Rounded.MusicNote,
@@ -686,7 +637,7 @@ fun ExperimentalSettingsScreen(
                                        if (isSelected) {
                                             Icon(
                                                 imageVector = Icons.Rounded.LinearScale,
-                                                contentDescription = stringResource(R.string.experimental_cd_selected),
+                                                contentDescription = stringResource(R.string.presentation_batch_f_cd_selected),
                                                 tint = MaterialTheme.colorScheme.primary
                                             )
                                        }
@@ -704,7 +655,7 @@ fun ExperimentalSettingsScreen(
         }
 
         CollapsibleCommonTopBar(
-            title = stringResource(R.string.exp_screen_title),
+            title = stringResource(R.string.presentation_batch_f_exp_screen_title),
             collapseFraction = collapseFraction,
             headerHeight = currentTopBarHeightDp,
             onBackClick = onNavigationIconClick
@@ -716,10 +667,10 @@ fun ExperimentalSettingsScreen(
 private fun albumArtQualityLine(quality: AlbumArtQuality): String =
     stringResource(
         when (quality) {
-            AlbumArtQuality.LOW -> R.string.album_art_quality_low_line
-            AlbumArtQuality.MEDIUM -> R.string.album_art_quality_medium_line
-            AlbumArtQuality.HIGH -> R.string.album_art_quality_high_line
-            AlbumArtQuality.ORIGINAL -> R.string.album_art_quality_original_line
+            AlbumArtQuality.LOW -> R.string.presentation_batch_f_album_art_quality_low_line
+            AlbumArtQuality.MEDIUM -> R.string.presentation_batch_f_album_art_quality_medium_line
+            AlbumArtQuality.HIGH -> R.string.presentation_batch_f_album_art_quality_high_line
+            AlbumArtQuality.ORIGINAL -> R.string.presentation_batch_f_album_art_quality_original_line
         }
     )
 

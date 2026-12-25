@@ -1,6 +1,7 @@
 package com.meloa.music.data.backup.restore
 
 import android.net.Uri
+import com.meloa.music.R
 import com.meloa.music.data.backup.format.BackupReader
 import com.meloa.music.data.backup.model.BackupManifest
 import com.meloa.music.data.backup.model.BackupModuleInfo
@@ -11,16 +12,18 @@ import com.meloa.music.data.backup.model.ModuleRestoreDetail
 import com.meloa.music.data.backup.model.RestorePlan
 import com.meloa.music.data.backup.model.RestoreResult
 import com.meloa.music.data.backup.module.BackupModuleHandler
+import com.meloa.music.data.equalizer.GraphicEqController
+import com.meloa.music.utils.userText
 import com.meloa.music.data.backup.validation.ValidationPipeline
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.coVerifyOrder
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
-import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -31,16 +34,24 @@ class RestoreExecutorTest {
     private val favoritesHandler: BackupModuleHandler = mockk(relaxed = true)
     private val playbackHistoryHandler: BackupModuleHandler = mockk(relaxed = true)
 
+    private val equalizerHandler: BackupModuleHandler = mockk(relaxed = true)
+    private val equalizer: GraphicEqController = mockk(relaxed = true)
+
     private val executor = RestoreExecutor(
         backupReader = backupReader,
         validationPipeline = validationPipeline,
         handlers = mapOf(
             BackupSection.FAVORITES to favoritesHandler,
-            BackupSection.PLAYBACK_HISTORY to playbackHistoryHandler
-        )
+            BackupSection.PLAYBACK_HISTORY to playbackHistoryHandler,
+            BackupSection.EQUALIZER to equalizerHandler
+        ),
+        equalizer = { equalizer }
     )
 
     private val backupUri: Uri = mockk(relaxed = true)
+
+    private fun undone(section: BackupSection, reason: Int) =
+        userText(R.string.restore_error_undone, userText(section.labelRes), userText(reason))
 
     @Test
     fun `execute rolls back the module that fails during restore`() = runTest {
@@ -65,9 +76,25 @@ class RestoreExecutorTest {
         val result = executor.execute(backupUri, plan) { }
 
         val failure = assertInstanceOf(RestoreResult.TotalFailure::class.java, result)
-        assertTrue(failure.error.contains("Playback History"))
+        assertEquals(undone(BackupSection.PLAYBACK_HISTORY, R.string.restore_error_section), failure.error)
         coVerify(exactly = 1) { favoritesHandler.rollback("favorites-snapshot") }
         coVerify(exactly = 1) { playbackHistoryHandler.rollback("history-snapshot") }
+    }
+
+    @Test
+    fun `execute applies restored equalizer settings to playback`() = runTest {
+        coEvery { equalizerHandler.snapshot() } returns "equalizer-snapshot"
+        coEvery { backupReader.readModulePayload(backupUri, BackupSection.EQUALIZER.key) } returns
+            Result.success("equalizer-payload")
+        every { validationPipeline.validateModulePayload(any(), any(), any()) } returns BackupValidationResult.Valid
+
+        val result = executor.execute(backupUri, restorePlan(setOf(BackupSection.EQUALIZER))) { }
+
+        assertEquals(RestoreResult.Success, result)
+        coVerifyOrder {
+            equalizerHandler.restore("equalizer-payload")
+            equalizer.reload()
+        }
     }
 
     @Test
@@ -81,10 +108,7 @@ class RestoreExecutorTest {
         val result = executor.execute(backupUri, plan) { }
 
         val failure = assertInstanceOf(RestoreResult.TotalFailure::class.java, result)
-        assertEquals(
-            "Restore failed at Favorites: Module 'favorites' not found in backup. All applied changes were rolled back.",
-            failure.error
-        )
+        assertEquals(undone(BackupSection.FAVORITES, R.string.restore_error_section), failure.error)
         coVerify(exactly = 0) { favoritesHandler.restore(any()) }
     }
 
@@ -100,7 +124,7 @@ class RestoreExecutorTest {
         val result = executor.execute(backupUri, plan) { }
 
         val failure = assertInstanceOf(RestoreResult.TotalFailure::class.java, result)
-        assertTrue(failure.error.contains("restore safety limit"))
+        assertEquals(undone(BackupSection.PLAYBACK_HISTORY, R.string.backup_error_too_large), failure.error)
         coVerify(exactly = 0) { backupReader.readModulePayload(any(), any()) }
         coVerify(exactly = 0) { playbackHistoryHandler.restore(any()) }
     }

@@ -6,10 +6,13 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.meloa.music.R
 import com.meloa.music.data.backup.BackupManager
+import com.meloa.music.data.backup.format.BackupEncryptedException
+import com.meloa.music.data.backup.format.BackupWrongPassphraseException
 import com.meloa.music.data.backup.model.BackupTransferProgressUpdate
 import com.meloa.music.data.backup.model.BackupOperationType
 import com.meloa.music.data.backup.model.BackupSection
@@ -20,8 +23,10 @@ import com.meloa.music.data.preferences.ThemePreferencesRepository
 import com.meloa.music.data.preferences.UserPreferencesRepository
 import com.meloa.music.data.repository.MusicRepository
 import com.meloa.music.data.worker.SyncManager
+import com.meloa.music.utils.userText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -33,6 +38,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import java.io.File
+
+data class BackupPasswordRequest(val uri: Uri, val wrongPassword: Boolean = false)
 
 data class SetupUiState(
     val mediaPermissionGranted: Boolean = false,
@@ -48,9 +55,13 @@ data class SetupUiState(
     val appThemeMode: String = AppThemeMode.DARK,
     val isInspectingBackup: Boolean = false,
     val isRestoringBackup: Boolean = false,
+    val backupPasswordRequest: BackupPasswordRequest? = null,
     val restorePlan: RestorePlan? = null,
     val backupTransferProgress: BackupTransferProgressUpdate? = null
 ) {
+    val isBackupInProgress: Boolean
+        get() = isInspectingBackup || isRestoringBackup
+
     val allPermissionsGranted: Boolean
         get() {
             val mediaOk = mediaPermissionGranted
@@ -86,6 +97,9 @@ class SetupViewModel @Inject constructor(
      * Expose sync progress for UI to show during initial setup
      */
     val isSyncing = syncManager.isSyncing
+
+    /** Library scan progress, for the setup backdrop's petals. */
+    val syncProgress = syncManager.syncProgress
 
     private val fileExplorerStateHolder = FileExplorerStateHolder(userPreferencesRepository, viewModelScope, context)
 
@@ -302,38 +316,47 @@ class SetupViewModel @Inject constructor(
         }
     }
 
-    fun inspectBackupFile(uri: Uri) {
-        if (_uiState.value.isInspectingBackup || _uiState.value.isRestoringBackup) return
+    fun inspectBackupFile(uri: Uri, passphrase: String? = null) {
+        if (_uiState.value.isBackupInProgress) return
         viewModelScope.launch {
             _uiState.update {
                 it.copy(
                     isInspectingBackup = true,
+                    backupPasswordRequest = passphrase?.let { BackupPasswordRequest(uri) },
                     restorePlan = null,
                     backupTransferProgress = null
                 )
             }
-            val result = backupManager.inspectBackup(uri)
-            result.fold(
-                onSuccess = { plan ->
-                    _uiState.update {
-                        it.copy(
-                            isInspectingBackup = false,
-                            restorePlan = plan
-                        )
-                    }
-                },
-                onFailure = { error ->
-                    _uiState.update { it.copy(isInspectingBackup = false) }
-                    _events.send(
-                        SetupEvent.Message(
-                            context.getString(
-                                R.string.backup_invalid_format,
-                                error.localizedMessage ?: context.getString(R.string.error_unknown),
-                            )
+            val result = try {
+                backupManager.inspectBackup(uri, passphrase)
+            } catch (e: CancellationException) {
+                backupManager.discardDecryptedBackup(uri)
+                throw e
+            }
+            val error = result.exceptionOrNull()
+            val request = when (error) {
+                is BackupEncryptedException -> BackupPasswordRequest(uri)
+                is BackupWrongPassphraseException -> BackupPasswordRequest(uri, wrongPassword = true)
+                else -> null
+            }
+            _uiState.update {
+                it.copy(
+                    isInspectingBackup = false,
+                    backupPasswordRequest = request,
+                    restorePlan = result.getOrNull()
+                )
+            }
+            if (error != null && request == null) {
+                backupManager.discardDecryptedBackup(uri)
+                _events.send(
+                    SetupEvent.Message(
+                        context.getString(
+                            R.string.backup_invalid_format,
+                            error.userText(fallback = R.string.error_unknown).resolve(context),
                         )
                     )
-                }
-            )
+                )
+            }
         }
     }
 
@@ -346,35 +369,48 @@ class SetupViewModel @Inject constructor(
     }
 
     fun clearRestorePlan() {
+        if (_uiState.value.isBackupInProgress) return
+        discardRestorePreview()
         _uiState.update {
             it.copy(
                 restorePlan = null,
-                isInspectingBackup = false,
-                isRestoringBackup = false,
+                backupPasswordRequest = null,
                 backupTransferProgress = null
             )
         }
     }
 
-    fun restoreFromPlan(uri: Uri) {
+    override fun onCleared() {
+        discardRestorePreview()
+    }
+
+    private fun discardRestorePreview() {
+        _uiState.value.restorePlan?.let { backupManager.discardDecryptedBackup(it.backupUri.toUri()) }
+    }
+
+    fun restoreFromPlan() {
         val plan = _uiState.value.restorePlan ?: return
-        if (plan.selectedModules.isEmpty() || _uiState.value.isRestoringBackup) return
+        if (plan.selectedModules.isEmpty()) {
+            clearRestorePlan()
+            return
+        }
 
         viewModelScope.launch {
             _uiState.update {
                 it.copy(
                     isRestoringBackup = true,
+                    restorePlan = null,
                     backupTransferProgress = BackupTransferProgressUpdate(
                         operation = BackupOperationType.IMPORT,
                         step = 0,
                         totalSteps = 1,
-                        title = context.getString(R.string.backup_progress_preparing_restore),
-                        detail = context.getString(R.string.backup_progress_starting_task),
+                        title = userText(R.string.backup_progress_preparing_restore),
+                        detail = userText(R.string.backup_progress_starting_task),
                     )
                 )
             }
 
-            val result = backupManager.restore(uri, plan) { progress ->
+            val result = backupManager.restore(plan.backupUri.toUri(), plan) { progress ->
                 _uiState.update { state -> state.copy(backupTransferProgress = progress) }
             }
 
@@ -395,21 +431,20 @@ class SetupViewModel @Inject constructor(
                             SetupEvent.Message(
                                 context.getString(
                                     R.string.restore_could_not_complete,
-                                    result.failed.values.joinToString(),
+                                    result.failed.values.joinToString { it.resolve(context) },
                                 ),
                             )
                         )
                     }
                 }
                 is RestoreResult.TotalFailure -> {
-                    _events.send(SetupEvent.Message(context.getString(R.string.restore_failed_format, result.error)))
+                    _events.send(SetupEvent.Message(context.getString(R.string.restore_failed_format, result.error.resolve(context))))
                 }
             }
 
             _uiState.update {
                 it.copy(
                     isRestoringBackup = false,
-                    restorePlan = null,
                     backupTransferProgress = null
                 )
             }

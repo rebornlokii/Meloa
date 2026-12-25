@@ -10,8 +10,9 @@ import com.meloa.music.R
 import com.meloa.music.data.database.OfflineTrackDao
 import com.meloa.music.data.database.OfflineTrackEntity
 import com.meloa.music.data.jellyfin.JellyfinRepository
-import com.meloa.music.data.navidrome.NavidromeRepository
+import com.meloa.music.data.navidrome.NavidromeAccounts
 import com.meloa.music.data.navidrome.NavidromeSongUri
+import com.meloa.music.data.navidrome.playback.NavidromeStreamProfileSelector
 import com.meloa.music.data.offline.CloudDownloadExports
 import com.meloa.music.data.offline.CloudDownloadNotifications
 import com.meloa.music.data.offline.CloudExportResult
@@ -39,17 +40,34 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
     @Assisted appContext: Context,
     @Assisted workerParams: WorkerParameters,
     private val dao: OfflineTrackDao,
-    private val navidromeRepository: NavidromeRepository,
+    private val navidromeAccounts: NavidromeAccounts,
+    private val navidromeStreamProfileSelector: NavidromeStreamProfileSelector,
     private val jellyfinRepository: JellyfinRepository,
     private val exports: CloudDownloadExports,
+    private val cloudOfflineRepository: CloudOfflineRepository,
     baseOkHttpClient: OkHttpClient
 ) : CoroutineWorker(appContext, workerParams) {
+    // Redirects are followed hop by hop in CloudStreamSecurity.executeSafeStreamCall.
     private val client = baseOkHttpClient.newBuilder()
         .readTimeout(5, TimeUnit.MINUTES)
         .writeTimeout(30, TimeUnit.SECONDS)
+        .followRedirects(false)
+        .followSslRedirects(false)
+        .dns(CloudStreamSecurity.createSafeStreamDns(baseOkHttpClient.dns))
         .build()
 
-    override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
+    override suspend fun doWork(): Result {
+        val result = download()
+        // Retry reschedules the same track; filling its slot now would over-subscribe the queue.
+        if (result != Result.retry()) {
+            runCatching {
+                cloudOfflineRepository.schedulePendingDownloads(excludeWorkId = id)
+            }.onFailure { Timber.tag(TAG).w(it, "Could not start the next queued download") }
+        }
+        return result
+    }
+
+    private suspend fun download(): Result = withContext(Dispatchers.IO) {
         val downloadId = inputData.getString(KEY_DOWNLOAD_ID)
             ?: return@withContext Result.failure()
         val attemptId = inputData.getString(KEY_ATTEMPT_ID)
@@ -91,7 +109,12 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
             val requestBuilder = Request.Builder().url(source.url)
             source.headers.forEach { (name, value) -> requestBuilder.header(name, value) }
 
-            client.newCall(requestBuilder.get().build()).execute().use { response ->
+            CloudStreamSecurity.executeSafeStreamCall(
+                client = client,
+                initialRequest = requestBuilder.get().build(),
+                allowedHostSuffixes = setOfNotNull(source.allowedHost?.toHttpUrlOrNull()?.host),
+                allowHttpForAllowedHosts = true
+            ).use { response ->
                 if (!response.isSuccessful) {
                     throw DownloadHttpException(response.code)
                 }
@@ -247,19 +270,25 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
         setProgress(workDataOf(KEY_BYTES to copied, KEY_TOTAL_BYTES to (total ?: -1L)))
     }
 
-    private fun resolveSource(sourceUri: String): DownloadSource {
+    private suspend fun resolveSource(sourceUri: String): DownloadSource {
         val parsed = sourceUri.toUri()
         val id = parsed.host ?: parsed.path?.removePrefix("/")
             ?: throw IOException("Cloud track identifier is missing")
         return when (parsed.scheme?.lowercase()) {
             "navidrome" -> {
-                val songId = NavidromeSongUri.parseId(sourceUri)
-                if (songId == null || !CloudStreamSecurity.validateNavidromeSongId(songId)) {
+                val ref = NavidromeSongUri.parse(sourceUri)
+                if (ref == null || !CloudStreamSecurity.validateNavidromeSongId(ref.songId)) {
                     throw IOException("Invalid Navidrome track identifier")
                 }
+                // The account the song belongs to; switched off or removed means no download.
+                val repository = navidromeAccounts.forSong(ref)
+                    ?: throw IOException("The Navidrome / Subsonic account of this track is not available")
                 DownloadSource(
-                    url = navidromeRepository.getStreamUrl(songId),
-                    allowedHost = navidromeRepository.serverUrl
+                    url = repository.getStreamUrl(
+                        ref.songId,
+                        navidromeStreamProfileSelector.downloadProfile(repository.api).downloadParams()
+                    ),
+                    allowedHost = repository.serverUrl
                 )
             }
             "jellyfin" -> {

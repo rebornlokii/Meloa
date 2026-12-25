@@ -46,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -94,7 +95,8 @@ private const val HOURS_PER_DAY = 24
 @Immutable
 internal data class RecapSummaryActions(
     val onShare: (GraphicsLayer) -> Unit,
-    val onPlayTopSongs: () -> Unit,
+    val onPlayMix: () -> Unit,
+    val onSaveMix: () -> Unit,
     val onReplay: () -> Unit
 )
 
@@ -170,7 +172,9 @@ private fun IntroSlide(
         ) {
             RecapMorphBlob(color = palette.accent, active = isActive, modifier = Modifier.fillMaxSize())
             RecapHeadline(
-                text = String.format(LocalConfiguration.current.locales[0], "%d", slide.year),
+                text = LocalConfiguration.current.locales[0].let { locale ->
+                    remember(slide.period, locale) { recapPeriodHeadline(slide.period, locale) }
+                },
                 color = palette.onAccent,
                 maxFontSize = 104.sp,
                 minFontSize = 48.sp,
@@ -183,7 +187,11 @@ private fun IntroSlide(
         Spacer(Modifier.height(28.dp))
         RecapHeadline(
             text = stringResource(
-                if (slide.isSoFar) R.string.recap_intro_title_so_far else R.string.recap_intro_title
+                if (slide.isSoFar) {
+                    slide.period.pick(R.string.recap_intro_title_so_far, R.string.recap_intro_title_so_far_month)
+                } else {
+                    slide.period.pick(R.string.recap_intro_title, R.string.recap_intro_title_month)
+                }
             ),
             color = palette.content,
             textAlign = TextAlign.Center,
@@ -191,7 +199,7 @@ private fun IntroSlide(
         )
         Spacer(Modifier.height(12.dp))
         RecapBody(
-            text = stringResource(R.string.recap_intro_subtitle),
+            text = stringResource(slide.period.pick(R.string.recap_intro_subtitle, R.string.recap_intro_subtitle_month)),
             color = palette.content,
             textAlign = TextAlign.Center,
             modifier = Modifier.recapReveal(reveal, order = 4)
@@ -251,7 +259,7 @@ private fun MinutesSlide(
         )
         RecapSlideColumn(contentPadding = contentPadding, scrollState = scrollState) {
             RecapKicker(
-                text = stringResource(R.string.recap_minutes_kicker, slide.year),
+                text = recapPeriodString(slide.period, R.string.recap_minutes_kicker, R.string.recap_minutes_kicker_month),
                 color = palette.content,
                 modifier = Modifier.recapReveal(reveal, order = 0)
             )
@@ -709,7 +717,9 @@ private fun DedicationSlide(
                     )
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = stringResource(R.string.recap_dedication_first_song),
+                            text = stringResource(
+                                slide.period.pick(R.string.recap_dedication_first_song, R.string.recap_dedication_first_song_month)
+                            ),
                             style = MaterialTheme.typography.labelLarge,
                             color = palette.content.copy(alpha = 0.78f),
                             maxLines = 1,
@@ -1211,25 +1221,35 @@ private fun SongsSlide(
 
 @Composable
 private fun VinylDisc(palette: RecapPalette, modifier: Modifier = Modifier) {
-    Canvas(modifier = modifier.clearAndSetSemantics { }) {
-        val radius = size.minDimension / 2f
-        drawCircle(color = lerp(Color(0xFF121212), palette.accent, 0.14f), radius = radius)
-        // Grooves, then the label with an off-centre mark so the spin is visible.
-        for (step in 1..5) {
-            drawCircle(
-                color = Color.White.copy(alpha = 0.1f),
-                radius = radius * (0.48f + step * 0.09f),
-                style = Stroke(width = 1.dp.toPx())
-            )
-        }
-        drawCircle(color = palette.accent, radius = radius * 0.34f)
-        drawCircle(
-            color = palette.onAccent.copy(alpha = 0.7f),
-            radius = radius * 0.07f,
-            center = center + Offset(radius * 0.18f, -radius * 0.12f)
-        )
-        drawCircle(color = palette.background, radius = radius * 0.05f)
-    }
+    val discColor = lerp(Color(0xFF121212), palette.accent, 0.14f)
+    val grooveColor = Color.White.copy(alpha = 0.1f)
+    val markColor = palette.onAccent.copy(alpha = 0.7f)
+    Box(
+        modifier = modifier
+            .clearAndSetSemantics { }
+            .drawWithCache {
+                val grooveStroke = Stroke(width = 1.dp.toPx())
+                onDrawBehind {
+                    val radius = size.minDimension / 2f
+                    drawCircle(color = discColor, radius = radius)
+                    // Grooves, then the label with an off-centre mark so the spin is visible.
+                    for (step in 1..5) {
+                        drawCircle(
+                            color = grooveColor,
+                            radius = radius * (0.48f + step * 0.09f),
+                            style = grooveStroke
+                        )
+                    }
+                    drawCircle(color = palette.accent, radius = radius * 0.34f)
+                    drawCircle(
+                        color = markColor,
+                        radius = radius * 0.07f,
+                        center = center + Offset(radius * 0.18f, -radius * 0.12f)
+                    )
+                    drawCircle(color = palette.background, radius = radius * 0.05f)
+                }
+            }
+    )
 }
 
 @Immutable

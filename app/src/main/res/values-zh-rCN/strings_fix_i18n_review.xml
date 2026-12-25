@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <plurals name="cloud_download_selected_started">
+        <item quantity="other">正在准备 %1$d 首云端歌曲以供离线播放</item>
+    </plurals>
+</resources>

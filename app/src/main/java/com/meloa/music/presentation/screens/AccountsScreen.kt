@@ -7,14 +7,11 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -78,8 +75,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -98,6 +93,7 @@ import com.meloa.music.data.listenbrainz.ListenBrainzProfileStats
 import com.meloa.music.presentation.components.CollapsibleCommonTopBar
 import com.meloa.music.presentation.components.MiniPlayerHeight
 import com.meloa.music.presentation.jellyfin.auth.JellyfinLoginActivity
+import com.meloa.music.presentation.navidrome.NavidromeServerSummary
 import com.meloa.music.presentation.navidrome.auth.NavidromeLoginActivity
 import com.meloa.music.presentation.viewmodel.AccountsViewModel
 import com.meloa.music.presentation.viewmodel.ExternalAccountUiModel
@@ -105,11 +101,11 @@ import com.meloa.music.presentation.viewmodel.ExternalServiceAccount
 import com.meloa.music.presentation.viewmodel.ListenBrainzConnectState
 import com.meloa.music.presentation.viewmodel.ListenBrainzStatsUiState
 import com.meloa.music.presentation.viewmodel.ListenBrainzUiModel
+import com.meloa.music.utils.asString
 import java.text.NumberFormat
-import kotlin.math.roundToInt
-import kotlinx.coroutines.launch
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 import kotlinx.collections.immutable.ImmutableList
+import com.meloa.music.presentation.components.rememberCollapsibleTopBarState
 
 @Composable
 fun AccountsScreen(
@@ -137,62 +133,13 @@ fun AccountsScreen(
     val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val minTopBarHeight = 64.dp + statusBarHeight
     val maxTopBarHeight = 180.dp
-    val minTopBarHeightPx = with(density) { minTopBarHeight.toPx() }
-    val maxTopBarHeightPx = with(density) { maxTopBarHeight.toPx() }
-    val topBarHeight = remember { Animatable(maxTopBarHeightPx) }
-    var collapseFraction by remember { mutableStateOf(0f) }
-
-    LaunchedEffect(topBarHeight.value) {
-        collapseFraction =
-            1f - (
-                (topBarHeight.value - minTopBarHeightPx) /
-                    (maxTopBarHeightPx - minTopBarHeightPx)
-                ).coerceIn(0f, 1f)
-    }
-
-    val nestedScrollConnection = remember {
-        object : NestedScrollConnection {
-            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                val delta = available.y
-                val isScrollingDown = delta < 0
-
-                if (!isScrollingDown &&
-                    (
-                        lazyListState.firstVisibleItemIndex > 0 ||
-                            lazyListState.firstVisibleItemScrollOffset > 0
-                        )
-                ) {
-                    return Offset.Zero
-                }
-
-                val previousHeight = topBarHeight.value
-                val newHeight = (previousHeight + delta).coerceIn(minTopBarHeightPx, maxTopBarHeightPx)
-                val consumed = newHeight - previousHeight
-
-                if (consumed.roundToInt() != 0) {
-                    coroutineScope.launch { topBarHeight.snapTo(newHeight) }
-                }
-
-                val canConsumeScroll = !(isScrollingDown && newHeight == minTopBarHeightPx)
-                return if (canConsumeScroll) Offset(0f, consumed) else Offset.Zero
-            }
-        }
-    }
-
-    LaunchedEffect(lazyListState.isScrollInProgress) {
-        if (!lazyListState.isScrollInProgress) {
-            val shouldExpand = topBarHeight.value > (minTopBarHeightPx + maxTopBarHeightPx) / 2
-            val canExpand =
-                lazyListState.firstVisibleItemIndex == 0 &&
-                    lazyListState.firstVisibleItemScrollOffset == 0
-            val targetValue = if (shouldExpand && canExpand) maxTopBarHeightPx else minTopBarHeightPx
-            if (topBarHeight.value != targetValue) {
-                coroutineScope.launch {
-                    topBarHeight.animateTo(targetValue, spring(stiffness = Spring.StiffnessMedium))
-                }
-            }
-        }
-    }
+    val topBarState = rememberCollapsibleTopBarState(
+        lazyListState = lazyListState,
+        minHeight = minTopBarHeight,
+        maxHeight = maxTopBarHeight
+    )
+    val collapseFraction = topBarState.collapseFraction
+    val nestedScrollConnection = topBarState.nestedScrollConnection
 
     val onConnectService: (ExternalServiceAccount) -> Unit = { service ->
         if (service == ExternalServiceAccount.LISTENBRAINZ) {
@@ -209,7 +156,7 @@ fun AccountsScreen(
     }
 
     Box(modifier = Modifier.nestedScroll(nestedScrollConnection).fillMaxSize()) {
-        val currentTopBarHeightDp = with(density) { topBarHeight.value.toDp() }
+        val currentTopBarHeightDp = with(density) { topBarState.heightPx.toDp() }
 
         LazyColumn(
             state = lazyListState,
@@ -225,7 +172,7 @@ fun AccountsScreen(
             if (uiState.connectedAccounts.isNotEmpty()) {
                 item {
                     Text(
-                        text = stringResource(R.string.accounts_linked_services),
+                        text = stringResource(R.string.presentation_batch_b_accounts_linked_services),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -235,7 +182,8 @@ fun AccountsScreen(
 
                 items(
                     items = uiState.connectedAccounts,
-                    key = { it.service.name }
+                    key = { it.service.name },
+                    contentType = { "connected_account" }
                 ) { account ->
                     ConnectedAccountCard(
                         account = account,
@@ -254,19 +202,30 @@ fun AccountsScreen(
                         } else if (account.service == ExternalServiceAccount.NAVIDROME) {
                             painterResource(R.drawable.ic_navidrome_md3)
                         } else null,
-                        extraContent = if (account.service == ExternalServiceAccount.LISTENBRAINZ) {
-                            {
-                                uiState.listenBrainz?.let { listenBrainz ->
-                                    ListenBrainzCardExtras(
-                                        model = listenBrainz,
-                                        onToggleLocal = viewModel::setListenBrainzScrobbleLocal,
-                                        onToggleNavidrome = viewModel::setListenBrainzScrobbleNavidrome,
-                                        onToggleJellyfin = viewModel::setListenBrainzScrobbleJellyfin,
-                                        onReconnect = { showListenBrainzDialog = true }
+                        extraContent = when (account.service) {
+                            ExternalServiceAccount.LISTENBRAINZ -> {
+                                {
+                                    uiState.listenBrainz?.let { listenBrainz ->
+                                        ListenBrainzCardExtras(
+                                            model = listenBrainz,
+                                            onToggleLocal = viewModel::setListenBrainzScrobbleLocal,
+                                            onToggleNavidrome = viewModel::setListenBrainzScrobbleNavidrome,
+                                            onToggleJellyfin = viewModel::setListenBrainzScrobbleJellyfin,
+                                            onReconnect = { showListenBrainzDialog = true }
+                                        )
+                                    }
+                                }
+                            }
+                            ExternalServiceAccount.NAVIDROME -> {
+                                {
+                                    NavidromeServerSummary(
+                                        capabilities = account.serverCapabilities,
+                                        modifier = Modifier.padding(horizontal = 4.dp)
                                     )
                                 }
                             }
-                        } else null
+                            else -> null
+                        }
                     )
                 }
 
@@ -358,9 +317,9 @@ private fun ConnectedAccountCard(
     painter: androidx.compose.ui.graphics.painter.Painter? = null,
     extraContent: (@Composable () -> Unit)? = null
 ) {
-    val statusConnected = stringResource(R.string.accounts_status_connected)
-    val openService = stringResource(R.string.accounts_open_service)
-    val loggingOut = stringResource(R.string.accounts_logging_out)
+    val statusConnected = stringResource(R.string.presentation_batch_b_accounts_status_connected)
+    val openService = stringResource(R.string.presentation_batch_b_accounts_open_service)
+    val loggingOut = stringResource(R.string.presentation_batch_b_accounts_logging_out)
     val logOut = stringResource(R.string.cd_logout)
     val palette = servicePalette(account.service)
     val cardShape = AbsoluteSmoothCornerShape(28.dp, 60)
@@ -425,7 +384,7 @@ private fun ConnectedAccountCard(
             overflow = TextOverflow.Ellipsis
         )
         Text(
-            text = account.accountLabel,
+            text = account.accountLabel ?: stringResource(R.string.accounts_connected),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 2,
@@ -463,7 +422,7 @@ private fun ConnectedAccountCard(
                     )
                     Spacer(modifier = Modifier.size(8.dp))
                     Text(
-                        text = account.syncedContentLabel,
+                        text = account.syncedContentLabel.asString(),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -529,8 +488,8 @@ private fun EmptyAccountsCard(
     disconnectedServices: ImmutableList<ExternalServiceAccount>,
     onConnect: (ExternalServiceAccount) -> Unit
 ) {
-    val noLinkedTitle = stringResource(R.string.accounts_no_linked_title)
-    val noLinkedBody = stringResource(R.string.accounts_no_linked_body)
+    val noLinkedTitle = stringResource(R.string.presentation_batch_b_accounts_no_linked_title)
+    val noLinkedBody = stringResource(R.string.presentation_batch_b_accounts_no_linked_body)
     Card(
         shape = AbsoluteSmoothCornerShape(28.dp, 60),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -650,7 +609,7 @@ private fun ServiceIcon(service: ExternalServiceAccount, tint: Color, modifier: 
 @Composable
 private fun serviceDisplayName(service: ExternalServiceAccount): String {
     return when (service) {
-        ExternalServiceAccount.NAVIDROME -> stringResource(R.string.cd_subsonic_logo)
+        ExternalServiceAccount.NAVIDROME -> stringResource(R.string.navidrome_provider_name)
         ExternalServiceAccount.JELLYFIN -> stringResource(R.string.auth_jellyfin_title)
         ExternalServiceAccount.LISTENBRAINZ -> stringResource(R.string.accounts_listenbrainz_title)
     }
@@ -730,7 +689,7 @@ private fun ConnectServiceButton(
     service: ExternalServiceAccount,
     onConnect: (ExternalServiceAccount) -> Unit
 ) {
-    val connectTemplate = stringResource(R.string.accounts_connect_service)
+    val connectTemplate = stringResource(R.string.presentation_batch_b_accounts_connect_service)
     FilledTonalButton(
         onClick = { onConnect(service) },
         shape = AbsoluteSmoothCornerShape(18.dp, 60),

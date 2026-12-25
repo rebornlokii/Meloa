@@ -1,4 +1,5 @@
 import java.util.Properties
+import java.util.zip.ZipFile
 
 plugins {
     alias(libs.plugins.android.application)
@@ -18,9 +19,9 @@ val keystoreProperties = Properties().apply {
 }
 
 val releaseSigningStoreFile = rootProject.file(
-    keystoreProperties.getProperty("storeFile") ?: "meloa-release.jks"
+    keystoreProperties.getProperty("storeFile") ?: "vz-pixelplay.jks"
 )
-val disableReleaseSigning = providers.gradleProperty("meloa.disableReleaseSigning")
+val disableReleaseSigning = providers.gradleProperty("pixelplayer.disableReleaseSigning")
     .getOrElse("false")
     .toBoolean()
 val hasReleaseSigningConfig = !disableReleaseSigning &&
@@ -29,40 +30,31 @@ val hasReleaseSigningConfig = !disableReleaseSigning &&
     keystoreProperties.getProperty("keyAlias") != null &&
     keystoreProperties.getProperty("keyPassword") != null
 
-val enableAbiSplits = providers.gradleProperty("meloa.enableAbiSplits")
+val enableAbiSplits = providers.gradleProperty("pixelplayer.enableAbiSplits")
     .getOrElse("true")
     .toBoolean()
 
-// The assist key is a CI secret (OPENROUTER_API_KEY), injected at build time and never
-// committed. A local build with no secret gets no key, which is simply the offline behaviour:
-// the composer's request is parsed locally, exactly as it was before this feature. Override it
-// in `local.properties` (gitignored) or with `-PopenrouterApiKey=...` to use a key locally.
-val localProperties = Properties().apply {
-    val propFile = rootProject.file("local.properties")
-    if (propFile.exists()) propFile.inputStream().use { load(it) }
-}
-
-fun apiKey(property: String): String =
-    (localProperties.getProperty(property) ?: providers.gradleProperty(property).orNull)
-        ?.trim()
-        // Blank on purpose: the feature treats an empty key as "no key", which is the offline
-        // path. Falling back to a placeholder would compile but silently never work.
-        .orEmpty()
-
-val openRouterApiKey = apiKey("openrouterApiKey")
-// The model is not a secret, so it has a default and the feature works as soon as a key exists.
-val openRouterModel = apiKey("openrouterModel")
-    .ifBlank { "baidu/ernie-5.5-flash-preview:free" }
-
-val enableComposeCompilerReports = providers.gradleProperty("meloa.enableComposeCompilerReports")
+val enableComposeCompilerReports = providers.gradleProperty("pixelplayer.enableComposeCompilerReports")
     .getOrElse("false")
     .toBoolean()
+
+val benchmarkAppIdSuffix = providers.gradleProperty("pixelplayer.benchmarkAppIdSuffix")
+    .getOrElse("")
 
 @Suppress("DEPRECATION")
 android {
     namespace = "com.meloa.music"
-    compileSdk = 37
-    compileSdkMinor = 2
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
+    ndkVersion = "27.2.12479018"
+
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
+    }
 
     sourceSets {
         getByName("androidTest") {
@@ -71,6 +63,10 @@ android {
     }
 
     androidResources {
+        // Android maps a font straight from the APK only if it is stored. A compressed one is
+        // inflated on the main thread before the first frame.
+        noCompress += "ttf"
+
         // Keep only the languages we actually ship. Without this the app picks up
         // every locale our AndroidX dependencies carry, which bloats the APK and
         // makes the system language picker offer languages we have no strings for.
@@ -107,12 +103,6 @@ android {
         versionName = (project.findProperty("APP_VERSION_NAME") as? String) ?: "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
-        // The online assist's credentials. Both are blank unless supplied (CI secret or
-        // local.properties); a blank key means the request is parsed locally, which is the
-        // offline behaviour rather than a broken feature.
-        buildConfigField("String", "OPENROUTER_API_KEY", "\"$openRouterApiKey\"")
-        buildConfigField("String", "OPENROUTER_MODEL", "\"$openRouterModel\"")
     }
 
     signingConfigs {
@@ -147,11 +137,24 @@ android {
             initWith(getByName("release"))
             matchingFallbacks += listOf("release")
             isDebuggable = false
+            if (!hasReleaseSigningConfig) {
+                signingConfig = signingConfigs.getByName("debug")
+            }
+        }
+
+        configureEach {
+            if (name == "benchmark" || name == "nonMinifiedRelease" || name == "benchmarkRelease") {
+                if (!hasReleaseSigningConfig && signingConfig == null) {
+                    signingConfig = signingConfigs.getByName("debug")
+                }
+                if (benchmarkAppIdSuffix.isNotBlank()) {
+                    applicationIdSuffix = benchmarkAppIdSuffix
+                }
+            }
         }
     }
 
     compileOptions {
-        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
     }
@@ -185,6 +188,57 @@ android {
         abi.enableSplit = true
         density.enableSplit = true
         language.enableSplit = true
+    }
+}
+
+/**
+ * Adds the baseline profile as `assets/art-profile/baseline.prof`. ART on Android 15 and later compiles
+ * the app with it during installation, whatever installs the APK. AGP only packages `assets/dexopt/`,
+ * an older format that ProfileInstaller handles after the first launch. The format ART reads is in the
+ * dex metadata files that AGP writes next to the APK, so the profile is taken from there.
+ */
+@CacheableTask
+abstract class EmbedArtProfileTask : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val compiledArtProfile: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val assetsDirectory: DirectoryProperty
+
+    @TaskAction
+    fun embed() {
+        val header = "pro\u0000015\u0000".toByteArray()
+        val profile = compiledArtProfile.asFileTree.files
+            .filter { it.extension == "dm" }
+            .map { dexMetadata ->
+                ZipFile(dexMetadata).use { it.getInputStream(it.getEntry("primary.prof")).readBytes() }
+            }
+            .singleOrNull { it.copyOf(header.size).contentEquals(header) }
+            ?: throw GradleException("Expected one dex metadata file with an ART profile of version 015")
+
+        assetsDirectory.file("art-profile/baseline.prof").get().asFile.apply {
+            parentFile.mkdirs()
+            writeBytes(profile)
+        }
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        // ART does not compile debuggable apps, and a profile recorded from a build that already
+        // embeds one would keep all of its old rules.
+        if (variant.debuggable || variant.buildType == "nonMinifiedRelease") return@onVariants
+
+        val variantName = variant.name.replaceFirstChar(Char::uppercase)
+        val embedArtProfile = tasks.register<EmbedArtProfileTask>("embed${variantName}ArtProfile") {
+            // A live collection, because AGP registers its task after this callback.
+            compiledArtProfile.from(tasks.named { it == "compile${variantName}ArtProfile" })
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(
+            embedArtProfile,
+            EmbedArtProfileTask::assetsDirectory
+        )
     }
 }
 
@@ -222,7 +276,6 @@ kotlin {
 }
 
 dependencies {
-    coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(libs.androidx.profileinstaller)
     "baselineProfile"(project(":baselineprofile"))
 
@@ -240,23 +293,22 @@ dependencies {
     implementation(libs.androidx.compose.material3.adaptive)
     implementation(libs.androidx.material.icons.core)
     implementation(libs.androidx.material.icons.extended)
-    implementation(libs.androidx.constraintlayout.compose)
     implementation(libs.androidx.foundation)
     implementation(libs.androidx.animation)
-    implementation(libs.androidx.palette.ktx)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.material)
     implementation(libs.androidx.appcompat)
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
-    // Hilt/Dagger 2.61 pins kotlin-metadata-jvm 2.3.21, which cannot read Kotlin 2.5 metadata.
+    // Hilt's own version of this library cannot read classes from a newer Kotlin compiler.
     ksp(libs.kotlin.metadata.jvm)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.androidx.hilt.work)
     ksp(libs.androidx.hilt.compiler)
     implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.navigationevent.compose)
     implementation(libs.androidx.navigation.runtime.ktx)
 
     implementation(libs.androidx.room.runtime)
@@ -268,17 +320,15 @@ dependencies {
     implementation(libs.androidx.paging.common)
 
     implementation(libs.androidx.media3.exoplayer)
-    implementation(libs.androidx.media3.ui)
     implementation(libs.androidx.media3.session)
     implementation(libs.androidx.media3.exoplayer.ffmpeg)
     implementation(libs.androidx.media3.exoplayer.midi)
-    implementation(libs.androidx.media3.transformer)
+    implementation(libs.androidx.media3.exoplayer.hls)
     implementation(libs.androidx.media)
     implementation(libs.coil.compose)
     implementation(libs.taglib)
     implementation(libs.jaudiotagger)
     implementation(libs.vorbisjava.core)
-    implementation(libs.wavy.slider)
     implementation(libs.androidx.graphics.shapes)
 
     implementation(libs.retrofit)
@@ -287,11 +337,11 @@ dependencies {
     implementation(libs.logging.interceptor)
     implementation(libs.gson)
     implementation(libs.kotlinx.serialization.json)
-    implementation(libs.snakeyaml)
     implementation(libs.kotlinx.collections.immutable)
     implementation(libs.ktor.server.core)
     implementation(libs.ktor.server.cio)
 
+    implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.security.crypto)
 
@@ -301,17 +351,8 @@ dependencies {
     implementation(libs.androidx.glance)
     implementation(libs.androidx.glance.appwidget)
     implementation(libs.androidx.glance.material3)
-    implementation(libs.kuromoji.ipadic)
+    implementation(libs.kuromoji.core)
     implementation(libs.pinyin4j.core)
-    implementation(libs.accompanist.drawablepainter)
-    implementation(libs.accompanist.permissions)
-    implementation(libs.capturable) {
-        exclude(group = "androidx.compose.animation")
-        exclude(group = "androidx.compose.foundation")
-        exclude(group = "androidx.compose.material")
-        exclude(group = "androidx.compose.runtime")
-        exclude(group = "androidx.compose.ui")
-    }
 
     testImplementation(libs.junit.jupiter.api)
     testImplementation(libs.junit.jupiter.params)
@@ -345,6 +386,8 @@ dependencies {
     debugImplementation(libs.androidx.ui.test.manifest)
 
     constraints {
+        // Media3 brings a Guava version with CVE-2026-102554.
+        implementation(libs.guava)
         implementation(libs.netty.common)
         implementation(libs.netty.handler)
         implementation(libs.netty.codec.http)

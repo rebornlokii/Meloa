@@ -1,6 +1,7 @@
 package com.meloa.music.data.navidrome.model
 
 import com.meloa.music.data.stream.CloudStreamSecurity
+import com.meloa.music.data.stream.ServerUrlError
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
@@ -16,14 +17,13 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
  *
  * @property serverUrl The base URL of the Navidrome server (e.g., "https://music.example.com")
  * @property username The username for authentication
- * @property password The password (stored securely, used to generate tokens)
- * @property clientId The client identifier sent to the server (default: "Meloa")
+ * @property password The password (stored securely, used to generate tokens), or the API key
+ *   when the client authenticates with [NavidromeAuthMethod.API_KEY]
  */
 data class NavidromeCredentials(
     val serverUrl: String,
     val username: String,
-    val password: String,
-    val clientId: String = "Meloa"
+    val password: String
 ) {
     companion object {
         /**
@@ -37,8 +37,7 @@ data class NavidromeCredentials(
         fun empty() = NavidromeCredentials(
             serverUrl = "",
             username = "",
-            password = "",
-            clientId = "Meloa"
+            password = ""
         )
     }
 
@@ -46,7 +45,12 @@ data class NavidromeCredentials(
      * Returns true if the credentials have all required fields populated.
      */
     val isValid: Boolean
-        get() = serverUrl.isNotBlank() && username.isNotBlank() && password.isNotBlank()
+        get() = isValidFor(NavidromeAuthMethod.TOKEN)
+
+    /** Like [isValid], except that API-key auth needs no username. */
+    fun isValidFor(authMethod: NavidromeAuthMethod): Boolean =
+        serverUrl.isNotBlank() && password.isNotBlank() &&
+            (authMethod == NavidromeAuthMethod.API_KEY || username.isNotBlank())
 
     /**
      * Returns the parsed and normalized server URL, or null if it is invalid.
@@ -83,16 +87,16 @@ data class NavidromeCredentials(
     /**
      * Returns a validation error for connection setup, or null when the URL is acceptable.
      */
-    fun connectionValidationError(requireHttps: Boolean = false): String? {
-        val httpUrl = normalizedHttpUrlOrNull ?: return "Enter a valid server URL."
+    fun connectionValidationError(requireHttps: Boolean = false): ServerUrlError? {
+        val httpUrl = normalizedHttpUrlOrNull ?: return ServerUrlError.INVALID
         if (httpUrl.username.isNotEmpty() || httpUrl.password.isNotEmpty()) {
-            return "Server URL must not include embedded credentials."
+            return ServerUrlError.CONTAINS_CREDENTIALS
         }
         if (requireHttps && !httpUrl.isHttps) {
-            return "Use an https:// server URL for Navidrome/Subsonic."
+            return ServerUrlError.HTTPS_REQUIRED
         }
         if (!httpUrl.isHttps && !isHttpAllowedHost(httpUrl.host.lowercase())) {
-            return "Use https:// for remote Navidrome/Subsonic servers. HTTP is only allowed for local network addresses."
+            return ServerUrlError.HTTPS_REQUIRED
         }
         return null
     }

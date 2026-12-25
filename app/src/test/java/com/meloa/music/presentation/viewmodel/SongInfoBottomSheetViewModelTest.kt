@@ -3,6 +3,7 @@ package com.meloa.music.presentation.viewmodel
 import com.google.common.truth.Truth.assertThat
 import com.meloa.music.R
 import com.meloa.music.data.model.Song
+import io.mockk.every
 import io.mockk.mockk
 import org.junit.jupiter.api.Test
 
@@ -12,7 +13,9 @@ class SongInfoBottomSheetViewModelTest {
         musicDao = mockk(relaxed = true),
         cloudOfflineRepository = mockk(relaxed = true),
         musicBrainzRepository = mockk(relaxed = true),
+        mixPreferences = mockk(relaxed = true),
         appContext = mockk(relaxed = true),
+        navidromeAccounts = { mockk(relaxed = true) { every { this@mockk.get(any<String>()) } returns null } },
     )
 
     @Test

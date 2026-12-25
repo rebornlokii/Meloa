@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for your interest in improving Meloa Music!
+        Thanks for your interest in improving PixelPlayer!
   - type: textarea
     id: problem
     attributes:

@@ -23,7 +23,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
-import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
+import com.meloa.music.ui.theme.LocalPixelPlayerDarkTheme
 
 @Composable
 internal fun MetadataEditorDialog(
@@ -35,7 +35,7 @@ internal fun MetadataEditorDialog(
     transitionState.targetState = visible
     if (!transitionState.currentState && !transitionState.targetState) return
 
-    val isDarkTheme = LocalMeloaMusicDarkTheme.current
+    val isDarkTheme = LocalPixelPlayerDarkTheme.current
 
     Dialog(
         onDismissRequest = onDismiss,

@@ -28,6 +28,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MeloaMusic"
+rootProject.name = "PixelPlayer"
 include(":app")
 include(":baselineprofile")

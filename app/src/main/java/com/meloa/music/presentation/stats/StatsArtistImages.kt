@@ -2,6 +2,7 @@ package com.meloa.music.presentation.stats
 
 import com.meloa.music.data.repository.ArtistImageRepository
 import com.meloa.music.data.repository.MusicRepository
+import com.meloa.music.data.stats.PlaybackStatsRepository
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -20,14 +21,17 @@ internal suspend fun resolveStatsArtistImages(
     musicRepository: MusicRepository,
     artistImageRepository: ArtistImageRepository
 ): Map<String, String> = coroutineScope {
-    names.distinct().map { name ->
-        async {
-            val artistId = musicRepository.getArtistIdByName(name) ?: UNKNOWN_ARTIST_ID
-            val url = runCatching {
-                artistImageRepository.getEffectiveArtistImageUrl(artistId, name)
-            }.onFailure { Timber.w(it, "Failed to resolve artist image for %s", name) }
-                .getOrNull()
-            url?.takeIf { it.isNotBlank() }?.let { name to it }
-        }
-    }.awaitAll().filterNotNull().toMap()
+    // The Unknown Artist bucket is no artist; a by-name lookup would fetch a stranger's picture.
+    names.distinct()
+        .filterNot { PlaybackStatsRepository.isMissingTag(it, PlaybackStatsRepository.UNKNOWN_ARTIST) }
+        .map { name ->
+            async {
+                val artistId = musicRepository.getArtistIdByName(name) ?: UNKNOWN_ARTIST_ID
+                val url = runCatching {
+                    artistImageRepository.getEffectiveArtistImageUrl(artistId, name)
+                }.onFailure { Timber.w(it, "Failed to resolve artist image for %s", name) }
+                    .getOrNull()
+                url?.takeIf { it.isNotBlank() }?.let { name to it }
+            }
+        }.awaitAll().filterNotNull().toMap()
 }

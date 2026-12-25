@@ -6,6 +6,7 @@ import android.os.ParcelFileDescriptor
 import androidx.annotation.VisibleForTesting
 import com.kyant.taglib.TagLib
 import com.meloa.music.data.diagnostics.PerformanceMetrics
+import com.meloa.music.utils.EmbeddedLyricsInspector
 import com.meloa.music.utils.GenreParser
 import org.jaudiotagger.audio.AudioFileIO
 import org.jaudiotagger.tag.FieldKey
@@ -89,6 +90,7 @@ data class AudioMetadataArtwork(
 object AudioMetadataReader {
 
     private const val TAG = "AudioMetadataReader"
+    private val DB_SUFFIX_REGEX = Regex("(?i)db")
 
     /**
      * Per-file diagnostic logging (TagLib property maps, parsed fields, fallback hits) runs on
@@ -131,12 +133,17 @@ object AudioMetadataReader {
     fun read(
         file: File,
         readArtwork: Boolean = true,
-        readCustomMetadata: Boolean = false
+        readCustomMetadata: Boolean = false,
+        readAudioProperties: Boolean = true
     ): AudioMetadata? {
         val startNanos = System.nanoTime()
         return try {
             ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
-                val audioProperties = TagLib.getAudioProperties(fd.dup().detachFd())
+                val audioProperties = if (readAudioProperties) {
+                    TagLib.getAudioProperties(fd.dup().detachFd())
+                } else {
+                    null
+                }
                 val durationMs = audioProperties?.length?.takeIf { it > 0 }?.let { it * 1000L }
                 val bitrate = audioProperties?.bitrate?.takeIf { it > 0 }?.let { it * 1000 }
                 val sampleRate = audioProperties?.sampleRate?.takeIf { it > 0 }
@@ -159,8 +166,9 @@ object AudioMetadataReader {
                 val genre = GenreParser.joinValues(propertyMap["GENRE"]?.asIterable() ?: emptyList())
                 val composer = propertyMap["COMPOSER"]?.firstOrNull()?.takeIf { it.isNotBlank() }
                     ?: propertyMap["TCOM"]?.firstOrNull()?.takeIf { it.isNotBlank() }
-                val lyrics = sequenceOf("LYRICS", "SYNCEDLYRICS", "TTML", "UNSYNCEDLYRICS")
-                    .firstNotNullOfOrNull { key -> propertyMap[key]?.firstOrNull { it.isNotBlank() } }
+                // Same key matching the lyrics loader uses, so a tag the scan stores is a tag
+                // the loader can read back (LYRICS:ENG, UNSYNCEDLYRICS, multi-value fields...).
+                val lyrics = EmbeddedLyricsInspector.pickRawField(propertyMap)
                 val trackString = propertyMap["TRACKNUMBER"]?.firstOrNull()?.takeIf { it.isNotBlank() }
                     ?: propertyMap["TRACK"]?.firstOrNull()?.takeIf { it.isNotBlank() }
                 val trackNumber = trackString?.substringBefore('/')?.toIntOrNull()
@@ -269,6 +277,40 @@ object AudioMetadataReader {
     }
 
     /**
+     * Reads only the lyrics-bearing tag fields of [file].
+     *
+     * Returns null when no reader could open the tag at all, which callers must not confuse with
+     * an empty map (the tag was read fine and holds no lyrics). TagLib is tried first;
+     * JAudioTagger only gets a turn when TagLib could not read the file, so files that simply
+     * have no lyrics never pay for the slower reader.
+     */
+    fun readLyricsFields(file: File): Map<String, Array<String>>? {
+        if (!file.isFile || !file.canRead()) return null
+
+        val viaTagLib = try {
+            ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
+                TagLib.getMetadata(fd.detachFd(), readPictures = false)?.propertyMap
+            }
+        } catch (e: Exception) {
+            Timber.tag(TAG).w(e, "TagLib could not read lyrics fields: ${file.name}")
+            null
+        }
+        if (viaTagLib != null) {
+            return viaTagLib.filterKeys { EmbeddedLyricsInspector.isLyricsKey(it) }
+        }
+
+        return try {
+            java.util.logging.Logger.getLogger("org.jaudiotagger").level = java.util.logging.Level.OFF
+            val tag = AudioFileIO.read(file).tag ?: return emptyMap()
+            val values = tag.getAll(FieldKey.LYRICS).filter { it.isNotBlank() }
+            if (values.isEmpty()) emptyMap() else mapOf("LYRICS" to values.toTypedArray())
+        } catch (e: Exception) {
+            Timber.tag(TAG).w(e, "JAudioTagger could not read lyrics fields: ${file.name}")
+            null
+        }
+    }
+
+    /**
      * Fallback reader using JAudioTagger for files where TagLib can't map ID3 frames.
      * Called when TagLib leaves key metadata or requested artwork unresolved, or when custom
      * metadata is requested. Artwork is decoded only when [readArtwork] is set, so library scans
@@ -312,7 +354,9 @@ object AudioMetadataReader {
                 tag?.getFirst(FieldKey.GENRE)?.takeIf { it.isNotBlank() }
             }
             val composer = tag?.getFirst(FieldKey.COMPOSER)?.takeIf { it.isNotBlank() }
-            val lyrics = tag?.getFirst(FieldKey.LYRICS)?.takeIf { it.isNotBlank() }
+            val lyrics = runCatching { tag?.getAll(FieldKey.LYRICS) }.getOrNull()
+                ?.takeIf { it.isNotEmpty() }
+                ?.let { EmbeddedLyricsInspector.pickRawField(mapOf("LYRICS" to it.toTypedArray())) }
             val trackNumber = tag?.getFirst(FieldKey.TRACK)?.takeIf { it.isNotBlank() }
                 ?.substringBefore('/')?.toIntOrNull()
             val discNumber = tag?.getFirst(FieldKey.DISC_NO)?.takeIf { it.isNotBlank() }
@@ -403,7 +447,7 @@ object AudioMetadataReader {
         val cleanedValue = rawValue
             ?.trim()
             ?.replace(',', '.')
-            ?.replace(Regex("(?i)[dD][bB]"), "")
+            ?.replace(DB_SUFFIX_REGEX, "")
             ?.trim()
             ?: return null
         return cleanedValue.toFloatOrNull()

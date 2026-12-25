@@ -38,18 +38,20 @@ class MediaStoreObserver @Inject constructor(
     private var isRegistered: Boolean = false
 
     init {
-        ProcessLifecycleOwner.get().lifecycle.addObserver(this)
+        val mainLooper = Looper.getMainLooper()
+        if (mainLooper == null || Looper.myLooper() == mainLooper) {
+            ProcessLifecycleOwner.get().lifecycle.addObserver(this)
+        } else {
+            Handler(mainLooper).post {
+                ProcessLifecycleOwner.get().lifecycle.addObserver(this)
+            }
+        }
     }
 
     fun register() {
         if (isRegistered) return
         context.contentResolver.registerContentObserver(
             MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
-            true,
-            this
-        )
-        context.contentResolver.registerContentObserver(
-            MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL),
             true,
             this
         )

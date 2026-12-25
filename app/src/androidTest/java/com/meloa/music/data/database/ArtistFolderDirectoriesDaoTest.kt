@@ -13,16 +13,16 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class ArtistFolderDirectoriesDaoTest {
-    private lateinit var database: MeloaMusicDatabase
+    private lateinit var database: PixelPlayerDatabase
     private lateinit var musicDao: MusicDao
 
     @Before
     fun createDatabase() {
         database = Room.inMemoryDatabaseBuilder(
             ApplicationProvider.getApplicationContext<Context>(),
-            MeloaMusicDatabase::class.java
+            PixelPlayerDatabase::class.java
         )
-            .addCallback(MeloaMusicDatabase.createRuntimeArtifactsCallback())
+            .addCallback(PixelPlayerDatabase.createRuntimeArtifactsCallback())
             .allowMainThreadQueries()
             .build()
         musicDao = database.musicDao()

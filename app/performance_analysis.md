@@ -1,607 +1,213 @@
-# Auditoría de Performance UI - Meloa Music
+# PixelPlayer Performance Architecture & Audit Notes
 
-## 1. Resumen Ejecutivo
-
-El estado general de performance de Meloa Music es mixto con tendencia a acumulativo. La app demuestra que hubo esfuerzo deliberado en optimización: strong skipping, stability config, state slicing con `.map().distinctUntilChanged()` en el player sheet, separación del flow de posición, baseline profiles, y uso de `ImmutableList` extensivo. Esto no es un codebase negligente en performance.
-
-Sin embargo, el problema principal es de amplificación acumulativa: individualmente, muchos patrones son "aceptables", pero su combinación simultánea —especialmente en dispositivos de gama media/baja con bibliotecas grandes— genera un budget de frames que se desborda consistentemente. El cuello de botella no es un solo componente catastrófico, sino la suma de:
-
-- Recomposición innecesaria por observación no-sliceada de `PlayerUiState` en 3 tabs de la librería + `SearchScreen`
-- Operaciones `O(n)` sobre colecciones grandes durante composición o en el main thread pipeline
-- Animaciones por-item excesivas (hasta 7 `animateXAsState` por `EnhancedSongListItem`)
-- `AnimatedVisibility` en cada item individual de secciones expandibles (`ArtistDetail`, `GenreDetail`)
-- Presión de GC por conversiones frecuentes `.toImmutableList()` sobre colas grandes
-
-En hardware potente (`Snapdragon 8 Gen 2+`, `8GB+ RAM`), la mayoría de esto queda enmascarado por CPU headroom. En un `Snapdragon 680`, `MediaTek Helio G85`, o similar con `4GB RAM` y una biblioteca de `5000+` canciones, estas acumulaciones pueden producir jank perceptible en scroll, transiciones de pestaña y apertura de sheets.
+This document summarizes the performance architecture of PixelPlayer (unified FOSS edition, `com.meloa.music`, Room Schema v1, AGP `9.5.3`, Kotlin `2.5.0`, Compose BOM `2026.12.00`, Media3 `1.10.1`, NDK `27.2.12479018` ARM64 NEON DSP) across the full 12-wave optimization cycle and serves as a reference before modifying Compose rendering, animations, audio DSP, state collection, image pipelines, playback services, R8 rules, or Room schemas.
 
 ---
 
-## 2. Hallazgos Principales
+## 1. Compose Rendering, Graphics & Animation Guardrails
 
-### Hallazgo 1: Observación completa de `PlayerUiState` en tabs de librería
-
-**Severidad:** CRÍTICA
-
-**Impacto real:** Cada vez que cualquiera de los `~30` campos de `PlayerUiState` cambia —incluyendo `currentPosition` que se actualiza cada `250ms`, `searchResults`, `lavaLampColors`, estado de `queue undo`, etc.— los tabs de Albums, Artists y Search recomponen completamente, incluyendo sus `LazyColumn`/`LazyGrid`, fast scroll labels, sort trackers y `LaunchedEffects`.
-
-**Por qué ocurre:**
-
-- `LibraryMediaTabs.kt:85` — `LibraryAlbumsTab` hace `playerViewModel.playerUiState.collectAsStateWithLifecycle()` para leer solo `isAlbumsListView` y `currentAlbumSortOption`
-- `LibraryMediaTabs.kt:400` — `LibraryArtistsTab` hace lo mismo para leer solo `currentArtistSortOption`
-- `SearchScreen.kt:138` — mismo patrón para search state
-
-**Contraste:** `UnifiedPlayerSheetV2.kt` ya usa el patrón correcto:
-
-```kotlin
-playerViewModel.playerUiState
-    .map { PlayerUiSheetSliceV2(...) }
-    .distinctUntilChanged()
-````
-
-Pero los tabs de librería no aplican este patrón.
-
-**Síntomas:** Micro-stutters durante scroll en tabs de Albums/Artists mientras hay música reproduciéndose (el position ticker cada `250ms` fuerza recomposición del tab activo aunque el usuario solo está scrolleando). Peor con queue changes, search, o undo bar toggles.
-
-**Dispositivos más afectados:** Todos, pero es catastrófico en gama media/baja donde un frame budget de `16ms` no tiene margen.
-
-**Evidencia:**
-
-* `PlayerUiState.kt:19` — `currentPosition: Long` está dentro del state. Cada tick del position updater en `PlaybackStateHolder.kt:553-554` actualiza `_currentPosition`, y si ese valor se propaga a `PlayerUiState`, todas las tabs se invalidan.
-* Confirmado: `playerUiState` es un `MutableStateFlow` separado con updates imperativos (`_playerUiState.update { ... }`), y al menos la posición SÍ se actualiza ahí (campo `currentPosition` en línea 19).
-
----
-
-### Hallazgo 2: `AnimatedVisibility` por cada item en listas expandibles
-
-**Severidad:** CRÍTICA
-
-**Impacto real:** En `ArtistDetailScreen.kt:358-377`, cada canción individual dentro de cada sección de álbum está envuelta en `AnimatedVisibility`. Al expandir una sección de un artista con `50` canciones, se ejecutan `50 expandVertically + 50 fadeIn` simultáneamente. Cada una con su propio `Animatable`, su propio coroutine de animación y su propio re-layout frame-by-frame.
-
-**Por qué ocurre:** El patrón `AnimatedVisibility` aplicado a items individuales en un `itemsIndexed` de `LazyColumn` fuerza:
-
-* Materialización de todos los items de la sección al momento del toggle (`LazyColumn` los necesita para medir la animación)
-* `50+ expandVertically(tween(280ms))` corriendo en paralelo
-* Re-layout del `LazyColumn` en cada frame durante `280ms`
-
-**Dónde ocurre:**
-
-* `ArtistDetailScreen.kt:358-377` — cada `ArtistAlbumSectionSongItem` wrapeado
-* Probablemente `GenreDetailScreen.kt` con patrón similar
-
-**Síntomas:** Frame drops visibles (jank) al expandir/colapsar secciones de artistas, especialmente con artistas que tienen muchos álbumes/canciones. En gama baja podría freezar `~500ms`.
-
-**Evidencia directa:** Código confirmado en lectura de `ArtistDetailScreen.kt:339-377`.
+- **Compiler features active (`app-module.json`):** `StrongSkipping = true`, `IntrinsicRemember = true`, `OptimizeNonSkippingGroups = true`, `PausableComposition = true`. Verified Wave 12 release metrics: **3,461 skippable / 5,381 restartable composables**, **0 restartable non-skippable composables**, **6,014 / 6,023 memoized lambdas (99.85%)**, **913 effectively stable classes** (`82` explicitly marked `@Immutable`/`@Stable` + `compose_stability.conf`).
+- **Zero-recomposition animation phase deferral (Draw / Layer phase):**
+  - **Never** unwrap `animateFloatAsState` / `animateDpAsState` / `transition.animateFloat` / frame-driven `derivedStateOf` with `by` when the value is only consumed inside `Modifier.graphicsLayer { ... }`, lambda `Modifier.offset { IntOffset(...) }`, `Canvas`, or `drawWithContent { ... }`. Always hold the `State<T>` reference and read `.value` inside the graphics/layout/draw lambda.
+  - Verified zero-recomposition `State<T>` deferral applied across:
+    - `MainActivity` root cold-launch content fade (`contentAlphaState`, eliminating 36–72 root-tree recompositions during startup).
+    - `UnifiedPlayerSheetV2` & `UnifiedPlayerSheetLayers`: `fullPlayerScaleState` and `fullPlayerOffsetState` read solely inside `graphicsLayer`/`offset` (stopping 60–120fps full-player recomposition on every queue sheet drag frame), and `visualCardShadowElevationState` read in draw-phase `graphicsLayer` (preventing `miniAppearProgress` from recomposing `UnifiedPlayerSheetV2`).
+    - `PlayingEqIcon`: `activityState` read strictly inside `graphicsLayer` and `Canvas` (with early-exit when `<= 0f` and primitive `FloatArray` bar parameters).
+    - `ExternalPlayerOverlay`: `currentPlaybackPosition` isolated into `ExternalPlayerProgressSection` so playback ticks never recompose the overlay card, artwork, or transport controls.
+    - `LyricsSheet` & `LyricsWordHighlight`: `LyricLineRow` defers `scaleState`, `alphaState`, `blurRadiusState` to `graphicsLayer`, gates animations and `BlurEffectCache` behind `if (useAnimatedLyrics)`, skips `animateColorAsState` on word-synced lines with no plain/romanization/translation consumers, highlights words entirely in layer and draw blocks (a word reads the position only while it moves, and a new word recomposes nothing), caches `SyllableSpan` per `(layout, syllableStart, syllableEnd)` inside `TextLayoutHolder`, and reuses remembered sweep gradient color lists with inline edge math (zero per-frame `SyllableSpan`/`SweepEdge`/`List` allocations).
+    - `FullPlayerContent` (`contentAlphaState`, `albumArtScaleState` across carousel/placeholder/seek-feedback overlay, and `DelayedContent` `contentBlendAlphaState` / `placeholderBlendAlphaState` with `derivedStateOf` visibility gating).
+    - `RadioComponents` (`RadioLiveBadge` infinite `rememberInfiniteTransition` `pulseState`, eliminating an infinite 60–120fps recomposition loop during live radio playback).
+    - `QueueBottomSheet` & `EmbeddedQueuePane` drag-reorder `scaleState`, and hoisted queue row padding (eliminating per-row `animateDpAsState` in `QueuePlaylistSongItem`).
+    - Screen entrance transitions (`EqualizerScreen`, `AboutScreen`, `LicensesScreen`, `ExperimentalSettingsScreen`), `LibrarySortBottomSheet`, `LibraryActionRow`, `LyricsFloatingToolbar`, `CollectionPlaySplitButton`, `RecentlyPlayedRangeSelector`, `LibraryPlaylistsFabMenu`, `SetupScreen`, and removed dead constant `animateFloatAsState(1f)` in `SelectionHeader`.
+  - Animated and scroll-driven offsets use lambda `Modifier.offset { IntOffset(...) }` (`AlbumDetailScreen`, `ArtistDetailScreen`, `EditTransitionScreen`, `LibraryScreen`).
+  - `ExpressiveTopBarContent` defers subtitle/supporting-content alpha to `graphicsLayer` and skips `textMeasurer.measure(...)` when width compression is disabled.
+  - `UnifiedPlayerOverlaysLayer` uses `Modifier.onSizeChanged` rather than `Modifier.onGloballyPositioned` on `QueueBottomSheet`, avoiding per-frame callbacks during sheet drag/animation.
+- **Hot scrolling row, collage & shape caching:**
+  - `EnhancedSongListItem` pre-allocates static corner shapes, removes redundant `.clip(surfaceShape)` on `Surface(shape = surfaceShape)`, fast-paths idle rows (`highlightProgress == 0f && selectionVisualProgress == 0f`) to skip 7 `lerpColor` calls and `HighlightMorphShape` allocation, caches `Size(px, px)`, and attaches `.graphicsLayer` only during selection mode (eliminating 10–15 idle RenderNodes per frame while scrolling).
+  - `SegmentedItemShape`: caches all 16 corner-bitmask `RoundedCornerShape` combinations in `getSegmentedGridItemShape` (for `CardOuterCornerRadius` and `SongOuterCornerRadius`) and caches `startHalfShape()` / `endHalfShape()` singletons for standard segmented rows (zero per-item shape allocations across Albums/Artists/Playlists/Genres grids and Album list rows).
+  - `RoundedStarShape`: precomputes and caches the unit star `android.graphics.Path` per `(sides, curve, iterations)` and applies rotation/scale/translation via `Matrix`, with static `Outline` caching by `Size.packedValue` — eliminating 360 `Pair<Float, Float>` / 720 boxed `Float` allocations and 1,080 trig calls per frame on the spinning Classic Collage star (~129,600 allocations/sec at 120fps).
+  - `CollageShapes`, `CollageLayouts` & `CollageStage`: lazily builds per-ID masks, caches `fixedShape(id)`, writes `MorphMask.writePath` directly into `outPath.asAndroidPath()` using a reusable `android.graphics.Matrix`, and uses `rectsInto` + `DynamicCollageFrameCache` (`FloatArray`) with unrolled scalar 3-track math for `flux` and `seesaw` (**0 allocations per 60–120fps frame**).
+  - `PlayerSheetDynamicShape` (`SheetInteractionState.kt`) caches its `Outline` for the shadow layer and the background. The card is clipped by two `PlayerCardClipShape`s with one radius each. Never clip a resizing surface to a round rect with different top and bottom radii: Skia has no analytic clip for it, so HWUI rasterises a mask of the whole surface on the CPU and uploads it on every frame.
+  - `AlbumCarouselSelection` & `AutoSizingText`: removed nested `BoxWithConstraints` subcomposition in `AlbumCarouselSelection` (passing `carouselWidthOverride` from `FullPlayerContent`), moved `isFocusedItem` to `derivedStateOf`, and hoisted `AnnotatedString`/`Constraints` out of `AutoSizingText`'s binary search loop (retaining `BoxWithConstraints` incoming constraints so wrap-content modal sheet headers always measure accurately).
+  - **Lossless variable font instancing & shared cache (`Type.kt`, `StatsScreen.kt`, `RecapComponents.kt`, `AudioBookmarksScreen.kt`):** Unused variable axes pinned via `fonttools.varLib.instancer` while preserving 100% of glyphs and all active axes (`gflex_variable.ttf`: `3.81 MB → 1.34 MB` [-64.9%]; `genre_variable.ttf`: `1.69 MB → 0.39 MB` [-76.8%]; `-3.86 MB` total), paired with a process-wide `ConcurrentHashMap` `FontFamily` cache.
+  - `PlayPauseMorphButton` reuses a scratch `Matrix` and caches resting `pausedShape`/`playingShape` outlines by `Size.packedValue`; `NeuralMixDesign.MixPolygonShape` caches outlines by `Size.packedValue` with reusable `RectF`/`Matrix`.
+  - `AlbumListItem`, `AlbumGridItemRedesigned`, and `ArtistListItem` attach `.seamlessSelectionScale` RenderNodes only while in selection mode, pre-allocate fallback shapes, and memoize variable display `TextStyle`.
+  - `ShapeCache.RoundedPolygonShape` (`expressiveAvatar`, `expressiveClover`, `expressiveHero`) caches scaled `Outline.Generic` instances per `Size.packedValue` (4-entry LRU), avoiding per-row `Matrix` and `Path` allocations across Artists and Folders tabs.
+  - `ExpressiveSongListItem` uses `ShapeCache.smooth12` directly on `SmartImage`; `DailyMixSection` memoizes header gradient `Brush` and pre-allocates `DailyMixStarShape` / `DailyMixDefaultThirdShape`.
+- **Zero-allocation draw loops:** Canvas animations and custom shaders (`ShimmerBox`, `WaveformSeekbar` [primitive `FloatArray.sort()`], `BubblesLine`, `SineWaveLine`, `LyricsLoadingPlaceholder`, `MarqueeText`, `SettingHighlightModifier`, `ExpressiveScrollBar`, `MorphingPlayPauseIcon`, `NeuralMixDesign`, `MiniPlayerContentInternal` [cached ring `Stroke` + memoized `TextStyle`], `BandPlot` [equalizer curve: cached `Path`/`Stroke`/`PathEffect` + primitive `FloatArray` levels; a drag redraws without recomposing the screen]) pre-allocate `Path` objects with `rewind()`, cache `Brush`/`Stroke`/`Outline` in `drawWithCache`, and defer animated values to draw phase. `MarqueeText` uses a cached `BlendMode.DstOut` horizontal gradient brush with animated `Float` alpha for zero per-frame allocations.
+- **Offscreen compositing (`ScreenWrapper.kt`):** `CompositingStrategy.Offscreen` stays on for as long as a non-root screen is open, on that screen and on the main tab behind it. Main tabs alone use `Auto`. The cost of the permanent layer has not been measured.
+- **Blurred cover background (`PlayerCoverBackdrop.kt`):** The cover is decoded at 96 px, blurred and toned once on `Dispatchers.Default`, and then only stretched behind the player. No `RenderEffect` runs per frame. Keep it that way.
+- **Half-resolution expansion blur (`HalfResolutionBlur.kt`):** The app behind the expanding player is blurred in a layer of half its width and height with half the radius. A new radius only swaps the effect and does not record the content again. Full-screen blur buffers took 7.5–9.5 ms each to allocate.
+- **Decorative motion runs at 60 fps (`DecorativeFrames.kt`):** The collage, the wavy seek bar, the equaliser bars and the word highlight in synced lyrics move through `runOnDecorativeFrames`, `advanceOnDecorativeFrames` or `rememberLoopingPhase`, which share one pacer so that all of them update on the same vsyncs. New endless animations should use them too; a plain `withFrameNanos` or `rememberInfiniteTransition` loop keeps the whole screen drawing at 120 fps. `WavyProgressTrack` draws Material's determinate wave itself because Material's phase cannot be paced. `Modifier.preferredFrameRate` is not used: its vote applies to the window and could slow other animations.
+- **Lazy layout slot reuse & scroll isolation:**
+  - All scrolling `LazyColumn` / `LazyRow` / `LazyVerticalGrid` `items(...)` and `itemsIndexed(...)` blocks provide stable `key`s and explicit `contentType`s across Library, Home, Search, Queue, Lyrics, Song Picker, File Explorer, Radio, Navidrome/Jellyfin dashboards, Cloud Downloads, Settings, Backup/Setup, Stats, Licenses, and About screens.
+  - `LibrarySongsTab`, `LibrarySongsAndFavoritesTabs`, and `LibraryMediaTabs` wrap `canScrollForward || canScrollBackward` inside `derivedStateOf` so scrollbar visibility checks do not recompose the parent list container on every scroll frame.
+- **Cached date & regex formatters:** Hot screens and repositories (`StatsScreen`, `RecentlyPlayedScreen`, `RecapPeriodText`, `SettingsCategoryScreen`, `DeviceCapabilitiesScreen`, `BackupModuleSelectionDialog`, `SetupScreen`, `PlaybackStatsRepository`) use cached thread-safe `DateTimeFormatter` instances and pre-compiled `Regex` constants rather than per-call `SimpleDateFormat` / `DateTimeFormatter.ofPattern` / `Regex(...)` allocations.
 
 ---
 
-### Hallazgo 3: 7 animaciones paralelas por cada `EnhancedSongListItem`
+## 2. State Management & Recomposition Isolation
 
-**Severidad:** ALTA
-
-**Impacto real:** `EnhancedSongListItem` ejecuta simultáneamente:
-
-* `animateDpAsState` (corner radius) — `400ms`
-* `animateDpAsState` (album corner radius)
-* `animateFloatAsState` (selection scale) — spring
-* `animateDpAsState` (border width) — `250ms`
-* `animateColorAsState` (container color) — `300ms`
-* `animateColorAsState` (content color) — `300ms`
-* `animateColorAsState` (border color) — `250ms`
-
-Cada una crea un `Animatable` con su propio frame callback. Cuando cambia `currentSong` (el usuario pasa a la siguiente canción), las 7 animaciones se disparan en el item anterior y las 7 en el nuevo item = **14 animaciones simultáneas** + la animación de transición del player.
-
-**Dónde:** `EnhancedSongListItem.kt:97-166`, usado en:
-
-* `DailyMixSection` (Home screen, hasta 4 items)
-* `LibrarySongsTab` (potencialmente visibles en pantalla `~8-12` items)
-* `PlaylistDetailScreen`
-
-**Síntomas:** Micro-jank al cambiar de canción, especialmente perceptible si el usuario está scrolleando la lista de canciones al mismo tiempo.
-
----
-
-### Hallazgo 4: Computación de géneros `O(n)` sin deduplicación de cambios
-
-**Severidad:** ALTA
-
-**Impacto real:** `LibraryStateHolder.kt:134-174` mapea todas las canciones a géneros cada vez que `_allSongs` emite. Incluye:
-
-* Iteración de toda la colección de canciones
-* `mutableMapOf + getOrPut` para agrupar
-* `mapIndexedNotNull` para transformar
-* `GenreThemeUtils.getGenreThemeColor()` por cada género (light + dark)
-* Conversión de color a hex string por género
-* `distinctBy`, `sortedBy`, `toImmutableList()`
-
-**Mitigación parcial:** Usa `.flowOn(Dispatchers.Default)` — no bloquea main thread. **Pero:**
-
-* Emite una nueva `ImmutableList<Genre>` incluso si los géneros no cambiaron
-* No tiene `distinctUntilChanged()` antes del `map` (el `map` se re-ejecuta aunque las canciones sean idénticas)
-* Para `10,000` canciones con `50` géneros, esto es `~10,000` iteraciones + `100` llamadas a `getGenreThemeColor()` + sort
-
-**Evidencia:** Líneas `134-174` de `LibraryStateHolder.kt` confirmadas por lectura directa. No hay `distinctUntilChanged()` en la chain.
+- **Zero unnecessary ViewModels on cold start & player/queue open:**
+  - `HomeScreen` no longer instantiates `SettingsViewModel` (eliminating `FileExplorerStateHolder`, `BackupManager`, `HiFiCapabilityChecker`, and 12+ `combine` coroutines across 85+ settings from app launch); it reads a dedicated 4-field `@Immutable HomeCollageSettings` slice and `refreshLibrary()` directly on `PlayerViewModel`.
+  - `QueueBottomSheet` and `EmbeddedQueuePane` no longer instantiate `SettingsViewModel`; they read `showQueueHistory` and `defaultPlaybackSpeed` directly from `PlayerViewModel`, keeping the entire `SettingsViewModel` graph off Full Player and Queue expansion.
+  - `FullPlayerContent` instantiates `AudioBookmarksViewModel` lazily inside `if (showSaveBookmarkDialog)`, keeping bookmarks DB observation off Full Player prewarm and playback.
+  - `HomeScreen` instantiates `StreamingProviderLoginViewModel` lazily inside `if (showStreamingProviderSheet)`. `NavidromeAccounts` opens its `EncryptedSharedPreferences` through the Keystore, so anything created with `MusicService` or the first frame takes `NavidromeAccountsLoader`, which opens it on IO. `NavidromeAccountPresence` tells whether an account may exist without opening the store.
+  - `StatsViewModel.init` computes the initial `WEEK` summary once (`loadInitialWeekAndHomeOverview`) and shares it across `uiState`, `weeklyOverview`, and `homeOverviewState`, halving cold-start history crunching.
+  - `LibraryScreen` instantiates `SongInfoBottomSheetViewModel` lazily only when `SongInfoBottomSheet` opens; `SettingsCategoryScreen` defers `M3uSyncViewModel`/`SmartMixViewModel` to `SettingsCategory.LIBRARY` and `StatsViewModel` to the regenerate-stats dialog.
+- **Lazy `LibraryStateHolder` & Split DataStore (`EqualizerDataStore`, `UserPreferencesRepository`):**
+  - `LibraryStateHolder` no longer materializes eager full-library `allSongs`/`allSongsById`/`albums`/`artists`/`musicFolders` snapshots on cold start (Songs/Albums/Artists/Liked are backed directly by Room Paging 3, Folders observe lazily on first tab open), using a bounded 512-entry LRU cache (`recentSongsCache`) + chunked DB fallback for playback queue/media-item resolution (saving **25–45 MB** persistent RAM on large libraries).
+  - Equalizer preferences (23 keys including large JSON blobs) live in a dedicated `equalizer_settings` DataStore (`@EqualizerDataStore`) migrated atomically via `EqualizerPreferencesMigration`, isolating EQ slider writes from ~130 UI preference collectors.
+  - All 100+ DataStore preference flows in `UserPreferencesRepository`, `EqualizerPreferencesRepository`, and `BackupHistoryRepository` use `.distinctUntilChanged()` with raw-string pre-deduplication before JSON deserialization; startup default migrations (`ensureLibrarySortDefaults`, `migrateTabOrder`, `migrateGenresTab`) guard against redundant cold-start DataStore write-locks/`fsync`s; `readUseFolderAlbumArtBlocking` reads a mirrored `SharedPreferences` fast flag instead of blocking on DataStore's protobuf mutex.
+- **Narrow state slices:**
+  - `DailyMixSection` isolates `PlaylistViewModel`, `playlistUiState`, `favoriteSongIds`, and `selectedSongForInfo` inside `DailyMixSongInfoOverlay`.
+  - `LibraryMediaTabs` reuses `playerViewModel.hasCurrentSongState` instead of constructing 3 duplicate `.map { ... }.distinctUntilChanged()` flows.
+  - Shared `PlaybackHighlightState` (`currentSongId`, `isPlaying`) hoisted to list level in `LibrarySongsTab`, `LibrarySongsAndFavoritesTabs`, `AlbumDetailScreen`, `PlaylistDetailScreen`, and `LibraryScreen` folders, read per row through `derivedStateOf` (zero per-row Flow collectors).
+  - `UnifiedPlayerSheetV2` isolates `navController.currentBackStackEntryAsState()` inside `PlayerSheetPredictiveBackNavHost` and defers `miniAppearProgress` / predictive-back collapse reads to layout/draw phases.
+  - `LyricsSheet` / `EmbeddedLyricsPane` combine 11 preference flows into one deduped `LyricsDisplayPrefs` flow and pass `currentPositionProvider: () -> Long` to `PlayerSeekBar`.
+  - `QueueBottomSheet` / `EmbeddedQueuePane` avoid composition-phase side effects and backwards writes (`QueueKeySyncHolder` + `LaunchedEffect(isReordering)`).
+  - `MainActivity` isolates theme preferences and navigation-bar chrome state from root recomposition; `LocalMaterialTheme` uses `compositionLocalOf`.
+  - `AlbumDetailViewModel`, `MainViewModel.isLibraryEmpty`, `LibraryScreen.isLibraryContentEmpty`, and `RecapViewModel` query narrow IDs/counts instead of materializing full library tables.
 
 ---
 
-### Hallazgo 5: Conversiones frecuentes `.toImmutableList()` sobre colas grandes
+## 3. Cold Startup, Main-Thread Hygiene & Background Services
 
-**Severidad:** ALTA
-
-**Impacto real:** `32` invocaciones de `.toImmutableList()` en el layer de ViewModels. Para operaciones de cola (`queue`):
-
-* Eliminar 1 canción de una cola de `1000` = `filter { }.toImmutableList()` → itera `1000` items + copia persistente
-* Cada cambio de cola actualiza `PlayerUiState.currentPlaybackQueue`, que es `ImmutableList<Song>`
-* `Song` es un `data class` con `~20` campos incluyendo strings
-
-**Dónde:**
-
-* `PlayerViewModel.kt` — `9` ocurrencias directas
-* `LibraryStateHolder.kt` — `10` ocurrencias
-* `DailyMixStateHolder.kt` — `6` ocurrencias
-
-**Síntomas:** Presión de GC intermitente. En gama baja con menor heap, el GC se dispara más frecuentemente, causando micro-pausas de `2-8ms` que se acumulan con otras operaciones.
-
----
-
-### Hallazgo 6: Falta de índice en `file_path` de la tabla `songs`
-
-**Severidad:** MEDIA
-
-**Impacto real:** `getSongByPath()` query hace full table scan. Con `10,000+` canciones, esto puede tomar `10-50ms` en gama baja. Es llamado durante sync y potencialmente durante resolución de URIs.
-
-**Dónde:** `MusicDao.kt` — `@Query("SELECT * FROM songs WHERE file_path = :path LIMIT 1")`
-
-**Evidencia:** Análisis de `SongEntity.kt` muestra índices en `title`, `album_id`, `artist_id`, `genre`, `parent_directory_path`, `content_uri_string`, `date_added`, `duration`, `source_type`, `artist_name` — pero no en `file_path`.
+- **Idle-deferred startup & lazy cold DI (`PixelPlayerApplication`, `MainActivity`, `AppModule`, `DualPlayerEngine`, `MusicService`, `ConnectivityStateHolder`):**
+  - `HiltWorkerFactory` is injected via `dagger.Lazy<HiltWorkerFactory>`.
+  - Non-critical background coordinators (`SyncManager`, `M3uSyncCoordinator`, `UpdateCheckScheduler`, `LoudnessScanScheduler`, `AdvancedPerformanceDiagnosticsController`) start via `Looper.myQueue().addIdleHandler` (with a 1.5s fallback) after first-frame draw, and cold-start `ProcessLifecycleOwner` callbacks wait for `deferredCoordinatorsStarted`.
+  - `MainActivity` injects `SyncManager`, `AutoMediaBrowseTree`, and `AppIconSwitcher` lazily via `dagger.Lazy<...>`.
+  - **No `Retrofit` / `CloudStreamProxy` / duplicate `Gson` on local cold start** (`JellyfinApiService`, injected by `CloudSongLyricsSource`, still builds an `OkHttpClient`)**:** `AppModule.provideImageLoader` passes `.okHttpClient { okHttpClient.get() }`; `NavidromeCoilFetcher.Factory`, `JellyfinCoilFetcher.Factory`, `LyricsRepositoryImpl`, `ArtistImageRepository`, `DailyMixManager`, `PlaybackStatsRepository`, and `DualPlayerEngine` all defer `OkHttpClient`, Retrofit APIs, shared `Gson`, `NavidromeStreamProxy`, `JellyfinStreamProxy`, and `CloudOfflineRepository` via `dagger.Lazy<...>`; `SafeHttpDataSource.Factory` builds its `publicClient` and `loopbackClient` lazily on first HTTP open; all 3 Retrofit builders (`LRCLIB`, `Deezer`, `ListenBrainz`) share the singleton `Gson` instance instead of allocating separate `Gson()` registries.
+  - `MusicService` injects `AutoMediaBrowseTree`, `AutomationCommandRunner`, and `RadioLibraryStore` via `dagger.Lazy<...>`; `DualPlayerEngine` resolves `AudioManager` lazily; `ConnectivityStateHolder` resolves `ConnectivityManager`, `WifiManager`, `BluetoothManager`, `BluetoothAdapter` (Binder IPC), and `AudioManager` lazily on `connectivityIoScope` instead of blocking the Main thread during DI construction.
+- **Single-pass data builders, fast Room mapping & zero-allocation sorting:**
+  - `Extensions.normalizeMetadataText()` fast-paths clean non-NUL ASCII strings in a single char scan, skipping mojibake scanning, NUL replacement, and ICU JNI `Normalizer.normalize()` calls across tens of thousands of Room rows during library loads.
+  - `SongEntity.parseArtistsJson()` fast-paths blank/`"[]"` payloads and uses indexed `ArrayList(len)` instead of `IntRange.map`.
+  - `LibraryStateHolder` coalesces `songsJob`'s `toImmutableList()` and `HashMap` build into a single `Dispatchers.Default` hop, eliminates redundant `sortSongs()` launches on every emission, and uses zero-allocation `String.CASE_INSENSITIVE_ORDER` comparators across `sortAlbumsList`, `sortArtistsList`, `sortFoldersList`, and `sortGenresList`.
+  - `FolderTreeBuilder` precomputes root prefix strings once, normalizes paths in a single pass, and sorts with `String.CASE_INSENSITIVE_ORDER` (eliminating `O(songs * depth)` temporary string allocations and per-comparison `.lowercase()` allocations).
+  - `ArtistImageRepository.prefetchArtistImages()` avoids re-reading `externalArtistImagesEnabledFlow.first()` for every artist inside the batch.
+- **Off-Main I/O & BroadcastReceiver hygiene:** Lyrics imports, storage/permission checks, M3U I/O, shortcuts, crash log reads, widget broadcasts (`WidgetUpdateReceiver`), Bluetooth auto-play (`BluetoothAutoPlayReceiver`), and automation intents (`AutomationReceiver`) run off the Main thread with `goAsync()` + `Dispatchers.IO`. Kuromoji tokenizer uses a `SoftReference` so it can be reclaimed under memory pressure.
+- **Playback engine & widgets:**
+  - `TransitionController` cancels on pause, verifies track identity across delays, clears `pauseAtEndOfMediaItems` in a `finally` guard on cancellation (preventing auto-advance stalls), sleeps with a single speed-scaled wall-clock delay, and defers `engine.prepareNext` until 12s before transition.
+  - `MusicService` handles cold-start Glance widget playback actions under temporary foreground protection, awaits snapshot restoration before dispatching, verifies `playerIndex` in O(1) before linear fallback, builds `PlaybackQueueItemSnapshot` lists off Main on `Dispatchers.Default`, and checks installed Glance widget IDs on `Dispatchers.IO`; `LyricsWidgetUpdater` skips all IPCs when no Lyrics widget is placed.
+  - `MediaStoreObserver` and `SyncManager` guard `ProcessLifecycleOwner.get().lifecycle.addObserver(...)` with a Main-Looper check (`Handler(Looper.getMainLooper()).post`) so off-Main lazy DI construction never throws `IllegalStateException`.
+  - **Real-time Audio DSP (`EqualizerDsp`, `EqualizerAudioSink`, `EqualizerNativeDsp`, `app/src/main/cpp/equalizer_neon.cpp`):**
+    - Zero audio-thread allocations (`ByteBuffer.duplicate()` eliminated), bit-exact reciprocal shifts, O(1) `isBypassed`, compact `activeSlots` + steady-state single-block processing.
+    - Native C++ / **ARM64 NEON `float64x2_t` FMA** backend (`libpixelplayer_dsp.so`, `6.2 KB`, 16 KB page-aligned) processing stereo Left/Right channels in parallel plus an L1-cache-tiled (64-frame) zero-copy `GetDirectBufferAddress` PCM16 LE fast path (**12.44× faster** than Wave 9 Kotlin on Galaxy S24 Ultra: `40.05 ms` vs `498.28 ms` for 400×2048 stereo 48 kHz frames across 13-band EQ + Bass Boost + PEQ + Virtualizer + Limiter, `maxDoubleDiff = 5.284e-13`, **`maxPcmDiff = 0` bit-exact**; automatic pure-Kotlin fallback on JVM tests).
+  - **Zero-regex Lyrics Romanization & On-Demand Kuromoji (`LyricsUtils`, `OnDemandIpadicTokenizer`, `LyricsfileParser`):**
+    - Replaced all 17 per-character/in-loop `Regex` compilations with `HashSet<Char>` / cached `Regex` constants and cached `HanyuPinyinOutputFormat` & ICU `Transliterator`.
+    - Replaced bundled 31.88 MB `kuromoji-ipadic` with 97 KB `kuromoji-core` + SHA-256-verified on-demand `.bin` dictionary download into `filesDir` and instant Android API 30+ ICU Kana fallback.
+    - Replaced `snakeyaml` with a self-contained fuzz-hardened YAML subset parser in `LyricsfileParser`.
+  - `SyncWorker` uses `INCREMENTAL` periodic maintenance, chunks LRC lookups by 900, and gates `MediaExtractor` with `finally { release() }`. `isSongUnchanged` compares only path, duration and MediaStore dates, which are stored as MediaStore reports them. Artist and album ids are the app's own and tags come from the files, so comparing those makes one added song rescan the whole library.
 
 ---
 
-### Hallazgo 7: Queries sin límite devolviendo datasets completos
+## 4. Images, Low-RAM Adaptation & Caching
 
-**Severidad:** MEDIA-ALTA
-
-**Impacto real:** `getAllSongs()`, `getAlbums()`, `getArtists()` en `MusicDao.kt` devuelven `Flow<List<Entity>>` sin `LIMIT`. Con `50,000` canciones:
-
-* `getAllSongs()` → `50,000 SongEntity` en memoria (`~50MB+` dependiendo del tamaño de strings)
-* `getAlbums()` con `GROUP BY + JOIN` → miles de albums
-* `getArtists()` con doble `JOIN (cross_ref)` → potencialmente miles
-
-Estos flows se re-emiten cuando las tablas subyacentes cambian (`Room's invalidation tracker`).
-
-**Mitigación parcial:** Ya hay `Paging3` para `songsPagingFlow` y `favoritesPagingFlow`. Pero `allSongs`, `albums`, `artists` todavía cargan completos y se mantienen en `StateFlow<ImmutableList<...>>` en `LibraryStateHolder`.
-
----
-
-### Hallazgo 8: Position ticker actualiza `PlayerUiState`
-
-**Severidad:** MEDIA
-
-**Impacto real:** El campo `currentPosition: Long` vive dentro de `PlayerUiState` (línea 19). Aunque existe un flow separado `currentPlaybackPosition` en `PlaybackStateHolder`, si el `_playerUiState` también se actualiza con la posición, cada tick de `250ms` invalida todo el `PlayerUiState`.
-
-**Hipótesis parcial:** Necesito confirmar si `_playerUiState.update { it.copy(currentPosition = ...) }` se llama cada `250ms`. Si es así, la severidad sube a **CRÍTICA** dado que amplifica el Hallazgo 1. Si `currentPosition` en `PlayerUiState` solo se actualiza en `seek/song change`, es menos grave.
-
-**Evidencia:**
-
-* El campo existe en `PlayerUiState.kt:19`
-* El flow separado existe en `PlaybackStateHolder.kt:60-61`
-* Falta trazar si el update de `_playerUiState.currentPosition` es cada tick o solo en eventos discretos
+- **Adaptive Coil pipeline (`AppModule.provideImageLoader`):**
+  - Single `ImageLoader` with dedicated `Dispatchers.IO` fetcher and `Dispatchers.Default` decoder dispatchers, hardware bitmaps enabled, and lazy cloud fetchers that never block decoder threads on slow remote servers.
+  - Adapts cache budgets to `ActivityManager.isLowRamDevice` and `memoryClass` with `.allowRgb565(true)` enabled globally (Coil applies RGB_565 only to opaque non-alpha images, halving album-art bitmap RAM and GPU texture upload bandwidth):
+    - **Low-RAM devices:** `16 MB` memory cache, `50 MB` disk cache.
+    - **Mid-RAM devices (`memoryClass <= 256 MB`):** `28 MB` memory cache, `80 MB` disk cache.
+    - **High-RAM devices (`memoryClass > 256 MB`):** `40 MB` memory cache, `100 MB` disk cache.
+- **Zero `SubcomposeAsyncImage` (`11 → 0`), memoized `ImageRequest`s & right-sized decodes:**
+  - Eliminated all 11 `SubcomposeAsyncImage` call sites (including nested double-`SubcomposeAsyncImage` in `OptimizedAlbumArt`) across `OptimizedAlbumArt` and `SmartImage`, replacing them with standard `AsyncImage` / `rememberAsyncImagePainter` layered in `Box` (zero `BoxWithConstraints` subcomposition).
+  - Deduplicates `painterResource(placeholderResId)` when `errorResId == placeholderResId`, preserves explicit `ImageRequest.defined.sizeResolver` sizes (`AlbumArtCollage`), memoizes `ImageRequest`s in `ArtistDetailScreen` (with `graphicsLayer` parallax fade) and `AboutScreen`, and right-sizes thumbnails (`AlbumListItem` `512x512 -> 256x256` [4× less RAM/decode], `AlbumGridItemRedesigned` `512x512 -> 384x384` [44% less RAM/decode], plus explicit `targetSize` across `DailyMixScreen`, `QuickFillScreen`, `GenreCategoriesGrid`).
+- **Throttled artwork cache mtime & adaptive MediaSession bitmaps:**
+  - `AlbumArtUtils.touchCachedFileIfStale()` throttles `File.setLastModified()` LRU touches to once every 6 hours, eliminating ~99.9% of synchronous `utimensat` filesystem metadata writes during scrolling and library scans.
+  - `CoilBitmapLoader` caps MediaSession/notification/AVRCP artwork at `384x384` on low-RAM devices (`512x512` otherwise) and reuses non-recycled `BitmapDrawable.bitmap` directly without an extra dispatcher hop or copy.
+- **~250× faster dynamic palette extraction (`ColorRoles.kt`):**
+  - `selectSeedColorArgbFromPixels` builds a single `QuantizedColorEntry` list (`<= 128` `Hct.fromInt` calls from `QuantizerCelebi.quantize`) and shares it across `isMostlyNeutralArtwork`, `calculateRepresentativeArtworkColor`, `scoreQuantizedColors`, and `refineSeedColorArgb` — cutting per-cover CAM16/HCT conversions from ~33,024 down to <=128 (~258× fewer CPU math operations and ~65,000 fewer object allocations per album art theme extraction).
+- **Lazy-safe memory trimming (`PixelPlayerApplication.onTrimMemory`):** Guards trimming behind `imageLoaderCreated` and `deferredCoordinatorsStarted` so background low-memory trims never instantiate cold Hilt singletons just to clear empty caches.
+- **Safe palette extraction (`ColorSchemeProcessor`) & bounded remote cache (`RemoteArtworkCache`):** `CachePolicy.READ_ONLY` without redundant bitmap copies; 20 MB per-file cap and 100 MB LRU eviction.
 
 ---
 
-## 3. Riesgos Sistémicos
+## 5. Room Database & Queries (Schema v1)
 
-### 3.1 `PlayerUiState` como "God State"
-
-`PlayerUiState` tiene `~30` campos que cubren queue, search, folders, undo bars, sort options, filter state, sync state, AI state y más. Es un `MutableStateFlow` con updates imperativos. Cada `.update { copy(...) }` emite a todos los suscriptores, de los cuales hay al menos 3 que no usan slicing (`LibraryAlbumsTab`, `LibraryArtistsTab`, `SearchScreen`). Esto crea un fan-out de recomposición donde un cambio en un campo irrelevante (ej: `searchQuery`) puede forzar recomposición de `AlbumsTab`.
-
-### 3.2 Patrón de "todo es singleton"
-
-`PlayerViewModel` inyecta `15+ StateHolders`, todos `@Singleton`. `LibraryStateHolder` mantiene `allSongs`, `albums`, `artists` en memoria permanente como `StateFlow`. Esto significa que:
-
-* La memoria baseline de la app crece linealmente con el tamaño de la biblioteca y nunca se libera
-* No hay mecanismo de `onTrimMemory()` para liberar colecciones en presión de memoria
-* En dispositivos con `3-4GB RAM`, esto puede forzar GC agresivo o incluso OOM con bibliotecas muy grandes
-
-### 3.3 Cascading recomposition through lambda captures
-
-Muchos composables reciben `playerViewModel: PlayerViewModel` directamente como parámetro. Dentro del composable, hacen `playerViewModel.playerUiState.collectAsStateWithLifecycle()`. Este patrón significa que el scope de observación es el composable entero —no un sub-composable aislado—. Cualquier emisión de `playerUiState` recompone todo el composable y todos sus hijos.
-
-### 3.4 `ImmutableList` conversion overhead acumulativo
-
-`32 .toImmutableList()` en ViewModels + conversiones en DAOs/Repositories. `kotlinx.collections.immutable` usa persistent data structures (basados en `Hash Array Mapped Tries`), cuya construcción desde listas mutables es `O(n)`. Para la cola de reproducción (que puede cambiar frecuentemente durante shuffle/skip/remove), esto genera allocations significativas que el GC debe recoger.
+- **WAL, memory-mapped I/O & connection tuning (`PixelPlayerDatabase.onOpen`):** Configures `synchronous = NORMAL`, `temp_store = MEMORY`, `cache_size = -8000`, `mmap_size = 33554432` (32 MB memory-mapped reads), and `busy_timeout = 5000` via `db.query(...).use { it.moveToFirst() }`; `SyncWorker` runs `PRAGMA optimize` after library scans.
+- **Schema v1 baseline (`LibraryQueryPlanTest`, `PlaylistSchemaTest`, `NavidromeAccountsSchemaTest`):** `com.meloa.music` starts from one consolidated schema without migrations; data from PixelPlayerOSS arrives through backup restore.
+  - Navidrome/Subsonic tables are partitioned by account with composite primary keys `(account_id, id)`.
+  - Album, artist, album-artist, genre, folder, and source/URI lookups use composite covering indexes, e.g. `songs(album_id, source_type, parent_directory_path)`, plus `offline_tracks(state, created_at)`.
+  - Sorting and listening history:
+    - `SyncWorker` stores `songs.date_added` in epoch ms, so `ORDER BY date_added` uses an index directly instead of runtime `CASE` division.
+    - Text columns are `COLLATE NOCASE`, with composite sort indexes (`index_songs_title_id`, `index_songs_artist_name_title_id`, `index_songs_album_name_disc_number_track_number_id`, `index_songs_date_added_id`, `index_songs_duration_id`, `index_albums_title_id`, `index_albums_artist_name_id`, `index_albums_album_artist_id`, `index_artists_name_id`, `index_favorites_isFavorite_timestamp_songId`).
+    - Listening history lives in the indexed SQLite WAL table `playback_events` (`PlaybackEventEntity` / `PlaybackEventDao`) with one-time lazy `playback_history.json` migration, replacing full-file Gson rewrites on every track completion with single-row WAL inserts.
+- **Static `@RawQuery` SQL & O(log N) Keyset Pagination (`LibraryQueryBuilder`, `SongKeysetPagingSource`):**
+  - `LibraryQueryBuilder` emits exact whitelisted SQL per active sort/filter (eliminating `ORDER BY CASE WHEN` and unused `(:applyDirectoryFilter = 0 OR ...)` predicates); real Android SQLite `EXPLAIN QUERY PLAN` verifies **0 `TEMP B-TREE FOR ORDER BY`** across title, artist, date added, duration, and favorites sorts.
+  - `SongKeysetPagingSource` uses SQLite row-value B-tree seeks `(col, id) > (?, ?)` / `< (?, ?)` for sequential forward/backward scrolling with exact placeholder counts (`itemsBefore`/`itemsAfter`) and Room `InvalidationTracker` invalidation.
+- **Targeted sync counts, scoped triggers & lean projections:** `incrementalSyncMusicData` updates only affected album/artist counts (`refreshAlbumSongCountsByIds`/`refreshArtistTrackCountsByIds`) when no songs were deleted; `SyncWorker` carries `parentDir` directly on `RawSongData` (no `File().parent` per song); `trg_songs_fts_update` fires only when `title` or `artist_name` changes; list/paging/search queries project `NULL AS lyrics`; bulk lookups/inserts chunk by `900`.
 
 ---
 
-## 4. Hipótesis de Jank por Prioridad
+## 6. R8 Keep-Rule Hygiene & Release Shrinking
 
-### Más probables
+Release builds enable full R8 shrinking, optimization, obfuscation (`isMinifyEnabled = true`), resource shrinking (`isShrinkResources = true`), locale filtering (`localeFilters`), and Baseline Profile DEX layout optimization (`dexLayoutOptimization = true`).
 
-* Recomposición de tabs de librería cada `250ms` durante playback — por observación completa de `PlayerUiState` que incluye `currentPosition`
-* Frame drops al expandir secciones de artista — por `AnimatedVisibility` por-item con `50+` items simultáneos
-* Micro-stutters en scroll de listas largas — por 7 animaciones paralelas por `EnhancedSongListItem` + falta de `contentType` en algunos `LazyList`
+Audited via bytecode reflection inspection (`javap`) and AGP 9.3.1 `:app:analyzeReleaseR8Config`:
 
-### Probables
+| Metric | Baseline | Wave 1 | Wave 7 | Final (Wave 12) | Total Delta |
+| --- | --- | --- | --- | --- | --- |
+| **R8 Optimization Score** | 94.79% | 96.19% | 98.83% | **98.83%** | **+4.04 pp** |
+| **R8 Obfuscation Score** | 94.95% | 96.36% | 99.00% | **99.00%** | **+4.05 pp** |
+| **R8 Shrinking Score** | 94.91% | 96.31% | 98.95% | **98.96%** | **+4.05 pp** |
+| **App-Subsumed Rules** | 5 | 0 | 0 | **0** | **-5** |
+| **Universal Release APK (disk)** | 47 MB | 47 MB | 46 MB | **30.97 MB** | **-16.0 MB (-34.1%)** |
+| **Universal Release APK (uncomp)** | — | — | 73.35 MB | **34.31 MB** | **-39.04 MB (-53.2%)** |
+| **Split `arm64-v8a` Release APK** | — | — | — | **23.86 MB** | `25,020,867` bytes |
+| **Split `armeabi-v7a` Release APK** | — | — | — | **23.34 MB** | `24,475,363` bytes |
 
-* Jank al cambiar tabs en Library — la tab nueva observa `playerUiState` y recompone completamente
-* Stutters al abrir/cerrar `QueueBottomSheet` con colas grandes — key function hace `4x getOrNull` por item + reorder preview logic
-* GC pauses en gama baja — por acumulación de `toImmutableList + allSongs` en memoria + color scheme bitmaps
-* Computación de géneros innecesaria — `O(n)` sobre todas las canciones sin `distinctUntilChanged`
-
-### Posibles pero no confirmadas
-
-* Position ticker actualizando `PlayerUiState` cada `250ms` — confirmar si `_playerUiState.update { copy(currentPosition = ...) }` se llama en cada tick
-* Prefetch de imágenes de artistas bloqueando brevemente main thread — depende de la implementación de `prefetchArtistImages`
-* Room invalidation tracker re-emitiendo flows grandes después de sync — Room re-emite toda la tabla cuando cualquier row cambia
-* Color palette extraction durante transitions rápidas — aunque tiene capacity `DROP_OLDEST`, el procesamiento de bitmap ocurre en `Default dispatcher` que comparte threads con animation dispatching
-
----
-
-## 5. Mapa de Hotspots
-
-Ordenados de mayor a menor prioridad:
-
-| #  | Componente                             | Problema principal                                       | Frecuencia de impacto              |
-| -- | -------------------------------------- | -------------------------------------------------------- | ---------------------------------- |
-| 1  | `LibraryAlbumsTab / LibraryArtistsTab` | Observan `playerUiState` completo                        | Constante durante playback         |
-| 2  | `ArtistDetailScreen` secciones         | `AnimatedVisibility` por item                            | Cada expand/collapse               |
-| 3  | `EnhancedSongListItem`                 | 7 animaciones por item                                   | Cada cambio de canción             |
-| 4  | `QueueBottomSheet`                     | Key computation + reorder logic con colas `1000+`        | Cada apertura/interacción          |
-| 5  | `SearchScreen`                         | Observa `playerUiState` completo                         | Constante durante playback         |
-| 6  | `LibraryStateHolder.genres`            | `O(n)` sin deduplicación                                 | Cada cambio en `allSongs`          |
-| 7  | `PlayerUiState` updates                | Monolithic state → fan-out                               | Cada `250ms` (si incluye posición) |
-| 8  | `PlaylistDetailScreen`                 | Carga completa sin paginación + sort in-memory           | Playlists con `500+` canciones     |
-| 9  | `DailyMixSection`                      | `forEach` sin `LazyColumn` (4 items con 7 anim cada uno) | Home screen render                 |
-| 10 | `MusicDao` queries sin `LIMIT`         | Datasets completos en memoria                            | Cada invalidación de tabla         |
+Key bytecode-verified rule & dependency cleanups (`app/proguard-rules.pro`, `app/build.gradle.kts`):
+- Removed `capturable` (replaced by Compose `rememberGraphicsLayer().toImageBitmap()`), `coreLibraryDesugaring` (`minSdk = 30` provides native Java 8 APIs), `snakeyaml`, `accompanist-permissions`, `accompanist-drawablepainter`, dead `assets/vm_new.js`, and bundled 31.88 MB `kuromoji-ipadic` (replaced with 97 KB `kuromoji-core` on-demand loader); stored `assets/nlp/artist-genres.txt.gzip` gzipped (about 10 KB smaller than the APK's own compression). The extension must not be `.gz`: the Android build unpacks such assets and drops the extension.
+- Fonts are stored uncompressed (`noCompress += "ttf"`) so that Android maps them from the APK instead of inflating them before the first frame.
+- `EmbedArtProfileTask` packages the baseline profile as `assets/art-profile/baseline.prof`. ART on Android 15 and later compiles the app with it during installation, also outside app stores; `assets/dexopt/` still serves older versions through ProfileInstaller.
+- Added narrow JNI keep rule for `EqualizerNativeDsp { native <methods>; }` and removed redundant rules subsumed by bundled library consumer rules (`media3-*`, `glance-appwidget`, `gson` 2.14.0, `jsyn`, `jaudiotagger`, `ktor`, `pinyin4j`, `data.model.**`).
 
 ---
 
-## 6. Riesgos Específicos para Gama Media y Baja
+## 7. Live Physical Device Benchmarks (Samsung Galaxy S24 Ultra `SM-S928B`, Android 17 / SDK 37)
 
-### CPU Budget
+Verified after regenerating fresh Wave 1–12 Baseline & Startup Profiles (`startup-prof.txt`: `39,152` rules [`+4,000` added / `-3,828` stale removed]; `baseline-prof.txt`: `60,170` rules):
 
-Un `Snapdragon 680` tiene `~50%` del throughput de un `Snapdragon 8 Gen 2`. El frame budget sigue siendo `16ms`, pero la capacidad de procesamiento por frame es la mitad. Esto significa:
+| Benchmark / Hardware Test | Baseline / Reference | Optimized (Waves 8–12) | Delta |
+| --- | --- | --- | --- |
+| **Cold Startup TTID** (`StartupBenchmarks`, 7 iters, median) | 345.53 ms (same build, no profile) | **279.01 ms** (min `264.68 ms`) | **-66.52 ms (-19.3%)** |
+| **Cold Startup TTFD** (`StartupBenchmarks`, 7 iters, median) | 429.71 ms (same build, no profile) | **311.58 ms** (min `290.05 ms`) | **-118.13 ms (-27.5%)** |
+| **Player Sheet Open/Close CPU** (`PlayerSheetAnimationBenchmarks`, 6×2,815 frames @ 120 Hz) | — | **P50 `9.94 ms` · P90 `15.27 ms` · P95 `19.04 ms` · P99 `28.88 ms`** | 336 of 17,035 frames (2.0%) missed the app deadline |
+| **ARM64 NEON C++ DSP** (`EqualizerNativeDspTest`, 400×2048 stereo 48 kHz frames, 13-band + PEQ + Virtualizer + Limiter) | 498.28 ms (Wave 9 Kotlin) | **40.05 ms** (`0.23%` 1-core CPU) | **12.44× faster · 0 LSB diff** |
+| **Room v1 & Keyset `EXPLAIN QUERY PLAN`** (`LibraryQueryPlanTest`) | Temp B-tree sorts | `COLLATE NOCASE` + Keyset B-tree seeks | **0 `TEMP B-TREE FOR ORDER BY`** |
 
-* Las `14` animaciones simultáneas por cambio de canción (7 old + 7 new item) que en un flagship toman `3ms`, en gama media toman `6-8ms` — dejando solo `8ms` para layout, draw y todo lo demás
-* Las recomposiciones innecesarias por `playerUiState` que en un flagship son "invisibles" (`2-3ms`), en gama media consumen `5-8ms` — cerca del `50%` del frame budget
+- The cold start rows compare one build with and without its Baseline Profile (`CompilationMode.None`). They show what the profile gains, not what these changes gain over `master`.
+- About 68% of the player sheet frames come from static screens between gestures, so the percentiles do not describe the gestures alone.
 
-### GPU / Rendering
+### Against `master`, same phone and benchmark APK
 
-* `AnimatedVisibility` con `expandVertically` fuerza re-layout del `LazyColumn`. En GPUs modestas (`Adreno 610`, `Mali-G57`), el re-rasterizado de `50+` items simultáneamente puede causar GPU-bound jank
-* Hardware bitmaps para album art prefetch consumen GPU memory que es más limitada en gama baja
+Medians, with the range in brackets. "PR 3056" is `24eef1fc3`; the last column adds the single-radius card clip, the half-resolution blur, 60 fps decorative motion, the background Navidrome store, stored fonts and the embedded profile.
 
-### Memoria y GC
+| Metric | `master` (`5f40c17b3`) | PR 3056 | With the changes above |
+| --- | --- | --- | --- |
+| Sheet gestures: frames past the app deadline (`PlayerSheetGestureBenchmarks`) | 4.9% (4.4–6.7) | 6.2% (5.2–7.8) | **1.8%** (1.6–3.3) |
+| Sheet gestures: frame CPU time P50 / P90 | 11.9 / 19.6 ms | 12.6 / 21.4 ms | **9.1 / 12.5 ms** |
+| Sheet gestures: card-sized texture uploads | 457 | 443 | **0** |
+| Sheet gestures: GPU memory allocation | 832 ms | 817 ms | **47 ms** |
+| Untouched Home, music playing (`IdleScreenBenchmarks`) | 120 fps, 1,072 ms app CPU/s | not measured | **62 fps, 862 ms/s** |
+| Untouched full player, music playing | 120 fps, 945 ms app CPU/s | not measured | **62 fps, 632 ms/s** |
+| Cold start TTID / TTFD, baseline profile | 291 / 359 ms | 286 / 319 ms | **238 / 276 ms** |
+| Library flings: frames past the app deadline (`LibraryScrollBenchmarks`) | 0.2% (0–0.7) | not measured | not measured |
 
-`4GB RAM` con `~1.5GB` disponible para la app. Si `allSongs` tiene `10,000 Song objects` (`~20` campos cada uno, estimado `~1KB` por `Song`) = `~10MB` solo en `allSongs`. Sumando `albums`, `artists`, `queue`, `search results`, `color schemes`, `Coil cache (20% heap ≈ 50MB)` → la app puede estar usando `100-150MB` base.
-
-En `3GB devices`, esto es `~10%` de RAM total. GC generacional de ART se activa más frecuentemente → micro-pauses de `1-5ms` cada few seconds.
-
-Las conversiones `.toImmutableList()` crean copias efímeras que amplifican la presión de GC.
-
-### Tamaño de `Cursor` / `CursorWindow`
-
-Room usa `CursorWindow` de `2MB` por defecto. Con `10,000+` canciones, los campos `String` (`title`, `artist_name`, `album`, `file_path`, `content_uri_string`) pueden exceder el window.
-
-**Nota positiva:** ya hay `SONG_LIST_PROJECTION` que excluye lyrics para prevenir overflow.
-
----
-
-## 7. Escenarios Límite
-
-### Bibliotecas muy grandes (`20,000+` canciones)
-
-* `allSongs StateFlow` mantiene `20,000 Song objects` permanentemente → `~20MB` solo en esa colección
-* `genres` se recomputa: `20,000` iteraciones + `groupBy` → potencialmente `200+` géneros con theme colors
-* Room queries sin `LIMIT` devuelven datasets enormes → `CursorWindow` pressure
-* Shuffle de `20,000` items (`Fisher-Yates`) → `O(n)` pero sin dispatching forzoso a `Default` en `QueueStateHolder` base
-
-**Predicción:** Posible ANR en sync; jank severo en genre tab; OOM en devices con `3GB RAM`.
-
-### Muchas imágenes / artwork pesado
-
-* Coil con `20% memory + 100MB disk` es razonable
-* Pero sin `onTrimMemory()` callback para evict, bajo presión de memoria el sistema mata la app antes de que Coil limpie su cache
-* `ColorSchemeProcessor` `LRU` de `30 entries + 128x128 bitmaps` = `~2MB` — manejable
-
-**Predicción:** Estable en uso normal. En low-memory situations, posible kill por sistema.
-
-### Muchas playlists / listas extensas
-
-* `PlaylistViewModel.loadPlaylistDetails()` carga todas las canciones de una playlist en memoria
-* Playlists con `2000+` canciones: `getSongsByIds()` divide en chunks de `900`, pero el resultado final es una sola `List<Song>` en memoria
-* Sort se aplica sobre la lista completa in-memory
-
-**Predicción:** Jank de `200-500ms` al abrir playlists con `2000+` canciones en gama baja.
-
-### Búsquedas / filtros / ordenamientos frecuentes
-
-* Search debounce a `300ms` es razonable
-* Pero `SearchScreen` observa `playerUiState` completo → recompone durante playback
-* Sort change en albums/artists tab fuerza `scrollToItem(0)` + recomposición completa del grid/list
-
-**Predicción:** Search es relativamente smooth gracias al debounce. Sort changes causan breve flash visual.
-
-### Player state con actualizaciones frecuentes
-
-* Position ticker cada `250ms` está bien aislado en `currentPosition` separado
-* Pero si también actualiza `PlayerUiState.currentPosition`, el fan-out es masivo
-* `LavaLampColors` (animación en player) actualiza `PlayerUiState` si cambia
-
-**Predicción:** El mayor riesgo es la hipótesis #8 — necesita validación.
-
-### Navegación rápida entre pantallas
-
-* Navigation transitions de `250ms` con `FastOutSlowInEasing`
-* Cada pantalla crea nuevos `collectAsStateWithLifecycle()` subscriptions
-* `WhileSubscribed(5000)` = `5` segundos de gracia antes de cancelar la suscripción. Si el usuario navega rápido (`< 5s` por pantalla), las suscripciones de pantallas previas siguen activas → múltiples flows activos simultáneamente
-* `navigateSafely()` tiene retry logic — puede encolar múltiples navigations
-
-**Predicción:** Potencial para buildup de suscripciones activas durante navegación rápida. Efecto moderado.
-
-### Sheets, gestos y animaciones simultáneas
-
-* Player sheet usa `MutatorMutex` para prevenir conflictos de animación — bien diseñado
-* Layout-phase reads con `Modifier.layout` para drag — excelente optimización
-* `graphicsLayer` lambdas con `Animatable getters` — evita recomposición
-* Queue sheet + player sheet + lyrics sheet potencialmente abiertos con animaciones concurrentes
-
-**Predicción:** La implementación del player sheet es sólida. El riesgo mayor es `QueueBottomSheet` con colas grandes y su lógica de reorder preview.
+- First launch after a clean sideload, 10 installs each, embedded profile and stored fonts against the same dex without them: median 284 → 241 ms (227–324 against 186–274).
+- CPU figures include tracing overhead, and the CPU clocks were not fixed.
+- The baseline profiles were not regenerated for these changes.
 
 ---
 
-## 8. Plan de Optimización Futuro
-
-### Fase 1: Quick Wins (impacto alto, riesgo bajo)
-
-#### 1.1 Crear state slices para `LibraryAlbumsTab`, `LibraryArtistsTab`, `SearchScreen`
-
-Reemplazar `playerViewModel.playerUiState.collectAsStateWithLifecycle()` con:
-
-```kotlin
-val albumsTabSlice by remember {
-    playerViewModel.playerUiState
-        .map { AlbumsTabSlice(it.isAlbumsListView, it.currentAlbumSortOption) }
-        .distinctUntilChanged()
-}.collectAsStateWithLifecycle(initialValue = AlbumsTabSlice())
-```
-
-**Impacto esperado:** Elimina recomposiciones innecesarias de 3 screens.
-**Riesgo:** Muy bajo — solo cambia cómo se observa, no qué se observa.
-**Preservar:** Comportamiento de sort reset y fast scroll label.
-
-#### 1.2 Agregar `distinctUntilChanged()` al flow de `genres`
-
-En `LibraryStateHolder.kt:134`, agregar antes del `.map`:
-
-```kotlin
-_allSongs.distinctUntilChanged().map { songs -> ... }
-```
-
-O mejor: agregar después del map con comparación por IDs de géneros.
-
-**Impacto:** Evita recomputación si `allSongs` se re-emite con datos idénticos.
-**Riesgo:** Mínimo.
-
-#### 1.3 Reemplazar `AnimatedVisibility` per-item con el modifier `animateItem()`
-
-En `ArtistDetailScreen.kt:353-377`, cambiar la visibilidad de items en `LazyColumn`. Usar la list size condicionada (ya existe `isExpanded`) + `Modifier.animateItem()` de `LazyColumn`.
-
-**Impacto:** Reduce de `N` animaciones simultáneas a animación de layout gestionada por `LazyColumn`.
-**Riesgo:** Cambio visual en la animación de expand/collapse — puede necesitar ajuste de timing.
-**Preservar:** Sensación de expand/collapse suave.
-
-#### 1.4 Agregar índice en `file_path` en `SongEntity`
-
-`@ColumnInfo(index = true)` en el campo `file_path`, o migration con `CREATE INDEX`.
-
-**Impacto:** `getSongByPath()` pasa de full scan a `O(log n)` lookup.
-**Riesgo:** Requiere migration de DB (incrementar versión).
-
----
-
-### Fase 2: Refactors de Impacto Medio
-
-#### 2.1 Consolidar animaciones de `EnhancedSongListItem`
-
-Reemplazar 7 `animateXAsState` individuales con un solo `updateTransition` que coordine todos los valores.
-
-**Impacto:** Reduce overhead de 7 `Animatables` independientes a 1 transición coordinada.
-**Riesgo:** Necesita testing visual cuidadoso para asegurar que los timings se preserven.
-**Preservar:** La sensación de cambio suave en selection y current song highlight.
-
-#### 2.2 Desacoplar `PlayerUiState` en sub-states
-
-Separar en: `QueueUiState`, `SearchUiState`, `FolderUiState`, `LibraryPrefsUiState`. Cada uno como `StateFlow` independiente.
-
-**Impacto:** Elimina cross-contamination de updates entre funcionalidades.
-**Riesgo:** Moderado — requiere cambios en múltiples screens que leen `PlayerUiState`.
-**Preservar:** API pública de `PlayerViewModel` (puede delegarse internamente).
-
-#### 2.3 Implementar memory trimming
-
-Registrar `ComponentCallbacks2` en `Application` para responder a `onTrimMemory()`:
-
-* Limpiar `LibraryStateHolder.allSongs`
-* Limpiar `Coil memory cache`
-* Limpiar `color scheme cache` bajo presión
-* Recargar desde DB/paging cuando se vuelvan a necesitar
-
-**Impacto:** Reduce probabilidad de OOM/kill en gama baja.
-**Riesgo:** Necesita manejar correctamente el estado "vacío después de trim".
-
-#### 2.4 Optimizar `QueueBottomSheet` key computation
-
-* Pre-computar activeKeys map fuera del `items() block`
-* Evitar `4x getOrNull` por item — usar indexación directa con bounds check una sola vez
-
-**Impacto:** Reduce overhead per-frame de queue rendering.
-**Riesgo:** Bajo.
-
----
-
-### Fase 3: Refactors Profundos / Estructurales
-
-#### 3.1 Migrar `allSongs / albums / artists` a `Paging3` completo
-
-Eliminar `StateFlow<ImmutableList<Song>>` en `LibraryStateHolder`. Usar `Paging3` para todos los consumidores de la lista completa.
-
-**Impacto:** Elimina el problema de memoria `O(n)` con el tamaño de biblioteca.
-**Riesgo:** Alto — afecta `genres` computation, `daily mix`, `search`, `stats`, `AI playlist generation`, y cualquier flujo que dependa de `allSongs`.
-**Preservar:** `Genres` todavía necesitan datos completos (considerar query dedicada en DB).
-**Alternativa:** Mantener `allSongs` pero con deferred loading + `WeakReference`.
-
-#### 3.2 Re-arquitectura de `PlayerViewModel`
-
-Actualmente es un God Object de `4,631` líneas con `15 StateHolders`. Considerar exponer `StateHolders` directamente a UI a través de `CompositionLocals` o `Hilt-injected ViewModels` por screen.
-
-**Impacto:** Reduce acoplamiento, permite lifecycle management por screen.
-**Riesgo:** Muy alto — cambio arquitectónico masivo.
-**Preservar:** El patrón de slicing ya funcional (`fullPlayerSlice`, `playerConfigSlice`).
-
-#### 3.3 Room query optimization pass
-
-* Agregar índices compuestos para queries frecuentes
-* Implementar `LIMIT + offset` en queries de lista
-* Considerar `Room Multimap return types` para reducir `JOINs`
-
-**Impacto:** Mejora tiempos de query en bibliotecas grandes.
-**Riesgo:** Medio — migrations + testing de data integrity.
-
----
-
-## 9. Riesgos de intervención
-
-* **Fase 1:** Prácticamente sin riesgo funcional. Solo observación y animation changes.
-* **Fase 2:** Riesgo moderado en `2.2` (desacoplar `PlayerUiState`) — muchos consumidores que actualizar.
-* **Fase 3:** Riesgo alto. `3.1` y `3.2` son cambios estructurales que pueden introducir regresiones si no se testean exhaustivamente.
-
-### Comportamiento visual a preservar obligatoriamente
-
-* Transición suave del mini player al full player (actualmente bien implementada con layout-phase reads)
-* Crossfade de album art (`350ms` con Coil nativo)
-* Animación de lava lamp colors en player
-* Expand/collapse de secciones de artista (puede cambiar técnica pero debe verse fluido)
-* Selection mode animations (puede consolidarse pero debe mantenerse feedback visual)
-* Haptic feedback system-wide
-* Queue drag-to-reorder visual preview
-
----
-
-## 10. Validación y Profiling
-
-### Para confirmar Hallazgo 1 (recomposición de tabs por `playerUiState`)
-
-**Herramienta:** `Layout Inspector` (Android Studio) + Recomposition Counts overlay
-
-**Método:** Activar `"Show recomposition counts"` en Compose debugging. Navegar al tab de Albums con música reproduciendo. Observar si el recomposition count incrementa cada `250ms`.
-
-* **Señal confirmatoria:** Count incrementando continuamente sin interacción del usuario
-* **Señal descartante:** Count estable mientras no hay interacción
-
-### Para confirmar Hallazgo 2 (`AnimatedVisibility` jank)
-
-**Herramienta:** `System Tracing (Perfetto)` o `GPU Rendering Profile` (Developer Options)
-
-**Método:** Abrir `ArtistDetailScreen` con un artista que tenga `20+` canciones en una sección. Expand/collapse la sección. Capturar trace.
-
-* **Señal confirmatoria:** Frames `> 16ms` durante la animación, con `Choreographer#doFrame` mostrando layout/measure spikes
-* **Señal descartante:** Frames dentro de budget
-
-### Para confirmar Hallazgo 8 (position ticker en `PlayerUiState`)
-
-**Herramienta:** Grep + breakpoint condicional
-
-**Método:** Buscar todas las llamadas a `_playerUiState.update { it.copy(currentPosition = ...) }` en `PlayerViewModel.kt`
-
-* **Señal confirmatoria:** Update llamado dentro del progress loop o con frecuencia alta
-* **Señal descartante:** Solo llamado en seek events o song transitions
-
-### Para medir impacto general en gama baja
-
-**Herramienta:** `Macrobenchmark` con `FrameTimingMetric`
-
-**Tests:**
-
-* Scroll performance en `LibrarySongsTab` con `5000` canciones y música reproduciendo
-* Tab switch timing (`Home → Library → Search cycle`)
-* `ArtistDetailScreen` section expand con `50+` canciones
-* `QueueBottomSheet` open + scroll con cola de `500` canciones
-
-**Baseline device:** Android emulator con performance throttled, o device físico gama media (ej: `Pixel 4a`, `Samsung A53`)
-
-### Para medir presión de memoria
-
-**Herramienta:** Android Studio Profiler → Memory tab
-
-**Método:** Navegar por la app durante `5` minutos con biblioteca de `10,000+` canciones. Observar heap allocation rate y GC events.
-
-* **Señal confirmatoria:** GC events cada `< 5` segundos, heap growing monotónicamente, `> 150MB allocation`
-* **Señal descartante:** GC events esporádicos, heap estable después de initial load
-
-### Para medir startup + initial sync
-
-**Herramienta:** `Macrobenchmark` con `StartupTimingMetric`
-
-**Tests:** `Cold start → Home screen rendered → Library tab rendered`
-
-**Complementar con:** Perfetto trace del primer `SyncWorker.doWork()` pass
-
-### Compose compiler metrics
-
-Habilitar vía gradle property:
-
-```properties
-meloa.enableComposeCompilerReports=true
-```
-
-Revisar:
-
-* Número de composables `restartable` vs `skippable`
-* Buscar composables con parámetros marcados como `UNSTABLE` que deberían ser estables
-
-Particularmente: verificar que `Song`, `Album`, `Artist`, `Playlist` son efectivamente estables (ya están en `compose_stability.conf`, pero validar).
-
----
-
-## 11. Conclusión Final - Priorización Ejecutiva
-
-### Orden de intervención recomendado
-
-#### 1. State slicing en tabs de librería + `SearchScreen` (`Fase 1.1`)
-
-**Ratio impacto/esfuerzo:** Máximo
-
-* Unas pocas líneas de código por screen eliminan el mayor vector de recomposición innecesaria
-* Efecto inmediato en scroll smoothness durante playback
-
-#### 2. Reemplazar `AnimatedVisibility` per-item (`Fase 1.3`)
-
-**Ratio impacto/esfuerzo:** Muy alto
-
-* Afecta directamente la experiencia en pantallas de detalle de artista/género
-* Cambio localizado, testeable de forma aislada
-
-#### 3. Consolidar animaciones de `EnhancedSongListItem` (`Fase 2.1`)
-
-**Ratio impacto/esfuerzo:** Alto
-
-* Reduce overhead per-frame en todas las listas de canciones
-
-#### 4. Confirmar / resolver Hallazgo 8 (position en `PlayerUiState`)
-
-* Si se confirma: es la fix de mayor impacto posible (elimina `4 emisiones/segundo` de un state masivo)
-* Si se descarta: se cierra la hipótesis y se priorizan otros items
-
-#### 5. `distinctUntilChanged` en `genres` + índice `file_path` (`Fase 1.2`, `1.4`)
-
-Wins garantizados con riesgo mínimo.
-
-#### 6. Memory trimming (`Fase 2.3`)
-
-Crítico para retención de usuarios en gama baja. Sin esto, la app es vulnerable a kills en background.
-
-#### 7. Desacople de `PlayerUiState` (`Fase 2.2`)
-
-El refactor que previene que futuros features degraden la performance. Hacerlo después de los slices individuales (`1.1`) que ya habrán mitigado el problema inmediato.
-
-### Filosofía general
-
-Empezar por eliminar trabajo innecesario (recomposiciones fantasma, animaciones excesivas) antes de optimizar trabajo necesario (queries, data structures). El mayor gain de fluidez percibida viene de eliminar lo que nunca debería haberse ejecutado.
+## 8. Verification & Profiling Checklist
+
+- **Required local checks:**
+  ```sh
+  ./gradlew :app:compileDebugKotlin :app:testDebugUnitTest :app:lintDebug
+  ./gradlew :app:assembleRelease -Ppixelplayer.enableAbiSplits=true -Ppixelplayer.disableReleaseSigning=true
+  ```
+- **Compose Compiler Metrics:** Enable `-Ppixelplayer.enableComposeCompilerReports=true` when auditing skippability or parameter stability (`app/build/compose_compiler_metrics/` and `app/build/compose_compiler_reports/`).
+- **R8 Config Analysis:** Run `:app:analyzeReleaseR8Config -Ppixelplayer.enableAbiSplits=false -Ppixelplayer.disableReleaseSigning=true` to inspect keep-rule blast radius in `app/build/reports/r8/`.
+- **Baseline & Startup Profiles:** Regenerate profiles on a connected Android 13+ device via `./gradlew :app:generateReleaseBaselineProfile -Ppixelplayer.enableAbiSplits=false -Ppixelplayer.disableReleaseSigning=true`.
+- **Macrobenchmarks:** Run `./gradlew :baselineprofile:connectedBenchmarkAndroidTest -Ppixelplayer.enableAbiSplits=false -Ppixelplayer.disableReleaseSigning=true`.

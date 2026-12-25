@@ -1,5 +1,6 @@
 package com.meloa.music.presentation.screens
 
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,13 +22,14 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Slider
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -44,6 +46,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -53,6 +56,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.media3.common.util.UnstableApi
 import com.meloa.music.R
 import com.meloa.music.data.model.Song
+import com.meloa.music.presentation.components.ExpressiveBackButton
+import com.meloa.music.presentation.components.SheetTitle
 import com.meloa.music.presentation.components.SmartImage
 import com.meloa.music.presentation.viewmodel.DeckState
 import com.meloa.music.presentation.viewmodel.MashupViewModel
@@ -70,12 +75,31 @@ fun MashupScreen(
     val mashupUiState by mashupViewModel.uiState.collectAsStateWithLifecycle()
     val sheetState = rememberModalSheetState()
     val scope = rememberCoroutineScope()
+    val scrollState = rememberScrollState()
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(scrollState)
+    val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
 
     Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.mashup_title)) },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f))
+                title = {
+                    Text(
+                        text = stringResource(R.string.presentation_batch_d_mashup_title),
+                        style = MaterialTheme.typography.titleLargeEmphasized
+                    )
+                },
+                navigationIcon = {
+                    ExpressiveBackButton(
+                        onClick = { backDispatcher?.onBackPressed() },
+                        modifier = Modifier.padding(start = 8.dp)
+                    )
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer
+                ),
+                scrollBehavior = scrollBehavior
             )
         }
     ) { paddingValues ->
@@ -85,7 +109,7 @@ fun MashupScreen(
                     .fillMaxSize()
                     .padding(paddingValues)
                     .padding(horizontal = 16.dp)
-                    .verticalScroll(rememberScrollState()),
+                    .verticalScroll(scrollState),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
@@ -101,7 +125,7 @@ fun MashupScreen(
                         deckNumber = 1,
                         deckState = mashupUiState.deck1,
                         isLoading = isLoading1,
-                        loadingMessage = stringResource(R.string.loading),
+                        loadingMessage = stringResource(R.string.presentation_batch_d_loading),
                         onPlayPause = { mashupViewModel.playPause(1) },
                         onVolumeChange = { mashupViewModel.setVolume(1, it) },
                         onSelectSong = { mashupViewModel.openSongPicker(1) },
@@ -113,7 +137,7 @@ fun MashupScreen(
                         deckNumber = 2,
                         deckState = mashupUiState.deck2,
                         isLoading = isLoading2,
-                        loadingMessage = stringResource(R.string.loading),
+                        loadingMessage = stringResource(R.string.presentation_batch_d_loading),
                         onPlayPause = { mashupViewModel.playPause(2) },
                         onVolumeChange = { mashupViewModel.setVolume(2, it) },
                         onSelectSong = { mashupViewModel.openSongPicker(2) },
@@ -153,7 +177,7 @@ fun MashupScreen(
 
 
 
-@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun DeckUi(
     deckNumber: Int,
@@ -175,7 +199,7 @@ private fun DeckUi(
         Box(contentAlignment = Alignment.Center) {
             Column(modifier = Modifier.padding(12.dp)) {
                 Text(
-                    text = stringResource(R.string.mashup_deck_n, deckNumber),
+                    text = stringResource(R.string.presentation_batch_d_mashup_deck_n, deckNumber),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier
@@ -200,15 +224,16 @@ private fun DeckUi(
                             SmartImage(
                                 model = deckState.song.albumArtUriString,
                                 contentDescription = stringResource(R.string.cd_song_cover),
-                                modifier = Modifier.fillMaxSize()
+                                modifier = Modifier.fillMaxSize(),
+                                targetSize = coil.size.Size(256, 256)
                             )
                         } else {
-                            Icon(painterResource(id = R.drawable.rounded_playlist_add_24), stringResource(R.string.mashup_load_song_cd), modifier = Modifier.size(40.dp))
+                            Icon(painterResource(id = R.drawable.rounded_playlist_add_24), stringResource(R.string.presentation_batch_d_mashup_load_song_cd), modifier = Modifier.size(40.dp))
                         }
                     }
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(deckState.song?.title ?: stringResource(R.string.mashup_no_song_loaded), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(deckState.song?.artist ?: stringResource(R.string.mashup_artist_placeholder), style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(deckState.song?.title ?: stringResource(R.string.presentation_batch_d_mashup_no_song_loaded), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(deckState.song?.artist ?: stringResource(R.string.presentation_batch_d_mashup_artist_placeholder), style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Spacer(Modifier.height(8.dp))
                         Slider(
                             state = rememberSyncedSliderState(
@@ -231,7 +256,7 @@ private fun DeckUi(
                             .padding(16.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(stringResource(R.string.mashup_stem_separation_unavailable), style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(R.string.presentation_batch_d_mashup_stem_separation_unavailable), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
 
@@ -242,17 +267,17 @@ private fun DeckUi(
                     horizontalArrangement = Arrangement.SpaceAround,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    OutlinedButton(onClick = { onNudge(-100) }, enabled = deckState.song != null) { Text("<<", maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                    IconButton(onClick = onPlayPause, enabled = deckState.song != null, modifier = Modifier.size(56.dp)) {
+                    OutlinedButton(onClick = { onNudge(-100) }, shapes = ButtonDefaults.shapes(), enabled = deckState.song != null) { Text("<<", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                    IconButton(onClick = onPlayPause, shapes = IconButtonDefaults.shapes(), enabled = deckState.song != null, modifier = Modifier.size(56.dp)) {
                         Icon(painter = painterResource(if (deckState.isPlaying) R.drawable.rounded_pause_24 else R.drawable.rounded_play_arrow_24), contentDescription = stringResource(R.string.mashup_cd_play_pause), modifier = Modifier.fillMaxSize())
                     }
-                    OutlinedButton(onClick = { onNudge(100) }, enabled = deckState.song != null) { Text(">>", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                    OutlinedButton(onClick = { onNudge(100) }, shapes = ButtonDefaults.shapes(), enabled = deckState.song != null) { Text(">>", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 }
 
                 Column(modifier = Modifier.padding(top = 8.dp)) {
-                    SliderControl(label = stringResource(R.string.mashup_volume), value = deckState.volume, onValueChange = onVolumeChange, valueRange = 0f..1f, enabled = deckState.song != null)
-                    SliderControl(label = stringResource(R.string.mashup_speed), value = deckState.speed, onValueChange = onSpeedChange, valueRange = 0.5f..2f, steps = 14, enabled = deckState.song != null) {
-                        Text(text = stringResource(R.string.mashup_speed_multiplier, deckState.speed), style = MaterialTheme.typography.labelSmall)
+                    SliderControl(label = stringResource(R.string.presentation_batch_d_mashup_volume), value = deckState.volume, onValueChange = onVolumeChange, valueRange = 0f..1f, enabled = deckState.song != null)
+                    SliderControl(label = stringResource(R.string.presentation_batch_d_mashup_speed), value = deckState.speed, onValueChange = onSpeedChange, valueRange = 0.5f..2f, steps = 14, enabled = deckState.song != null) {
+                        Text(text = stringResource(R.string.presentation_batch_h_mashup_speed_multiplier, deckState.speed), style = MaterialTheme.typography.labelSmall)
                     }
                 }
             }
@@ -291,13 +316,13 @@ private fun SliderControl(
 @Composable
 private fun Crossfader(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = Modifier) {
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(stringResource(R.string.mashup_crossfader), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.presentation_batch_d_mashup_crossfader), style = MaterialTheme.typography.titleMedium)
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(stringResource(R.string.mashup_deck_1), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.presentation_batch_d_mashup_deck_1), style = MaterialTheme.typography.bodyMedium)
             Slider(state = rememberSyncedSliderState(value = value, valueRange = -1f..1f), onValueChange = onValueChange, modifier = Modifier
                 .weight(1f)
                 .padding(horizontal = 8.dp))
-            Text(stringResource(R.string.mashup_deck_2), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.presentation_batch_d_mashup_deck_2), style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
@@ -305,13 +330,11 @@ private fun Crossfader(value: Float, onValueChange: (Float) -> Unit, modifier: M
 @Composable
 private fun SongPickerSheet(songs: List<Song>, onSongSelected: (Song) -> Unit) {
     Column(modifier = Modifier.navigationBarsPadding()) {
-        Text(stringResource(R.string.mashup_select_song_title), style = MaterialTheme.typography.titleLarge, modifier = Modifier
-            .fillMaxWidth()
-            .padding(16.dp), textAlign = TextAlign.Center)
+        SheetTitle(stringResource(R.string.presentation_batch_d_mashup_select_song_title))
         LazyColumn(modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 8.dp)) {
-            items(songs, key = { it.id }) { song ->
+            items(songs, key = { it.id }, contentType = { "mashup_song" }) { song ->
                 SongPickerItem(song = song, onClick = { onSongSelected(song) })
                 HorizontalDivider()
             }
@@ -332,7 +355,8 @@ private fun SongPickerItem(song: Song, onClick: () -> Unit) {
         SmartImage(
             model = song.albumArtUriString,
             contentDescription = stringResource(R.string.cd_song_cover),
-            modifier = Modifier.size(40.dp)
+            modifier = Modifier.size(40.dp),
+            targetSize = com.meloa.music.presentation.components.SmartImageCompactListTargetSize
         )
         Column(modifier = Modifier.weight(1f)) {
             Text(text = song.title, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.Bold)

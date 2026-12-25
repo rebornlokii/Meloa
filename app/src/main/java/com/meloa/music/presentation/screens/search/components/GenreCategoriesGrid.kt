@@ -37,7 +37,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.window.core.layout.WindowSizeClass
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -46,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
@@ -60,7 +61,7 @@ import com.meloa.music.presentation.components.getNavigationBarHeight
 import com.meloa.music.presentation.components.resolveNavBarOccupiedHeight
 import com.meloa.music.presentation.utils.GenreIconProvider
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
-import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
+import com.meloa.music.ui.theme.LocalPixelPlayerDarkTheme
 import com.meloa.music.utils.formatSongCount
 import androidx.compose.ui.res.stringResource
 import com.meloa.music.R
@@ -110,7 +111,7 @@ fun GenreCategoriesGrid(
 
     val isGridView by playerViewModel.isGenreGridView.collectAsStateWithLifecycle()
     val navBarCompactMode by playerViewModel.navBarCompactMode.collectAsStateWithLifecycle()
-    val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
+    val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
     val isMediumWidth = windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
     val isExpandedWidth = windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)
     val genreColumns = when {
@@ -154,7 +155,7 @@ fun GenreCategoriesGrid(
             ) {
                 Text(
                     text = stringResource(R.string.browse_by_genre),
-                    style = MaterialTheme.typography.titleLarge
+                    style = MaterialTheme.typography.titleLargeEmphasized
                 )
                 
                 val shape = androidx.compose.animation.core.animateFloatAsState(
@@ -177,7 +178,7 @@ fun GenreCategoriesGrid(
                 }
             }
         }
-        items(genres, key = { it.id }) { genre ->
+        items(genres, key = { it.id }, contentType = { "genre_category_card" }) { genre ->
             GenreCard(
                 genre = genre,
                 customIcons = customGenreIcons,
@@ -207,7 +208,7 @@ private fun GenreCard(
     onSelectionToggle: () -> Unit,
     showSongCount: Boolean
 ) {
-    val isDark = LocalMeloaMusicDarkTheme.current
+    val isDark = LocalPixelPlayerDarkTheme.current
     val themeColor = remember(genre, isDark) {
         com.meloa.music.ui.theme.GenreThemeUtils.getGenreThemeColor(
             genre = genre,
@@ -219,7 +220,7 @@ private fun GenreCard(
     val onBackgroundColor = themeColor.onContainer
 
     val shape = RoundedCornerShape(20.dp)
-    val selectionScale by animateFloatAsState(
+    val selectionScaleState = animateFloatAsState(
         targetValue = if (isSelected) 0.98f else 1f,
         animationSpec = tween(durationMillis = 200),
         label = "genreCardSelectionScale"
@@ -238,7 +239,11 @@ private fun GenreCard(
 
     Card(
         modifier = cardModifier
-            .scale(selectionScale)
+            .graphicsLayer {
+                val s = selectionScaleState.value
+                scaleX = s
+                scaleY = s
+            }
             .then(
                 if (isSelected) {
                     Modifier.border(
@@ -288,9 +293,9 @@ private fun GenreCard(
                 SmartImage(
                     model = GenreIconProvider.getGenreImageResource(genre.name, customIcons),
                     contentDescription = stringResource(R.string.cd_genre_illustration),
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .alpha(0.55f),
+                    modifier = Modifier.fillMaxSize(),
+                    alpha = 0.55f,
+                    targetSize = com.meloa.music.presentation.components.SmartImageListTargetSize,
                     colorFilter = ColorFilter.tint(onBackgroundColor),
                     contentScale = ContentScale.Crop
                 )
@@ -344,7 +349,7 @@ private fun GenreCard(
                     } else {
                         Icon(
                             imageVector = Icons.Rounded.CheckCircle,
-                            contentDescription = stringResource(R.string.cd_selected),
+                            contentDescription = stringResource(R.string.presentation_batch_g_cd_selected),
                             tint = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.size(28.dp)
                         )

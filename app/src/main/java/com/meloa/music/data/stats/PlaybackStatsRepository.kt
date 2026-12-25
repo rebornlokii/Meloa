@@ -4,8 +4,11 @@ import android.content.Context
 import android.util.AtomicFile
 import com.google.gson.Gson
 import com.google.gson.JsonElement
+import com.google.gson.annotations.SerializedName
 import com.google.gson.reflect.TypeToken
 import com.meloa.music.R
+import com.meloa.music.data.database.PlaybackEventDao
+import com.meloa.music.data.database.PlaybackEventEntity
 import com.meloa.music.data.model.Song
 import com.meloa.music.utils.GenreParser
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -26,11 +29,14 @@ import java.util.Locale
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlin.math.max
 import kotlin.math.min
@@ -38,27 +44,61 @@ import kotlin.math.roundToInt
 import timber.log.Timber
 
 @Singleton
-class PlaybackStatsRepository @Inject constructor(
-    @ApplicationContext private val context: Context
+class PlaybackStatsRepository private constructor(
+    private val context: Context,
+    private val gsonProvider: dagger.Lazy<Gson>,
+    private val playbackEventDao: PlaybackEventDao?,
+    @Suppress("UNUSED_PARAMETER") marker: Unit
 ) {
+    @Inject
+    constructor(
+        @ApplicationContext context: Context,
+        gsonProvider: dagger.Lazy<Gson>,
+        playbackEventDao: PlaybackEventDao
+    ) : this(
+        context = context,
+        gsonProvider = gsonProvider,
+        playbackEventDao = playbackEventDao,
+        marker = Unit
+    )
 
-    private val gson = Gson()
+    constructor(context: Context) : this(
+        context = context,
+        gsonProvider = dagger.Lazy { Gson() },
+        playbackEventDao = null,
+        marker = Unit
+    )
+
+    private val gson: Gson
+        get() = gsonProvider.get()
     private val historyFile = File(context.filesDir, "playback_history.json")
     private val atomicHistoryFile = AtomicFile(historyFile)
     private val fileLock = Any()
-    private var cachedEvents: List<PlaybackEvent>? = null
+
+    /**
+     * Held while a Room write or load and the matching [cachedEvents] change happen, so a play
+     * recorded during the first load is neither missing from the cache nor in it twice.
+     */
+    private val roomHistoryMutex = Mutex()
+    @Volatile
+    private var roomMigrationChecked = false
+    private var cachedEvents: MutableList<PlaybackEvent>? = null
     private val eventsType = object : TypeToken<MutableList<PlaybackEvent>>() {}.type
     private val _refreshVersion = MutableStateFlow(0L)
     val refreshFlow: StateFlow<Long> = _refreshVersion.asStateFlow()
 
     private val sessionGapThresholdMs = TimeUnit.MINUTES.toMillis(30)
 
+    /**
+     * One row of the history file. The names pin the JSON keys against R8; each `alternate` is the
+     * short key R8 gave the field in earlier release builds, and must stay so their history loads.
+     */
     data class PlaybackEvent(
-        val songId: String,
-        val timestamp: Long,
-        val durationMs: Long,
-        val startTimestamp: Long? = null,
-        val endTimestamp: Long? = null
+        @SerializedName("songId", alternate = ["a"]) val songId: String,
+        @SerializedName("timestamp", alternate = ["b"]) val timestamp: Long,
+        @SerializedName("durationMs", alternate = ["c"]) val durationMs: Long,
+        @SerializedName("startTimestamp", alternate = ["d"]) val startTimestamp: Long? = null,
+        @SerializedName("endTimestamp", alternate = ["e"]) val endTimestamp: Long? = null
     )
 
     data class PlaybackHistoryEntry(
@@ -189,6 +229,39 @@ class PlaybackStatsRepository @Inject constructor(
             startTimestamp = start,
             endTimestamp = coercedTimestamp
         )
+        val dao = playbackEventDao
+        if (dao != null) {
+            val cutoff = sanitizedEvent.endMillis() - MAX_HISTORY_AGE_MS
+            val inserted = roomHistoryMutex.withLock {
+                migrateLegacyHistoryLocked(dao)
+                val written = runCatching {
+                    dao.insert(sanitizedEvent.toEntity())
+                    if (cutoff > 0L) {
+                        dao.deleteOlderThan(cutoff)
+                    }
+                    true
+                }.onFailure { throwable ->
+                    Timber.e(throwable, "Failed to insert playback event into Room")
+                }.getOrDefault(false)
+                synchronized(fileLock) {
+                    if (written) {
+                        cachedEvents?.let { cache ->
+                            if (cutoff > 0L) cache.removeAll { it.endMillis() < cutoff }
+                            cache.add(sanitizedEvent)
+                        }
+                    } else {
+                        // The row may have been written before the failure; read it back next time.
+                        cachedEvents = null
+                    }
+                }
+                written
+            }
+            if (inserted) {
+                notifyStatsChanged()
+            }
+            return@withContext
+        }
+
         val writeSucceeded = updateEventsAtomically { events ->
             val cutoff = sanitizedEvent.endMillis() - MAX_HISTORY_AGE_MS
             if (cutoff > 0) {
@@ -204,7 +277,39 @@ class PlaybackStatsRepository @Inject constructor(
 
     /** Ids of the songs with at least one recorded play: the only songs a summary can show. */
     suspend fun loadPlayedSongIds(): Set<String> = withContext(Dispatchers.IO) {
+        val dao = playbackEventDao
+        if (dao != null) {
+            ensureMigratedToRoomIfNeeded(dao)
+            synchronized(fileLock) {
+                cachedEvents?.mapTo(HashSet()) { it.songId }
+            }?.let { return@withContext it }
+            return@withContext dao.getDistinctSongIds().toHashSet()
+        }
         readEvents().mapTo(HashSet()) { it.songId }
+    }
+
+    /** Ids of the songs with at least one recorded play overlapping calendar [year]. */
+    suspend fun loadRecapSongIds(
+        period: RecapPeriod,
+        nowMillis: Long = System.currentTimeMillis()
+    ): Set<String> = withContext(Dispatchers.IO) {
+        recapSongIdsFromEvents(
+            period = period,
+            nowMillis = nowMillis,
+            allEvents = readEvents(),
+            zoneId = ZoneId.systemDefault()
+        )
+    }
+
+    internal fun recapSongIdsFromEvents(
+        period: RecapPeriod,
+        nowMillis: Long,
+        allEvents: List<PlaybackEvent>,
+        zoneId: ZoneId = ZoneId.systemDefault()
+    ): Set<String> {
+        val bounds = recapBounds(period, zoneId, nowMillis) ?: return emptySet()
+        return clipEvents(allEvents, lowerBound = bounds.startMillis, upperBound = bounds.endMillis)
+            .mapTo(HashSet()) { it.songId }
     }
 
     suspend fun loadSummary(
@@ -301,6 +406,9 @@ class PlaybackStatsRepository @Inject constructor(
                     uniqueArtists = uniqueArtists
                 )
             }
+            // Deleted or untagged songs must not fill the rankings with
+            // "Unknown Genre"; their plays still count in the totals.
+            .filterNot { isMissingTag(it.genre, UNKNOWN_GENRE) }
             .sortedWith(
                 compareByDescending<GenrePlaybackSummary> { it.totalDurationMs }
                     .thenByDescending { it.playCount }
@@ -378,6 +486,7 @@ class PlaybackStatsRepository @Inject constructor(
                     uniqueSongs = uniqueSongCount
                 )
             }
+            .filterNot { isMissingTag(it.artist, UNKNOWN_ARTIST) }
             .sortedWith(
                 compareByDescending<ArtistPlaybackSummary> { it.totalDurationMs }
                     .thenByDescending { it.playCount }
@@ -404,6 +513,7 @@ class PlaybackStatsRepository @Inject constructor(
                     uniqueSongs = uniqueSongCount
                 )
             }
+            .filterNot { isMissingTag(it.album, UNKNOWN_ALBUM) }
             .sortedWith(
                 compareByDescending<AlbumPlaybackSummary> { it.totalDurationMs }
                     .thenByDescending { it.playCount }
@@ -460,18 +570,18 @@ class PlaybackStatsRepository @Inject constructor(
     }
 
     /**
-     * The recap of calendar [year] as of [nowMillis], or null when that year has not started.
-     * Its summary is aggregated exactly like the Stats year view, so both screens agree.
+     * The recap of [period] as of [nowMillis], or null when that period has not started. Its
+     * summary is aggregated exactly like the Stats year or month view, so both screens agree.
      */
     suspend fun loadRecap(
-        year: Int,
+        period: RecapPeriod,
         songs: List<Song>,
         nowMillis: Long = System.currentTimeMillis()
     ): ListeningRecap? {
         val allEvents = withContext(Dispatchers.IO) { readEvents() }
         return withContext(Dispatchers.Default) {
             buildRecapFromEvents(
-                year = year,
+                period = period,
                 songs = songs,
                 nowMillis = nowMillis,
                 allEvents = allEvents,
@@ -480,26 +590,29 @@ class PlaybackStatsRepository @Inject constructor(
         }
     }
 
-    /** Listened time per local calendar year across the whole history, oldest year first. */
-    suspend fun loadRecapYearTotals(): List<RecapYearTotal> {
+    /** Listened time per recap period of [cadence] across the whole history, oldest first. */
+    suspend fun loadRecapTotals(cadence: RecapCadence): List<RecapPeriodTotal> {
         val allEvents = withContext(Dispatchers.IO) { readEvents() }
         return withContext(Dispatchers.Default) {
-            recapYearTotals(allEvents, ZoneId.systemDefault())
+            recapTotals(allEvents, cadence, ZoneId.systemDefault())
         }
     }
 
     internal fun buildRecapFromEvents(
-        year: Int,
+        period: RecapPeriod,
         songs: List<Song>,
         nowMillis: Long,
         allEvents: List<PlaybackEvent>,
         zoneId: ZoneId = ZoneId.systemDefault()
     ): ListeningRecap? {
-        val bounds = recapYearBounds(year, zoneId, nowMillis) ?: return null
-        // With "now" at the recap's end, the year range is exactly this calendar year,
-        // twelve month buckets included.
+        val bounds = recapBounds(period, zoneId, nowMillis) ?: return null
+        // With "now" at the recap's end, the year or month range is exactly this calendar
+        // period; a year comes with its twelve month buckets.
         val summary = buildSummaryFromEvents(
-            range = StatsTimeRange.YEAR,
+            range = when (period) {
+                is RecapPeriod.Year -> StatsTimeRange.YEAR
+                is RecapPeriod.Month -> StatsTimeRange.MONTH
+            },
             songs = songs,
             nowMillis = bounds.endMillis,
             allEvents = allEvents,
@@ -562,13 +675,13 @@ class PlaybackStatsRepository @Inject constructor(
         val decade = dominantDecade(listenedMsByReleaseYear, listenedMsBySong.values.sum())
 
         return ListeningRecap(
-            year = year,
-            isYearComplete = bounds.isYearComplete,
+            period = period,
+            isComplete = bounds.isComplete,
             summary = summary,
             daysInRange = bounds.daysInRange,
             uniqueArtists = uniqueArtists,
             uniqueAlbums = uniqueAlbums,
-            monthlyDurationsMs = summary.timeline.map { it.totalDurationMs },
+            monthlyDurationsMs = if (period is RecapPeriod.Year) summary.timeline.map { it.totalDurationMs } else emptyList(),
             hourlyDurationsMs = hourly.toList(),
             personality = classifyPersonality(hourly),
             favoriteDayOfWeek = favoriteDayOfWeek,
@@ -581,30 +694,33 @@ class PlaybackStatsRepository @Inject constructor(
     }
 
     /**
-     * Listened time per local calendar year, oldest first. Overlapping events count once, and
-     * a play running past midnight on New Year's Eve is split between both years.
+     * Listened time per local calendar year or month (by [cadence]), oldest first. Overlapping
+     * events count once, and a play running past midnight into a new period is split between
+     * both.
      */
-    internal fun recapYearTotals(
+    internal fun recapTotals(
         allEvents: List<PlaybackEvent>,
+        cadence: RecapCadence,
         zoneId: ZoneId = ZoneId.systemDefault()
-    ): List<RecapYearTotal> {
+    ): List<RecapPeriodTotal> {
         val spans = mergeSpans(
             allEvents
                 .map { PlaybackSpan(it.startMillis(), it.endMillis()) }
                 .filter { it.durationMs > 0L }
         )
-        val totals = sortedMapOf<Int, Long>()
+        val totals = LinkedHashMap<RecapPeriod, Long>()
         spans.forEach { span ->
             var cursor = span.startMillis
             while (cursor < span.endMillis) {
-                val year = Instant.ofEpochMilli(cursor).atZone(zoneId).year
-                val nextYearStart = LocalDate.of(year + 1, 1, 1).atStartOfDay(zoneId).toInstant().toEpochMilli()
-                val sliceEnd = min(span.endMillis, nextYearStart)
-                totals[year] = (totals[year] ?: 0L) + (sliceEnd - cursor)
+                val period = RecapPeriod.containing(Instant.ofEpochMilli(cursor).atZone(zoneId).toLocalDate(), cadence)
+                val nextStart = period.nextFirstDay.atStartOfDay(zoneId).toInstant().toEpochMilli()
+                val sliceEnd = min(span.endMillis, nextStart)
+                totals[period] = (totals[period] ?: 0L) + (sliceEnd - cursor)
                 cursor = sliceEnd
             }
         }
-        return totals.map { (year, listenedMs) -> RecapYearTotal(year = year, listenedMs = listenedMs) }
+        // Merged spans are sorted, so periods were met in order.
+        return totals.map { (period, listenedMs) -> RecapPeriodTotal(period = period, listenedMs = listenedMs) }
     }
 
     suspend fun exportEventsForBackup(): List<PlaybackEvent> = withContext(Dispatchers.IO) {
@@ -614,6 +730,16 @@ class PlaybackStatsRepository @Inject constructor(
     suspend fun loadPlaybackHistory(limit: Int = DEFAULT_PLAYBACK_HISTORY_LIMIT): List<PlaybackHistoryEntry> = withContext(Dispatchers.IO) {
         if (limit <= 0) return@withContext emptyList()
         val safeLimit = limit.coerceAtMost(MAX_PLAYBACK_HISTORY_LIMIT)
+        val dao = playbackEventDao
+        if (dao != null) {
+            ensureMigratedToRoomIfNeeded(dao)
+            return@withContext dao.getRecentHistory(safeLimit).map { row ->
+                PlaybackHistoryEntry(
+                    songId = row.songId,
+                    timestamp = row.timestamp.coerceAtLeast(0L)
+                )
+            }
+        }
         readEvents()
             .asSequence()
             .sortedByDescending { event -> event.timestamp }
@@ -631,37 +757,141 @@ class PlaybackStatsRepository @Inject constructor(
         events: List<PlaybackEvent>,
         clearExisting: Boolean = true
     ) = withContext(Dispatchers.IO) {
+        val dao = playbackEventDao
+        if (dao != null) {
+            val replaced = roomHistoryMutex.withLock {
+                migrateLegacyHistoryLocked(dao)
+                val base = if (clearExisting) emptyList() else dao.getAllOrdered().map { it.toEvent() }
+                val merged = mergeEvents(base, events)
+                runCatching {
+                    dao.replaceAll(merged.map { it.toEntity() })
+                    synchronized(fileLock) { cachedEvents = merged }
+                    if (clearExisting && historyFile.exists()) {
+                        // A legacy file that could not be moved must not add the replaced history back.
+                        atomicHistoryFile.delete()
+                    }
+                    true
+                }.onFailure { throwable ->
+                    Timber.e(throwable, "Failed to import playback history into Room")
+                }.getOrDefault(false)
+            }
+            if (replaced) {
+                notifyStatsChanged()
+            }
+            return@withContext
+        }
+
         val writeSucceeded = updateEventsAtomically { existingEvents ->
             val base = if (clearExisting) {
                 emptyList()
             } else {
                 existingEvents
             }
-            val merged = (base + events)
-                .map { event -> sanitizeEvent(event) }
-                .distinctBy { event ->
-                    "${event.songId}:${event.startMillis()}:${event.endMillis()}:${event.durationMs}"
-                }
-                .sortedBy { event -> event.timestamp }
-                .toMutableList()
-            merged
+            mergeEvents(base, events)
         }
         if (writeSucceeded) {
             notifyStatsChanged()
         }
     }
 
+    private fun mergeEvents(base: List<PlaybackEvent>, added: List<PlaybackEvent>): MutableList<PlaybackEvent> =
+        (base + added)
+            .map { event -> sanitizeEvent(event) }
+            .distinctBy { event ->
+                "${event.songId}:${event.startMillis()}:${event.endMillis()}:${event.durationMs}"
+            }
+            .sortedBy { event -> event.timestamp }
+            .toMutableList()
+
     fun requestRefresh() {
         notifyStatsChanged()
     }
 
-    private fun readEvents(): List<PlaybackEvent> {
-        synchronized(fileLock) { cachedEvents }?.let { return it }
-        val raw = synchronized(fileLock) { readRawHistoryLocked() }
-        return parseEvents(raw).also { parsed ->
-            synchronized(fileLock) { if (cachedEvents == null) cachedEvents = parsed }
+    private suspend fun ensureMigratedToRoomIfNeeded(dao: PlaybackEventDao) {
+        if (roomMigrationChecked) return
+        roomHistoryMutex.withLock { migrateLegacyHistoryLocked(dao) }
+    }
+
+    /**
+     * Moves playback_history.json into Room; the caller holds [roomHistoryMutex]. The file is
+     * deleted only once its plays are stored, so its presence is what marks the move as unfinished.
+     * Plays recorded in the meantime, or rows of a move that stopped before the delete, are merged.
+     */
+    private suspend fun migrateLegacyHistoryLocked(dao: PlaybackEventDao) {
+        if (roomMigrationChecked) return
+        try {
+            if (historyFile.exists()) {
+                val raw = synchronized(fileLock) {
+                    atomicHistoryFile.openRead().bufferedReader(Charsets.UTF_8).use { it.readText() }
+                }
+                val legacyEvents = parseLegacyHistoryOrNull(raw)
+                if (legacyEvents == null) {
+                    // Keep the unreadable file, but do not parse it again on every play.
+                    roomMigrationChecked = true
+                    return
+                }
+                if (legacyEvents.isNotEmpty()) {
+                    val merged = mergeEvents(legacyEvents, dao.getAllOrdered().map { it.toEvent() })
+                    dao.replaceAll(merged.map { it.toEntity() })
+                    synchronized(fileLock) { cachedEvents = merged }
+                }
+                atomicHistoryFile.delete()
+            }
+            roomMigrationChecked = true
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Timber.e(e, "Failed migrating legacy playback_history.json to Room; will retry")
         }
     }
+
+    private fun parseLegacyHistoryOrNull(raw: String): List<PlaybackEvent>? {
+        if (raw.isBlank()) return emptyList()
+        return runCatching {
+            val element = gson.fromJson(raw, JsonElement::class.java)
+            check(element.isJsonArray) { "Playback history is not a JSON array" }
+            parseElement(element)
+        }.onFailure { Timber.e(it, "Unreadable playback_history.json left in place") }.getOrNull()
+    }
+
+    private suspend fun readEvents(): List<PlaybackEvent> {
+        synchronized(fileLock) { cachedEvents?.toList() }?.let { return it }
+        val dao = playbackEventDao
+        if (dao != null) {
+            return roomHistoryMutex.withLock {
+                migrateLegacyHistoryLocked(dao)
+                synchronized(fileLock) { cachedEvents?.toList() }
+                    ?: dao.getAllOrdered().map { it.toEvent() }.also { loaded ->
+                        synchronized(fileLock) { cachedEvents = loaded.toMutableList() }
+                    }
+            }
+        }
+        val raw = synchronized(fileLock) { readRawHistoryLocked() }
+        val parsed = parseEvents(raw)
+        return synchronized(fileLock) {
+            if (cachedEvents == null) cachedEvents = parsed
+            cachedEvents!!.toList()
+        }
+    }
+
+    private fun PlaybackEvent.toEntity(): PlaybackEventEntity {
+        val sanitized = sanitizeEvent(this)
+        return PlaybackEventEntity(
+            songId = sanitized.songId,
+            timestamp = sanitized.timestamp,
+            durationMs = sanitized.durationMs,
+            startTimestamp = sanitized.startMillis(),
+            endTimestamp = sanitized.endMillis()
+        )
+    }
+
+    private fun PlaybackEventEntity.toEvent(): PlaybackEvent = PlaybackEvent(
+        songId = songId,
+        timestamp = timestamp,
+        durationMs = durationMs,
+        startTimestamp = startTimestamp,
+        endTimestamp = endTimestamp
+    )
 
     private fun readRawHistoryLocked(): String? {
         return runCatching {
@@ -1101,11 +1331,10 @@ class PlaybackStatsRepository @Inject constructor(
         val dayStart = now.atZone(zoneId).toLocalDate().atStartOfDay(zoneId).toInstant()
         // Kept as English "7am"-style labels on purpose: StatsScreen.convertHourLabel parses
         // them and re-formats the hour for the current locale and 12/24-hour setting.
-        val formatter = DateTimeFormatter.ofPattern("ha", Locale.US)
         return (0 until 6).map { index ->
             val bucketStart = dayStart.plus(Duration.ofHours((index * 4).toLong()))
             val bucketEnd = bucketStart.plus(Duration.ofHours(4))
-            val label = formatter.format(bucketStart.atZone(zoneId)).lowercase(Locale.US)
+            val label = DAY_BUCKET_HOUR_FORMATTER.format(bucketStart.atZone(zoneId)).lowercase(Locale.US)
             TimelineBucket(
                 label = label,
                 startMillis = bucketStart.toEpochMilli(),
@@ -1152,7 +1381,7 @@ class PlaybackStatsRepository @Inject constructor(
                 val end = yearMonth.atDay(endDay).plusDays(1).atStartOfDay(zoneId).toInstant()
                 add(
                     TimelineBucket(
-                        label = context.getString(R.string.stats_week_label, index + 1),
+                        label = context.getString(R.string.presentation_batch_g_stats_week_label, index + 1),
                         startMillis = start.toEpochMilli(),
                         endMillis = end.toEpochMilli(),
                         inclusiveEnd = false
@@ -1288,6 +1517,21 @@ class PlaybackStatsRepository @Inject constructor(
         internal const val UNKNOWN_ALBUM = "Unknown Album"
         internal const val UNKNOWN_GENRE = "Unknown Genre"
 
+        /** Spellings MediaStore and SyncWorker keep for missing tags, lowercased. */
+        private val MISSING_TAG_PLACEHOLDERS = setOf("unknown", "<unknown>")
+
+        /**
+         * True for [value] being the [bucket] this repository groups untagged or deleted songs
+         * under, or a placeholder MediaStore reports for a missing tag ("<unknown>"/"unknown").
+         * Such names are kept out of rankings and never get artist pictures looked up.
+         */
+        internal fun isMissingTag(value: String, bucket: String): Boolean {
+            val normalized = value.trim().lowercase(Locale.ROOT)
+            return normalized.isEmpty() ||
+                normalized in MISSING_TAG_PLACEHOLDERS ||
+                normalized == bucket.lowercase(Locale.ROOT)
+        }
+
         /** Entries in each top list of a summary. */
         private const val TOP_RANKING_LIMIT = 5
 
@@ -1301,13 +1545,14 @@ class PlaybackStatsRepository @Inject constructor(
         private val MAX_HISTORY_AGE_MS = TimeUnit.DAYS.toMillis(730)
         private const val SEGMENT_JOIN_TOLERANCE_MS = 0L
         private const val MAX_SONG_STATS_COUNT = 100
+        private val DAY_BUCKET_HOUR_FORMATTER: DateTimeFormatter = DateTimeFormatter.ofPattern("ha", Locale.US)
     }
 }
 
-enum class StatsTimeRange(val displayName: String) {
-    DAY("Today"),
-    WEEK("Week to Date"),
-    MONTH("Month to Date"),
-    YEAR("Year to Date"),
-    ALL("All Time")
+enum class StatsTimeRange {
+    DAY,
+    WEEK,
+    MONTH,
+    YEAR,
+    ALL
 }

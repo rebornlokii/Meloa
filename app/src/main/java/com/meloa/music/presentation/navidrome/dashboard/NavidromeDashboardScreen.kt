@@ -10,11 +10,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CloudQueue
@@ -37,15 +38,25 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.meloa.music.R
 import com.meloa.music.data.database.NavidromePlaylistEntity
 import com.meloa.music.data.model.Song
+import com.meloa.music.data.navidrome.NavidromeAccountSummary
+import com.meloa.music.data.navidrome.NavidromeCoverUri
 import com.meloa.music.data.navidrome.NavidromeRepository
 import com.meloa.music.data.navidrome.model.NavidromeMusicFolder
 import com.meloa.music.data.navidrome.selectedNavidromeMusicFolderIds
+import com.meloa.music.presentation.components.CollapsibleTopBarScreen
+import com.meloa.music.presentation.components.MiniPlayerHeight
+import com.meloa.music.presentation.components.SheetTitle
 import com.meloa.music.presentation.components.SmartImage
+import com.meloa.music.presentation.navidrome.NavidromeServerSummary
+import com.meloa.music.presentation.navidrome.favorites.NavidromeFavoritesSyncSetting
+import com.meloa.music.presentation.navidrome.playqueue.NavidromePlayQueueCard
+import com.meloa.music.presentation.navidrome.streaming.NavidromeStreamingQualityCard
 import com.meloa.music.ui.theme.RoundedSans
 import com.meloa.music.utils.formatTimeAgo
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
@@ -54,11 +65,11 @@ import androidx.compose.ui.res.stringResource
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun NavidromeDashboardScreen(
     viewModel: NavidromeDashboardViewModel = hiltViewModel(),
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onOpenStreamingSettings: () -> Unit
 ) {
     val playlists by viewModel.playlists.collectAsStateWithLifecycle()
     val isSyncing by viewModel.isSyncing.collectAsStateWithLifecycle()
@@ -70,6 +81,39 @@ fun NavidromeDashboardScreen(
     val musicFoldersLoadFailed by viewModel.musicFoldersLoadFailed.collectAsStateWithLifecycle()
     val selectedMusicFolderIds by viewModel.selectedMusicFolderIds.collectAsStateWithLifecycle()
     val librarySelectionNeedsSync by viewModel.librarySelectionNeedsSync.collectAsStateWithLifecycle()
+    val account by viewModel.account.collectAsStateWithLifecycle()
+    val readOnlyPlaylistIds by viewModel.readOnlyPlaylistIds.collectAsStateWithLifecycle()
+    val accountSummaries by viewModel.accountSummaries.collectAsStateWithLifecycle()
+    val selectedAccountId by viewModel.selectedAccountId.collectAsStateWithLifecycle()
+    val syncStatuses by viewModel.syncStatuses.collectAsStateWithLifecycle()
+    val lastSyncTime by viewModel.lastSyncTime.collectAsStateWithLifecycle()
+    val isLoggedIn by viewModel.isLoggedIn.collectAsStateWithLifecycle()
+
+    // The last server was removed: nothing is left to show.
+    LaunchedEffect(isLoggedIn) { if (!isLoggedIn) onBack() }
+
+    var accountToRename by remember { mutableStateOf<NavidromeAccountSummary?>(null) }
+    var accountToRemove by remember { mutableStateOf<NavidromeAccountSummary?>(null) }
+    accountToRename?.let { target ->
+        RenameAccountDialog(
+            account = target,
+            onRename = { name ->
+                viewModel.renameAccount(target.id, name)
+                accountToRename = null
+            },
+            onDismiss = { accountToRename = null }
+        )
+    }
+    accountToRemove?.let { target ->
+        RemoveAccountDialog(
+            account = target,
+            onRemove = {
+                viewModel.removeAccount(target.id)
+                accountToRemove = null
+            },
+            onDismiss = { accountToRemove = null }
+        )
+    }
 
     val cardShape = AbsoluteSmoothCornerShape(
         cornerRadiusTR = 20.dp, cornerRadiusTL = 20.dp,
@@ -78,37 +122,13 @@ fun NavidromeDashboardScreen(
         smoothnessAsPercentBR = 60, smoothnessAsPercentBL = 60
     )
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        stringResource(R.string.screen_subsonic_dashboard_title),
-                        fontFamily = RoundedSans,
-                        fontWeight = FontWeight.Bold
-                    )
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                ),
-                navigationIcon = {
-                    FilledTonalIconButton(
-                        onClick = onBack,
-                        colors = IconButtonDefaults.filledTonalIconButtonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                            contentColor = MaterialTheme.colorScheme.onSurface
-                        )
-                    ) {
-                        Icon(
-                            Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = stringResource(R.string.auth_cd_back)
-                        )
-                    }
-                },
-                actions = {}
-            )
-        }
-    ) { paddingValues ->
+    val lazyListState = rememberLazyListState()
+
+    CollapsibleTopBarScreen(
+        title = stringResource(R.string.screen_subsonic_dashboard_title),
+        onBackClick = onBack,
+        lazyListState = lazyListState
+    ) { topBarHeight ->
         DashboardContent(
             playlists = playlists,
             isSyncing = isSyncing,
@@ -120,19 +140,31 @@ fun NavidromeDashboardScreen(
             musicFoldersLoadFailed = musicFoldersLoadFailed,
             selectedMusicFolderIds = selectedMusicFolderIds,
             librarySelectionNeedsSync = librarySelectionNeedsSync,
-            username = viewModel.username,
-            lastSyncTime = viewModel.lastSyncTime,
+            account = account,
+            readOnlyPlaylistIds = readOnlyPlaylistIds,
+            lastSyncTime = lastSyncTime,
+            accountsSection = {
+                NavidromeAccountsSection(
+                    accounts = accountSummaries,
+                    selectedAccountId = selectedAccountId,
+                    syncStatuses = syncStatuses,
+                    onSelect = viewModel::selectAccount,
+                    onSetEnabled = viewModel::setAccountEnabled,
+                    onRename = { accountToRename = it },
+                    onRemove = { accountToRemove = it },
+                    cardShape = cardShape
+                )
+            },
             onSyncAll = { viewModel.syncAllPlaylistsAndSongs() },
             onSelectMusicFolders = { viewModel.setSelectedMusicFolderIds(it) },
             onSyncPlaylist = { viewModel.syncPlaylistSongs(it) },
             onDeletePlaylist = { viewModel.deletePlaylist(it) },
             onLoadPlaylistSongs = { playlist -> viewModel.loadPlaylistSongs(playlist.id, playlist.name) },
-            onLogout = {
-                viewModel.logout()
-                onBack()
-            },
+            onOpenStreamingSettings = onOpenStreamingSettings,
+            onLogout = { accountToRemove = account },
             cardShape = cardShape,
-            paddingValues = paddingValues
+            lazyListState = lazyListState,
+            topBarHeight = topBarHeight
         )
     }
 }
@@ -150,22 +182,55 @@ private fun DashboardContent(
     musicFoldersLoadFailed: Boolean,
     selectedMusicFolderIds: Set<String>,
     librarySelectionNeedsSync: Boolean,
-    username: String?,
+    account: NavidromeAccountSummary?,
+    readOnlyPlaylistIds: Set<String>,
     lastSyncTime: Long,
+    accountsSection: @Composable () -> Unit,
     onSyncAll: () -> Unit,
     onSelectMusicFolders: (Set<String>) -> Unit,
     onSyncPlaylist: (String) -> Unit,
     onDeletePlaylist: (String) -> Unit,
     onLoadPlaylistSongs: (NavidromePlaylistEntity) -> Unit,
+    onOpenStreamingSettings: () -> Unit,
     onLogout: () -> Unit,
     cardShape: AbsoluteSmoothCornerShape,
-    paddingValues: PaddingValues
+    lazyListState: LazyListState,
+    topBarHeight: Dp
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(paddingValues)
+    // Deleting removes the playlist from the server too, so it is confirmed first.
+    var playlistPendingDelete by remember { mutableStateOf<NavidromePlaylistEntity?>(null) }
+    playlistPendingDelete?.let { playlist ->
+        AlertDialog(
+            onDismissRequest = { playlistPendingDelete = null },
+            title = { Text(stringResource(R.string.presentation_batch_b_delete_playlist_confirm_title)) },
+            text = { Text(stringResource(R.string.subsonic_playlist_delete_confirm_body, playlist.name)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    onDeletePlaylist(playlist.id)
+                    playlistPendingDelete = null
+                }) {
+                    Text(stringResource(R.string.delete_action))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { playlistPendingDelete = null }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
+    }
+
+    // One scrolling list, so the servers, settings and playlists all fit on small screens.
+    LazyColumn(
+        state = lazyListState,
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(
+            top = topBarHeight + 8.dp,
+            bottom = MiniPlayerHeight +
+                WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 16.dp
+        )
     ) {
+        item(key = "sync_message") {
         AnimatedVisibility(
             visible = syncMessage != null,
             enter = slideInVertically(
@@ -228,7 +293,12 @@ private fun DashboardContent(
             }
         }
 
-        username?.let { name ->
+        }
+
+        item(key = "accounts") { accountsSection() }
+
+        item(key = "account") {
+        account?.let { signedIn ->
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -261,7 +331,7 @@ private fun DashboardContent(
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(
-                            text = name,
+                            text = signedIn.displayName,
                             style = MaterialTheme.typography.titleMedium,
                             fontFamily = RoundedSans,
                             fontWeight = FontWeight.Bold
@@ -278,12 +348,20 @@ private fun DashboardContent(
                             fontFamily = RoundedSans,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                         )
+                        NavidromeServerSummary(
+                            capabilities = signedIn.capabilities,
+                            modifier = Modifier.padding(top = 8.dp)
+                        )
                     }
                 }
             }
         }
 
+        }
+
+        item(key = "menu") {
         SubsonicMenuCard(
+            accountId = account?.id,
             isSyncing = isSyncing,
             musicFolders = musicFolders,
             musicFoldersLoadFailed = musicFoldersLoadFailed,
@@ -295,6 +373,12 @@ private fun DashboardContent(
             cardShape = cardShape
         )
 
+        }
+
+        item(key = "play_queue") { NavidromePlayQueueCard(shape = cardShape) }
+        item(key = "streaming") { NavidromeStreamingQualityCard(onClick = onOpenStreamingSettings, shape = cardShape) }
+
+        item(key = "playlists_header") {
         Spacer(modifier = Modifier.height(8.dp))
 
         Row(
@@ -311,7 +395,7 @@ private fun DashboardContent(
                 fontWeight = FontWeight.Bold
             )
             if (playlists.isEmpty()) {
-                TextButton(onClick = onSyncAll) {
+                TextButton(onClick = onSyncAll, shapes = ButtonDefaults.shapes()) {
                     Icon(
                         Icons.Rounded.Sync,
                         contentDescription = null,
@@ -323,7 +407,10 @@ private fun DashboardContent(
             }
         }
 
+        }
+
         if (playlists.isEmpty() && !isSyncing) {
+            item(key = "playlists_empty") {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -355,26 +442,27 @@ private fun DashboardContent(
                     )
                 }
             }
+            }
         } else {
-            LazyColumn(
-                modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            run {
                 items(
                     items = playlists,
-                    key = { "playlist_${it.id}" }
+                    key = { "playlist_${it.id}" },
+                    contentType = { "navidrome_playlist" }
                 ) { playlist ->
-                    val isLibraryFallback = playlist.id == NavidromeRepository.LIBRARY_PLAYLIST_ID
-                    PlaylistCard(
-                        playlist = playlist,
-                        onSyncClick = { onSyncPlaylist(playlist.id) },
-                        onDeleteClick = { if (!isLibraryFallback) onDeletePlaylist(playlist.id) },
-                        onClick = { onLoadPlaylistSongs(playlist) },
-                        cardShape = cardShape,
-                        isSyncing = isSyncing,
-                        canDelete = !isLibraryFallback
-                    )
+                    val canDelete = playlist.id != NavidromeRepository.LIBRARY_PLAYLIST_ID &&
+                        playlist.id !in readOnlyPlaylistIds
+                    Box(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                        PlaylistCard(
+                            playlist = playlist,
+                            onSyncClick = { onSyncPlaylist(playlist.id) },
+                            onDeleteClick = { if (canDelete) playlistPendingDelete = playlist },
+                            onClick = { onLoadPlaylistSongs(playlist) },
+                            cardShape = cardShape,
+                            isSyncing = isSyncing,
+                            canDelete = canDelete
+                        )
+                    }
                 }
 
                 if (selectedPlaylistName != null && selectedPlaylistSongs.isNotEmpty()) {
@@ -384,18 +472,21 @@ private fun DashboardContent(
                             style = MaterialTheme.typography.titleMedium,
                             fontFamily = RoundedSans,
                             fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(start = 8.dp, top = 14.dp, bottom = 4.dp)
+                            modifier = Modifier.padding(start = 24.dp, top = 14.dp, bottom = 4.dp)
                         )
                     }
 
                     items(
                         items = selectedPlaylistSongs,
-                        key = { "song_${it.id}" }
+                        key = { "song_${it.id}" },
+                        contentType = { "navidrome_song" }
                     ) { song ->
-                        SongCard(
-                            song = song,
-                            cardShape = cardShape
-                        )
+                        Box(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                            SongCard(
+                                song = song,
+                                cardShape = cardShape
+                            )
+                        }
                     }
                 }
             }
@@ -406,6 +497,7 @@ private fun DashboardContent(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun SubsonicMenuCard(
+    accountId: String?,
     isSyncing: Boolean,
     musicFolders: ImmutableList<NavidromeMusicFolder>,
     musicFoldersLoadFailed: Boolean,
@@ -477,6 +569,8 @@ private fun SubsonicMenuCard(
                 enabled = !isSyncing && musicFolders.size > 1,
                 onClick = { showLibrarySelector = true }
             )
+            Spacer(modifier = Modifier.height(10.dp))
+            NavidromeFavoritesSyncSetting(accountId = accountId, enabled = !isSyncing && accountId != null)
             Spacer(modifier = Modifier.height(16.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -484,6 +578,7 @@ private fun SubsonicMenuCard(
             ) {
                 FilledTonalButton(
                     onClick = onSyncAll,
+                    shapes = ButtonDefaults.shapes(),
                     enabled = !isSyncing,
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.filledTonalButtonColors(
@@ -511,6 +606,7 @@ private fun SubsonicMenuCard(
 
                 FilledTonalButton(
                     onClick = onLogout,
+                    shapes = ButtonDefaults.shapes(),
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.filledTonalButtonColors(
                         containerColor = MaterialTheme.colorScheme.errorContainer,
@@ -709,7 +805,7 @@ private fun NavidromeLibrarySummaryPanel(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LibrarySelectorSheet(
     musicFolders: ImmutableList<NavidromeMusicFolder>,
@@ -728,13 +824,10 @@ private fun LibrarySelectorSheet(
                 .padding(horizontal = 24.dp)
                 .padding(bottom = 24.dp)
         ) {
-            Text(
+            SheetTitle(
                 text = stringResource(R.string.dash_libraries_title),
-                style = MaterialTheme.typography.titleLarge,
-                fontFamily = RoundedSans,
-                fontWeight = FontWeight.Bold
+                contentPadding = PaddingValues(bottom = 4.dp)
             )
-            Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = stringResource(R.string.dash_libraries_sheet_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
@@ -892,7 +985,8 @@ private fun SongCard(
                         contentDescription = song.title,
                         contentScale = ContentScale.Crop,
                         shape = RoundedCornerShape(8.dp),
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier.fillMaxSize(),
+                        targetSize = com.meloa.music.presentation.components.SmartImageListTargetSize
                     )
                 } else {
                     Icon(
@@ -962,11 +1056,12 @@ private fun PlaylistCard(
             ) {
                 if (playlist.coverArtId != null) {
                     SmartImage(
-                        model = "navidrome_cover://${playlist.coverArtId}",
+                        model = NavidromeCoverUri.build(playlist.accountId, playlist.coverArtId),
                         contentDescription = playlist.name,
                         contentScale = ContentScale.Crop,
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier.fillMaxSize(),
+                        targetSize = com.meloa.music.presentation.components.SmartImageListTargetSize
                     )
                 } else {
                     Icon(
@@ -999,6 +1094,7 @@ private fun PlaylistCard(
 
             FilledTonalIconButton(
                 onClick = onSyncClick,
+                shapes = IconButtonDefaults.shapes(),
                 enabled = !isSyncing,
                 colors = IconButtonDefaults.filledTonalIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
@@ -1017,6 +1113,7 @@ private fun PlaylistCard(
 
                 FilledTonalIconButton(
                     onClick = onDeleteClick,
+                    shapes = IconButtonDefaults.shapes(),
                     colors = IconButtonDefaults.filledTonalIconButtonColors(
                         containerColor = MaterialTheme.colorScheme.errorContainer,
                         contentColor = MaterialTheme.colorScheme.onErrorContainer

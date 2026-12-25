@@ -1,6 +1,11 @@
 package com.meloa.music.data.backup.restore
 
 import android.net.Uri
+import com.meloa.music.R
+import com.meloa.music.data.equalizer.GraphicEqController
+import com.meloa.music.utils.UserText
+import com.meloa.music.utils.UserTextException
+import com.meloa.music.utils.userText
 import com.meloa.music.data.backup.format.BackupReader
 import com.meloa.music.data.backup.model.BackupOperationType
 import com.meloa.music.data.backup.model.BackupSection
@@ -8,11 +13,13 @@ import com.meloa.music.data.backup.model.BackupTransferProgressUpdate
 import com.meloa.music.data.backup.model.BackupValidationResult
 import com.meloa.music.data.backup.model.RestorePlan
 import com.meloa.music.data.backup.model.RestoreResult
+import com.meloa.music.data.backup.model.userText
 import com.meloa.music.data.backup.module.BackupModuleHandler
 import com.meloa.music.data.backup.validation.ValidationPipeline
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -20,7 +27,8 @@ import javax.inject.Singleton
 class RestoreExecutor @Inject constructor(
     private val backupReader: BackupReader,
     private val validationPipeline: ValidationPipeline,
-    private val handlers: Map<BackupSection, @JvmSuppressWildcards BackupModuleHandler>
+    private val handlers: Map<BackupSection, @JvmSuppressWildcards BackupModuleHandler>,
+    private val equalizer: dagger.Lazy<GraphicEqController>
 ) {
     companion object {
         private const val TAG = "RestoreExecutor"
@@ -35,7 +43,7 @@ class RestoreExecutor @Inject constructor(
         val totalSteps = selectedModules.size * 2 + 3
         var step = 0
 
-        reportProgress(onProgress, ++step, totalSteps, "Creating safety snapshots", "Capturing current state for rollback.")
+        reportProgress(onProgress, ++step, totalSteps, userText(R.string.restore_progress_snapshot), userText(R.string.restore_progress_snapshot_desc))
 
         val snapshots = mutableMapOf<BackupSection, String>()
         try {
@@ -47,10 +55,10 @@ class RestoreExecutor @Inject constructor(
             }
         } catch (e: Exception) {
             Timber.tag(TAG).e(e, "Snapshot phase failed")
-            return@withContext RestoreResult.TotalFailure("Failed to capture current state: ${e.message}")
+            return@withContext RestoreResult.TotalFailure(userText(R.string.restore_error_snapshot))
         }
 
-        reportProgress(onProgress, ++step, totalSteps, "Preparing restore", "Selected modules will be processed one at a time.")
+        reportProgress(onProgress, ++step, totalSteps, userText(R.string.backup_progress_preparing_restore), userText(R.string.restore_progress_one_at_a_time))
 
         val restoredModules = mutableListOf<BackupSection>()
         var currentSection: BackupSection? = null
@@ -61,8 +69,9 @@ class RestoreExecutor @Inject constructor(
                 if (moduleInfo != null &&
                     moduleInfo.sizeBytes > BackupReader.MAX_MODULE_PAYLOAD_BYTES
                 ) {
-                    throw IllegalStateException(
-                        "Backup payload for ${section.label} is ${moduleInfo.sizeBytes / (1024 * 1024)}MB, " +
+                    throw UserTextException(
+                        userText(R.string.backup_error_too_large),
+                        "Backup payload for ${section.key} is ${moduleInfo.sizeBytes / (1024 * 1024)}MB, " +
                             "which exceeds the ${BackupReader.MAX_MODULE_PAYLOAD_BYTES / (1024 * 1024)}MB restore safety limit."
                     )
                 }
@@ -73,22 +82,21 @@ class RestoreExecutor @Inject constructor(
                     section, payload, plan.manifest
                 )
                 if (validationResult is BackupValidationResult.Invalid && validationResult.fatalErrors.isNotEmpty()) {
-                    throw IllegalStateException(
-                        "Validation failed for ${section.label}: ${validationResult.fatalErrors.first().message}"
-                    )
+                    val fault = validationResult.fatalErrors.first()
+                    throw UserTextException(fault.userText(), "Validation failed for ${section.key}: ${fault.message}")
                 }
 
                 reportProgress(
                     onProgress, ++step, totalSteps,
-                    "Validated ${section.label}",
-                    section.description,
+                    userText(R.string.restore_progress_checked, userText(section.labelRes)),
+                    userText(section.descriptionRes),
                     section
                 )
 
                 reportProgress(
                     onProgress, ++step, totalSteps,
-                    "Restoring ${section.label}",
-                    section.description,
+                    userText(R.string.restore_progress_restoring, userText(section.labelRes)),
+                    userText(section.descriptionRes),
                     section
                 )
 
@@ -113,13 +121,18 @@ class RestoreExecutor @Inject constructor(
                 }
             }
 
-            val failedReason = e.message ?: "Unknown error"
+            applyRestoredEqualizer(rollbackOrder)
+
+            val failedReason = e.userText(fallback = R.string.restore_error_section)
             val failedSection = currentSection
 
             if (rollbackSuccess) {
-                val failedLabel = failedSection?.label ?: "unknown module"
                 return@withContext RestoreResult.TotalFailure(
-                    "Restore failed at $failedLabel: $failedReason. All applied changes were rolled back."
+                    if (failedSection == null) {
+                        failedReason
+                    } else {
+                        userText(R.string.restore_error_undone, userText(failedSection.labelRes), failedReason)
+                    }
                 )
             }
 
@@ -130,17 +143,30 @@ class RestoreExecutor @Inject constructor(
             )
         }
 
-        reportProgress(onProgress, ++step, totalSteps, "Restore complete", "All selected modules were restored successfully.")
+        applyRestoredEqualizer(restoredModules)
+
+        reportProgress(onProgress, ++step, totalSteps, userText(R.string.restore_progress_done), userText(R.string.data_restored_successfully))
 
         RestoreResult.Success
+    }
+
+    /** Playback reads the equalizer store once per process, so new contents have to be pushed to it. */
+    private suspend fun applyRestoredEqualizer(sections: List<BackupSection>) {
+        // Backups made before the equalizer had its own section keep it in the global settings.
+        if (BackupSection.EQUALIZER !in sections && BackupSection.GLOBAL_SETTINGS !in sections) return
+        try {
+            equalizer.get().reload()
+        } catch (e: IOException) {
+            Timber.tag(TAG).w(e, "Restored equalizer settings apply after a restart")
+        }
     }
 
     private fun reportProgress(
         onProgress: (BackupTransferProgressUpdate) -> Unit,
         step: Int,
         totalSteps: Int,
-        title: String,
-        detail: String,
+        title: UserText,
+        detail: UserText,
         section: BackupSection? = null
     ) {
         onProgress(

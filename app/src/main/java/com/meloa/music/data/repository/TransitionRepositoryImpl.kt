@@ -2,7 +2,6 @@ package com.meloa.music.data.repository
 
 import com.meloa.music.data.database.TransitionDao
 import com.meloa.music.data.database.TransitionRuleEntity
-import com.meloa.music.data.model.MixTransition
 import com.meloa.music.data.model.TransitionResolution
 import com.meloa.music.data.model.TransitionRule
 import com.meloa.music.data.model.TransitionSettings
@@ -10,7 +9,6 @@ import com.meloa.music.data.model.TransitionSource
 import com.meloa.music.data.preferences.UserPreferencesRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -33,10 +31,7 @@ class TransitionRepositoryImpl @Inject constructor(
         if (fromTrackId == null || toTrackId == null) return resolvePlaylistDefault(playlistId)
         return transitionDao.getSpecificRule(playlistId, fromTrackId, toTrackId)
             .flatMapLatest { specificRule ->
-                // A pair row made for a mix holds only placeholder settings: it is played while the
-                // playlist is a mix and never stands in for a crossfade setting. A row that had a
-                // genuine setting before its mix was authored keeps it for when the mix is off.
-                if (specificRule != null && specificRule.holdsCrossfadeSetting()) {
+                if (specificRule != null) {
                     flowOf(
                         TransitionResolution(
                             settings = specificRule.settings,
@@ -68,23 +63,6 @@ class TransitionRepositoryImpl @Inject constructor(
                 }
             }
         }
-
-    override fun mixEnabledPlaylistIds(): Flow<Set<String>> = userPreferences.mixEnabledPlaylistIdsFlow
-
-    override fun isMixEnabled(playlistId: String): Flow<Boolean> =
-        userPreferences.mixEnabledPlaylistIdsFlow.map { playlistId in it }.distinctUntilChanged()
-
-    override suspend fun setMixEnabled(playlistId: String, enabled: Boolean) {
-        userPreferences.setPlaylistMixEnabled(playlistId, enabled)
-    }
-
-    override fun getMixTransition(
-        playlistId: String,
-        fromTrackId: String,
-        toTrackId: String
-    ): Flow<MixTransition?> =
-        transitionDao.getSpecificRule(playlistId, fromTrackId, toTrackId)
-            .map { MixTransition.fromJson(it?.mixJson) }
 
     override fun getAllRulesForPlaylist(playlistId: String): Flow<List<TransitionRule>> {
         return transitionDao.getAllRulesForPlaylist(playlistId).map { entities ->
@@ -118,17 +96,13 @@ class TransitionRepositoryImpl @Inject constructor(
         userPreferences.saveGlobalTransitionSettings(settings)
     }
 
-    private fun TransitionRuleEntity.holdsCrossfadeSetting(): Boolean =
-        mixJson == null || MixTransition.fromJson(mixJson)?.keepsPairSettings == true
-
     private fun TransitionRuleEntity.toModel(): TransitionRule {
         return TransitionRule(
             id = this.id,
             playlistId = this.playlistId,
             fromTrackId = this.fromTrackId,
             toTrackId = this.toTrackId,
-            settings = this.settings,
-            mix = MixTransition.fromJson(this.mixJson)
+            settings = this.settings
         )
     }
 
@@ -138,8 +112,7 @@ class TransitionRepositoryImpl @Inject constructor(
             playlistId = this.playlistId,
             fromTrackId = this.fromTrackId,
             toTrackId = this.toTrackId,
-            settings = this.settings,
-            mixJson = this.mix?.let { MixTransition.toJson(it.sanitized()) }
+            settings = this.settings
         )
     }
 }

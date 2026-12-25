@@ -28,7 +28,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -67,7 +66,6 @@ import androidx.compose.runtime.remember
  * @param onShareClick Callback to share all selected songs
  * @param modifier Modifier for the header
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SelectionHeader(
     selectedSongs: ImmutableList<Song>,
@@ -116,7 +114,7 @@ fun SelectionHeader(
                     )
                 }
                 Text(
-                    text = if (selectedSongs.size == 1) stringResource(R.string.selection_one_song) else stringResource(R.string.selection_n_songs),
+                    text = if (selectedSongs.size == 1) stringResource(R.string.presentation_batch_g_selection_one_song) else stringResource(R.string.presentation_batch_g_selection_n_songs),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontFamily = RoundedSans
@@ -138,7 +136,7 @@ fun SelectionHeader(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Share,
-                    contentDescription = stringResource(R.string.selection_cd_share),
+                    contentDescription = stringResource(R.string.presentation_batch_g_selection_cd_share),
                     modifier = Modifier.size(22.dp)
                 )
             }
@@ -153,7 +151,7 @@ fun SelectionHeader(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Favorite,
-                    contentDescription = stringResource(R.string.selection_cd_like),
+                    contentDescription = stringResource(R.string.presentation_batch_g_selection_cd_like),
                     modifier = Modifier.size(22.dp)
                 )
             }
@@ -171,7 +169,7 @@ fun SelectionHeader(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = stringResource(R.string.selection_play),
+                    text = stringResource(R.string.presentation_batch_g_selection_play),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.SemiBold,
                     fontFamily = RoundedSans
@@ -199,20 +197,11 @@ private fun StackedCoverArts(
     ) {
         songs.forEachIndexed { index, song ->
             val offsetX = index * (imageSize.value - overlap.value)
-            val scale by animateFloatAsState(
-                targetValue = 1f,
-                animationSpec = spring(
-                    dampingRatio = Spring.DampingRatioMediumBouncy,
-                    stiffness = Spring.StiffnessMedium
-                ),
-                label = "coverScale$index"
-            )
-            
+
             Box(
                 modifier = Modifier
                     .offset { IntOffset(offsetX.dp.roundToPx(), 0) }
                     .zIndex((songs.size - index).toFloat())
-                    .graphicsLayer { scaleX = scale; scaleY = scale }
                     .size(imageSize)
                     .shadow(2.dp, CircleShape)
                     .clip(CircleShape)
@@ -243,7 +232,7 @@ private fun StackedCoverArts(
             ) {
                 Text(
                     text = stringResource(
-                        R.string.selection_overflow_count,
+                        R.string.presentation_batch_g_selection_overflow_count,
                         totalCount - songs.size
                     ),
                     style = MaterialTheme.typography.labelLarge,

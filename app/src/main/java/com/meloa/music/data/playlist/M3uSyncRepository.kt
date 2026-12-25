@@ -51,14 +51,14 @@ data class M3uSyncState(
     val isSyncing: Boolean = false,
     val lastSyncEpochMillis: Long? = null,
     val lastReport: M3uSyncReport? = null,
-    val error: String? = null,
+    val syncFailed: Boolean = false,
 )
 
 private data class RuntimeState(
     val isSyncing: Boolean = false,
     val lastSyncEpochMillis: Long? = null,
     val report: M3uSyncReport? = null,
-    val error: String? = null,
+    val syncFailed: Boolean = false,
 )
 
 private data class M3uDocument(
@@ -112,8 +112,8 @@ internal fun m3uReplacementNames(
         .take(48)
         .ifBlank { "write" }
     return M3uReplacementNames(
-        temporary = "$stem.meloa-$safeTransactionId.tmp",
-        backup = "$stem.meloa-backup-$safeTransactionId.$extension",
+        temporary = "$stem.pixelplayer-$safeTransactionId.tmp",
+        backup = "$stem.pixelplayer-backup-$safeTransactionId.$extension",
     )
 }
 
@@ -146,7 +146,7 @@ class M3uSyncRepository @Inject constructor(
             isSyncing = runtime.isSyncing,
             lastSyncEpochMillis = runtime.lastSyncEpochMillis,
             lastReport = runtime.report,
-            error = runtime.error,
+            syncFailed = runtime.syncFailed,
         )
     }.stateIn(appScope, SharingStarted.Eagerly, M3uSyncState())
 
@@ -191,7 +191,7 @@ class M3uSyncRepository @Inject constructor(
         val config = preferences.snapshot()
         val treeUri = config.treeUri?.let(Uri::parse)
             ?: return M3uSyncReport()
-        runtimeState.value = runtimeState.value.copy(isSyncing = true, error = null)
+        runtimeState.value = runtimeState.value.copy(isSyncing = true, syncFailed = false)
         return try {
             val report = withContext(dispatchers.io) { reconcile(treeUri, config) }
             runtimeState.value = RuntimeState(
@@ -203,7 +203,7 @@ class M3uSyncRepository @Inject constructor(
             Timber.e(error, "Automatic M3U synchronization failed")
             runtimeState.value = runtimeState.value.copy(
                 isSyncing = false,
-                error = error.message ?: error.javaClass.simpleName,
+                syncFailed = true,
             )
             throw error
         }
@@ -759,8 +759,6 @@ class M3uSyncRepository @Inject constructor(
 
         fun playlistNameFromFile(fileName: String): String = fileName
             .substringBeforeLast('.', fileName)
-            .substringBefore(".meloa-backup-")
-            // Backups written before the Meloa rename must still import with a clean name.
             .substringBefore(".pixelplayer-backup-")
             .trim()
             .ifBlank { "Imported Playlist" }
@@ -768,8 +766,7 @@ class M3uSyncRepository @Inject constructor(
         fun String.isM3uFileName(): Boolean =
             endsWith(".m3u", ignoreCase = true) || endsWith(".m3u8", ignoreCase = true)
 
-        fun String.isM3uBackupFileName(): Boolean =
-            contains(".meloa-backup-") || contains(".pixelplayer-backup-")
+        fun String.isM3uBackupFileName(): Boolean = contains(".pixelplayer-backup-")
     }
 }
 

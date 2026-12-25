@@ -3,11 +3,8 @@
 package com.meloa.music.ui.theme
 
 import android.graphics.Bitmap
-import android.util.LruCache
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.isSpecified
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.ColorUtils
 import com.meloa.music.presentation.viewmodel.ColorSchemePair
@@ -26,7 +23,6 @@ import androidx.core.graphics.scale
 import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.max
-import kotlin.math.min
 import kotlin.math.roundToInt
 
 data class ColorScoringConfig(
@@ -61,7 +57,20 @@ private data class RepresentativeArtworkColor(
     val hct: Hct
 )
 
-private val extractedColorCache = LruCache<Int, Color>(32)
+/**
+ * Quantized cluster paired with its single-shot [Hct] conversion so neutrality detection,
+ * representative scoring, candidate scoring, and seed refinement all reuse <=128 CAM16
+ * conversions instead of converting every raw bitmap pixel twice (~32,000+ times per cover).
+ */
+private class QuantizedColorEntry(
+    val argb: Int,
+    val population: Int,
+    val red: Int,
+    val green: Int,
+    val blue: Int,
+    val hct: Hct
+)
+
 private const val GRAYSCALE_CHROMA_THRESHOLD = 12.0
 private const val NEUTRAL_PIXEL_CHROMA_THRESHOLD = 8.0
 private const val HIGH_CHROMA_THRESHOLD = 18.0
@@ -102,17 +111,12 @@ private const val ACCURATE_CUTOFF_CHROMA = 3.5
 private const val ACCURATE_MAX_HUE_DIFFERENCE = 64
 private const val ACCURATE_MIN_HUE_DIFFERENCE = 10
 
-fun clearExtractedColorCache() {
-    extractedColorCache.evictAll()
-}
+fun clearExtractedColorCache() = Unit
 
 fun extractSeedColor(
     bitmap: Bitmap,
     config: ColorExtractionConfig = ColorExtractionConfig()
 ): Color {
-    val cacheKey = 31 * bitmap.hashCode() + config.hashCode()
-    extractedColorCache.get(cacheKey)?.let { return it }
-
     val workingBitmap = resizeForExtraction(bitmap, config.downscaleMaxDimension)
 
     val seedColor = runCatching {
@@ -130,7 +134,6 @@ fun extractSeedColor(
         Color(selectSeedColorArgbFromPixels(pixels, config))
     }.getOrElse { DarkColorScheme.primary }
 
-    extractedColorCache.put(cacheKey, seedColor)
     if (workingBitmap !== bitmap) {
         workingBitmap.recycle()
     }
@@ -159,14 +162,13 @@ fun generateColorSchemeFromSeed(
         if (shouldForceNeutral) {
             ColorSchemePair(
                 light = lightScheme.toGrayscaleColorScheme(),
-                dark = darkScheme.toGrayscaleColorScheme(),
-                seedColor = seedColor
+                dark = darkScheme.toGrayscaleColorScheme()
             )
         } else {
-            ColorSchemePair(lightScheme, darkScheme, seedColor = seedColor)
+            ColorSchemePair(lightScheme, darkScheme)
         }
     }.getOrElse {
-        ColorSchemePair(LightColorScheme, DarkColorScheme, seedColor = seedColor)
+        ColorSchemePair(LightColorScheme, DarkColorScheme)
     }
 }
 
@@ -175,90 +177,11 @@ fun generateMonochromeColorSchemeFromSeed(seedColor: Color): ColorSchemePair {
         val sourceHct = Hct.fromInt(seedColor.toArgb())
         ColorSchemePair(
             light = SchemeMonochrome(sourceHct, false, 0.0).toComposeColorScheme(),
-            dark = SchemeMonochrome(sourceHct, true, 0.0).toComposeColorScheme(),
-            seedColor = seedColor
+            dark = SchemeMonochrome(sourceHct, true, 0.0).toComposeColorScheme()
         )
     }.getOrElse {
-        ColorSchemePair(LightColorScheme, DarkColorScheme, seedColor = seedColor)
+        ColorSchemePair(LightColorScheme, DarkColorScheme)
     }
-}
-
-private const val ARTWORK_TEXT_MIN_CONTRAST = 4.5
-private const val ARTWORK_TEXT_TONE_STEP = 2.0
-
-/**
- * Makes an artwork-derived accent usable as text on [background] without losing the artwork's
- * colour: when the pair is below [minContrastRatio], the accent's HCT tone walks away from the
- * background until it clears the threshold, keeping its hue and chroma. This is what keeps
- * artwork-derived text legible on a surface generated from the same colour.
- */
-fun readableArtworkTextColor(
-    accent: Color,
-    background: Color,
-    minContrastRatio: Double = ARTWORK_TEXT_MIN_CONTRAST
-): Color {
-    if (!accent.isSpecified) return bestOpaqueContrast(background)
-    if (contrastRatio(accent, background) >= minContrastRatio) return accent
-
-    val hct = Hct.fromInt(accent.toArgb())
-    val lighten = background.luminance() < 0.5f
-    var tone = hct.tone
-    while (tone > 0.0 && tone < 100.0) {
-        tone = (tone + if (lighten) ARTWORK_TEXT_TONE_STEP else -ARTWORK_TEXT_TONE_STEP)
-            .coerceIn(0.0, 100.0)
-        val candidate = Color(Hct.from(hct.hue, hct.chroma, tone).toInt())
-        if (contrastRatio(candidate, background) >= minContrastRatio) return candidate
-    }
-    return bestOpaqueContrast(background)
-}
-
-/** Black or white, whichever stands out more on [background] (mid tones fail every tint). */
-private fun bestOpaqueContrast(background: Color): Color =
-    if (contrastRatio(Color.White, background) >= contrastRatio(Color.Black, background)) {
-        Color.White
-    } else {
-        Color.Black
-    }
-
-/**
- * Turns an artwork accent into a page background that [foreground] stays readable on: the
- * accent keeps its hue and chroma while its HCT tone moves away from the foreground until the
- * pair clears [minContrastRatio]. This is what lets the artist page be painted in the artist
- * image's dominant colour and write in white.
- */
-fun readableArtworkBackground(
-    accent: Color,
-    foreground: Color = Color.White,
-    minContrastRatio: Double = ARTWORK_TEXT_MIN_CONTRAST
-): Color {
-    if (!accent.isSpecified) return contrastingSurfaceFor(foreground)
-    if (contrastRatio(foreground, accent) >= minContrastRatio) return accent
-
-    val hct = Hct.fromInt(accent.toArgb())
-    val darken = foreground.luminance() > 0.5f
-    var tone = hct.tone
-    while (tone > 0.0 && tone < 100.0) {
-        tone = (tone + if (darken) -ARTWORK_TEXT_TONE_STEP else ARTWORK_TEXT_TONE_STEP)
-            .coerceIn(0.0, 100.0)
-        val candidate = Color(Hct.from(hct.hue, hct.chroma, tone).toInt())
-        if (contrastRatio(foreground, candidate) >= minContrastRatio) return candidate
-    }
-    return contrastingSurfaceFor(foreground)
-}
-
-/** Black or white, whichever stands out more from [foreground]. */
-private fun contrastingSurfaceFor(foreground: Color): Color =
-    if (contrastRatio(Color.White, foreground) >= contrastRatio(Color.Black, foreground)) {
-        Color.White
-    } else {
-        Color.Black
-    }
-
-private fun contrastRatio(foreground: Color, background: Color): Double {
-    val foregroundLuminance = foreground.luminance().toDouble()
-    val backgroundLuminance = background.luminance().toDouble()
-    return (max(foregroundLuminance, backgroundLuminance) + 0.05) /
-        (min(foregroundLuminance, backgroundLuminance) + 0.05)
 }
 
 internal fun selectSeedColorArgbFromPixels(
@@ -267,18 +190,20 @@ internal fun selectSeedColorArgbFromPixels(
 ): Int {
     val fallbackArgb = averageColorArgb(pixels)
     val quantized = QuantizerCelebi.quantize(pixels, config.quantizerMaxColors)
-    val mostlyNeutralArtwork = isMostlyNeutralArtwork(quantized)
+    val quantizedEntries = buildQuantizedColorEntries(quantized)
+    val mostlyNeutralArtwork = isMostlyNeutralArtwork(quantizedEntries)
 
     if (mostlyNeutralArtwork && isArgbNearGrayscale(fallbackArgb)) {
         return fallbackArgb
     }
 
     val representativeColor = calculateRepresentativeArtworkColor(
-        pixels = pixels,
+        quantizedEntries = quantizedEntries,
+        totalPixelCount = pixels.size,
         accuracy = config.normalizedAccuracy
     )
     val rankedSeeds = scoreQuantizedColors(
-        colorsToPopulation = quantized,
+        quantizedEntries = quantizedEntries,
         scoring = config.scoring,
         fallbackColorArgb = fallbackArgb,
         representativeColor = representativeColor,
@@ -288,11 +213,31 @@ internal fun selectSeedColorArgbFromPixels(
 
     return refineSeedColorArgb(
         candidateArgb = selectedSeed,
-        pixels = pixels,
+        quantizedEntries = quantizedEntries,
+        totalPixelCount = pixels.size,
         representativeColor = representativeColor,
         cutoffChroma = config.scoring.cutoffChroma,
         accuracy = config.normalizedAccuracy
     )
+}
+
+private fun buildQuantizedColorEntries(colorsToPopulation: Map<Int, Int>): List<QuantizedColorEntry> {
+    if (colorsToPopulation.isEmpty()) return emptyList()
+    val entries = ArrayList<QuantizedColorEntry>(colorsToPopulation.size)
+    for ((argb, population) in colorsToPopulation) {
+        if (population <= 0) continue
+        entries.add(
+            QuantizedColorEntry(
+                argb = argb,
+                population = population,
+                red = (argb ushr 16) and 0xFF,
+                green = (argb ushr 8) and 0xFF,
+                blue = argb and 0xFF,
+                hct = Hct.fromInt(argb)
+            )
+        )
+    }
+    return entries
 }
 
 private fun resizeForExtraction(bitmap: Bitmap, maxDimension: Int): Bitmap {
@@ -306,25 +251,21 @@ private fun resizeForExtraction(bitmap: Bitmap, maxDimension: Int): Bitmap {
 }
 
 private fun scoreQuantizedColors(
-    colorsToPopulation: Map<Int, Int>,
+    quantizedEntries: List<QuantizedColorEntry>,
     scoring: ColorScoringConfig,
     fallbackColorArgb: Int,
     representativeColor: RepresentativeArtworkColor?,
     accuracy: Double
 ): List<Int> {
-    if (colorsToPopulation.isEmpty()) return listOf(fallbackColorArgb)
+    if (quantizedEntries.isEmpty()) return listOf(fallbackColorArgb)
 
-    val colorsHct = ArrayList<Hct>(colorsToPopulation.size)
     val huePopulation = IntArray(360)
     var populationSum = 0.0
 
-    for ((argb, population) in colorsToPopulation) {
-        if (population <= 0) continue
-        val hct = Hct.fromInt(argb)
-        colorsHct.add(hct)
-        val hue = MathUtils.sanitizeDegreesInt(floor(hct.hue).toInt())
-        huePopulation[hue] += population
-        populationSum += population.toDouble()
+    for (entry in quantizedEntries) {
+        val hue = MathUtils.sanitizeDegreesInt(floor(entry.hct.hue).toInt())
+        huePopulation[hue] += entry.population
+        populationSum += entry.population.toDouble()
     }
 
     if (populationSum <= 0.0) return listOf(fallbackColorArgb)
@@ -345,8 +286,9 @@ private fun scoreQuantizedColors(
         }
     }
 
-    val scoredColors = ArrayList<ScoredHct>(colorsHct.size)
-    for (hct in colorsHct) {
+    val scoredColors = ArrayList<ScoredHct>(quantizedEntries.size)
+    for (entry in quantizedEntries) {
+        val hct = entry.hct
         val hue = MathUtils.sanitizeDegreesInt(hct.hue.roundToInt())
         val excitedProportion = hueExcitedProportions[hue]
         if (hct.chroma < effectiveCutoffChroma || excitedProportion <= scoring.cutoffExcitedProportion) {
@@ -406,10 +348,11 @@ private fun scoreQuantizedColors(
 }
 
 private fun calculateRepresentativeArtworkColor(
-    pixels: IntArray,
+    quantizedEntries: List<QuantizedColorEntry>,
+    totalPixelCount: Int,
     accuracy: Double
 ): RepresentativeArtworkColor? {
-    if (pixels.isEmpty()) return null
+    if (quantizedEntries.isEmpty() || totalPixelCount <= 0) return null
 
     var totalRed = 0.0
     var totalGreen = 0.0
@@ -423,31 +366,25 @@ private fun calculateRepresentativeArtworkColor(
     )
     val chromaWeightMultiplier = lerpDouble(1.0, 0.42, accuracy)
 
-    for (argb in pixels) {
-        val alpha = (argb ushr 24) and 0xFF
-        if (alpha < MIN_VISIBLE_PIXEL_ALPHA) continue
+    for (entry in quantizedEntries) {
+        if (entry.red + entry.green + entry.blue <= MIN_VISIBLE_RGB_SUM) continue
 
-        val red = (argb ushr 16) and 0xFF
-        val green = (argb ushr 8) and 0xFF
-        val blue = argb and 0xFF
-        if (red + green + blue <= MIN_VISIBLE_RGB_SUM) continue
-
-        val hct = Hct.fromInt(argb)
+        val hct = entry.hct
         if (hct.chroma < chromaThreshold) continue
 
-        val weight = 1.0 +
+        val weight = (1.0 +
             (((hct.chroma - chromaThreshold) / 24.0).coerceAtLeast(0.0) * chromaWeightMultiplier) +
-            (hct.tone / 100.0)
+            (hct.tone / 100.0)) * entry.population
 
-        totalRed += red * weight
-        totalGreen += green * weight
-        totalBlue += blue * weight
+        totalRed += entry.red * weight
+        totalGreen += entry.green * weight
+        totalBlue += entry.blue * weight
         totalWeight += weight
-        representativePixelCount++
+        representativePixelCount += entry.population
     }
 
     if (totalWeight <= 0.0) return null
-    if (representativePixelCount.toDouble() / pixels.size.toDouble() < MIN_REPRESENTATIVE_PIXEL_RATIO) {
+    if (representativePixelCount.toDouble() / totalPixelCount.toDouble() < MIN_REPRESENTATIVE_PIXEL_RATIO) {
         return null
     }
 
@@ -501,12 +438,13 @@ private fun calculateExcessChromaPenalty(
 
 private fun refineSeedColorArgb(
     candidateArgb: Int,
-    pixels: IntArray,
+    quantizedEntries: List<QuantizedColorEntry>,
+    totalPixelCount: Int,
     representativeColor: RepresentativeArtworkColor?,
     cutoffChroma: Double,
     accuracy: Double
 ): Int {
-    if (pixels.isEmpty()) return candidateArgb
+    if (quantizedEntries.isEmpty() || totalPixelCount <= 0) return candidateArgb
 
     val candidateHct = Hct.fromInt(candidateArgb)
     val effectiveCutoffChroma = lerpDouble(cutoffChroma, ACCURATE_CUTOFF_CHROMA, accuracy)
@@ -527,34 +465,28 @@ private fun refineSeedColorArgb(
     var totalWeight = 0.0
     var matchingPixelCount = 0
 
-    for (argb in pixels) {
-        val alpha = (argb ushr 24) and 0xFF
-        if (alpha < MIN_VISIBLE_PIXEL_ALPHA) continue
+    for (entry in quantizedEntries) {
+        if (entry.red + entry.green + entry.blue <= MIN_VISIBLE_RGB_SUM) continue
 
-        val red = (argb ushr 16) and 0xFF
-        val green = (argb ushr 8) and 0xFF
-        val blue = argb and 0xFF
-        if (red + green + blue <= MIN_VISIBLE_RGB_SUM) continue
-
-        val hct = Hct.fromInt(argb)
+        val hct = entry.hct
         if (hct.chroma < effectiveCutoffChroma) continue
 
         val hueDistance = MathUtils.differenceDegrees(candidateHct.hue, hct.hue)
         if (hueDistance > localHueWindow) continue
 
-        val weight = 1.0 +
+        val weight = (1.0 +
             ((localHueWindow - hueDistance) / localHueWindow) +
-            ((hct.chroma - effectiveCutoffChroma) / 32.0).coerceAtLeast(0.0)
+            ((hct.chroma - effectiveCutoffChroma) / 32.0).coerceAtLeast(0.0)) * entry.population
 
-        totalRed += red * weight
-        totalGreen += green * weight
-        totalBlue += blue * weight
+        totalRed += entry.red * weight
+        totalGreen += entry.green * weight
+        totalBlue += entry.blue * weight
         totalWeight += weight
-        matchingPixelCount++
+        matchingPixelCount += entry.population
     }
 
     if (totalWeight <= 0.0) return candidateArgb
-    if (matchingPixelCount.toDouble() / pixels.size.toDouble() < MIN_REFINEMENT_PIXEL_RATIO) {
+    if (matchingPixelCount.toDouble() / totalPixelCount.toDouble() < MIN_REFINEMENT_PIXEL_RATIO) {
         return candidateArgb
     }
 
@@ -647,18 +579,17 @@ private fun averageColorArgb(pixels: IntArray): Int {
     return (0xFF shl 24) or (r shl 16) or (g shl 8) or b
 }
 
-private fun isMostlyNeutralArtwork(colorsToPopulation: Map<Int, Int>): Boolean {
-    if (colorsToPopulation.isEmpty()) return false
+private fun isMostlyNeutralArtwork(quantizedEntries: List<QuantizedColorEntry>): Boolean {
+    if (quantizedEntries.isEmpty()) return false
 
     var totalPopulation = 0.0
     var neutralPopulation = 0.0
     var highChromaPopulation = 0.0
     var weightedChroma = 0.0
 
-    for ((argb, populationInt) in colorsToPopulation) {
-        if (populationInt <= 0) continue
-        val population = populationInt.toDouble()
-        val chroma = Hct.fromInt(argb).chroma
+    for (entry in quantizedEntries) {
+        val population = entry.population.toDouble()
+        val chroma = entry.hct.chroma
 
         totalPopulation += population
         weightedChroma += chroma * population

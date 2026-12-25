@@ -14,6 +14,87 @@ import androidx.compose.ui.text.style.TextGeometricTransform
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.meloa.music.R
+import java.util.concurrent.ConcurrentHashMap
+
+
+private data class VariableFontCacheKey(
+    val resId: Int,
+    val weight: Int,
+    val widthTenths: Int,
+    val grade: Int,
+    val rondTenths: Int
+)
+
+private val cachedFlexFonts = ConcurrentHashMap<VariableFontCacheKey, FontFamily>()
+
+@OptIn(ExperimentalTextApi::class)
+internal fun cachedGflexFont(
+    weight: Int,
+    width: Float = 100f,
+    rond: Float = 100f,
+    grade: Int = 0
+): FontFamily {
+    val clampedWidth = width.coerceIn(25f, 151f)
+    val key = VariableFontCacheKey(
+        resId = R.font.gflex_variable,
+        weight = weight,
+        widthTenths = (clampedWidth * 10f).toInt(),
+        grade = grade,
+        rondTenths = (rond * 10f).toInt()
+    )
+    return cachedFlexFonts.getOrPut(key) {
+        val settings = if (grade != 0) {
+            FontVariation.Settings(
+                FontVariation.weight(weight),
+                FontVariation.width(clampedWidth),
+                FontVariation.grade(grade),
+                FontVariation.Setting("ROND", rond)
+            )
+        } else {
+            FontVariation.Settings(
+                FontVariation.weight(weight),
+                FontVariation.width(clampedWidth),
+                FontVariation.Setting("ROND", rond)
+            )
+        }
+        FontFamily(
+            androidx.compose.ui.text.font.Font(
+                resId = R.font.gflex_variable,
+                weight = FontWeight(weight),
+                variationSettings = settings
+            )
+        )
+    }
+}
+
+@OptIn(ExperimentalTextApi::class)
+internal fun cachedGenreFont(
+    weight: Int,
+    width: Float = 100f,
+    grade: Int = 0
+): FontFamily {
+    val clampedWidth = width.coerceIn(25f, 151f)
+    val key = VariableFontCacheKey(
+        resId = R.font.genre_variable,
+        weight = weight,
+        widthTenths = (clampedWidth * 10f).toInt(),
+        grade = grade,
+        rondTenths = Int.MIN_VALUE
+    )
+    return cachedFlexFonts.getOrPut(key) {
+        FontFamily(
+            androidx.compose.ui.text.font.Font(
+                resId = R.font.genre_variable,
+                weight = FontWeight(weight),
+                variationSettings = FontVariation.Settings(
+                    FontVariation.weight(weight),
+                    FontVariation.width(clampedWidth),
+                    FontVariation.grade(grade)
+                )
+            )
+        )
+    }
+}
 
 
 @OptIn(ExperimentalTextApi::class)
@@ -54,9 +135,6 @@ val MontserratFamily = FontFamily(
         variationSettings = FontVariation.Settings(FontVariation.weight(FontWeight.Light.weight))
     ),
 )
-
-/** The unrounded Google Sans Flex face (gflex_variable) used in exported share artwork. */
-val GoogleSansFlex = MontserratFamily
 
 val ExpTitleTypography: Typography
     @Composable @ReadOnlyComposable
@@ -99,33 +177,6 @@ private const val RoundedSansFlexRond = 100f
 val RoundedSans: FontFamily
     @Composable @ReadOnlyComposable
     get() = if (LocalUseSystemFont.current) FontFamily.Default else BundledRoundedSans
-
-// The oversized display face of the artist page: Google Sans Flex at its widest, heaviest,
-// roundest and slightly slanted, with an optical size tuned for large lettering.
-private const val ArtistNameFlexOpsz = 72f
-private const val ArtistNameFlexWidth = 102f
-private const val ArtistNameFlexWeight = 1000
-private const val ArtistNameFlexRond = 100f
-private const val ArtistNameFlexSlant = -5f
-
-val ArtistNameSans: FontFamily
-    @Composable @ReadOnlyComposable
-    get() = if (LocalUseSystemFont.current) FontFamily.Default else BundledArtistNameSans
-
-@OptIn(ExperimentalTextApi::class)
-private val BundledArtistNameSans = FontFamily(
-    androidx.compose.ui.text.font.Font(
-        resId = R.font.gflex_variable,
-        weight = FontWeight(ArtistNameFlexWeight),
-        variationSettings = FontVariation.Settings(
-            FontVariation.weight(ArtistNameFlexWeight),
-            FontVariation.width(ArtistNameFlexWidth),
-            FontVariation.Setting("opsz", ArtistNameFlexOpsz),
-            FontVariation.Setting("ROND", ArtistNameFlexRond),
-            FontVariation.slant(ArtistNameFlexSlant)
-        )
-    )
-)
 
 @Composable
 internal fun rememberDisplayFont(vararg keys: Any, bundledFont: () -> FontFamily): FontFamily =
@@ -177,10 +228,40 @@ private val BundledRoundedSans = FontFamily(
             FontVariation.Setting("ROND", RoundedSansFlexRond)
         )
     ),
+    androidx.compose.ui.text.font.Font(
+        resId = R.font.gflex_variable,
+        weight = FontWeight.ExtraBold,
+        variationSettings = FontVariation.Settings(
+            FontVariation.weight(FontWeight.ExtraBold.weight),
+            FontVariation.Setting("ROND", RoundedSansFlexRond)
+        )
+    ),
 )
 
-val Typography = appTypography(BundledRoundedSans)
-internal val SystemTypography = appTypography(FontFamily.Default)
+val Typography = appTypography(BundledRoundedSans).withEmphasizedStyles()
+internal val SystemTypography = appTypography(FontFamily.Default).withEmphasizedStyles()
+
+/**
+ * Derives the emphasized styles from the baseline ones. Material copies the baseline into every
+ * emphasized style it is not given, which would make the two look the same.
+ */
+private fun Typography.withEmphasizedStyles() = copy(
+    displayLargeEmphasized = displayLarge.copy(fontWeight = FontWeight.ExtraBold),
+    displayMediumEmphasized = displayMedium.copy(fontWeight = FontWeight.ExtraBold),
+    displaySmallEmphasized = displaySmall.copy(fontWeight = FontWeight.SemiBold),
+    headlineLargeEmphasized = headlineLarge.copy(fontWeight = FontWeight.Bold),
+    headlineMediumEmphasized = headlineMedium.copy(fontWeight = FontWeight.Bold),
+    headlineSmallEmphasized = headlineSmall.copy(fontWeight = FontWeight.Bold),
+    titleLargeEmphasized = titleLarge.copy(fontWeight = FontWeight.SemiBold),
+    titleMediumEmphasized = titleMedium.copy(fontWeight = FontWeight.Bold),
+    titleSmallEmphasized = titleSmall.copy(fontWeight = FontWeight.Bold),
+    bodyLargeEmphasized = bodyLarge.copy(fontWeight = FontWeight.Medium),
+    bodyMediumEmphasized = bodyMedium.copy(fontWeight = FontWeight.Medium),
+    bodySmallEmphasized = bodySmall.copy(fontWeight = FontWeight.Medium),
+    labelLargeEmphasized = labelLarge.copy(fontWeight = FontWeight.Bold),
+    labelMediumEmphasized = labelMedium.copy(fontWeight = FontWeight.Bold),
+    labelSmallEmphasized = labelSmall.copy(fontWeight = FontWeight.Bold)
+)
 
 private fun appTypography(fontFamily: FontFamily) = Typography(
     displayLarge = TextStyle(

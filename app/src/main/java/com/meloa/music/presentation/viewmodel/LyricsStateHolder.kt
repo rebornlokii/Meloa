@@ -1,20 +1,28 @@
 package com.meloa.music.presentation.viewmodel
 
+import android.content.Context
 import com.meloa.music.R
 import com.meloa.music.data.media.AudioMetadataReader
 import com.meloa.music.data.media.CoverArtUpdate
 import com.meloa.music.data.media.SongMetadataEditor
+import com.meloa.music.data.model.EmbeddedLyricsFallbackPolicy
+import com.meloa.music.data.model.EmbeddedLyricsIssue
 import com.meloa.music.data.model.Lyrics
+import com.meloa.music.data.model.LyricsResolution
 import com.meloa.music.data.model.LyricsSourcePreference
 import com.meloa.music.data.model.Song
 import com.meloa.music.data.preferences.UserPreferencesRepository
+import com.meloa.music.data.radio.RadioStationMedia
 import com.meloa.music.data.repository.LyricsSearchResult
 import com.meloa.music.data.repository.MusicRepository
 import com.meloa.music.data.repository.NoLyricsFoundException
+import com.meloa.music.utils.EmbeddedLyricsInspector
+import com.meloa.music.utils.EmbeddedLyricsIssueKind
 import com.meloa.music.utils.LyricsImportSecurity
 import com.meloa.music.utils.LyricsImportValidationResult
 import com.meloa.music.utils.LyricsUtils
 import com.meloa.music.utils.ValidatedLyricsImport
+import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -49,7 +57,8 @@ interface LyricsLoadCallback {
 class LyricsStateHolder @Inject constructor(
     private val musicRepository: MusicRepository,
     private val userPreferencesRepository: UserPreferencesRepository,
-    private val songMetadataEditor: SongMetadataEditor
+    private val songMetadataEditor: SongMetadataEditor,
+    @ApplicationContext private val context: Context
 ) {
     private var scope: CoroutineScope? = null
     private var loadingJob: Job? = null
@@ -71,6 +80,17 @@ class LyricsStateHolder @Inject constructor(
         onBufferOverflow = kotlinx.coroutines.channels.BufferOverflow.DROP_OLDEST
     )
     val songUpdates = _songUpdates.asSharedFlow()
+
+    // Set when a song's embedded lyrics exist but are unusable and the user has not yet decided
+    // whether to look online. Nothing has gone online for that song while this is non-null.
+    private val _embeddedLyricsIssue = MutableStateFlow<EmbeddedLyricsIssue?>(null)
+    val embeddedLyricsIssue: StateFlow<EmbeddedLyricsIssue?> = _embeddedLyricsIssue.asStateFlow()
+
+    // A dismissed prompt is not an answer, but asking again on every track would be nagging.
+    // For the rest of the session an undecided user is treated as "don't go online".
+    private var embeddedPromptDismissed = false
+    /** The latest automatic load, kept so an answer to the prompt can reload that song. */
+    private var lastLoadRequest: Pair<Song, LyricsSourcePreference>? = null
 
     private val _messageEvents = kotlinx.coroutines.flow.MutableSharedFlow<String>(
         extraBufferCapacity = 1,
@@ -110,29 +130,83 @@ class LyricsStateHolder @Inject constructor(
     fun loadLyricsForSong(song: Song, sourcePreference: LyricsSourcePreference) {
         loadingJob?.cancel()
         val targetSongId = song.id
+        if (_embeddedLyricsIssue.value?.songId != targetSongId) {
+            _embeddedLyricsIssue.value = null
+        }
+        // A live station changes songs on its own; there is nothing to look lyrics up for.
+        if (RadioStationMedia.isStation(targetSongId)) {
+            pendingLoad = null
+            loadCallback?.onLyricsLoaded(targetSongId, null)
+            return
+        }
         val request = song to sourcePreference
         pendingLoad = request
+        lastLoadRequest = request
         loadingScope = scope
 
         loadingJob = scope?.launch {
             loadCallback?.onLoadingStarted(targetSongId)
 
-            val fetchedLyrics = try {
+            val resolution = try {
                 withContext(Dispatchers.IO) {
-                    musicRepository.getLyrics(
+                    musicRepository.resolveLyrics(
                         song = song,
-                        sourcePreference = sourcePreference
+                        sourcePreference = sourcePreference,
+                        embeddedFallback = effectiveEmbeddedFallbackPolicy()
                     )
                 }
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (_: Exception) {
-                null
+                LyricsResolution.NotFound
             }
 
             if (pendingLoad === request) pendingLoad = null
+            val fetchedLyrics = when (resolution) {
+                is LyricsResolution.Found -> resolution.lyrics
+                LyricsResolution.NotFound -> null
+                is LyricsResolution.EmbeddedUnusable -> {
+                    _embeddedLyricsIssue.value = resolution.issue
+                    null
+                }
+            }
             loadCallback?.onLyricsLoaded(targetSongId, fetchedLyrics)
         }
+    }
+
+    private suspend fun effectiveEmbeddedFallbackPolicy(): EmbeddedLyricsFallbackPolicy {
+        val stored = userPreferencesRepository.getEmbeddedLyricsFallbackPolicy()
+        return if (stored == EmbeddedLyricsFallbackPolicy.ASK && embeddedPromptDismissed) {
+            EmbeddedLyricsFallbackPolicy.KEEP_EMBEDDED
+        } else {
+            stored
+        }
+    }
+
+    /**
+     * Records the user's answer to the unusable-embedded-lyrics prompt and, if the song they were
+     * asked about is still the latest one loaded, loads it again under that answer.
+     */
+    fun answerEmbeddedLyricsIssue(choice: EmbeddedLyricsFallbackPolicy) {
+        require(choice != EmbeddedLyricsFallbackPolicy.ASK) { "ASK is not an answer" }
+        val issue = _embeddedLyricsIssue.value ?: return
+        _embeddedLyricsIssue.value = null
+        embeddedPromptDismissed = false
+
+        scope?.launch {
+            userPreferencesRepository.setEmbeddedLyricsFallbackPolicy(choice)
+            if (choice == EmbeddedLyricsFallbackPolicy.GO_ONLINE) {
+                lastLoadRequest
+                    ?.takeIf { (song, _) -> song.id == issue.songId }
+                    ?.let { (song, preference) -> loadLyricsForSong(song, preference) }
+            }
+        }
+    }
+
+    /** The prompt was closed without an answer; ask again next session rather than next track. */
+    fun dismissEmbeddedLyricsIssue() {
+        embeddedPromptDismissed = true
+        _embeddedLyricsIssue.value = null
     }
 
     /**
@@ -196,23 +270,38 @@ class LyricsStateHolder @Inject constructor(
                 }
             }
 
-            val localSourceChecks: List<suspend () -> Pair<String, Int>?> = when (sourcePreference) {
+            val localSourceChecks: List<suspend () -> LocalLyricsMatch?> = when (sourcePreference) {
                 LyricsSourcePreference.API_FIRST -> emptyList()
                 LyricsSourcePreference.EMBEDDED_FIRST -> listOf(
-                    { readEmbeddedLyricsFromFile(song)?.let { it to R.string.lyrics_embedded_already_available } },
-                    { readLocalLyricsFile(song)?.let { it to R.string.local_lrc_already_available } }
+                    {
+                        readEmbeddedLyrics(song, contextHelper)?.let { (parsed, raw) ->
+                            LocalLyricsMatch(raw, parsed, R.string.lyrics_embedded_already_available)
+                        }
+                    },
+                    {
+                        readLocalLyricsFile(song)?.let { raw ->
+                            LocalLyricsMatch(raw, LyricsUtils.parseLyrics(raw), R.string.local_lrc_already_available)
+                        }
+                    }
                 )
                 LyricsSourcePreference.LOCAL_FIRST -> listOf(
-                    { readLocalLyricsFile(song)?.let { it to R.string.local_lrc_already_available } },
-                    { readEmbeddedLyricsFromFile(song)?.let { it to R.string.lyrics_embedded_already_available } }
+                    {
+                        readLocalLyricsFile(song)?.let { raw ->
+                            LocalLyricsMatch(raw, LyricsUtils.parseLyrics(raw), R.string.local_lrc_already_available)
+                        }
+                    },
+                    {
+                        readEmbeddedLyrics(song, contextHelper)?.let { (parsed, raw) ->
+                            LocalLyricsMatch(raw, parsed, R.string.lyrics_embedded_already_available)
+                        }
+                    }
                 )
             }
 
             for (sourceCheck in localSourceChecks) {
                 val result = withContext(Dispatchers.IO) { sourceCheck() }
                 if (result != null) {
-                    val (rawLyrics, messageResId) = result
-                    val parsed = LyricsUtils.parseLyrics(rawLyrics)
+                    val (rawLyrics, parsed, messageResId) = result
                     if (hasValidLyrics(parsed)) {
                         val lyrics = parsed.copy(areFromRemote = false)
                         _searchUiState.value = LyricsSearchUiState.Success(lyrics)
@@ -312,7 +401,7 @@ class LyricsStateHolder @Inject constructor(
                 _songUpdates.emit(updatedSong to parsedLyrics.takeIf(::hasValidLyrics))
             }
 
-            _messageEvents.emit("Lyrics imported successfully!")
+            _messageEvents.emit(context.getString(R.string.lyrics_import_success))
         }
     }
 
@@ -333,9 +422,9 @@ class LyricsStateHolder @Inject constructor(
 
     private fun handleError(error: Throwable) {
         _searchUiState.value = if (error is NoLyricsFoundException) {
-            LyricsSearchUiState.NotFound("Lyrics not found")
+            LyricsSearchUiState.NotFound(context.getString(R.string.lyrics_not_found))
         } else {
-            LyricsSearchUiState.Error(error.message ?: "Unknown error")
+            LyricsSearchUiState.Error(error.message ?: context.getString(R.string.error_unknown))
         }
     }
 
@@ -344,18 +433,45 @@ class LyricsStateHolder @Inject constructor(
         return !lyrics.synced.isNullOrEmpty() || !lyrics.plain.isNullOrEmpty()
     }
 
-    private fun readEmbeddedLyricsFromFile(song: Song): String? {
-        song.lyrics
-            ?.trim()
-            ?.takeIf { it.isNotBlank() }
-            ?.let { return it }
+    private data class LocalLyricsMatch(
+        val rawLyrics: String,
+        val parsedLyrics: Lyrics,
+        val messageResId: Int
+    )
 
-        return runCatching {
-            AudioMetadataReader.read(File(song.path))
-                ?.lyrics
-                ?.trim()
-                ?.takeIf { it.isNotBlank() }
-        }.getOrNull()
+    /**
+     * The song's usable embedded lyrics and raw tag text, or null. When the tag is there but
+     * unreadable the user is told why it was skipped, instead of the search silently moving on.
+     */
+    private suspend fun readEmbeddedLyrics(song: Song, contextHelper: (Int) -> String): Pair<Lyrics, String>? =
+        when (val inspected = inspectEmbeddedLyrics(song)) {
+            is EmbeddedLyricsInspector.Result.Usable -> {
+                val trimmed = inspected.rawText.trim()
+                val parsed = if (trimmed == inspected.rawText) inspected.lyrics else LyricsUtils.parseLyrics(trimmed)
+                parsed to trimmed
+            }
+            is EmbeddedLyricsInspector.Result.Unusable -> {
+                val messageResId = if (inspected.kind == EmbeddedLyricsIssueKind.CORRUPTED) {
+                    R.string.lyrics_embedded_unreadable_damaged
+                } else {
+                    R.string.lyrics_embedded_unreadable_format
+                }
+                _messageEvents.emit(contextHelper(messageResId))
+                null
+            }
+            EmbeddedLyricsInspector.Result.Absent -> null
+        }
+
+    /** The lyrics stored for the song from its tag, falling back to the tag fields of its file. */
+    private fun inspectEmbeddedLyrics(song: Song): EmbeddedLyricsInspector.Result {
+        val stored = song.lyrics
+            ?.takeIf { it.isNotBlank() }
+            ?.let { EmbeddedLyricsInspector.inspect(mapOf("LYRICS" to arrayOf(it))) }
+        if (stored is EmbeddedLyricsInspector.Result.Usable) return stored
+
+        val fromFile = EmbeddedLyricsInspector.inspect(AudioMetadataReader.readLyricsFields(File(song.path)))
+        // A file that can no longer be read says nothing about the stored copy being broken.
+        return if (fromFile == EmbeddedLyricsInspector.Result.Absent && stored != null) stored else fromFile
     }
 
     private fun readLocalLyricsFile(song: Song): String? {

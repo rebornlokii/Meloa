@@ -82,6 +82,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.OneShotPreDrawListener
 import androidx.core.view.WindowCompat
+import com.meloa.music.presentation.navigation.BACK_GESTURE_SHARE
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.CancellationException
@@ -336,7 +337,8 @@ fun <Page : Any> BottomFloatingCard(
                         it.collect { event ->
                             if (dismissAllowed.value && !closing) {
                                 swipeFromLeft = event.swipeEdge == 0
-                                if (destination != null) pages.seekTo(event.progress, destination)
+                                // Never to the end: the commit only plays what the finger left over.
+                                if (destination != null) pages.seekTo(event.progress * BACK_GESTURE_SHARE, destination)
                                 else backProgress.snapTo(event.progress)
                             }
                         }
@@ -446,18 +448,6 @@ fun <Page : Any> BottomFloatingCard(
 }
 
 private const val SEEK_MILLIS = 350
-
-/** Card geometry for the reveal, predictive back and swipe motion. */
-private object FloatingSurfaceMotion {
-    const val CornerRadiusDp = 26f
-    const val SwipeTravelDp = 20f
-
-    fun scale(reveal: Float, backProgress: Float): Float =
-        .94f + .06f * reveal - .08f * backProgress
-
-    fun verticalTravel(reveal: Float, backProgress: Float): Float =
-        .4f * (1f - reveal) + .12f * backProgress
-}
 
 private suspend fun View.awaitPreDraw() = suspendCancellableCoroutine { continuation ->
     val listener = OneShotPreDrawListener.add(this) { if (continuation.isActive) continuation.resume(Unit) }

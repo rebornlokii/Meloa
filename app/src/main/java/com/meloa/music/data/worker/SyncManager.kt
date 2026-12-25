@@ -1,6 +1,8 @@
 package com.meloa.music.data.worker
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
 import androidx.work.WorkInfo
@@ -19,11 +21,14 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import com.meloa.music.data.observer.MediaStoreObserver
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -68,7 +73,7 @@ class SyncManager @Inject constructor(
     private val mediaStoreObserver: MediaStoreObserver,
     private val localLibraryChangeTracker: LocalLibraryChangeTracker
 ) {
-    private val workManager = WorkManager.getInstance(context)
+    private val workManager: WorkManager by lazy { WorkManager.getInstance(context) }
     private val sharingScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var mediaStoreAutoSyncJob: Job? = null
     private val autoSyncLock = Any()
@@ -84,8 +89,15 @@ class SyncManager @Inject constructor(
     @Volatile
     private var currentSyncWorkId: UUID? = null
 
+    private fun uniqueSyncWorkInfosFlow(): Flow<List<WorkInfo>> = flow {
+        val upstream = withContext(Dispatchers.IO) {
+            workManager.getWorkInfosForUniqueWorkFlow(SyncWorker.WORK_NAME)
+        }
+        emitAll(upstream)
+    }
+
     val isSyncing: Flow<Boolean> =
-        workManager.getWorkInfosForUniqueWorkFlow(SyncWorker.WORK_NAME)
+        uniqueSyncWorkInfosFlow()
             .map { workInfos ->
                 val isRunning = workInfos.any { it.state == WorkInfo.State.RUNNING }
                 val isFreshlyEnqueued = workInfos.any {
@@ -106,7 +118,7 @@ class SyncManager @Inject constructor(
      * which the [syncProgress] flow alone cannot do (it silently reverts to idle).
      */
     val syncFailed: Flow<Unit> =
-        workManager.getWorkInfosForUniqueWorkFlow(SyncWorker.WORK_NAME)
+        uniqueSyncWorkInfosFlow()
             .map { workInfos ->
                 latestForegroundSyncWork(workInfos)?.state == WorkInfo.State.FAILED
             }
@@ -123,7 +135,7 @@ class SyncManager @Inject constructor(
 
     /**
      * Starts background observation (storage-change auto-sync, app-foreground catch-up)
-     * and schedules periodic maintenance. Called once from MeloaMusicApplication.onCreate
+     * and schedules periodic maintenance. Called once from PixelPlayerApplication.onCreate
      * so the launch site is explicit and greppable instead of hidden in DI construction.
      * Idempotent — extra calls are no-ops.
      */
@@ -141,18 +153,20 @@ class SyncManager @Inject constructor(
      * indicator. KEEP preserves the existing schedule across launches.
      */
     private fun schedulePeriodicMaintenance() {
-        workManager.enqueueUniquePeriodicWork(
-            SyncWorker.PERIODIC_MAINTENANCE_WORK_NAME,
-            ExistingPeriodicWorkPolicy.KEEP,
-            SyncWorker.periodicMaintenanceWork()
-        )
+        sharingScope.launch(Dispatchers.IO) {
+            workManager.enqueueUniquePeriodicWork(
+                SyncWorker.PERIODIC_MAINTENANCE_WORK_NAME,
+                ExistingPeriodicWorkPolicy.KEEP,
+                SyncWorker.periodicMaintenanceWork()
+            )
+        }
     }
 
     /**
      * Flow that exposes the detailed sync progress including song count.
      */
     val syncProgress: Flow<SyncProgress> =
-        workManager.getWorkInfosForUniqueWorkFlow(SyncWorker.WORK_NAME)
+        uniqueSyncWorkInfosFlow()
             .map { workInfos ->
                 val runningWork = workInfos.firstOrNull { it.state == WorkInfo.State.RUNNING }
                 val succeededWork = workInfos.firstOrNull { it.state == WorkInfo.State.SUCCEEDED }
@@ -443,7 +457,7 @@ class SyncManager @Inject constructor(
     }
 
     private fun observeAppForeground() {
-        ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
+        val observer = object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
                 sharingScope.launch(foregroundCheckDispatcher) {
                     val changedWhileAway = mediaStoreGenerationsChanged(
@@ -467,7 +481,15 @@ class SyncManager @Inject constructor(
                         readExternalMediaStoreGenerations(context).takeIf { it.isNotEmpty() }
                 }
             }
-        })
+        }
+        val mainLooper = Looper.getMainLooper()
+        if (mainLooper == null || Looper.myLooper() == mainLooper) {
+            ProcessLifecycleOwner.get().lifecycle.addObserver(observer)
+        } else {
+            Handler(mainLooper).post {
+                ProcessLifecycleOwner.get().lifecycle.addObserver(observer)
+            }
+        }
     }
 
     /**

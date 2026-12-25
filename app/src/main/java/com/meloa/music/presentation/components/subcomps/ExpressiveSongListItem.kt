@@ -34,7 +34,7 @@ import com.meloa.music.presentation.components.SmartImageListTargetSize
 import com.meloa.music.utils.formatDuration
 import androidx.compose.ui.res.stringResource
 import com.meloa.music.R
-import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
+import com.meloa.music.ui.theme.ShapeCache
 
 @Composable
 fun ExpressiveSongListItem(
@@ -56,11 +56,10 @@ fun ExpressiveSongListItem(
         ) {
             SmartImage(
                 model = song.albumArtUriString,
-                contentDescription = stringResource(R.string.list_cd_album_art_for, song.title),
+                contentDescription = stringResource(R.string.presentation_batch_g_list_cd_album_art_for, song.title),
+                shape = ShapeCache.smooth12,
                 targetSize = SmartImageListTargetSize,
-                modifier = Modifier
-                    .size(56.dp)
-                    .clip(AbsoluteSmoothCornerShape(12.dp, 60)),
+                modifier = Modifier.size(56.dp),
             )
 
             Spacer(modifier = Modifier.width(16.dp))
@@ -80,7 +79,7 @@ fun ExpressiveSongListItem(
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = stringResource(
-                        R.string.list_song_artist_album,
+                        R.string.presentation_batch_g_list_song_artist_album,
                         song.displayArtist,
                         song.album
                     ),
@@ -96,7 +95,7 @@ fun ExpressiveSongListItem(
             if (isPlaying) {
                 Icon(
                     imageVector = Icons.Rounded.GraphicEq,
-                    contentDescription = stringResource(R.string.list_cd_playing),
+                    contentDescription = stringResource(R.string.presentation_batch_g_list_cd_playing),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(24.dp)
                 )

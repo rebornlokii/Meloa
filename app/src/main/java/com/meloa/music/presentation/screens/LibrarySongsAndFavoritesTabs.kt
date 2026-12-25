@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
 
 package com.meloa.music.presentation.screens
 
@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
@@ -231,10 +230,14 @@ fun LibraryFavoritesTab(
                 }
             ) {
                 Box(modifier = Modifier.fillMaxSize()) {
+                    val playbackHighlightState = playerViewModel.playbackHighlightState.collectAsStateWithLifecycle()
+                    val showScrollbar by remember(listState) {
+                        androidx.compose.runtime.derivedStateOf { listState.canScrollForward || listState.canScrollBackward }
+                    }
                     LazyColumn(
                         modifier = Modifier
                             .align(Alignment.TopCenter)
-                            .padding(start = 12.dp, end = animatedScrollbarInset(LocalShowScrollbar.current && (listState.canScrollForward || listState.canScrollBackward), 22.dp, 12.dp), bottom = 6.dp)
+                            .padding(start = 12.dp, end = animatedScrollbarInset(LocalShowScrollbar.current && showScrollbar, 22.dp, 12.dp), bottom = 6.dp)
                             .clip(SegmentedItemShapeDefaults.LibraryContainerShape)
                             .dragToSelect(
                                 state = dragSelectState,
@@ -259,7 +262,7 @@ fun LibraryFavoritesTab(
                             if (song != null) {
                                 LibraryPlaybackAwareSongItem(
                                     song = song,
-                                    playerViewModel = playerViewModel,
+                                    playbackHighlightState = playbackHighlightState,
                                     customShape = itemShape,
                                     onMoreOptionsClick = { onMoreOptionsClick(song) },
                                     isSelected = selectedSongIds.contains(song.id),
@@ -273,7 +276,7 @@ fun LibraryFavoritesTab(
                                         if (isSelectionMode) {
                                             onSongSelectionToggle(song)
                                         } else {
-                                            playerViewModel.showAndPlaySongFromFavorites(song)
+                                            playerViewModel.onSongListTapFromFavorites(song)
                                         }
                                     }
                                 )
@@ -334,7 +337,7 @@ fun LibrarySongsTabPaginated(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 contentPadding = PaddingValues(bottom = bottomBarHeight + MiniPlayerHeight + ListExtraBottomGap)
             ) {
-                items(12, key = { "skeleton_song_$it" }) { index ->
+                items(12, key = { "skeleton_song_$it" }, contentType = { "skeleton_song" }) { index ->
                     EnhancedSongListItem(
                         song = Song.emptySong(),
                         isPlaying = false,
@@ -417,9 +420,14 @@ fun LibrarySongsTabPaginated(
                 ) {
                     Box(modifier = Modifier.fillMaxSize()) {
                         val activeListState = if (paginatedSongs.itemCount > 0) listState else dummyListState
+                        val showScrollbar by remember(activeListState) {
+                            androidx.compose.runtime.derivedStateOf {
+                                activeListState.canScrollForward || activeListState.canScrollBackward
+                            }
+                        }
                         LazyColumn(
                             modifier = Modifier
-                                .padding(start = 12.dp, end = animatedScrollbarInset(LocalShowScrollbar.current && (activeListState.canScrollForward || activeListState.canScrollBackward), 22.dp, 12.dp), bottom = 6.dp)
+                                .padding(start = 12.dp, end = animatedScrollbarInset(LocalShowScrollbar.current && showScrollbar, 22.dp, 12.dp), bottom = 6.dp)
                                 .clip(SegmentedItemShapeDefaults.LibraryContainerShape),
                             state = activeListState,
                             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -444,7 +452,7 @@ fun LibrarySongsTabPaginated(
                                         { songFromListItem -> onMoreOptionsClick(songFromListItem) }
                                     }
                                     val rememberedOnClick: () -> Unit = remember(song) {
-                                        { playerViewModel.showAndPlaySongFromLibrary(song) }
+                                        { playerViewModel.onSongListTapFromLibrary(song) }
                                     }
 
                                     EnhancedSongListItem(
