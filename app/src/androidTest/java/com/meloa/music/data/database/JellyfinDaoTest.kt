@@ -14,14 +14,14 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class JellyfinDaoTest {
 
-    private lateinit var db: PixelPlayerDatabase
+    private lateinit var db: MeloaMusicDatabase
     private lateinit var dao: JellyfinDao
 
     @Before
     fun createDb() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        db = Room.inMemoryDatabaseBuilder(context, PixelPlayerDatabase::class.java)
-            .addCallback(PixelPlayerDatabase.createRuntimeArtifactsCallback())
+        db = Room.inMemoryDatabaseBuilder(context, MeloaMusicDatabase::class.java)
+            .addCallback(MeloaMusicDatabase.createRuntimeArtifactsCallback())
             .allowMainThreadQueries()
             .build()
         dao = db.jellyfinDao()

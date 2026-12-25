@@ -36,7 +36,7 @@ import androidx.compose.ui.zIndex
 import com.meloa.music.R
 import com.meloa.music.data.model.Genre
 import com.meloa.music.ui.theme.GenreThemeUtils
-import com.meloa.music.ui.theme.LocalPixelPlayerDarkTheme
+import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
@@ -141,7 +141,7 @@ private fun StackedGenrePreviews(
     val overlap = 30.dp
     val borderWidth = 3.dp
     val borderColor = MaterialTheme.colorScheme.surfaceContainerLow
-    val isDark = LocalPixelPlayerDarkTheme.current
+    val isDark = LocalMeloaMusicDarkTheme.current
 
     val numGenres = genres.size
     val totalWidth = if (numGenres == 0) 0.dp else imageSize + (imageSize - overlap) * (numGenres - 1)

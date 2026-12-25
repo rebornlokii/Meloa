@@ -45,7 +45,7 @@ import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.SettableFuture
-import com.meloa.music.PixelPlayerApplication
+import com.meloa.music.MeloaMusicApplication
 import com.meloa.music.MainActivity
 import com.meloa.music.R
 import com.meloa.music.data.automation.AutomationCommand
@@ -1203,7 +1203,7 @@ class MusicService : MediaLibraryService() {
     private fun startTemporaryForegroundForCommand() {
         val notification = NotificationCompat.Builder(
             this,
-            PixelPlayerApplication.NOTIFICATION_CHANNEL_ID
+            MeloaMusicApplication.NOTIFICATION_CHANNEL_ID
         )
             .setSmallIcon(R.drawable.monochrome_player)
             .setContentTitle(getString(R.string.app_name))

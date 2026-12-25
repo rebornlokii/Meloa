@@ -20,7 +20,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import com.meloa.music.R
-import com.meloa.music.ui.theme.LocalPixelPlayerDarkTheme
+import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
 import kotlin.math.roundToInt
 
 /**
@@ -34,7 +34,7 @@ fun MaterialYouVectorDrawable(
     contentScale: ContentScale = ContentScale.Fit
 ) {
     val context = LocalContext.current
-    val isDarkTheme = LocalPixelPlayerDarkTheme.current
+    val isDarkTheme = LocalMeloaMusicDarkTheme.current
     val themedContext = remember(context, isDarkTheme) {
         context.createVectorThemedContext(isDarkTheme = isDarkTheme)
     }

@@ -98,7 +98,7 @@ import com.meloa.music.presentation.components.SongInfoBottomSheet
 import com.meloa.music.presentation.components.albumTitleMarquee
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
 import com.meloa.music.presentation.viewmodel.sharedPlayerViewModel
-import com.meloa.music.ui.theme.LocalPixelPlayerDarkTheme
+import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.PlaylistPlay
 import androidx.compose.material.icons.rounded.History
@@ -328,7 +328,7 @@ fun SearchScreen(
 
     val searchbarCornerRadius = 28.dp
 
-    val dm = LocalPixelPlayerDarkTheme.current
+    val dm = LocalMeloaMusicDarkTheme.current
 
     val primaryContainer = MaterialTheme.colorScheme.primaryContainer
     val onPrimaryContainer = MaterialTheme.colorScheme.onPrimaryContainer

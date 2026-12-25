@@ -15,7 +15,6 @@ hs_err_pid*.log
 /local.properties
 local.properties
 keystore.properties
-/release-apks/
 
 /.idea/caches
 /.idea/libraries
@@ -46,5 +45,3 @@ markdown.xml
 /AGENTS.md
 
 graphify-out/
-__pycache__/
-*.pyc

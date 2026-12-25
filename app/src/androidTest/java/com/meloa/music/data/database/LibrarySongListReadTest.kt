@@ -17,14 +17,14 @@ import org.junit.runner.RunWith
 /** The whole-library read leaves lyrics out so one long lyric cannot outgrow a CursorWindow. */
 @RunWith(AndroidJUnit4::class)
 class LibrarySongListReadTest {
-    private lateinit var database: PixelPlayerDatabase
+    private lateinit var database: MeloaMusicDatabase
     private val dao get() = database.musicDao()
 
     @Before
     fun setUp() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        database = Room.inMemoryDatabaseBuilder(context, PixelPlayerDatabase::class.java)
-            .addCallback(PixelPlayerDatabase.createRuntimeArtifactsCallback())
+        database = Room.inMemoryDatabaseBuilder(context, MeloaMusicDatabase::class.java)
+            .addCallback(MeloaMusicDatabase.createRuntimeArtifactsCallback())
             .allowMainThreadQueries()
             .build()
         dao.insertArtists(listOf(ArtistEntity(101, "Artist", 3)))

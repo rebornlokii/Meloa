@@ -43,7 +43,7 @@ import com.meloa.music.BuildConfig
 import com.meloa.music.R
 import com.meloa.music.data.update.UpdateChannel
 import com.meloa.music.ui.theme.RoundedSans
-import com.meloa.music.ui.theme.PixelPlayerStatusBarStyle
+import com.meloa.music.ui.theme.MeloaMusicStatusBarStyle
 import androidx.compose.ui.res.stringResource
 
 @Composable
@@ -59,7 +59,7 @@ fun GenreGradientTopBar(
         Brush.verticalGradient(colors = listOf(startColor, endColor))
     }
 
-    PixelPlayerStatusBarStyle(color = startColor)
+    MeloaMusicStatusBarStyle(color = startColor)
 
     LargeTopAppBar(
         scrollBehavior = scrollBehavior,
@@ -113,7 +113,7 @@ fun HomeGradientTopBar(
     val scrolledColor = MaterialTheme.colorScheme.surfaceContainer
     val buttonShapes = IconButtonDefaults.shapes()
 
-    PixelPlayerStatusBarStyle(color = scrolledColor)
+    MeloaMusicStatusBarStyle(color = scrolledColor)
 
     val scrolledAlpha = animateFloatAsState(
         targetValue = if (isScrolled) 1f else 0f,

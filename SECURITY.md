@@ -8,7 +8,7 @@ If advisories are not available, open a GitHub issue with a minimal, non-sensiti
 
 ## Supported Versions
 
-Security fixes target the latest public release and the `master` branch.
+Security fixes target the latest public release and the `main` branch.
 
 ## Secrets
 

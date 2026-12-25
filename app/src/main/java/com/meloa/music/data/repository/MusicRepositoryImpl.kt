@@ -21,7 +21,7 @@ import androidx.core.net.toUri
 import com.meloa.music.data.database.FavoritesDao
 import com.meloa.music.data.database.GenreSongCountRow
 import com.meloa.music.data.database.MusicDao
-import com.meloa.music.data.database.PixelPlayerDatabase
+import com.meloa.music.data.database.MeloaMusicDatabase
 import com.meloa.music.data.database.SearchHistoryDao
 import com.meloa.music.data.database.SearchHistoryEntity
 import com.meloa.music.data.database.SongEntity
@@ -98,7 +98,7 @@ class MusicRepositoryImpl @Inject constructor(
     private val playlistPreferencesRepository: PlaylistPreferencesRepository,
     private val searchHistoryDao: SearchHistoryDao,
     private val musicDao: MusicDao,
-    private val database: PixelPlayerDatabase,
+    private val database: MeloaMusicDatabase,
     private val lyricsRepository: LyricsRepository,
     private val songRepository: SongRepository,
     private val favoritesDao: FavoritesDao,

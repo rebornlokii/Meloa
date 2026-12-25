@@ -30,7 +30,7 @@ internal fun Intent.isPlayKeyPress(): Boolean {
 }
 
 @Suppress("DEPRECATION")
-class PixelPlayerMediaButtonReceiver : MediaButtonReceiver() {
+class MeloaMusicMediaButtonReceiver : MediaButtonReceiver() {
 
     @OptIn(UnstableApi::class)
     override fun onReceive(context: Context, intent: Intent) {

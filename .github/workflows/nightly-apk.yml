@@ -24,7 +24,7 @@ jobs:
       short-sha: ${{ steps.nightly-changes.outputs.short-sha }}
 
     steps:
-      - name: Check for new master changes
+      - name: Check for new main changes
         id: nightly-changes
         uses: actions/github-script@v9
         with:
@@ -51,7 +51,7 @@ jobs:
               owner,
               repo,
               workflow_id,
-              branch: 'master',
+              branch: 'main',
               status: 'success',
               per_page: 20,
             });
@@ -69,11 +69,11 @@ jobs:
             if (shouldBuild) {
               summary.addRaw(
                 previousSha
-                  ? `master moved from ${previousSha} to ${currentSha}. Building APKs.`
+                  ? `main moved from ${previousSha} to ${currentSha}. Building APKs.`
                   : `No previous successful nightly was found. Building APKs for ${currentSha}.`
               );
             } else {
-              summary.addRaw(`master is still at ${currentSha}. Skipping APK build.`);
+              summary.addRaw(`main is still at ${currentSha}. Skipping APK build.`);
             }
             await summary.write();
 
@@ -84,17 +84,21 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v6
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.5.0
+        uses: gradle/actions/setup-gradle@v6.2.0
 
+      # The shared CI keystore lives in the CI_KEYSTORE_B64 + CI_KEYSTORE_PASSWORD
+      # repo secrets so every workflow signs with the same stable key and builds
+      # install over each other. Without the secrets we fall back to a throwaway
+      # keystore with a random one-off password (signature varies per run).
       - name: Set up CI keystore
         env:
           CI_KEYSTORE_B64: ${{ secrets.CI_KEYSTORE_B64 }}
@@ -102,38 +106,45 @@ jobs:
         run: |
           if [ -n "$CI_KEYSTORE_B64" ] && [ -n "$CI_KEYSTORE_PASSWORD" ]; then
             KEYSTORE_PASSWORD="$CI_KEYSTORE_PASSWORD"
-            printf '%s' "$CI_KEYSTORE_B64" | base64 -d > pixelplayer-ci.jks
+            printf '%s' "$CI_KEYSTORE_B64" | base64 -d > meloa-ci.jks
           else
             KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
-            keytool -genkey -v -keystore pixelplayer-ci.jks -alias pixelplayeross-ci-key -keyalg RSA -keysize 4096 -validity 10000 \
+            keytool -genkey -v -keystore meloa-ci.jks -alias meloa-ci-key -keyalg RSA -keysize 4096 -validity 10000 \
               -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" \
-              -dname "CN=PixelPlayer CI Throwaway, OU=Dev, O=PixelPlayer, L=World, S=World, C=US"
+              -dname "CN=Meloa CI Throwaway, OU=Dev, O=Meloa, L=World, S=World, C=US"
           fi
           {
-            echo "storeFile=pixelplayer-ci.jks"
+            echo "storeFile=meloa-ci.jks"
             echo "storePassword=$KEYSTORE_PASSWORD"
-            echo "keyAlias=pixelplayeross-ci-key"
+            echo "keyAlias=meloa-ci-key"
             echo "keyPassword=$KEYSTORE_PASSWORD"
           } > keystore.properties
 
       - name: Build Phone nightly release APKs
-        run: ./gradlew :app:assembleRelease -Ppixelplayer.enableAbiSplits=true
+        env:
+          # Injected at build time, never committed. A run with no secret simply has no key and
+          # Smart Mix parses requests locally.
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: >
+          ./gradlew :app:assembleRelease
+          -Pmeloa.enableAbiSplits=true
+          -PopenrouterApiKey="${OPENROUTER_API_KEY}"
 
       - name: Verify Phone nightly split APKs
         run: |
-          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)
+          BUILD_TOOLS_VERSION="$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)"
           for apk in \
             app/build/outputs/apk/release/app-arm64-v8a-release.apk \
             app/build/outputs/apk/release/app-armeabi-v7a-release.apk
           do
-            "$tools/aapt2" dump badging "$apk" >/dev/null
-            "$tools/apksigner" verify --verbose "$apk"
+            "$ANDROID_HOME/build-tools/$BUILD_TOOLS_VERSION/aapt2" dump badging "$apk" >/dev/null
+            "$ANDROID_HOME/build-tools/$BUILD_TOOLS_VERSION/apksigner" verify --verbose "$apk"
           done
 
       - name: Upload Phone nightly split APK artifacts
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@v7.0.1
         with:
-          name: PixelPlayer-phone-nightly-${{ needs.changes.outputs.short-sha }}
+          name: MeloaMusic-phone-nightly-${{ needs.changes.outputs.short-sha }}
           path: |
             app/build/outputs/apk/release/app-arm64-v8a-release.apk
             app/build/outputs/apk/release/app-armeabi-v7a-release.apk
@@ -144,9 +155,9 @@ jobs:
       # Kept as its own artifact so the APK download stays small, and longer than
       # the APKs because installed nightlies keep crashing after those expire.
       - name: Upload Phone nightly R8 mapping
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@v7.0.1
         with:
-          name: PixelPlayer-phone-nightly-${{ needs.changes.outputs.short-sha }}-mapping
+          name: MeloaMusic-phone-nightly-${{ needs.changes.outputs.short-sha }}-mapping
           path: app/build/outputs/mapping/release/mapping.txt
           if-no-files-found: error
           retention-days: 30

@@ -10,7 +10,7 @@ import androidx.paging.map
 import com.meloa.music.data.database.LibraryQueryBuilder
 import com.meloa.music.data.database.MusicDao
 import com.meloa.music.data.database.FavoritesDao
-import com.meloa.music.data.database.PixelPlayerDatabase
+import com.meloa.music.data.database.MeloaMusicDatabase
 import com.meloa.music.data.database.SongKeysetPagingSource
 import com.meloa.music.data.database.toSong
 import com.meloa.music.data.model.ArtistRef
@@ -62,7 +62,7 @@ class MediaStoreSongRepository @Inject constructor(
     private val favoritesDao: FavoritesDao,
     private val musicDao: MusicDao,
     private val userPreferencesRepository: UserPreferencesRepository,
-    private val database: PixelPlayerDatabase? = null
+    private val database: MeloaMusicDatabase? = null
 ) : SongRepository {
 
     private suspend fun getFavoriteIds(): Set<Long> {

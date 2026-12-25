@@ -15,7 +15,7 @@ import com.meloa.music.data.model.PlayerInfo
 internal object PlayerInfoWidgets {
 
     private val widgets: List<GlanceAppWidget> = listOf(
-        PixelPlayerGlanceWidget(),
+        MeloaMusicGlanceWidget(),
         BarWidget4x1(),
         ControlWidget4x2(),
         GridWidget2x2(),

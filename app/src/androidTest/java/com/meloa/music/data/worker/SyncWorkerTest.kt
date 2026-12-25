@@ -20,7 +20,7 @@ import com.google.common.truth.Truth.assertThat
 import com.meloa.music.data.database.AlbumEntity
 import com.meloa.music.data.database.ArtistEntity
 import com.meloa.music.data.database.MusicDao
-import com.meloa.music.data.database.PixelPlayerDatabase
+import com.meloa.music.data.database.MeloaMusicDatabase
 import com.meloa.music.data.database.SourceType
 import com.meloa.music.data.diagnostics.PerformanceMetrics
 import com.meloa.music.data.preferences.LocalAlbumGroupingSettings
@@ -54,7 +54,7 @@ class SyncWorkerTest {
     )
 
     private lateinit var context: Context
-    private lateinit var database: PixelPlayerDatabase
+    private lateinit var database: MeloaMusicDatabase
     private lateinit var musicDao: MusicDao
     private lateinit var mockContentResolver: android.content.ContentResolver
 
@@ -90,8 +90,8 @@ class SyncWorkerTest {
     @Before
     fun setUp() {
         context = ApplicationProvider.getApplicationContext()
-        database = Room.inMemoryDatabaseBuilder(context, PixelPlayerDatabase::class.java)
-            .addCallback(PixelPlayerDatabase.createRuntimeArtifactsCallback())
+        database = Room.inMemoryDatabaseBuilder(context, MeloaMusicDatabase::class.java)
+            .addCallback(MeloaMusicDatabase.createRuntimeArtifactsCallback())
             .allowMainThreadQueries()
             .build()
         musicDao = database.musicDao()

@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.room.InvalidationTracker
 import com.meloa.music.data.database.GenreSongCountRow
 import com.meloa.music.data.database.MusicDao
-import com.meloa.music.data.database.PixelPlayerDatabase
+import com.meloa.music.data.database.MeloaMusicDatabase
 import com.meloa.music.data.database.SearchHistoryDao
 import com.meloa.music.data.database.SongEntity
 import com.meloa.music.data.database.SongLyricSearchRow
@@ -40,7 +40,7 @@ class MusicRepositoryImplTest {
 
     private lateinit var musicRepository: MusicRepositoryImpl
     private val mockMusicDao: MusicDao = mockk()
-    private val mockDatabase: PixelPlayerDatabase = mockk()
+    private val mockDatabase: MeloaMusicDatabase = mockk()
     private val mockSearchHistoryDao: SearchHistoryDao = mockk(relaxed = true)
     private val mockContext: Context = mockk(relaxed = true)
     private val mockUserPreferencesRepository: UserPreferencesRepository = mockk()

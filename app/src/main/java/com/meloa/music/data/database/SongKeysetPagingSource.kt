@@ -24,7 +24,7 @@ internal sealed interface SongPageKey {
  * - Subscribes to Room's `InvalidationTracker` on `"songs"` so mutations invalidate immediately.
  */
 internal class SongKeysetPagingSource(
-    private val database: PixelPlayerDatabase?,
+    private val database: MeloaMusicDatabase?,
     private val musicDao: MusicDao,
     private val spec: LibraryQueryBuilder.KeysetSortSpec,
     private val allowedParentDirs: List<String>,

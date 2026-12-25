@@ -15,7 +15,7 @@ import androidx.compose.runtime.getValue
 import dagger.hilt.android.AndroidEntryPoint
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
 import com.meloa.music.presentation.components.external.ExternalPlayerOverlay
-import com.meloa.music.ui.theme.PixelPlayerTheme
+import com.meloa.music.ui.theme.MeloaMusicTheme
 import android.content.Intent.EXTRA_STREAM
 import androidx.media3.common.util.UnstableApi
 import com.meloa.music.data.preferences.AppThemeMode
@@ -59,7 +59,7 @@ class ExternalPlayerActivity : ComponentActivity() {
                 AppThemeMode.LIGHT -> false
                 else -> systemDarkTheme
             }
-            PixelPlayerTheme(
+            MeloaMusicTheme(
                 darkTheme = useDarkTheme,
                 themePreset = themePreset,
                 interfaceAppearance = interfaceAppearance

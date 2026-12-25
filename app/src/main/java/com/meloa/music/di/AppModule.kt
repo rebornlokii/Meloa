@@ -17,7 +17,7 @@ import coil.ImageLoader
 import coil.disk.DiskCache
 import coil.memory.MemoryCache
 import com.meloa.music.BuildConfig
-import com.meloa.music.PixelPlayerApplication
+import com.meloa.music.MeloaMusicApplication
 import com.meloa.music.data.database.AlbumArtThemeDao
 import com.meloa.music.data.database.EngagementDao
 import com.meloa.music.data.database.FavoritesDao
@@ -27,7 +27,7 @@ import com.meloa.music.data.database.ListenBrainzDao
 import com.meloa.music.data.database.AudioBookmarkDao
 import com.meloa.music.data.database.MusicDao
 import com.meloa.music.data.database.OfflineTrackDao
-import com.meloa.music.data.database.PixelPlayerDatabase
+import com.meloa.music.data.database.MeloaMusicDatabase
 import com.meloa.music.data.database.PlaybackEventDao
 import com.meloa.music.data.database.SearchHistoryDao
 import com.meloa.music.data.database.TransitionDao
@@ -75,8 +75,8 @@ object AppModule {
 
     @Singleton
     @Provides
-    fun provideApplication(@ApplicationContext app: Context): PixelPlayerApplication {
-        return app as PixelPlayerApplication
+    fun provideApplication(@ApplicationContext app: Context): MeloaMusicApplication {
+        return app as MeloaMusicApplication
     }
 
     @Singleton
@@ -133,13 +133,13 @@ object AppModule {
 
     @Singleton
     @Provides
-    fun providePixelPlayerDatabase(@ApplicationContext context: Context): PixelPlayerDatabase {
+    fun provideMeloaMusicDatabase(@ApplicationContext context: Context): MeloaMusicDatabase {
         val builder = Room.databaseBuilder(
             context.applicationContext,
-            PixelPlayerDatabase::class.java,
-            "pixelplayer_database"
+            MeloaMusicDatabase::class.java,
+            "meloa_database"
         )
-            .addCallback(PixelPlayerDatabase.createRuntimeArtifactsCallback())
+            .addCallback(MeloaMusicDatabase.createRuntimeArtifactsCallback())
             .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
 
         if (BuildConfig.DEBUG) {
@@ -151,85 +151,85 @@ object AppModule {
 
     @Singleton
     @Provides
-    fun provideAlbumArtThemeDao(database: PixelPlayerDatabase): AlbumArtThemeDao {
+    fun provideAlbumArtThemeDao(database: MeloaMusicDatabase): AlbumArtThemeDao {
         return database.albumArtThemeDao()
     }
 
     @Singleton
     @Provides
-    fun provideSearchHistoryDao(database: PixelPlayerDatabase): SearchHistoryDao {
+    fun provideSearchHistoryDao(database: MeloaMusicDatabase): SearchHistoryDao {
         return database.searchHistoryDao()
     }
 
     @Singleton
     @Provides
-    fun provideMusicDao(database: PixelPlayerDatabase): MusicDao {
+    fun provideMusicDao(database: MeloaMusicDatabase): MusicDao {
         return database.musicDao()
     }
 
     @Singleton
     @Provides
-    fun provideTransitionDao(database: PixelPlayerDatabase): TransitionDao {
+    fun provideTransitionDao(database: MeloaMusicDatabase): TransitionDao {
         return database.transitionDao()
     }
 
     @Singleton
     @Provides
-    fun provideEngagementDao(database: PixelPlayerDatabase): EngagementDao {
+    fun provideEngagementDao(database: MeloaMusicDatabase): EngagementDao {
         return database.engagementDao()
     }
 
     @Singleton
     @Provides
-    fun provideFavoritesDao(database: PixelPlayerDatabase): FavoritesDao {
+    fun provideFavoritesDao(database: MeloaMusicDatabase): FavoritesDao {
         return database.favoritesDao()
     }
 
     @Singleton
     @Provides
-    fun provideLyricsDao(database: PixelPlayerDatabase): LyricsDao {
+    fun provideLyricsDao(database: MeloaMusicDatabase): LyricsDao {
         return database.lyricsDao()
     }
 
     @Singleton
     @Provides
-    fun provideLocalPlaylistDao(database: PixelPlayerDatabase): LocalPlaylistDao {
+    fun provideLocalPlaylistDao(database: MeloaMusicDatabase): LocalPlaylistDao {
         return database.localPlaylistDao()
     }
 
     @Singleton
     @Provides
-    fun provideNavidromeDao(database: PixelPlayerDatabase): com.meloa.music.data.database.NavidromeDao {
+    fun provideNavidromeDao(database: MeloaMusicDatabase): com.meloa.music.data.database.NavidromeDao {
         return database.navidromeDao()
     }
     
     @Singleton
     @Provides
-    fun provideJellyfinDao(database: PixelPlayerDatabase): com.meloa.music.data.database.JellyfinDao {
+    fun provideJellyfinDao(database: MeloaMusicDatabase): com.meloa.music.data.database.JellyfinDao {
         return database.jellyfinDao()
     }
 
     @Singleton
     @Provides
-    fun provideListenBrainzDao(database: PixelPlayerDatabase): ListenBrainzDao {
+    fun provideListenBrainzDao(database: MeloaMusicDatabase): ListenBrainzDao {
         return database.listenBrainzDao()
     }
 
     @Singleton
     @Provides
-    fun provideAudioBookmarkDao(database: PixelPlayerDatabase): AudioBookmarkDao {
+    fun provideAudioBookmarkDao(database: MeloaMusicDatabase): AudioBookmarkDao {
         return database.audioBookmarkDao()
     }
 
     @Singleton
     @Provides
-    fun provideOfflineTrackDao(database: PixelPlayerDatabase): OfflineTrackDao {
+    fun provideOfflineTrackDao(database: MeloaMusicDatabase): OfflineTrackDao {
         return database.offlineTrackDao()
     }
 
     @Singleton
     @Provides
-    fun providePlaybackEventDao(database: PixelPlayerDatabase): PlaybackEventDao {
+    fun providePlaybackEventDao(database: MeloaMusicDatabase): PlaybackEventDao {
         return database.playbackEventDao()
     }
 
@@ -313,7 +313,7 @@ object AppModule {
         favoritesDao: FavoritesDao,
         userPreferencesRepository: UserPreferencesRepository,
         musicDao: MusicDao,
-        database: PixelPlayerDatabase
+        database: MeloaMusicDatabase
     ): SongRepository {
         return MediaStoreSongRepository(
             context = context,
@@ -339,7 +339,7 @@ object AppModule {
         playlistPreferencesRepository: PlaylistPreferencesRepository,
         searchHistoryDao: SearchHistoryDao,
         musicDao: MusicDao,
-        database: PixelPlayerDatabase,
+        database: MeloaMusicDatabase,
         lyricsRepository: LyricsRepository,
         songRepository: SongRepository,
         favoritesDao: FavoritesDao,

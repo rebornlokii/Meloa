@@ -59,7 +59,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.meloa.music.R
 import com.meloa.music.presentation.components.ConnectedToggleButtonRow
-import com.meloa.music.ui.theme.LocalPixelPlayerDarkTheme
+import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.random.Random
 import kotlinx.collections.immutable.toImmutableList
@@ -83,7 +83,7 @@ fun ShareCardEditorDialog(content: ShareCardContent, onDismiss: () -> Unit) {
 @Composable
 private fun ShareCardEditor(content: ShareCardContent, onDismiss: () -> Unit) {
     val context = LocalContext.current
-    val appIsDark = LocalPixelPlayerDarkTheme.current
+    val appIsDark = LocalMeloaMusicDarkTheme.current
     var options by remember(content) { mutableStateOf(ShareCardOptions.defaultFor(content, appIsDark)) }
     val artwork by produceState<ShareCardArtwork?>(null, content.subject) {
         value = loadShareCardArtwork(

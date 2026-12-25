@@ -68,7 +68,7 @@ import com.meloa.music.presentation.components.rememberSyncedSliderState
 import com.meloa.music.presentation.viewmodel.ColorSchemePair
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
 import com.meloa.music.presentation.viewmodel.SettingsViewModel
-import com.meloa.music.ui.theme.LocalPixelPlayerDarkTheme
+import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
 import com.meloa.music.ui.theme.generateColorSchemeFromSeed
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -90,7 +90,7 @@ fun PaletteStyleSettingsScreen(
             .map { it.currentSong }
             .distinctUntilChanged()
     }.collectAsStateWithLifecycle(initialValue = initialCurrentSong)
-    val isDarkTheme = LocalPixelPlayerDarkTheme.current
+    val isDarkTheme = LocalMeloaMusicDarkTheme.current
     val albumSchemePair by playerViewModel.currentAlbumArtColorSchemePair.collectAsStateWithLifecycle()
 
     val baseScheme = MaterialTheme.colorScheme

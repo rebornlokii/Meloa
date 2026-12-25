@@ -94,7 +94,7 @@ import com.meloa.music.presentation.viewmodel.PlayerViewModel
 import com.meloa.music.presentation.viewmodel.PlaybackQueueSource
 import com.meloa.music.presentation.viewmodel.StablePlayerState
 import com.meloa.music.presentation.viewmodel.UNKNOWN_GENRE_ID
-import com.meloa.music.ui.theme.LocalPixelPlayerDarkTheme
+import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
 import com.meloa.music.ui.theme.LocalShowScrollbar
 import com.meloa.music.utils.GenreParser
 import com.meloa.music.utils.formatDuration
@@ -189,7 +189,7 @@ fun GenreDetailScreen(
     }
 
     val density = LocalDensity.current
-    val darkMode = LocalPixelPlayerDarkTheme.current
+    val darkMode = LocalMeloaMusicDarkTheme.current
 
     val coroutineScope = rememberCoroutineScope()
     val lazyListState = rememberLazyListState()

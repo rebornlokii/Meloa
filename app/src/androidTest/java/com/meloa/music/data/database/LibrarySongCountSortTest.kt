@@ -17,7 +17,7 @@ import org.junit.runner.RunWith
  */
 @RunWith(AndroidJUnit4::class)
 class LibrarySongCountSortTest {
-    private lateinit var database: PixelPlayerDatabase
+    private lateinit var database: MeloaMusicDatabase
     private val dao get() = database.musicDao()
 
     /** Album and artist id to the number of songs it really has. Titles don't follow the counts. */
@@ -26,8 +26,8 @@ class LibrarySongCountSortTest {
     @Before
     fun setUp() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        database = Room.inMemoryDatabaseBuilder(context, PixelPlayerDatabase::class.java)
-            .addCallback(PixelPlayerDatabase.createRuntimeArtifactsCallback())
+        database = Room.inMemoryDatabaseBuilder(context, MeloaMusicDatabase::class.java)
+            .addCallback(MeloaMusicDatabase.createRuntimeArtifactsCallback())
             .allowMainThreadQueries()
             .build()
         // Stored counts that rank the rows differently from the real ones.

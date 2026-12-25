@@ -93,7 +93,7 @@ import com.meloa.music.presentation.navidrome.subsonicFeatureSummary
 import com.meloa.music.presentation.navidrome.subsonicServerLabel
 import com.meloa.music.presentation.navidrome.toMessage
 import com.meloa.music.ui.theme.RoundedSans
-import com.meloa.music.ui.theme.PixelPlayerTheme
+import com.meloa.music.ui.theme.MeloaMusicTheme
 import com.meloa.music.data.preferences.InterfaceAppearance
 import com.meloa.music.data.preferences.ThemePreferencesRepository
 import dagger.hilt.android.AndroidEntryPoint
@@ -117,7 +117,7 @@ class NavidromeLoginActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val appearance by themePreferencesRepository.interfaceAppearanceFlow.collectAsStateWithLifecycle(initialValue = InterfaceAppearance())
-            PixelPlayerTheme(interfaceAppearance = appearance) {
+            MeloaMusicTheme(interfaceAppearance = appearance) {
                 NavidromeLoginScreen(onClose = { finish() })
             }
         }

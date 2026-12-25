@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import com.meloa.music.ui.theme.PixelPlayerStatusBarStyle
+import com.meloa.music.ui.theme.MeloaMusicStatusBarStyle
 
 @Composable
 fun CollapsibleCommonTopBar(
@@ -59,7 +59,7 @@ fun CollapsibleCommonTopBar(
     val statusBarFallbackColor = backgroundColor.compositeOver(MaterialTheme.colorScheme.surface)
 
     if (syncStatusBarWithContainer) {
-        PixelPlayerStatusBarStyle(color = statusBarFallbackColor)
+        MeloaMusicStatusBarStyle(color = statusBarFallbackColor)
     }
     
     Box(

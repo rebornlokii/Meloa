@@ -51,7 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
 import com.meloa.music.R
 import com.meloa.music.ui.theme.LocalShowScrollbar
-import com.meloa.music.ui.theme.PixelPlayerStatusBarStyle
+import com.meloa.music.ui.theme.MeloaMusicStatusBarStyle
 
 /** How an album or artist screen arranges itself in the current window. */
 internal enum class DetailLayoutMode {
@@ -137,7 +137,7 @@ internal fun TwoPaneDetailLayout(
         Brush.verticalGradient(listOf(colors.primaryContainer.copy(alpha = 0.32f), colors.surface))
     }
 
-    PixelPlayerStatusBarStyle(color = colors.surface)
+    MeloaMusicStatusBarStyle(color = colors.surface)
 
     val isScrollbarEnabled = LocalShowScrollbar.current
     val showScrollBar by remember(isScrollbarEnabled, listState) {

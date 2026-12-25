@@ -20,10 +20,10 @@ class NavidromeAccountsSchemaTest {
     @get:Rule
     val migrationHelper = MigrationTestHelper(
         instrumentation = InstrumentationRegistry.getInstrumentation(),
-        databaseClass = PixelPlayerDatabase::class.java,
+        databaseClass = MeloaMusicDatabase::class.java,
     )
 
-    private var db: PixelPlayerDatabase? = null
+    private var db: MeloaMusicDatabase? = null
 
     @After
     fun tearDown() {
@@ -68,8 +68,8 @@ class NavidromeAccountsSchemaTest {
     @Test
     fun v1RuntimeArtifactsInstallTriggersFtsAndPragmas(): Unit = runBlocking {
         val context: Context = ApplicationProvider.getApplicationContext()
-        val database = Room.inMemoryDatabaseBuilder(context, PixelPlayerDatabase::class.java)
-            .addCallback(PixelPlayerDatabase.createRuntimeArtifactsCallback())
+        val database = Room.inMemoryDatabaseBuilder(context, MeloaMusicDatabase::class.java)
+            .addCallback(MeloaMusicDatabase.createRuntimeArtifactsCallback())
             .build()
         db = database
 

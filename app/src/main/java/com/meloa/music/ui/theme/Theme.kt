@@ -34,8 +34,8 @@ import com.meloa.music.data.preferences.ThemePreset
 import com.meloa.music.presentation.viewmodel.ColorSchemePair
 import androidx.core.graphics.ColorUtils
 
-val LocalPixelPlayerDarkTheme = staticCompositionLocalOf { false }
-val LocalPixelPlayerAmoledTheme = staticCompositionLocalOf { false }
+val LocalMeloaMusicDarkTheme = staticCompositionLocalOf { false }
+val LocalMeloaMusicAmoledTheme = staticCompositionLocalOf { false }
 val LocalShowScrollbar = staticCompositionLocalOf { true }
 internal val LocalUseSystemFont = staticCompositionLocalOf { false }
 
@@ -47,7 +47,7 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
 
 @Suppress("DEPRECATION")
 @Composable
-fun PixelPlayerStatusBarStyle(
+fun MeloaMusicStatusBarStyle(
     color: Color,
     useDarkIcons: Boolean = ColorUtils.calculateLuminance(color.toArgb()) > 0.55,
     navigationColor: Color? = null,
@@ -86,31 +86,31 @@ fun PixelPlayerStatusBarStyle(
 }
 
 val DarkColorScheme = darkColorScheme(
-    primary = PixelPlayerPurplePrimary,
-    secondary = PixelPlayerPink,
-    tertiary = PixelPlayerOrange,
-    background = PixelPlayerPurpleDark,
-    surface = PixelPlayerSurface,
-    onPrimary = PixelPlayerWhite,
-    onSecondary = PixelPlayerWhite,
-    onTertiary = PixelPlayerWhite,
-    onBackground = PixelPlayerWhite,
-    onSurface = PixelPlayerLightPurple,
+    primary = MeloaMusicPurplePrimary,
+    secondary = MeloaMusicPink,
+    tertiary = MeloaMusicOrange,
+    background = MeloaMusicPurpleDark,
+    surface = MeloaMusicSurface,
+    onPrimary = MeloaMusicWhite,
+    onSecondary = MeloaMusicWhite,
+    onTertiary = MeloaMusicWhite,
+    onBackground = MeloaMusicWhite,
+    onSurface = MeloaMusicLightPurple,
     error = Color(0xFFFF5252),
-    onError = PixelPlayerWhite
+    onError = MeloaMusicWhite
 )
 
 val LightColorScheme = lightColorScheme(
     primary = LightPrimary,
-    onPrimary = PixelPlayerWhite,
+    onPrimary = MeloaMusicWhite,
     primaryContainer = LightPrimaryContainer,
     onPrimaryContainer = LightOnPrimaryContainer,
-    secondary = PixelPlayerPink,
-    onSecondary = PixelPlayerWhite,
-    secondaryContainer = PixelPlayerPink.copy(alpha = 0.15f),
-    onSecondaryContainer = PixelPlayerPink.copy(alpha = 0.85f),
-    tertiary = PixelPlayerOrange,
-    onTertiary = PixelPlayerBlack,
+    secondary = MeloaMusicPink,
+    onSecondary = MeloaMusicWhite,
+    secondaryContainer = MeloaMusicPink.copy(alpha = 0.15f),
+    onSecondaryContainer = MeloaMusicPink.copy(alpha = 0.85f),
+    tertiary = MeloaMusicOrange,
+    onTertiary = MeloaMusicBlack,
     background = LightBackground,
     onBackground = LightOnSurface,
     surface = LightSurface,
@@ -121,7 +121,7 @@ val LightColorScheme = lightColorScheme(
     outlineVariant = LightOutline.copy(alpha = 0.6f),
     surfaceTint = LightPrimary,
     error = Color(0xFFD32F2F),
-    onError = PixelPlayerWhite
+    onError = MeloaMusicWhite
 )
 
 fun isAmoledThemePreset(preset: String): Boolean = preset == ThemePreset.AMOLED
@@ -166,7 +166,7 @@ fun getAmoledColorScheme(
 }
 
 @Composable
-fun PixelPlayerTheme(
+fun MeloaMusicTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     colorSchemePairOverride: ColorSchemePair? = null,
     themePreset: String = ThemePreset.DEFAULT,
@@ -193,7 +193,7 @@ fun PixelPlayerTheme(
         else -> LightColorScheme
     }
 
-    PixelPlayerStatusBarStyle(
+    MeloaMusicStatusBarStyle(
         color = finalColorScheme.background,
         navigationColor = finalColorScheme.background
     )
@@ -216,8 +216,8 @@ fun PixelPlayerTheme(
     CompositionLocalProvider(
         LocalDensity provides interfaceDensity,
         LocalUseSystemFont provides interfaceAppearance.useSystemFont,
-        LocalPixelPlayerDarkTheme provides (darkTheme || isAmoled),
-        LocalPixelPlayerAmoledTheme provides isAmoled
+        LocalMeloaMusicDarkTheme provides (darkTheme || isAmoled),
+        LocalMeloaMusicAmoledTheme provides isAmoled
     ) {
         MaterialTheme(
             colorScheme = finalColorScheme,

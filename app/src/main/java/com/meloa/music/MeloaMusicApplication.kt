@@ -40,7 +40,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 @HiltAndroidApp
-class PixelPlayerApplication : Application(), ImageLoaderFactory, Configuration.Provider {
+class MeloaMusicApplication : Application(), ImageLoaderFactory, Configuration.Provider {
 
     @Inject
     lateinit var workerFactory: dagger.Lazy<HiltWorkerFactory>
@@ -93,7 +93,7 @@ class PixelPlayerApplication : Application(), ImageLoaderFactory, Configuration.
     private var processStartedBeforeDeferredInit = false
 
     companion object {
-        const val NOTIFICATION_CHANNEL_ID = "pixelplayer_music_channel"
+        const val NOTIFICATION_CHANNEL_ID = "meloa_music_channel"
     }
 
     private val appLifecycleObserver = object : DefaultLifecycleObserver {

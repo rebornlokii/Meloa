@@ -80,10 +80,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
-import com.meloa.music.ui.theme.LocalPixelPlayerDarkTheme
+import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
 import com.meloa.music.ui.theme.RoundedSans
 import com.meloa.music.ui.theme.LocalShowScrollbar
-import com.meloa.music.ui.theme.PixelPlayerStatusBarStyle
+import com.meloa.music.ui.theme.MeloaMusicStatusBarStyle
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.media3.common.util.UnstableApi
 import androidx.navigation.NavController
@@ -187,7 +187,7 @@ fun ArtistDetailScreen(
     val layoutMode = rememberDetailLayoutMode()
     val columnSidePadding = detailColumnSidePadding(layoutMode, configuration.screenWidthDp.dp)
     val isTwoPane = layoutMode == DetailLayoutMode.TwoPane
-    val isDarkTheme = LocalPixelPlayerDarkTheme.current
+    val isDarkTheme = LocalMeloaMusicDarkTheme.current
     val baseColorScheme = MaterialTheme.colorScheme
 
     val artistColorSchemePair by viewModel.artistColorScheme.collectAsStateWithLifecycle()
@@ -1172,7 +1172,7 @@ private fun ArtistTopBar(
 ) {
     val surfaceColor = MaterialTheme.colorScheme.surface
     val statusBarColor =
-        if (LocalPixelPlayerDarkTheme.current) Color.Black.copy(alpha = 0.6f)
+        if (LocalMeloaMusicDarkTheme.current) Color.Black.copy(alpha = 0.6f)
         else Color.White.copy(alpha = 0.4f)
     val solidAlpha = (collapseFraction * 2f).coerceIn(0f, 1f)
     val statusBarBrush = remember(statusBarColor) {
@@ -1185,7 +1185,7 @@ private fun ArtistTopBar(
         lerpColor(expandedStatusBarFallback, surfaceColor, solidAlpha)
     }
 
-    PixelPlayerStatusBarStyle(color = fallbackStatusBarColor)
+    MeloaMusicStatusBarStyle(color = fallbackStatusBarColor)
 
     Box(
         modifier = Modifier

@@ -138,7 +138,7 @@ fun ShapeGachaLogo(
             }
     ) {
         Icon(
-            painter = painterResource(R.drawable.pixelplayer_base_monochrome),
+            painter = painterResource(R.drawable.meloa_base_monochrome),
             contentDescription = null,
             tint = content,
             modifier = Modifier

@@ -164,7 +164,7 @@ fun buildIconExportFileName(
 fun renderMaterial3IconBitmap(
     context: Context,
     spec: IconExportSpec,
-    @DrawableRes drawableRes: Int = R.drawable.pixelplayer_base_monochrome,
+    @DrawableRes drawableRes: Int = R.drawable.meloa_base_monochrome,
 ): Bitmap {
     require(spec.sizePx > 0) { "Icon export size must be positive: ${spec.sizePx}" }
 

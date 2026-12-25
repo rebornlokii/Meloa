@@ -1,22 +1,21 @@
-# Contributing to PixelPlayer
+# Contributing to Meloa Music
 
-Thanks for your interest in improving PixelPlayer! This guide covers the
-conventions that aren't obvious from the code alone. Target `master`. There is one
-public FOSS edition, with no proprietary SDKs. Keep `com.meloa.music` as the
-release application ID. The Kotlin namespace and Room schema paths are unchanged
-from PixelPlayerOSS.
+Thanks for your interest in improving Meloa Music! This guide covers the
+conventions that aren't obvious from the code alone. For a deeper architectural
+overview, see [CLAUDE.md](CLAUDE.md) (written for AI assistants but accurate for
+humans too).
 
 ## Getting started
 
 ```sh
-git clone https://github.com/PixelPlayerHQ/PixelPlayer.git
-cd PixelPlayer
+git clone https://github.com/rebornlokii/Meloa.git
+cd Meloa
 
 # Universal debug APK for local installation
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:assembleDebug -Ppixelplayer.enableAbiSplits=false
+JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:assembleDebug -Pmeloa.enableAbiSplits=false
 ```
 
-Requirements: **JDK 21**, Android **compile SDK 37.1, target SDK 37**, min SDK 30 (Android 11+).
+Requirements: **JDK 21**, Android **compile/target SDK 37**, min SDK 30 (Android 11+).
 Kotlin code style is `official`.
 
 ## Local checks before opening a PR

@@ -98,7 +98,7 @@ import com.meloa.music.data.stats.RecapPeriod
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
 import com.meloa.music.presentation.viewmodel.RecapMixSaveResult
 import com.meloa.music.presentation.viewmodel.RecapViewModel
-import com.meloa.music.ui.theme.LocalPixelPlayerDarkTheme
+import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
 import com.meloa.music.ui.theme.ShapeCache
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.roundToInt
@@ -167,7 +167,7 @@ fun RecapScreen(
                     Toast.makeText(context, result.message(resources), Toast.LENGTH_SHORT).show()
                 }
             }
-            val isDark = LocalPixelPlayerDarkTheme.current
+            val isDark = LocalMeloaMusicDarkTheme.current
             val artworkColors = state.model.artworkScheme?.let { if (isDark) it.dark else it.light }
             MaterialTheme(colorScheme = artworkColors ?: MaterialTheme.colorScheme) {
                 RecapStory(

@@ -20,7 +20,7 @@ import com.google.common.truth.Truth.assertWithMessage
 import com.meloa.music.data.database.AlbumEntity
 import com.meloa.music.data.database.ArtistEntity
 import com.meloa.music.data.database.MusicDao
-import com.meloa.music.data.database.PixelPlayerDatabase
+import com.meloa.music.data.database.MeloaMusicDatabase
 import com.meloa.music.data.database.SongEntity
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -46,7 +46,7 @@ import java.util.concurrent.TimeUnit
 class MusicServiceWorkflowTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private lateinit var database: PixelPlayerDatabase
+    private lateinit var database: MeloaMusicDatabase
     private lateinit var musicDao: MusicDao
     private lateinit var controller: MediaController
     private lateinit var wavFile: File
@@ -66,10 +66,10 @@ class MusicServiceWorkflowTest {
         // MusicService will still exercise its real production Hilt graph and DAO.
         database = Room.databaseBuilder(
             context.applicationContext,
-            PixelPlayerDatabase::class.java,
+            MeloaMusicDatabase::class.java,
             DATABASE_NAME,
         )
-            .addCallback(PixelPlayerDatabase.createRuntimeArtifactsCallback())
+            .addCallback(MeloaMusicDatabase.createRuntimeArtifactsCallback())
             .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
             .fallbackToDestructiveMigration(dropAllTables = true)
             .build()
@@ -348,7 +348,7 @@ class MusicServiceWorkflowTest {
     }
 
     private companion object {
-        const val DATABASE_NAME = "pixelplayer_database"
+        const val DATABASE_NAME = "meloa_database"
         const val CONNECT_TIMEOUT_SECONDS = 15L
         const val COMMAND_TIMEOUT_SECONDS = 10L
         const val TEST_ARTIST_ID = -9_000_000_000_000_001L

@@ -16,7 +16,7 @@ class LibraryQueryPlanTest {
     @get:Rule
     val migrationHelper = MigrationTestHelper(
         instrumentation = InstrumentationRegistry.getInstrumentation(),
-        databaseClass = PixelPlayerDatabase::class.java,
+        databaseClass = MeloaMusicDatabase::class.java,
     )
 
     @Test

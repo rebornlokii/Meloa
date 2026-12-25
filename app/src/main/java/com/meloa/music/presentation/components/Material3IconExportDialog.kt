@@ -366,7 +366,7 @@ private fun IconPreviewStage(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.pixelplayer_base_monochrome),
+                    painter = painterResource(R.drawable.meloa_base_monochrome),
                     contentDescription = stringResource(R.string.cd_about_icon_export_preview),
                     tint = animatedForeground,
                     modifier = Modifier.fillMaxSize(glyphFraction),

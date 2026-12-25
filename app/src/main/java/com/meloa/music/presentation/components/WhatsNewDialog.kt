@@ -327,7 +327,7 @@ internal fun WhatsNewDialog(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            Icon(painterResource(R.drawable.pixelplayer_base_monochrome), null, Modifier.size(24.dp))
+                            Icon(painterResource(R.drawable.meloa_base_monochrome), null, Modifier.size(24.dp))
                             AnimatedContent(
                                 targetState = showHistory,
                                 modifier = Modifier.weight(1f),

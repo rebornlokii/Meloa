@@ -154,8 +154,8 @@ import com.meloa.music.presentation.components.WhatsNewDialog
 import com.meloa.music.presentation.screens.SetupScreen
 import com.meloa.music.presentation.viewmodel.MainViewModel
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
-import com.meloa.music.presentation.splash.PixelPlayerSplash
-import com.meloa.music.ui.theme.PixelPlayerTheme
+import com.meloa.music.presentation.splash.MeloaMusicSplash
+import com.meloa.music.ui.theme.MeloaMusicTheme
 import com.meloa.music.ui.theme.resolveAppWideNowPlayingColorSchemePair
 import com.meloa.music.ui.theme.LocalShowScrollbar
 import com.meloa.music.utils.AppLocaleManager
@@ -233,7 +233,7 @@ class MainActivity : ComponentActivity() {
     private val _pendingShuffleAll = kotlinx.coroutines.flow.MutableStateFlow(false)
     private val _pendingUpdatesNavigation = kotlinx.coroutines.flow.MutableStateFlow(false)
 
-    /** Flips when the system splash view is removed; PixelPlayerSplash starts animating then. */
+    /** Flips when the system splash view is removed; MeloaMusicSplash starts animating then. */
     private val systemSplashGone = mutableStateOf(false)
 
     private val requestAllFilesAccessLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { _ ->
@@ -297,7 +297,7 @@ class MainActivity : ComponentActivity() {
             !isBenchmarkMode &&
             Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
         if (playAnimatedSplash) {
-            // PixelPlayerSplash's first frame is the system splash's last one, so the system view
+            // MeloaMusicSplash's first frame is the system splash's last one, so the system view
             // only needs a short fade to cover device-specific icon rendering differences.
             splashScreen.setOnExitAnimationListener { provider ->
                 provider.view.animate()
@@ -414,7 +414,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            PixelPlayerTheme(
+            MeloaMusicTheme(
                 darkTheme = useDarkTheme,
                 colorSchemePairOverride = appWideNowPlayingScheme,
                 themePreset = themePreset,
@@ -498,7 +498,7 @@ class MainActivity : ComponentActivity() {
                     }
 
                     if (showAnimatedSplash) {
-                        PixelPlayerSplash(
+                        MeloaMusicSplash(
                             systemSplashGone = systemSplashGone.value,
                             onFinished = { showAnimatedSplash = false }
                         )

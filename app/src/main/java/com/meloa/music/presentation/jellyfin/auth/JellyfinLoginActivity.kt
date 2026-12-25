@@ -82,7 +82,7 @@ import com.meloa.music.presentation.components.CloudLibraryPickerItem
 import com.meloa.music.presentation.components.CloudLibraryPickerSheet
 import com.meloa.music.presentation.components.ExpressiveBackButton
 import com.meloa.music.ui.theme.RoundedSans
-import com.meloa.music.ui.theme.PixelPlayerTheme
+import com.meloa.music.ui.theme.MeloaMusicTheme
 import com.meloa.music.data.preferences.InterfaceAppearance
 import com.meloa.music.data.preferences.ThemePreferencesRepository
 import dagger.hilt.android.AndroidEntryPoint
@@ -104,7 +104,7 @@ class JellyfinLoginActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val appearance by themePreferencesRepository.interfaceAppearanceFlow.collectAsStateWithLifecycle(initialValue = InterfaceAppearance())
-            PixelPlayerTheme(interfaceAppearance = appearance) {
+            MeloaMusicTheme(interfaceAppearance = appearance) {
                 JellyfinLoginScreen(onClose = { finish() })
             }
         }

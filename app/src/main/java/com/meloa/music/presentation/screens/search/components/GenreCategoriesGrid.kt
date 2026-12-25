@@ -61,7 +61,7 @@ import com.meloa.music.presentation.components.getNavigationBarHeight
 import com.meloa.music.presentation.components.resolveNavBarOccupiedHeight
 import com.meloa.music.presentation.utils.GenreIconProvider
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
-import com.meloa.music.ui.theme.LocalPixelPlayerDarkTheme
+import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
 import com.meloa.music.utils.formatSongCount
 import androidx.compose.ui.res.stringResource
 import com.meloa.music.R
@@ -208,7 +208,7 @@ private fun GenreCard(
     onSelectionToggle: () -> Unit,
     showSongCount: Boolean
 ) {
-    val isDark = LocalPixelPlayerDarkTheme.current
+    val isDark = LocalMeloaMusicDarkTheme.current
     val themeColor = remember(genre, isDark) {
         com.meloa.music.ui.theme.GenreThemeUtils.getGenreThemeColor(
             genre = genre,
