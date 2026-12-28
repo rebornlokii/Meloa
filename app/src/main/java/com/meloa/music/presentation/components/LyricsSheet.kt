@@ -332,9 +332,6 @@ fun LyricsSheet(
         (lyrics?.synced?.let { LyricsUtils.syncedLinesWithInstrumentalBreaks(it) } ?: emptyList())
             .toImmutableList()
     }
-    // Index of the last line that has sung text; trailing blank lines after it are end-time
-    // boundaries only and are not rendered as bubbles.
-    val lastNonBlankLineIndex = syncedLines.indexOfLast { it.line.isNotBlank() }
     val isPlaying by remember(stablePlayerState) { derivedStateOf { stablePlayerState.isPlaying } }
     val currentSong by remember(stablePlayerState) { derivedStateOf { stablePlayerState.currentSong } }
 
@@ -1333,6 +1330,9 @@ fun SyncedLyricsList(
     val hasWordTimings = remember(lines) {
         lines.any { !it.words.isNullOrEmpty() || !it.background?.words.isNullOrEmpty() }
     }
+    // Index of the last line that has sung text; trailing blank lines after it are end-time
+    // boundaries only and are not rendered as bubbles or scrolled onto.
+    val lastNonBlankLineIndex = lines.indexOfLast { it.line.isNotBlank() }
     val interpolatedPosition = rememberInterpolatedPlaybackPosition(
         sampledPosition = sampledPlaybackPosition,
         isPlaying = isPlaying && hasWordTimings,
