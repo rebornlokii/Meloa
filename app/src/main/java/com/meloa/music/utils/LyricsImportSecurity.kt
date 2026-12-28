@@ -129,7 +129,7 @@ object LyricsImportSecurity {
         }
 
         val parsed = LyricsUtils.parseLyrics(sanitized)
-        if (parsed.synced.isNullOrEmpty()) {
+        if (parsed.synced.isNullOrEmpty() && !parsed.isInstrumental) {
             return LyricsImportValidationResult.Invalid(LyricsImportFailureReason.INVALID_LYRICS_CONTENT)
         }
 

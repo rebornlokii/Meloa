@@ -332,6 +332,9 @@ fun LyricsSheet(
         (lyrics?.synced?.let { LyricsUtils.syncedLinesWithInstrumentalBreaks(it) } ?: emptyList())
             .toImmutableList()
     }
+    // Index of the last line that has sung text; trailing blank lines after it are end-time
+    // boundaries only and are not rendered as bubbles.
+    val lastNonBlankLineIndex = syncedLines.lastIndexOf { it.line.isNotBlank() }
     val isPlaying by remember(stablePlayerState) { derivedStateOf { stablePlayerState.isPlaying } }
     val currentSong by remember(stablePlayerState) { derivedStateOf { stablePlayerState.currentSong } }
 
@@ -618,7 +621,7 @@ fun LyricsSheet(
         }
     }
 
-    if (showSaveLyricsDialog && lyrics != null && currentSong != null) {
+    if (showSaveLyricsDialog && lyrics != null && currentSong != null && !lyricsIsInstrumental) {
         val hasSynced = !lyrics?.synced.isNullOrEmpty()
         val hasPlain = !lyrics?.plain.isNullOrEmpty()
         
@@ -1483,6 +1486,8 @@ fun SyncedLyricsList(
                         }
                     } else Modifier
 
+                    val isTrailingBlank = line.line.isBlank() && index > lastNonBlankLineIndex
+
                     // A line that only holds backing vocals (after an instrumental marker, or a TTML
                     // paragraph sung entirely in the background) shows them instead of the bubbles.
                     if (line.line.isNotBlank() || showsBackgroundOnly) {
@@ -1517,6 +1522,9 @@ fun SyncedLyricsList(
                             onLongClickLabel = lineLongClickLabel,
                             onClick = { onLineClick(line) }
                         )
+                    } else if (isTrailingBlank) {
+                        // Trailing blank line: end-time boundary only, no bubble rendered.
+                        Spacer(modifier = Modifier.height(0.dp))
                     } else {
                         BubblesLine(
                             positionFlow = playbackPositionFlow,

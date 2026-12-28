@@ -135,7 +135,7 @@ fun LyricsMoreBottomSheet(
                     color = accentColor,
                     style = MaterialTheme.typography.bodyLargeEmphasized
                 )
-                if (lyrics != null) {
+                if (lyrics != null && !lyrics.isInstrumental) {
                     ListItem(
                         content = { Text(stringResource(R.string.save_lyrics_dialog_title).substringBefore("?")) },
                         leadingContent = {

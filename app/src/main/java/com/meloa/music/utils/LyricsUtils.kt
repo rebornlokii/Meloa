@@ -844,11 +844,16 @@ object LyricsUtils {
         val result = mutableListOf<SyncedLine>()
         var gapStart: Long? = null
         var lastVocalEnd: Long? = null
+        // Trailing blanks after the last sung line are kept as end-time boundaries for the
+        // last vocal line (see resolveLineEndTimesMs). They are not rendered as bubbles in
+        // LyricsSheet (suppressed as trailing blanks).
+        val trailingBlanks = mutableListOf<SyncedLine>()
 
         for (line in lines) {
             if (line.line.isBlank() && line.background == null) {
                 // An explicit blank timestamp: a possible instrumental break.
                 if (gapStart == null) gapStart = line.time.toLong()
+                trailingBlanks.add(line)
                 continue
             }
 
@@ -861,12 +866,13 @@ object LyricsUtils {
                 }
             }
             gapStart = null
+            trailingBlanks.clear()
 
             result.add(line)
             lastVocalEnd = vocalEndMs(line)
         }
 
-        // Trailing blanks after the last sung line are intentionally omitted.
+        result.addAll(trailingBlanks)
         return result
     }
 
