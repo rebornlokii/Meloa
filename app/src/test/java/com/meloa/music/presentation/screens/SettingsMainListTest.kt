@@ -47,9 +47,9 @@ class SettingsMainListTest {
     )
 
     @Test
-    fun `main list ends with updates followed by about`() {
+    fun `main list ends with accounts followed by about`() {
         assertEquals(MainSettingsEntry.Category(SettingsCategory.ABOUT), mainSettingsEntries.last())
-        assertEquals(MainSettingsEntry.Destination.UPDATES, mainSettingsEntries[mainSettingsEntries.lastIndex - 1])
+        assertEquals(MainSettingsEntry.Destination.ACCOUNTS, mainSettingsEntries[mainSettingsEntries.lastIndex - 1])
     }
 
     @Test
@@ -161,7 +161,6 @@ class SettingsMainListTest {
         assertEquals(Screen.LyricsSettings.createRoute(), MainSettingsEntry.Destination.LYRICS.route)
         assertEquals(Screen.CloudDownloads.route, MainSettingsEntry.Destination.DOWNLOADS.route)
         assertEquals(Screen.Accounts.createRoute(), MainSettingsEntry.Destination.ACCOUNTS.route)
-        assertEquals(Screen.Updates.route, MainSettingsEntry.Destination.UPDATES.route)
     }
 
     private fun ColorScheme.containerPairs(): Set<Pair<Color, Color>> = setOf(

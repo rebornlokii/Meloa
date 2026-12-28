@@ -67,7 +67,14 @@ class TransitionQueueEditTest {
             every { isCrossfadeEnabledFlow } returns flowOf(true)
             every { smartCrossfadeEnabledFlow } returns flowOf(false)
         }
-        return TransitionController(engine, transitions, preferences, mockk(relaxed = true)).also {
+        return TransitionController(
+            engine,
+            transitions,
+            preferences,
+            mockk(relaxed = true),
+            MixPlaybackState(),
+            mockk(relaxed = true),
+        ).also {
             it.initialize()
             listener.captured.onMediaItemTransition(playing, Player.MEDIA_ITEM_TRANSITION_REASON_AUTO)
             advanceTimeBy(2_000)

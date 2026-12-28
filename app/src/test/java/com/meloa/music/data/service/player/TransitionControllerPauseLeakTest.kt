@@ -71,6 +71,8 @@ class TransitionControllerPauseLeakTest {
             transitionRepository = transitionRepository,
             userPreferencesRepository = userPreferencesRepository,
             trackBpmRepository = trackBpmRepository,
+            mixPlaybackState = MixPlaybackState(),
+            transitionAnalyzer = mockk(relaxed = true),
         )
         controller.initialize()
 
