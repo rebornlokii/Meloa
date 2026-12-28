@@ -54,7 +54,7 @@ class ControlWidget4x2 : GlanceAppWidget() {
         playerInfo: PlayerInfo,
         context: Context
     ) {
-        val title = playerInfo.songTitle.ifEmpty { "PixelPlayer" }
+        val title = playerInfo.songTitle.ifEmpty { "Meloa Music" }
         val artist = playerInfo.artistName.ifEmpty { context.getString(R.string.widget_tap_to_open) }
         val isPlaying = playerInfo.isPlaying
         val isShuffleEnabled = playerInfo.isShuffleEnabled

@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 
 private val SONG_SEARCH_QUERY_TOKEN_REGEX = Regex("""[\p{L}\p{N}]+""")
-private const val EMPTY_SONG_SEARCH_MATCH_QUERY = "pixelplayeremptyquery*"
+private const val EMPTY_SONG_SEARCH_MATCH_QUERY = "meloaemptyquery*"
 private const val SONG_SEARCH_LIKE_PREDICATE = """
     (title LIKE '%' || :query || '%' OR artist_name LIKE '%' || :query || '%'
      OR songs.id IN (

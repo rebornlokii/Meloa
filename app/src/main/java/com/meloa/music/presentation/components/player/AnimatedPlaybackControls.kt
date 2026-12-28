@@ -65,7 +65,8 @@ fun AnimatedPlaybackControls(
     onNext: () -> Unit,
     modifier: Modifier = Modifier,
     height: Dp = 90.dp,
-    playPauseWeight: Float = 1.25f,
+    baseWeight: Float = 1f,
+    playPauseBaseWeight: Float = baseWeight,
     expansionWeight: Float = 1.1f,
     compressionWeight: Float = 0.65f,
     pressAnimationSpec: AnimationSpec<Float>,
@@ -147,12 +148,14 @@ fun AnimatedPlaybackControls(
     }
 
     fun weightFor(button: PlaybackButtonType): Float {
-        val restWeight = if (button == PlaybackButtonType.PLAY_PAUSE) playPauseWeight else 1f
-        return when (squeeze.button) {
-            null -> restWeight
-            button -> restWeight * expansionWeight
-            else -> restWeight * compressionWeight
+        val restingWeight =
+            if (button == PlaybackButtonType.PLAY_PAUSE) playPauseBaseWeight else baseWeight
+        val scale = when (squeeze.button) {
+            null -> 1f
+            button -> expansionWeight / baseWeight.coerceAtLeast(0.01f)
+            else -> compressionWeight / baseWeight.coerceAtLeast(0.01f)
         }
+        return restingWeight * scale
     }
 
     val prevWeight = animateFloatAsState(

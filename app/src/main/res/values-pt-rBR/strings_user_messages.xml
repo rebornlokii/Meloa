@@ -38,12 +38,12 @@
     <string name="restore_progress_done">Restauração concluída</string>
     <string name="backup_error_unreadable">O arquivo de backup está vazio ou não pode ser aberto.</string>
     <string name="backup_error_too_large">O arquivo de backup é grande demais para ser restaurado com segurança.</string>
-    <string name="backup_error_not_a_backup">Este arquivo não é um backup do PixelPlayer.</string>
+    <string name="backup_error_not_a_backup">Este arquivo não é um backup do Meloa.</string>
     <string name="backup_error_damaged">O arquivo de backup está danificado.</string>
     <string name="backup_error_too_old">Este backup é de uma versão que não é mais compatível.</string>
     <string name="backup_error_write">Não foi possível salvar o backup. Verifique o espaço livre e tente de novo.</string>
     <string name="backup_warning_extension">O nome do arquivo não termina em .pxpl, então talvez não seja um backup.</string>
-    <string name="backup_warning_unknown_files">O backup contém arquivos que o PixelPlayer não conhece. Eles são ignorados.</string>
+    <string name="backup_warning_unknown_files">O backup contém arquivos que o Meloa não conhece. Eles são ignorados.</string>
     <string name="backup_warning_newer_version">Este backup é de uma versão mais recente. Alguns dados podem não ser restaurados.</string>
     <string name="backup_warning_date">A data deste backup parece incorreta.</string>
     <string name="backup_warning_unknown_section">O backup tem uma seção que esta versão não conhece. Ela é ignorada.</string>

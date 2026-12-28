@@ -31,8 +31,8 @@
 
     <string name="about_role_foss_maintainer">Správca otvorenej verzie</string>
     <string name="about_role_original_maintainer">Autor / správca neotvorenej verzie</string>
-    <string name="about_maintainer_foss_detail">Spravuje PixelPlayer. GitHub a Telegram: @lostf1sh.</string>
-    <string name="about_maintainer_original_detail">Autor a správca pôvodnej neotvorenej verzie PixelPlayera v službe Google Play.</string>
+    <string name="about_maintainer_foss_detail">Spravuje Meloa. GitHub a Telegram: @lostf1sh.</string>
+    <string name="about_maintainer_original_detail">Autor a správca pôvodnej neotvorenej verzie Meloaa v službe Google Play.</string>
     <string name="about_badge_original_app">Pôvodná aplikácia</string>
 
     <string name="storage_internal">Interné úložisko</string>
@@ -40,7 +40,7 @@
     <string name="storage_usb_numbered">Úložisko USB %1$d</string>
     <string name="file_explorer_preparing">Pripravujú sa priečinky…</string>
     <string name="file_explorer_loading">Načítavajú sa priečinky…</string>
-    <string name="file_explorer_preparing_hint">Môže to chvíľu trvať, kým PixelPlayer prehľadá dostupné podpriečinky.</string>
+    <string name="file_explorer_preparing_hint">Môže to chvíľu trvať, kým Meloa prehľadá dostupné podpriečinky.</string>
     <string name="file_explorer_song_count_over_99">99+ skladieb</string>
 
     <string name="lyrics_import_success">Text skladby bol importovaný</string>

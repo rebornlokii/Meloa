@@ -7,7 +7,7 @@
     <string name="share_card_cd_save">Galeriye kaydet</string>
     <string name="share_card_cd_share">Görseli paylaş</string>
     <string name="share_card_chooser_title">Kartı paylaş</string>
-    <string name="share_card_saved">Pictures/PixelPlayer konumuna kaydedildi</string>
+    <string name="share_card_saved">Pictures/Meloa Music konumuna kaydedildi</string>
     <string name="share_card_save_failed">Görsel kaydedilemedi</string>
     <string name="share_card_share_failed">Görsel paylaşılamadı</string>
     <string name="share_card_preview_description">Paylaşılacak kartın önizlemesi</string>
@@ -24,6 +24,7 @@
     <string name="share_card_theme_polaroid">Polaroid</string>
     <string name="share_card_theme_block">Renk Bloğu</string>
     <string name="share_card_theme_receipt">Fiş</string>
+    <string name="share_card_style_classic">Klasik</string>
     <string name="share_card_now_playing">Şimdi çalıyor</string>
     <string name="share_card_song_pick">Bunu dinle</string>
     <string name="share_card_my_listening">Dinlemelerim</string>

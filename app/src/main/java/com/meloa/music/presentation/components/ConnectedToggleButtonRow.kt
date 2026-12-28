@@ -4,7 +4,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
@@ -30,6 +34,8 @@ fun ConnectedToggleButtonRow(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    showCheck: Boolean = true,
+    contentPadding: PaddingValues = PaddingValues(horizontal = 12.dp),
 ) {
     Row(
         modifier = modifier,
@@ -44,7 +50,12 @@ fun ConnectedToggleButtonRow(
                     .weight(1f)
                     .height(48.dp)
                     .semantics { role = Role.RadioButton },
-                contentPadding = PaddingValues(horizontal = 12.dp),
+                contentPadding = contentPadding,
+                icon = if (selected && showCheck) {
+                    { Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(18.dp)) }
+                } else {
+                    null
+                },
                 shapes = when (index) {
                     0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
                     labels.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()

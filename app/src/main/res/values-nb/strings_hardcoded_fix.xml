@@ -29,8 +29,8 @@
 
     <string name="about_role_foss_maintainer">Vedlikeholder av FOSS-utgaven</string>
     <string name="about_role_original_maintainer">Skaper / vedlikeholder av ikke-FOSS-utgaven</string>
-    <string name="about_maintainer_foss_detail">Vedlikeholder PixelPlayer. GitHub og Telegram: @lostf1sh.</string>
-    <string name="about_maintainer_original_detail">Skaper og vedlikeholder av den opprinnelige PixelPlayer-utgaven på Google Play (ikke-FOSS).</string>
+    <string name="about_maintainer_foss_detail">Vedlikeholder Meloa. GitHub og Telegram: @lostf1sh.</string>
+    <string name="about_maintainer_original_detail">Skaper og vedlikeholder av den opprinnelige Meloa-utgaven på Google Play (ikke-FOSS).</string>
     <string name="about_badge_original_app">Opprinnelig app</string>
 
     <string name="storage_internal">Intern lagring</string>
@@ -38,7 +38,7 @@
     <string name="storage_usb_numbered">USB-lagring %1$d</string>
     <string name="file_explorer_preparing">Klargjør mapper…</string>
     <string name="file_explorer_loading">Laster inn mapper…</string>
-    <string name="file_explorer_preparing_hint">Dette kan ta et øyeblikk mens PixelPlayer skanner de tilgjengelige undermappene.</string>
+    <string name="file_explorer_preparing_hint">Dette kan ta et øyeblikk mens Meloa skanner de tilgjengelige undermappene.</string>
     <string name="file_explorer_song_count_over_99">99+ sanger</string>
 
     <string name="lyrics_import_success">Sangtekst importert</string>

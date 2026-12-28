@@ -56,7 +56,7 @@ object ZipShareHelper {
             cleanupOldZips(zipDir)
             
             val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
-            val zipFile = File(zipDir, "PixelPlayer_Songs_$timestamp.zip")
+            val zipFile = File(zipDir, "Meloa_Songs_$timestamp.zip")
             
             ZipOutputStream(BufferedOutputStream(FileOutputStream(zipFile))).use { zipOut ->
                 val totalSongs = songs.size
@@ -186,7 +186,7 @@ object ZipShareHelper {
         val shareIntent = Intent(Intent.ACTION_SEND).apply {
             type = "application/zip"
             putExtra(Intent.EXTRA_STREAM, zipUri)
-            putExtra(Intent.EXTRA_SUBJECT, "PixelPlayer: ${context.resources.getQuantityString(R.plurals.song_count, songCount, songCount)}")
+            putExtra(Intent.EXTRA_SUBJECT, "Meloa: ${context.resources.getQuantityString(R.plurals.song_count, songCount, songCount)}")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         

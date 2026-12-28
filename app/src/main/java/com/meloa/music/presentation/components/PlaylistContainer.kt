@@ -534,7 +534,7 @@ private fun PlaylistGridItem(
                         Icon(
                             imageVector = Icons.Rounded.CheckCircle,
                             contentDescription = if (isAddingToPlaylist) null
-                            else stringResource(R.string.presentation_batch_g_cd_selected),
+                            else stringResource(R.string.cd_selected),
                             tint = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.size(16.dp)
                         )
@@ -699,7 +699,7 @@ fun PlaylistItem(
                     } else {
                         Icon(
                             imageVector = Icons.Rounded.CheckCircle,
-                            contentDescription = stringResource(R.string.presentation_batch_g_cd_selected),
+                            contentDescription = stringResource(R.string.cd_selected),
                             tint = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.size(16.dp)
                         )

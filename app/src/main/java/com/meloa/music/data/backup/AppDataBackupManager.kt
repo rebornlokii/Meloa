@@ -134,7 +134,8 @@ class AppDataBackupManager @Inject constructor(
     private val playlistPreferenceKeys = setOf(
         "user_playlists_json_v1",
         "playlist_song_order_modes",
-        "playlists_sort_option"
+        "playlists_sort_option",
+        "mix_enabled_playlist_ids"
     )
     private val pxplMagic = byteArrayOf(
         'P'.code.toByte(),
@@ -254,7 +255,7 @@ class AppDataBackupManager @Inject constructor(
                 step = ++step,
                 totalSteps = totalSteps,
                 title = "Backup complete",
-                detail = "Your PixelPlayer backup was created successfully."
+                detail = "Your Meloa Music backup was created successfully."
             )
         }
     }

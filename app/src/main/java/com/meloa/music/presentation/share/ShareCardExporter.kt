@@ -22,7 +22,7 @@ import kotlinx.coroutines.withContext
 internal object ShareCardExporter {
 
     private const val CACHE_DIRECTORY = "share_cards"
-    private const val GALLERY_DIRECTORY = "PixelPlayer"
+    private const val GALLERY_DIRECTORY = "Meloa Music"
     private const val MIME_PNG = "image/png"
 
     /** What [layer] last recorded, as a software bitmap that can be encoded. */
@@ -64,11 +64,11 @@ internal object ShareCardExporter {
         context.startActivity(chooser)
     }
 
-    /** Saves [bitmap] to Pictures/PixelPlayer. Scoped storage needs no permission for this. */
+    /** Saves [bitmap] to Pictures/Meloa Music. Scoped storage needs no permission for this. */
     suspend fun saveToGallery(context: Context, bitmap: Bitmap, fileStem: String): Uri = withContext(Dispatchers.IO) {
         val resolver = context.contentResolver
         val values = ContentValues().apply {
-            put(MediaStore.Images.Media.DISPLAY_NAME, "PixelPlayer_${fileStem}_${System.currentTimeMillis()}.png")
+            put(MediaStore.Images.Media.DISPLAY_NAME, "Meloa_Music_${fileStem}_${System.currentTimeMillis()}.png")
             put(MediaStore.Images.Media.MIME_TYPE, MIME_PNG)
             put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/$GALLERY_DIRECTORY")
             put(MediaStore.Images.Media.IS_PENDING, 1)

@@ -29,8 +29,8 @@
 
     <string name="about_role_foss_maintainer">FOSS bakımcısı</string>
     <string name="about_role_original_maintainer">Yazar / FOSS olmayan sürümün bakımcısı</string>
-    <string name="about_maintainer_foss_detail">PixelPlayer\'ın bakımını yapıyor. GitHub ve Telegram: @lostf1sh.</string>
-    <string name="about_maintainer_original_detail">Orijinal Google Play / FOSS olmayan PixelPlayer sürümünün yazarı ve bakımcısı.</string>
+    <string name="about_maintainer_foss_detail">Meloa\'ın bakımını yapıyor. GitHub ve Telegram: @lostf1sh.</string>
+    <string name="about_maintainer_original_detail">Orijinal Google Play / FOSS olmayan Meloa sürümünün yazarı ve bakımcısı.</string>
     <string name="about_badge_original_app">Orijinal uygulama</string>
 
     <string name="storage_internal">Dahili depolama</string>
@@ -38,7 +38,7 @@
     <string name="storage_usb_numbered">USB depolama %1$d</string>
     <string name="file_explorer_preparing">Klasörler hazırlanıyor…</string>
     <string name="file_explorer_loading">Klasörler yükleniyor…</string>
-    <string name="file_explorer_preparing_hint">PixelPlayer mevcut alt klasörleri tararken bu işlem biraz sürebilir.</string>
+    <string name="file_explorer_preparing_hint">Meloa mevcut alt klasörleri tararken bu işlem biraz sürebilir.</string>
     <string name="file_explorer_song_count_over_99">99+ Şarkı</string>
 
     <string name="lyrics_import_success">Şarkı sözleri içe aktarıldı</string>

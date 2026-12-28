@@ -28,8 +28,8 @@
 
     <string name="about_role_foss_maintainer">Pemelihara edisi FOSS</string>
     <string name="about_role_original_maintainer">Pembuat / pemelihara edisi non-FOSS</string>
-    <string name="about_maintainer_foss_detail">Memelihara PixelPlayer. GitHub dan Telegram: @lostf1sh.</string>
-    <string name="about_maintainer_original_detail">Pembuat dan pemelihara rilis asli PixelPlayer di Google Play (non-FOSS).</string>
+    <string name="about_maintainer_foss_detail">Memelihara Meloa. GitHub dan Telegram: @lostf1sh.</string>
+    <string name="about_maintainer_original_detail">Pembuat dan pemelihara rilis asli Meloa di Google Play (non-FOSS).</string>
     <string name="about_badge_original_app">Aplikasi asli</string>
 
     <string name="storage_internal">Penyimpanan internal</string>
@@ -37,7 +37,7 @@
     <string name="storage_usb_numbered">Penyimpanan USB %1$d</string>
     <string name="file_explorer_preparing">Menyiapkan folder…</string>
     <string name="file_explorer_loading">Memuat folder…</string>
-    <string name="file_explorer_preparing_hint">Ini mungkin memerlukan waktu sejenak saat PixelPlayer memindai subfolder yang tersedia.</string>
+    <string name="file_explorer_preparing_hint">Ini mungkin memerlukan waktu sejenak saat Meloa memindai subfolder yang tersedia.</string>
     <string name="file_explorer_song_count_over_99">99+ Lagu</string>
 
     <string name="lyrics_import_success">Lirik berhasil diimpor</string>

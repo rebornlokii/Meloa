@@ -28,8 +28,8 @@
 
     <string name="about_role_foss_maintainer">FOSS 버전 메인테이너</string>
     <string name="about_role_original_maintainer">제작자 / 비FOSS 버전 메인테이너</string>
-    <string name="about_maintainer_foss_detail">PixelPlayer를 관리합니다. GitHub 및 Telegram: @lostf1sh.</string>
-    <string name="about_maintainer_original_detail">Google Play의 원본(비FOSS) PixelPlayer 제작자이자 메인테이너입니다.</string>
+    <string name="about_maintainer_foss_detail">Meloa를 관리합니다. GitHub 및 Telegram: @lostf1sh.</string>
+    <string name="about_maintainer_original_detail">Google Play의 원본(비FOSS) Meloa 제작자이자 메인테이너입니다.</string>
     <string name="about_badge_original_app">원본 앱</string>
 
     <string name="storage_internal">내부 저장공간</string>
@@ -37,7 +37,7 @@
     <string name="storage_usb_numbered">USB 저장공간 %1$d</string>
     <string name="file_explorer_preparing">폴더 준비 중…</string>
     <string name="file_explorer_loading">폴더 불러오는 중…</string>
-    <string name="file_explorer_preparing_hint">PixelPlayer가 하위 폴더를 스캔하는 동안 잠시 시간이 걸릴 수 있습니다.</string>
+    <string name="file_explorer_preparing_hint">Meloa가 하위 폴더를 스캔하는 동안 잠시 시간이 걸릴 수 있습니다.</string>
     <string name="file_explorer_song_count_over_99">99곡 이상</string>
 
     <string name="lyrics_import_success">가사를 가져왔습니다</string>

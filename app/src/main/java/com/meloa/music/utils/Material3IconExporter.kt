@@ -38,7 +38,7 @@ import kotlinx.parcelize.Parcelize
 const val DEFAULT_ICON_EXPORT_SIZE_PX = 1024
 const val DEFAULT_ICON_INSET_FRACTION = 0.19f
 const val ROUNDED_ICON_CORNER_FRACTION = 0.24f
-const val ICON_EXPORT_GALLERY_SUBFOLDER = "PixelPlayer"
+const val ICON_EXPORT_GALLERY_SUBFOLDER = "Meloa Music"
 private const val ICON_EXPORT_CACHE_DIRECTORY = "icon_export"
 internal const val SHARE_CACHE_MAX_AGE_MS = 24L * 60L * 60L * 1000L
 internal const val SHARE_CACHE_MAX_FILES = 10
@@ -154,7 +154,7 @@ fun buildIconExportFileName(
         timeZone = TimeZone.getTimeZone("UTC")
     }
     val stamp = formatter.format(Date(timestampMs))
-    return "pixelplayer_icon_${palette.fileSlug}_${shape.fileSlug}_$stamp.png"
+    return "meloa_icon_${palette.fileSlug}_${shape.fileSlug}_$stamp.png"
 }
 
 /**
@@ -287,7 +287,7 @@ internal fun buildShareIconFileName(
         .lowercase(Locale.US)
         .filter { it in 'a'..'z' || it in '0'..'9' }
         .ifEmpty { "0" }
-    return "pixelplayer_m3_icon_${timestampMs}_$sanitizedToken.png"
+    return "meloa_m3_icon_${timestampMs}_$sanitizedToken.png"
 }
 
 /** Deletes expired or excess shared icons in [directory], never [excludeFile]. */

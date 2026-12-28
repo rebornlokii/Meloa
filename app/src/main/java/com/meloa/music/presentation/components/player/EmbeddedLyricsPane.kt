@@ -413,7 +413,7 @@ fun EmbeddedLyricsPane(
                                 contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp)
                             ) {
                                 Text(
-                                    text = stringResource(R.string.presentation_batch_g_lyrics_mode_synced),
+                                    text = stringResource(R.string.lyrics_mode_synced),
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = if (showSyncedLyrics) FontWeight.Bold else FontWeight.Medium,
                                     maxLines = 1
@@ -437,7 +437,7 @@ fun EmbeddedLyricsPane(
                                 contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp)
                             ) {
                                 Text(
-                                    text = stringResource(R.string.presentation_batch_g_lyrics_mode_static),
+                                    text = stringResource(R.string.lyrics_mode_static),
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = if (!showSyncedLyrics) FontWeight.Bold else FontWeight.Medium,
                                     maxLines = 1
@@ -469,7 +469,7 @@ fun EmbeddedLyricsPane(
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.MoreVert,
-                                    contentDescription = stringResource(R.string.presentation_batch_g_lyrics_cd_options),
+                                    contentDescription = stringResource(R.string.lyrics_cd_options),
                                     tint = MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.size(20.dp)
                                 )

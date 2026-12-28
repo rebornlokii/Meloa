@@ -28,8 +28,8 @@
 
     <string name="about_role_foss_maintainer">Người duy trì bản FOSS</string>
     <string name="about_role_original_maintainer">Tác giả / người duy trì bản không phải FOSS</string>
-    <string name="about_maintainer_foss_detail">Duy trì PixelPlayer. GitHub và Telegram: @lostf1sh.</string>
-    <string name="about_maintainer_original_detail">Tác giả và người duy trì bản PixelPlayer gốc trên Google Play (không phải FOSS).</string>
+    <string name="about_maintainer_foss_detail">Duy trì Meloa. GitHub và Telegram: @lostf1sh.</string>
+    <string name="about_maintainer_original_detail">Tác giả và người duy trì bản Meloa gốc trên Google Play (không phải FOSS).</string>
     <string name="about_badge_original_app">Ứng dụng gốc</string>
 
     <string name="storage_internal">Bộ nhớ trong</string>
@@ -37,7 +37,7 @@
     <string name="storage_usb_numbered">Bộ nhớ USB %1$d</string>
     <string name="file_explorer_preparing">Đang chuẩn bị thư mục…</string>
     <string name="file_explorer_loading">Đang tải thư mục…</string>
-    <string name="file_explorer_preparing_hint">Quá trình này có thể mất một chút thời gian trong khi PixelPlayer quét các thư mục con hiện có.</string>
+    <string name="file_explorer_preparing_hint">Quá trình này có thể mất một chút thời gian trong khi Meloa quét các thư mục con hiện có.</string>
     <string name="file_explorer_song_count_over_99">99+ Bài hát</string>
 
     <string name="lyrics_import_success">Đã nhập lời bài hát thành công</string>

@@ -308,9 +308,20 @@ private fun ChannelSwitchDialog(
                 FilledTonalButton(onClick = onBackup, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.updates_switch_action_backup))
                 }
-                Text(stringResource(R.string.updates_switch_step_download, release.versionName))
-                FilledTonalButton(onClick = onDownload, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.updates_switch_action_download))
+                if (release.channel == UpdateChannel.STABLE) {
+                    Text(stringResource(R.string.updates_switch_step_download_stable))
+                    FilledTonalButton(onClick = onDownload, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.updates_switch_action_open_github))
+                    }
+                } else {
+                    Text(stringResource(R.string.updates_switch_step_download_alpha, release.versionName))
+                    FilledTonalButton(onClick = onDownload, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.updates_switch_action_download))
+                    }
+                }
+                Text(stringResource(R.string.updates_switch_step_uninstall))
+                OutlinedButton(onClick = onUninstall, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.updates_switch_action_uninstall), color = MaterialTheme.colorScheme.error)
                 }
             }
         },

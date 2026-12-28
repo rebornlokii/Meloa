@@ -20,6 +20,8 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.meloa.music.ui.theme.MeloaMusicStatusBarStyle
+import androidx.compose.ui.res.stringResource
+import com.meloa.music.R
 
 @Composable
 fun CollapsibleCommonTopBar(

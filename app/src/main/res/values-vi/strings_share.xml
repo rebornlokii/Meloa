@@ -7,7 +7,7 @@
     <string name="share_card_cd_save">Lưu vào thư viện ảnh</string>
     <string name="share_card_cd_share">Chia sẻ ảnh</string>
     <string name="share_card_chooser_title">Chia sẻ thẻ</string>
-    <string name="share_card_saved">Đã lưu vào Pictures/PixelPlayer</string>
+    <string name="share_card_saved">Đã lưu vào Pictures/Meloa Music</string>
     <string name="share_card_save_failed">Không thể lưu ảnh</string>
     <string name="share_card_share_failed">Không thể chia sẻ ảnh</string>
     <string name="share_card_preview_description">Xem trước thẻ để chia sẻ</string>
@@ -24,6 +24,7 @@
     <string name="share_card_theme_polaroid">Polaroid</string>
     <string name="share_card_theme_block">Khối màu</string>
     <string name="share_card_theme_receipt">Hóa đơn</string>
+    <string name="share_card_style_classic">Cổ điển</string>
     <string name="share_card_now_playing">Đang phát</string>
     <string name="share_card_song_pick">Nghe thử bài này</string>
     <string name="share_card_my_listening">Nghe nhạc của tôi</string>

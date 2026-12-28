@@ -275,8 +275,8 @@ fun MediaDetailHero(
     enabled: Boolean = true,
     dock: DetailHeroDock? = null,
     titleStyle: TextStyle = heroTitleStyle(),
+    titleColor: Color = MaterialTheme.colorScheme.onSurface,
 ) {
-    val colors = MaterialTheme.colorScheme
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -286,7 +286,7 @@ fun MediaDetailHero(
         Text(
             text = title,
             style = titleStyle,
-            color = colors.onSurface,
+            color = titleColor,
             textAlign = TextAlign.Center,
             maxLines = 3,
             overflow = TextOverflow.Ellipsis,
@@ -411,6 +411,7 @@ fun BoxScope.DetailHeroFloatingLayer(
     playState: HeroPlayState,
     enabled: Boolean,
     titleStyle: TextStyle = heroTitleStyle(),
+    titleColor: Color = MaterialTheme.colorScheme.onSurface,
     metaLine: String? = null,
     chip: (@Composable () -> Unit)? = null,
 ) {
@@ -522,7 +523,7 @@ fun BoxScope.DetailHeroFloatingLayer(
         Text(
             text = title,
             style = titleStyle,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = titleColor,
             textAlign = TextAlign.Center,
             maxLines = 3,
             overflow = TextOverflow.Ellipsis,

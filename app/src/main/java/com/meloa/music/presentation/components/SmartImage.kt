@@ -59,7 +59,8 @@ fun SmartImage(
     alpha: Float = 1f,
     placeholderModel: Any? = null,
     placeHolderBackgroundColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
-    onState: ((AsyncImagePainter.State) -> Unit)? = null
+    onState: ((AsyncImagePainter.State) -> Unit)? = null,
+    alignment: Alignment = Alignment.Center
 ) {
     val context = LocalContext.current
     val clippedModifier = modifier.clip(shape)
@@ -179,6 +180,7 @@ fun SmartImage(
             model = request,
             contentDescription = contentDescription,
             modifier = clippedModifier,
+            alignment = alignment,
             contentScale = contentScale,
             colorFilter = colorFilter,
             alpha = alpha,

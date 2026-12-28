@@ -6,12 +6,12 @@ import java.nio.ByteBuffer
  * Native C++ / ARM64 NEON `float64x2_t` SIMD backend for [EqualizerDsp] and [EqualizerAudioSink].
  *
  * Automatically falls back to the pure Kotlin DSP implementation on host JVM unit tests or
- * environments where `libpixelplayer_dsp.so` is not bundled.
+ * environments where `libmeloa_dsp.so` is not bundled.
  */
 internal object EqualizerNativeDsp {
 
     val isAvailable: Boolean = runCatching {
-        System.loadLibrary("pixelplayer_dsp")
+        System.loadLibrary("meloa_dsp")
         true
     }.getOrDefault(false)
 

@@ -147,6 +147,6 @@ class NavidromeAccountsSchemaTest {
     }
 
     private companion object {
-        const val DATABASE_NAME = "pixelplayer-v1-navidrome-schema-test"
+        const val DATABASE_NAME = "meloa-v1-navidrome-schema-test"
     }
 }

@@ -28,8 +28,8 @@
 
     <string name="about_role_foss_maintainer">开源版本维护者</string>
     <string name="about_role_original_maintainer">作者 / 非开源版本维护者</string>
-    <string name="about_maintainer_foss_detail">负责维护 PixelPlayer。GitHub 和 Telegram：@lostf1sh。</string>
-    <string name="about_maintainer_original_detail">Google Play 原版（非开源）PixelPlayer 的作者和维护者。</string>
+    <string name="about_maintainer_foss_detail">负责维护 Meloa。GitHub 和 Telegram：@lostf1sh。</string>
+    <string name="about_maintainer_original_detail">Google Play 原版（非开源）Meloa 的作者和维护者。</string>
     <string name="about_badge_original_app">原版应用</string>
 
     <string name="storage_internal">内部存储</string>
@@ -37,7 +37,7 @@
     <string name="storage_usb_numbered">USB 存储 %1$d</string>
     <string name="file_explorer_preparing">正在准备文件夹…</string>
     <string name="file_explorer_loading">正在加载文件夹…</string>
-    <string name="file_explorer_preparing_hint">PixelPlayer 正在扫描可用的子文件夹，可能需要一点时间。</string>
+    <string name="file_explorer_preparing_hint">Meloa 正在扫描可用的子文件夹，可能需要一点时间。</string>
     <string name="file_explorer_song_count_over_99">99+ 首歌曲</string>
 
     <string name="lyrics_import_success">歌词导入成功</string>

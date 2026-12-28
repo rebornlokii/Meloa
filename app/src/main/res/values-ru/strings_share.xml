@@ -7,7 +7,7 @@
     <string name="share_card_cd_save">Сохранить в галерею</string>
     <string name="share_card_cd_share">Поделиться изображением</string>
     <string name="share_card_chooser_title">Поделиться карточкой</string>
-    <string name="share_card_saved">Сохранено в Pictures/PixelPlayer</string>
+    <string name="share_card_saved">Сохранено в Pictures/Meloa Music</string>
     <string name="share_card_save_failed">Не удалось сохранить изображение</string>
     <string name="share_card_share_failed">Не удалось поделиться изображением</string>
     <string name="share_card_preview_description">Предпросмотр карточки для публикации</string>
@@ -24,6 +24,7 @@
     <string name="share_card_theme_polaroid">Polaroid</string>
     <string name="share_card_theme_block">Цветовой блок</string>
     <string name="share_card_theme_receipt">Чек</string>
+    <string name="share_card_style_classic">Классический</string>
     <string name="share_card_now_playing">Сейчас играет</string>
     <string name="share_card_song_pick">Послушайте это</string>
     <string name="share_card_my_listening">Мои прослушивания</string>

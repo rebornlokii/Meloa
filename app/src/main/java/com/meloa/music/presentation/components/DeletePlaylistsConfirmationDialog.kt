@@ -21,12 +21,12 @@ fun DeletePlaylistsConfirmationDialog(
     onDismiss: () -> Unit
 ) {
     val title = if (count == 1) {
-        stringResource(R.string.presentation_batch_b_delete_playlist_confirm_title)
+        stringResource(R.string.delete_playlist_confirm_title)
     } else {
         pluralStringResource(R.plurals.delete_playlists_confirmation_title, count, count)
     }
     val body = if (count == 1) {
-        stringResource(R.string.presentation_batch_b_delete_playlist_confirm_body)
+        stringResource(R.string.delete_playlist_confirm_body)
     } else {
         pluralStringResource(R.plurals.delete_playlists_confirmation_body, count, count)
     }

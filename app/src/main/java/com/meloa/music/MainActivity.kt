@@ -60,14 +60,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularWavyProgressIndicator
-import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
-import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -121,7 +119,6 @@ import com.google.common.util.concurrent.MoreExecutors
 import com.meloa.music.data.preferences.AppThemeMode
 import com.meloa.music.data.preferences.NavBarStyle
 import com.meloa.music.data.preferences.sanitizeNavBarCornerRadius
-import com.meloa.music.data.preferences.SidebarShortcutKeys
 import com.meloa.music.data.preferences.ThemePreferencesRepository
 import com.meloa.music.data.preferences.ThemePreset
 import com.meloa.music.data.preferences.InterfaceAppearance
@@ -132,10 +129,8 @@ import com.meloa.music.data.service.auto.AutoVoiceRequest
 import com.meloa.music.data.worker.SyncManager
 import com.meloa.music.data.worker.SyncProgress
 import com.meloa.music.presentation.components.AllFilesAccessDialog
-import com.meloa.music.presentation.components.AppSidebarDrawer
 import com.meloa.music.presentation.components.CrashReportDialog
 import com.meloa.music.presentation.components.DismissUndoBar
-import com.meloa.music.presentation.components.DrawerDestination
 import com.meloa.music.presentation.components.EmbeddedLyricsIssueDialog
 import com.meloa.music.presentation.navidrome.favorites.NavidromeFavoriteLinkPromptHost
 import com.meloa.music.presentation.components.MiniPlayerBottomSpacer
@@ -312,13 +307,13 @@ class MainActivity : ComponentActivity() {
         }
         val shouldBenchmarkRebuildDatabase =
             isBenchmarkMode && intent.getBooleanExtra("benchmark_rebuild_database", false)
-        Timber.tag("PixelPlayerBenchmark").i(
+        Timber.tag("MeloaBenchmark").i(
             "onCreate benchmark=$isBenchmarkMode rebuildDatabase=$shouldBenchmarkRebuildDatabase"
         )
         if (shouldBenchmarkRebuildDatabase) {
             lifecycleScope.launch {
                 userPreferencesRepository.setInitialSetupDone(true)
-                Timber.tag("PixelPlayerBenchmark").i("Enqueueing benchmark database rebuild")
+                Timber.tag("MeloaBenchmark").i("Enqueueing benchmark database rebuild")
                 syncManager.get().rebuildDatabase()
                 delay(1_500L)
                 playerViewModel.prepareBenchmarkPlayerFromLibrary()
@@ -578,7 +573,7 @@ class MainActivity : ComponentActivity() {
     }
     
     /**
-     * "Play … on PixelPlayer" from a voice assistant, resolved like an Android Auto voice
+     * "Play … on Meloa Music" from a voice assistant, resolved like an Android Auto voice
      * request. An empty query plays recently played songs, or the library.
      */
     private fun playFromVoiceSearch(intent: Intent) {
@@ -903,9 +898,6 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
-        val scope = rememberCoroutineScope()
-
         LaunchedEffect(userPreferencesRepository) {
             userPreferencesRepository.clearDeprecatedPlayerSheetPreference()
         }
@@ -917,37 +909,7 @@ class MainActivity : ComponentActivity() {
             LocalHapticFeedback provides scopedHapticFeedback,
             LocalShowScrollbar provides showScrollbar
         ) {
-            val sidebarShortcuts by userPreferencesRepository.sidebarShortcutsFlow
-                .collectAsStateWithLifecycle(initialValue = SidebarShortcutKeys.DEFAULT)
-            AppSidebarDrawer(
-                drawerState = drawerState,
-                selectedRoute = currentRoute ?: Screen.Home.route,
-                enabledShortcuts = sidebarShortcuts,
-                onShortcutsChanged = { shortcuts ->
-                    scope.launch { userPreferencesRepository.setSidebarShortcuts(shortcuts) }
-                },
-                onDestinationSelected = { destination ->
-                    scope.launch {
-                        drawerState.animateTo(
-                            targetValue = DrawerValue.Closed,
-                            anim = spring(
-                                dampingRatio = Spring.DampingRatioNoBouncy,
-                                stiffness = Spring.StiffnessMediumLow
-                            )
-                        )
-                    }
-                    when (destination) {
-                        DrawerDestination.Home -> navController.navigateSafely(Screen.Home.route) {
-                            popUpTo(Screen.Home.route) { inclusive = true }
-                        }
-                        DrawerDestination.Radio -> navController.navigateSafely(Screen.Radio.route)
-                        DrawerDestination.Stats -> navController.navigateSafely(Screen.Stats.route)
-                        DrawerDestination.Equalizer -> navController.navigateSafely(Screen.Equalizer.route)
-                        DrawerDestination.Bookmarks -> navController.navigateSafely(Screen.AudioBookmarks.route)
-                        DrawerDestination.Settings -> navController.navigateSafely(Screen.Settings.route)
-                    }
-                }
-        ) {
+            Box(modifier = Modifier.fillMaxSize()) {
             val railVisible = useNavigationRail && !shouldHideNavigationBar
             val animatedRailContentCornerRadius by animateDpAsState(
                 targetValue = if (railVisible) navBarCornerRadius.dp else 0.dp,
@@ -1094,18 +1056,7 @@ class MainActivity : ComponentActivity() {
                             navController = navController,
                             paddingValues = innerPadding,
                             userPreferencesRepository = userPreferencesRepository,
-                            onSearchBarActiveChange = { isSearchBarActive = it },
-                            onOpenSidebar = {
-                                scope.launch {
-                                    drawerState.animateTo(
-                                        targetValue = DrawerValue.Open,
-                                        anim = spring(
-                                            dampingRatio = Spring.DampingRatioNoBouncy,
-                                            stiffness = Spring.StiffnessMediumLow
-                                        )
-                                    )
-                                }
-                            }
+                            onSearchBarActiveChange = { isSearchBarActive = it }
                         )
 
                         val dismissUndoBarSlice by remember {

@@ -66,7 +66,7 @@ class NavidromeApiService(
         private const val API_VERSION = "1.16.1"
 
         /** Constant `c` value: Navidrome keys per-player settings (transcoding, scrobbling) by it. */
-        const val CLIENT_NAME = "PixelPlayer"
+        const val CLIENT_NAME = "Meloa"
         private const val RESPONSE_FORMAT = "json"
 
         internal const val MAX_RATE_LIMIT_RETRIES = 2

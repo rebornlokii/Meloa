@@ -10,7 +10,7 @@ class AppReleaseSourceTest {
     private val packageName = "com.meloa.music"
 
     @Test
-    fun `fdroid release uses the suggested version rather than the newest listed`() {
+    fun `github release uses the suggested version rather than the newest listed`() {
         val json = JSONObject(
             """
             {"packageName":"$packageName","suggestedVersionCode":3,
@@ -22,7 +22,7 @@ class AppReleaseSourceTest {
 
         assertThat(release.versionName).isEqualTo("0.3.0")
         assertThat(release.versionCode).isEqualTo(3L)
-        assertThat(release.apkUrl).isEqualTo("https://f-droid.org/repo/${packageName}_3.apk")
+        assertThat(release.apkUrl).isEqualTo("https://github.org/repo/${packageName}_3.apk")
     }
 
     @Test
@@ -38,7 +38,7 @@ class AppReleaseSourceTest {
         val latest = AppReleaseSource.parseLatestAlpha(releases, listOf("arm64-v8a"))!!
 
         assertThat(latest.versionName).isEqualTo("0.3.0-alpha.16")
-        assertThat(latest.apkUrl).endsWith("/PixelPlayerOSS-0.3.0-alpha.16-arm64-v8a.apk")
+        assertThat(latest.apkUrl).endsWith("/MeloaMusic-0.3.0-alpha.16-arm64-v8a.apk")
     }
 
     @Test
@@ -105,10 +105,10 @@ class AppReleaseSourceTest {
     ): String {
         val name = tag.removePrefix("v")
         val assets = abis.joinToString(prefix = "[", postfix = "]") { abi ->
-            """{"name":"PixelPlayerOSS-$name-$abi.apk","size":37082259,
-               "browser_download_url":"https://github.com/PixelPlayerHQ/PixelPlayerOSS/releases/download/$tag/PixelPlayerOSS-$name-$abi.apk"}"""
+            """{"name":"MeloaMusic-$name-$abi.apk","size":37082259,
+               "browser_download_url":"https://github.com/rebornlokii/Meloa/releases/download/$tag/MeloaMusic-$name-$abi.apk"}"""
         }
         return """{"tag_name":"$tag","prerelease":$prerelease,"draft":$draft,
-                   "html_url":"https://github.com/PixelPlayerHQ/PixelPlayerOSS/releases/tag/$tag","assets":$assets}"""
+                   "html_url":"https://github.com/rebornlokii/Meloa/releases/tag/$tag","assets":$assets}"""
     }
 }

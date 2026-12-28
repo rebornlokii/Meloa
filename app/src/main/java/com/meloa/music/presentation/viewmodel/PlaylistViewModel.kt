@@ -20,7 +20,10 @@ import com.meloa.music.data.playlist.M3uManager
 import com.meloa.music.data.playlist.SmartPlaylistBuilder
 import com.meloa.music.data.preferences.PlaylistPreferencesRepository
 import com.meloa.music.data.repository.MusicRepository
+import com.meloa.music.data.repository.TransitionRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -81,6 +84,7 @@ class PlaylistViewModel @Inject constructor(
     private val m3uManager: M3uManager,
     private val serverPlaylists: NavidromePlaylistWriteBack,
     private val jellyfinPlaylists: JellyfinPlaylistWriteBack,
+    private val transitionRepository: TransitionRepository,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
 
@@ -106,6 +110,23 @@ class PlaylistViewModel @Inject constructor(
 
     /** Whether playlists can be created on a Jellyfin server. */
     val canCreateJellyfinPlaylists: StateFlow<Boolean> = jellyfinPlaylists.isAvailable
+
+    /** Whether [playlistId] is a DJ-style mix. */
+    fun isMixEnabled(playlistId: String): Flow<Boolean> = transitionRepository.isMixEnabled(playlistId)
+
+    /** (from, to) song-id pairs of [playlistId] that have a hand-made mix transition. */
+    fun customMixPairs(playlistId: String): Flow<Set<Pair<String, String>>> =
+        transitionRepository.getAllRulesForPlaylist(playlistId).map { rules ->
+            rules.mapNotNull { rule ->
+                val from = rule.fromTrackId
+                val to = rule.toTrackId
+                if (rule.mix != null && from != null && to != null) from to to else null
+            }.toSet()
+        }
+
+    fun setMixEnabled(playlistId: String, enabled: Boolean) {
+        viewModelScope.launch { transitionRepository.setMixEnabled(playlistId, enabled) }
+    }
 
     private val _uiState = MutableStateFlow(PlaylistUiState())
     val uiState: StateFlow<PlaylistUiState> = _uiState.asStateFlow()
@@ -1229,6 +1250,16 @@ class PlaylistViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 Timber.tag("PlaylistViewModel").d("Starting export of ${playlistIds.size} playlists")
+                val musicDir = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_MUSIC)
+                if (!musicDir.exists()) {
+                    musicDir.mkdirs()
+                }
+
+                val exportDir = File(musicDir, "Meloa Music Exports")
+                if (!exportDir.exists()) {
+                    exportDir.mkdirs()
+                }
+
                 val playlistsWithSongs = getPlaylistsWithSongs(playlistIds)
                 if (playlistsWithSongs.isEmpty()) {
                     Timber.tag("PlaylistViewModel").w("No playlists found to export")
@@ -1242,7 +1273,7 @@ class PlaylistViewModel @Inject constructor(
                         musicDir.mkdirs()
                     }
 
-                    val targetDir = File(musicDir, "PixelPlayer Exports")
+                    val targetDir = File(musicDir, "Meloa Music Exports")
                     if (!targetDir.exists()) {
                         targetDir.mkdirs()
                     }

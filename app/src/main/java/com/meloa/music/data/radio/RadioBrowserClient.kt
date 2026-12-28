@@ -146,7 +146,7 @@ class RadioBrowserClient @Inject constructor(
         const val FAILURE_COOL_DOWN_MS = 5 * 60 * 1000L
         const val MAX_RESPONSE_BYTES = 4 * 1024 * 1024L
         const val USER_AGENT =
-            "PixelPlayer/${BuildConfig.VERSION_NAME} (Android; +https://github.com/PixelPlayerHQ/PixelPlayer)"
+            "Meloa/${BuildConfig.VERSION_NAME} (Android; +https://github.com/rebornlokii/Meloa)"
 
         /** Reads at most [maxBytes] from [body] as UTF-8, rejecting oversized payloads before OOM. */
         fun readBoundedUtf8(body: okhttp3.ResponseBody, maxBytes: Long = MAX_RESPONSE_BYTES): String {

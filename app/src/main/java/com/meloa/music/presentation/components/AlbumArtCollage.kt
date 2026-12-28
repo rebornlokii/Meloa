@@ -104,6 +104,7 @@ fun AlbumArtCollage(
     val targetArtSizePx = with(LocalDensity.current) {
         (height * 0.65f).roundToPx().coerceIn(256, 768)
     }
+    val moreOptionsLabel = stringResource(R.string.more_options)
     val songsToShow = remember(songs) {
         (songs.take(6) + List(6 - songs.size.coerceAtMost(6)) { null }).toImmutableList()
     }

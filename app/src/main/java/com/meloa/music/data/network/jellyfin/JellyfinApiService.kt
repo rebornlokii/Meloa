@@ -30,16 +30,16 @@ class JellyfinApiService @Inject constructor(
 
     companion object {
         private const val TAG = "JellyfinApi"
-        private const val CLIENT_NAME = "PixelPlayer"
+        private const val CLIENT_NAME = "Meloa"
         private const val CLIENT_VERSION = "1.0"
         private const val DEVICE_NAME = "Android"
-        private const val DEVICE_ID = "PixelPlayer-Android"
+        private const val DEVICE_ID = "Meloa-Android"
 
         /** Ids per request, keeping query strings well inside server URL limits. */
         private const val ID_CHUNK = 100
 
         /** What a server answers for an endpoint it doesn't have. */
-        private val LEGACY_ENDPOINT_STATUSES = setOf(404, 405)
+        private const val DEVICE_ID = "Meloa-Android"
     }
 
     @Volatile

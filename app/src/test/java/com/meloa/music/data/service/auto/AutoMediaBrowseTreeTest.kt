@@ -27,7 +27,7 @@ import org.junit.jupiter.api.Test
 class AutoMediaBrowseTreeTest {
 
     private val localizedLabels = mapOf(
-        R.string.app_name to "PixelPlayer",
+        R.string.app_name to "Meloa Music",
         R.string.presentation_batch_g_recently_played_title to "Escuchado recientemente",
         R.string.queue_name_liked_songs to "Canciones que te gustan",
         R.string.library_tab_playlists to "Listas",
@@ -60,7 +60,7 @@ class AutoMediaBrowseTreeTest {
         ).inOrder()
         assertThat(children.all { it.mediaMetadata.isBrowsable == true && it.mediaMetadata.isPlayable == false })
             .isTrue()
-        assertThat(tree.rootItem(childLimit = null).mediaMetadata.title.toString()).isEqualTo("PixelPlayer")
+        assertThat(tree.rootItem(childLimit = null).mediaMetadata.title.toString()).isEqualTo("Meloa Music")
     }
 
     @Test

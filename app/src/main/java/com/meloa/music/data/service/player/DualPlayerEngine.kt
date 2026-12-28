@@ -16,6 +16,7 @@ import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.PlaybackParameters
+import kotlin.math.abs
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
 import androidx.media3.common.TrackSelectionParameters
@@ -44,6 +45,7 @@ import androidx.media3.extractor.flac.FlacExtractor
 import com.meloa.music.data.equalizer.EqualizerAudioSink
 import com.meloa.music.data.equalizer.EqualizerManager
 import com.meloa.music.data.model.AudioOutputMode
+import com.meloa.music.data.model.MixTransition
 import com.meloa.music.data.model.TransitionSettings
 import com.meloa.music.data.offline.CloudOfflineRepository
 import com.meloa.music.utils.MediaItemBuilder
@@ -536,6 +538,9 @@ class DualPlayerEngine @Inject constructor(
         private const val POST_QUEUE_EDIT_OFFLOAD_GUARD_MS = 1_500L
         // A speed slider dragged across 1.0x must not flap between float and 16-bit players.
         private const val OUTPUT_MODE_REBUILD_DEBOUNCE_MS = 400L
+        private const val MIX_VOLUME_LOG_INTERVAL_MS = 500L
+        private const val BEAT_LOCK_STEP_MS = 16L
+        private const val MAX_AUXILIARY_TIMELINE_ITEMS = QueueWindowPolicy.MAX_AUXILIARY_TIMELINE_ITEMS
         private val LOCAL_MEDIA_SCHEMES = setOf("content", "file", "android.resource")
         private val REMOTE_MEDIA_SCHEMES = setOf("http", "https", "navidrome", "jellyfin")
         private val CLOUD_PROXY_SCHEMES = setOf("navidrome", "jellyfin")
@@ -582,6 +587,10 @@ class DualPlayerEngine @Inject constructor(
     private var audioEffectsOffloadJob: Job? = null
     private val transitionRunTracker = TransitionRunTracker()
     private var transitionJob: Job? = null
+    private var tempoEaseJob: Job? = null
+
+    /** Each player's mix EQ/filter processor (none in the unmodified-sink output modes). */
+    private val mixDspProcessors = java.util.WeakHashMap<Player, MixDspProcessor>()
     private var bufferingFallbackJob: Job? = null
     private var transitionRunning = false
     private var auxiliaryPlayerPresented = false
@@ -1555,6 +1564,13 @@ class DualPlayerEngine @Inject constructor(
         // Decoder selection happens on the playback thread. Keep it tied to this player's sink
         // even while a mode change is rebuilding the players.
         val outputMode = effectiveAudioOutputMode
+        // Bit-perfect USB keeps the stock processor chain: nothing may change its samples.
+        val usesBitPerfectUsbSink = !outputMode.usesUnmodifiedMedia3AudioSink &&
+            outputMode == AudioOutputMode.BIT_PERFECT_USB &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+        // Mix lanes (EQ, filter, effects, loops) for this player; not in the unmodified or the
+        // bit-perfect sink, which take no processors of ours.
+        val mixDsp = if (outputMode.usesUnmodifiedMedia3AudioSink || usesBitPerfectUsbSink) null else MixDspProcessor()
         val mediaCodecSelector = MediaCodecSelector { mimeType, requiresSecureDecoder, requiresTunnelingDecoder ->
             val decoderInfos = MediaCodecSelector.DEFAULT.getDecoderInfos(
                 mimeType,
@@ -1581,10 +1597,7 @@ class DualPlayerEngine @Inject constructor(
                             enableAudioOutputPlaybackParams
                         )
                     ) { "Media3 did not create its default AudioSink" }
-                } else if (
-                    outputMode == AudioOutputMode.BIT_PERFECT_USB &&
-                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
-                ) {
+                } else if (usesBitPerfectUsbSink) {
                     // Stock processor chain: float hi-res input bypasses it, and nothing in it
                     // changes samples at normal speed.
                     DefaultAudioSink.Builder(context)
@@ -1593,6 +1606,7 @@ class DualPlayerEngine @Inject constructor(
                         .setAudioOutputProvider(BitPerfectUsbAudioOutputProvider(context))
                         .build()
                 } else {
+                    val dsp = requireNotNull(mixDsp)
                     val defaultSink = DefaultAudioSink.Builder(context)
                         .setEnableFloatOutput(outputMode.usesFloatOutput)
                         .setEnableAudioOutputPlaybackParameters(enableAudioOutputPlaybackParams)
@@ -1605,11 +1619,12 @@ class DualPlayerEngine @Inject constructor(
                         .setAudioProcessorChain(
                             DefaultAudioSink.DefaultAudioProcessorChain(
                                 HiResSampleRateCapAudioProcessor(),
-                                SurroundDownmixProcessor()
+                                SurroundDownmixProcessor(),
+                                dsp,
                             )
                         )
                         .build()
-                    if (outputMode == AudioOutputMode.PCM_FLOAT) {
+                    val floatSink = if (outputMode == AudioOutputMode.PCM_FLOAT) {
                         // Float output skips the time-stretching processors, so speed and pitch
                         // changes are handed to the engine to play on a 16-bit player instead.
                         object : ForwardingAudioSink(defaultSink) {
@@ -1621,6 +1636,7 @@ class DualPlayerEngine @Inject constructor(
                     } else {
                         defaultSink
                     }
+                    MixTimingAudioSink(floatSink, dsp)
                 }
                 // Effects pass PCM through untouched while off, so DIRECT stays unmodified then.
                 return EqualizerAudioSink(sink, equalizerManager.settings)
@@ -1755,6 +1771,7 @@ class DualPlayerEngine @Inject constructor(
             // keep the user's chosen output.
             setPreferredAudioDevice(preferredAudioDevice)
             playWhenReady = false
+            mixDsp?.let { mixDspProcessors[this] = it }
         }
     }
 
@@ -2003,11 +2020,22 @@ class DualPlayerEngine @Inject constructor(
         player.seekTo(firstIndex, 0L)
     }
 
-    fun getNextTransitionTarget(currentMediaItem: MediaItem, repeatMode: Int): TransitionTarget? {
+    /**
+     * The song after [currentMediaItem] in the queue. [knownAbsoluteIndex] is where that song is
+     * in the queue, when the caller knows (a song prepared for a transition): a song queued twice
+     * would otherwise be taken for its first copy.
+     */
+    fun getNextTransitionTarget(
+        currentMediaItem: MediaItem,
+        repeatMode: Int,
+        knownAbsoluteIndex: Int? = null,
+    ): TransitionTarget? {
         val snapshot = ensureQueueSnapshot()
         if (snapshot.isEmpty()) return null
 
-        val currentAbsoluteIndex = resolveCurrentAbsoluteIndex(currentMediaItem, snapshot)
+        val currentAbsoluteIndex = knownAbsoluteIndex
+            ?.takeIf { snapshot.getOrNull(it)?.mediaId == currentMediaItem.mediaId }
+            ?: resolveCurrentAbsoluteIndex(currentMediaItem, snapshot)
         if (currentAbsoluteIndex == C.INDEX_UNSET) return null
 
         val targetIndex = nextTransitionIndex(
@@ -2106,8 +2134,77 @@ class DualPlayerEngine @Inject constructor(
         }
     }
 
-    suspend fun prepareNext(target: TransitionTarget, startPositionMs: Long = 0L) {
+    /**
+     * Prepares [target] for a transition. With [mixDsp] (a mix with EQ or Filter lanes) the
+     * incoming song gets its lanes, and it is played without audio offload, which would bypass
+     * them. A mix playlist passes [preferPcm] for every pair, so once the first mix has played
+     * every song of the playlist runs on the PCM path and has its lanes.
+     */
+    suspend fun prepareNext(
+        target: TransitionTarget,
+        startPositionMs: Long = 0L,
+        mixDsp: MixDspAutomation? = null,
+        preferPcm: Boolean = false,
+    ) {
+        val auxiliaryPlayer = getOrCreateAuxiliaryPlayer()
+        setOffloadAllowed(auxiliaryPlayer, allowed = !preferPcm && mixDsp == null)
+        mixDspProcessors[auxiliaryPlayer]?.let { it.automation = mixDsp?.takeUnless { a -> a.isNeutral } }
         prepareNext(target.mediaItem, target.absoluteIndex, startPositionMs)
+    }
+
+    /** The mix EQ/filter for the song playing now, as the outgoing song of its next mix (null: none). */
+    fun setOutgoingMixDsp(automation: MixDspAutomation?) {
+        val player = playerA
+        val processor = mixDspProcessors[player] ?: return
+        val auto = automation?.takeUnless { it.isNeutral }
+        if (auto != null) {
+            // Offloaded audio never reaches the processor: move this song onto the PCM path. This
+            // is done when its mix is scheduled, early in the song, and only ever changes anything
+            // for the first song of a mix playlist (later ones were prepared without offload).
+            if (setOffloadAllowed(player, allowed = false)) {
+                Timber.tag("TransitionDebug").d("Mix DSP outgoing: audio offload turned off so its lanes play")
+            }
+            val stream = processor.streamTimeUs
+            Timber.tag("TransitionDebug").d(
+                "Mix DSP outgoing: processing at %d ms, heard at %d ms",
+                if (stream == C.TIME_UNSET) -1L else stream / 1_000, player.currentPosition,
+            )
+        }
+        val had = processor.automation
+        processor.automation = auto
+        if (auto != null || had != null) {
+            Timber.tag("TransitionDebug").d("Mix DSP outgoing: %s", auto ?: "off")
+        }
+    }
+
+    /** Replaces the prepared song's lanes (its speed changed, so its window is longer or shorter). */
+    fun setIncomingMixDsp(automation: MixDspAutomation?) {
+        val player = playerB ?: return
+        mixDspProcessors[player]?.automation = automation?.takeUnless { it.isNeutral }
+    }
+
+    private fun clearMixDsp() {
+        mixDspProcessors.values.forEach { it.automation = null }
+    }
+
+    /** Allows or forbids audio offload on [player]; true when that changed anything. */
+    private fun setOffloadAllowed(player: ExoPlayer, allowed: Boolean): Boolean {
+        val mode = if (allowed && audioOffloadEnabledForCurrentMode) {
+            TrackSelectionParameters.AudioOffloadPreferences.AUDIO_OFFLOAD_MODE_ENABLED
+        } else {
+            TrackSelectionParameters.AudioOffloadPreferences.AUDIO_OFFLOAD_MODE_DISABLED
+        }
+        val current = player.trackSelectionParameters.audioOffloadPreferences
+        if (current.audioOffloadMode == mode) return false
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+            .setAudioOffloadPreferences(
+                TrackSelectionParameters.AudioOffloadPreferences.Builder()
+                    .setAudioOffloadMode(mode)
+                    .setIsGaplessSupportRequired(true)
+                    .build()
+            )
+            .build()
+        return true
     }
 
     suspend fun prepareNext(mediaItem: MediaItem, startPositionMs: Long = 0L) {
@@ -2159,6 +2256,15 @@ class DualPlayerEngine @Inject constructor(
         }
     }
 
+    /** Moves the song prepared for the next transition to [positionMs] (before it starts playing). */
+    fun repositionNext(positionMs: Long) {
+        playerB?.takeIf { it.mediaItemCount > 0 }?.seekTo(positionMs.coerceAtLeast(0L))
+    }
+
+    /** Duration of the song prepared for the next transition, or null while it isn't known yet. */
+    fun preparedNextDurationMs(): Long? =
+        playerB?.takeIf { it.mediaItemCount > 0 }?.duration?.takeIf { it != C.TIME_UNSET && it > 0 }
+
     /**
      * Drops the prepared or running crossfade and goes back to the outgoing player, or finishes
      * the crossfade at once when the incoming player's queue was edited since it was presented:
@@ -2176,6 +2282,7 @@ class DualPlayerEngine @Inject constructor(
         val shouldPublishMasterPlayer = auxiliaryPlayerPresented
         invalidateActiveTransition()
         preparedWindowStartIndex = 0
+        clearMixDsp()
         playerB?.takeIf { it.mediaItemCount > 0 }?.let { auxiliaryPlayer ->
             try {
                 auxiliaryPlayer.stop()
@@ -2250,15 +2357,27 @@ class DualPlayerEngine @Inject constructor(
         volumeBeforeTransition = null
     }
 
-    fun performTransition(settings: TransitionSettings) {
+    /**
+     * Runs the overlap. With [mix], the window length and both volume lines come from the mix's
+     * keyframes instead of [settings]' duration and curves (the caller passes [settings] with
+     * `durationMs = mix.windowMs`).
+     *
+     * With [sync] (beatmatching, see [Beatmatch]) this is called [Beatmatch.Sync.prerollMs] before
+     * the window: the incoming song, prepared at [Beatmatch.Sync.prerollStartMs], starts silently,
+     * is pulled into step with the outgoing song, and the window opens when the outgoing song
+     * reaches [Beatmatch.Sync.outPointMs]. It plays at the matched speed through the window and
+     * eases back to its own tempo afterwards.
+     */
+    fun performTransition(settings: TransitionSettings, mix: MixTransition? = null, sync: Beatmatch.Sync? = null) {
         transitionJob?.cancel()
+        tempoEaseJob?.cancel()
         if (volumeBeforeTransition == null) volumeBeforeTransition = playerA.volume
         val transitionRunId = transitionRunTracker.start()
         transitionRunning = true
         auxiliaryPlayerPresented = false
         transitionJob = scope.launch {
             try {
-                performOverlapTransition(settings)
+                performOverlapTransition(settings, mix, sync)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -2280,7 +2399,11 @@ class DualPlayerEngine @Inject constructor(
         }
     }
 
-    private suspend fun performOverlapTransition(settings: TransitionSettings) {
+    private suspend fun performOverlapTransition(
+        settings: TransitionSettings,
+        mix: MixTransition? = null,
+        sync: Beatmatch.Sync? = null,
+    ) {
         val auxiliaryPlayer = playerB
         if (auxiliaryPlayer == null || auxiliaryPlayer.mediaItemCount == 0) {
             restoreVolumeBeforeTransition()
@@ -2311,35 +2434,122 @@ class DualPlayerEngine @Inject constructor(
         preparedWindowStartIndex = 0
 
         val outgoingStartVolume = (volumeBeforeTransition ?: playerA.volume).coerceIn(0f, 1f)
+        // The user's own playback speed (kept on the outgoing player); beatmatching scales it.
+        val baseSpeed = playerA.playbackParameters.speed
+        val incomingSpeed = sync?.speed ?: 1.0
+        val beatmatching = sync != null
+        val outgoingPlayer = playerA
+        val incomingPlayer = auxiliaryPlayer
+        val lock = sync?.let { BeatLock(it, outgoingPlayer, incomingPlayer, baseSpeed, "TransitionDebug") }
+        lock?.let { incomingPlayer.setPlaybackSpeed(it.matchedSpeed) }
         auxiliaryPlayer.volume = 0f
         // Playing on from the end of its song would start the next one on this player too.
         if (!endHold.isHeld && !playerA.isPlaying && playerA.playbackState == Player.STATE_READY) playerA.play()
         auxiliaryPlayer.playWhenReady = true
         auxiliaryPlayer.play()
 
-        val outgoingPlayer = playerA
-        val incomingPlayer = auxiliaryPlayer
-
         incomingPlayer.repeatMode = outgoingPlayer.repeatMode
         incomingPlayer.shuffleModeEnabled = outgoingPlayer.shuffleModeEnabled
         outgoingPlayer.pauseAtEndOfMediaItems = true
         incomingPlayer.pauseAtEndOfMediaItems = false
         trackIncomingQueue(incomingPlayer)
+
+        // Pre-roll: the incoming song plays silently and is pulled into step before anyone can
+        // hear it. The window opens when the outgoing song reaches the mix point.
+        if (sync != null && lock != null) {
+            val prerollStartedAt = SystemClock.elapsedRealtime()
+            var lastLog = -1_000L
+            while (outgoingPlayer.currentPosition < sync.outPointMs) {
+                if (!outgoingPlayer.isPlaying) {
+                    // Paused by the user: hold the incoming song too, and pick up when resumed.
+                    if (incomingPlayer.isPlaying) incomingPlayer.pause()
+                } else if (!incomingPlayer.isPlaying) {
+                    incomingPlayer.play()
+                }
+                lock.step()
+                val t = SystemClock.elapsedRealtime() - prerollStartedAt
+                if (t - lastLog >= 250L) {
+                    lastLog = t
+                    Timber.tag("TransitionDebug").d(
+                        "Beatmatch pre-roll t=%dms out=%d in=%d error=%.0fms speed=%.4f",
+                        t, outgoingPlayer.currentPosition, incomingPlayer.currentPosition, lock.errorMs,
+                        incomingPlayer.playbackParameters.speed,
+                    )
+                }
+                delay(BEAT_LOCK_STEP_MS)
+            }
+        }
+
         auxiliaryPlayerPresented = true
         onTransitionDisplayPlayerListeners.forEach { it(incomingPlayer) }
+        // The window opens at exactly the matched speed, and it stays there (those listeners also
+        // put the user's speed on the player they publish).
+        lock?.settle()
+        if (mix != null) {
+            Timber.tag("TransitionDebug").d(
+                "Beatmatch: window opens, incoming speed=%.4f (x%.4f of %.2f), out pos=%d, in pos=%d, error=%.0fms",
+                incomingPlayer.playbackParameters.speed, incomingSpeed, baseSpeed,
+                outgoingPlayer.currentPosition, incomingPlayer.currentPosition, lock?.errorMs ?: 0.0,
+            )
+            logMixDsp("window opens", outgoingPlayer, incomingPlayer)
+        }
 
         val duration = settings.durationMs.toLong().coerceAtLeast(500L)
-        val stepMs = 32L
+        val stepMs = if (lock != null) BEAT_LOCK_STEP_MS else 32L
         val startedAtMs = SystemClock.elapsedRealtime()
+        var lastMixVolumeLogMs = -MIX_VOLUME_LOG_INTERVAL_MS
+        // A mix's window is measured in the outgoing song's own time, as its EQ, filter, effect
+        // and loop are: at any playback speed they then move together, and a pause holds them all.
+        // (A plain crossfade keeps to the clock.)
+        val windowStartPos = outgoingPlayer.currentPosition
+        // Should the outgoing song stop while the incoming one plays on, the window keeps moving
+        // with the clock rather than leaving the incoming song stuck half-faded.
+        var stallCreditMs = 0L
+        var lastTickMs = startedAtMs
 
         while (true) {
-            val elapsed = (SystemClock.elapsedRealtime() - startedAtMs).coerceAtMost(duration)
+            val now = SystemClock.elapsedRealtime()
+            if (mix != null && !outgoingPlayer.isPlaying && incomingPlayer.isPlaying) {
+                stallCreditMs += ((now - lastTickMs) * outgoingPlayer.playbackParameters.speed).toLong()
+            }
+            lastTickMs = now
+            val elapsed = if (mix != null) {
+                if (outgoingPlayer.playbackState == Player.STATE_ENDED) duration
+                else (outgoingPlayer.currentPosition - windowStartPos + stallCreditMs).coerceIn(0L, duration)
+            } else {
+                (now - startedAtMs).coerceAtMost(duration)
+            }
             val progress = (elapsed.toFloat() / duration).coerceIn(0f, 1f)
-            val volIn = envelope(progress, settings.curveIn)
-            val volOut = 1f - envelope(progress, settings.curveOut)
+            val volIn = if (mix != null) {
+                MixEnvelope.volumeAt(mix.inVolume, progress)
+            } else {
+                envelope(progress, settings.curveIn)
+            }
+            val volOut = if (mix != null) {
+                MixEnvelope.volumeAt(mix.outVolume, progress)
+            } else {
+                1f - envelope(progress, settings.curveOut)
+            }
             val incomingTarget = incomingTrackReplayGainVolume ?: 1f
             incomingPlayer.volume = (volIn * incomingTarget).coerceIn(0f, 1f)
             outgoingPlayer.volume = (volOut * outgoingStartVolume).coerceIn(0f, 1f)
+            // Audible now: no seeks and no speed changes (each one is a small glitch in the
+            // sound); only measured, so the logs show how well the two stay in step.
+            lock?.measure()
+
+            // Mix transitions log the volumes the players really report, a few times a second,
+            // so a transition can be checked against the saved curves without listening.
+            if (mix != null && (elapsed == duration || elapsed - lastMixVolumeLogMs >= MIX_VOLUME_LOG_INTERVAL_MS)) {
+                lastMixVolumeLogMs = elapsed
+                Timber.tag("TransitionDebug").d(
+                    "Mix volumes t=%dms progress=%.2f out=%.3f (player %.3f) in=%.3f (player %.3f) " +
+                        "pos out=%d in=%d speed in=%.4f error=%.0fms",
+                    elapsed, progress, volOut, outgoingPlayer.volume, volIn, incomingPlayer.volume,
+                    outgoingPlayer.currentPosition, incomingPlayer.currentPosition,
+                    incomingPlayer.playbackParameters.speed, lock?.errorMs ?: 0.0,
+                )
+                logMixDsp("t=${elapsed}ms", outgoingPlayer, incomingPlayer)
+            }
 
             if (elapsed >= duration) break
             delay(stepMs)
@@ -2356,6 +2566,8 @@ class DualPlayerEngine @Inject constructor(
         incomingPlayer.volume = incomingTrackReplayGainVolume ?: 1f
         incomingTrackReplayGainVolume = null
         volumeBeforeTransition = null
+        // Both lanes end neutral, and the processors are already past the window: fade them out.
+        clearMixDsp()
 
         removeMasterPlayerListeners(outgoingPlayer)
 
@@ -2377,12 +2589,92 @@ class DualPlayerEngine @Inject constructor(
 
         onPlayerSwappedListeners.forEach { it(playerA) }
         _activeAudioSessionId.value = playerA.audioSessionId
+        // The swap listeners put the user's speed back; keep the matched tempo and ease out of it.
+        if (beatmatching) {
+            playerA.setPlaybackSpeed((baseSpeed * incomingSpeed).toFloat())
+            startTempoEaseBack(playerA, baseSpeed, incomingSpeed)
+        }
 
         playerB?.pause()
         playerB?.stop()
         playerB?.clearMediaItems()
 
         setPauseAtEndOfMediaItems(false)
+    }
+
+    /**
+     * Logs what each player's mix processor is doing: the lane values at the song time it is
+     * processing, and whether audio reaches it at all (offloaded playback never does).
+     */
+    private fun logMixDsp(label: String, outgoing: Player, incoming: Player) {
+        fun describe(player: Player): String {
+            val p = mixDspProcessors[player] ?: return "no processor"
+            val auto = p.automation ?: return "off"
+            val stream = p.streamTimeUs
+            val idleMs = SystemClock.elapsedRealtime() - p.lastInputAtMs
+            if (stream == C.TIME_UNSET || idleMs > 2_000L) return "no audio reaches it (offloaded?)"
+            val progress = auto.progressAt(stream)
+            val loop = if (!auto.hasLoop) "" else {
+                val into = stream - auto.loopStartUs
+                when {
+                    into < 0 -> " loop in %dms".format(-into / 1_000)
+                    into < auto.loopLengthUs -> " loop recording"
+                    else -> " loop repeat %d".format(into / auto.loopLengthUs)
+                }
+            }
+            return "stream=%dms (pos %d) progress=%.2f low=%.2f mid=%.2f high=%.2f filter=%.2f %s send=%.2f dry=%.2f%s".format(
+                stream / 1_000, player.currentPosition, progress,
+                auto.lowAt(progress), auto.midAt(progress), auto.highAt(progress), auto.filterAt(progress),
+                auto.effect, auto.sendAt(progress), auto.dryAt(progress), loop,
+            )
+        }
+        if (mixDspProcessors[outgoing]?.automation == null && mixDspProcessors[incoming]?.automation == null) return
+        Timber.tag("TransitionDebug").d("Mix DSP %s: out [%s] in [%s]", label, describe(outgoing), describe(incoming))
+    }
+
+    /**
+     * Brings the new master player from the beatmatched tempo back to the user's speed in
+     * [Beatmatch.EASE_BACK_STEPS] steps over [Beatmatch.EASE_BACK_MS], now that the outgoing song is
+     * gone and nothing has to stay in step.
+     */
+    private fun startTempoEaseBack(player: Player, baseSpeed: Float, speed: Double) {
+        tempoEaseJob?.cancel()
+        tempoEaseJob = scope.launch {
+            val startedAt = SystemClock.elapsedRealtime()
+            val songId = player.currentMediaItem?.mediaId
+            var lastLog = -1_000L
+            // The speed this job last set: anything else means someone else set one.
+            var ours = player.playbackParameters.speed
+            while (true) {
+                if (player !== playerA) return@launch
+                // The user picked a playback speed meanwhile: theirs wins, the ease-back is over.
+                if (abs(player.playbackParameters.speed - ours) > 1e-3f) {
+                    Timber.tag("TransitionDebug").d(
+                        "Beatmatch ease-back stopped: speed set to %.4f elsewhere", player.playbackParameters.speed,
+                    )
+                    return@launch
+                }
+                // Skipped to another song: it plays at the user's speed straight away.
+                if (player.currentMediaItem?.mediaId != songId) {
+                    player.setPlaybackSpeed(baseSpeed)
+                    return@launch
+                }
+                val elapsed = SystemClock.elapsedRealtime() - startedAt
+                val factor = Beatmatch.easeBackStep(speed, elapsed)
+                val target = (baseSpeed * factor).toFloat()
+                // Only on a step: setting the same speed again is free, a new one is a tiny glitch.
+                if (abs(player.playbackParameters.speed - target) > 1e-4f) {
+                    player.setPlaybackSpeed(target)
+                    ours = target
+                }
+                if (elapsed - lastLog >= 2_000L || factor == 1.0) {
+                    lastLog = elapsed
+                    Timber.tag("TransitionDebug").d("Beatmatch ease-back t=%dms speed=%.4f", elapsed, player.playbackParameters.speed)
+                }
+                if (factor == 1.0) return@launch
+                delay(50L)
+            }
+        }
     }
 
     private fun ensureQueueSnapshot(): List<MediaItem> {

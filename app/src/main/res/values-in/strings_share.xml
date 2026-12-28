@@ -7,7 +7,7 @@
     <string name="share_card_cd_save">Simpan ke galeri</string>
     <string name="share_card_cd_share">Bagikan gambar</string>
     <string name="share_card_chooser_title">Bagikan kartu</string>
-    <string name="share_card_saved">Disimpan ke Pictures/PixelPlayer</string>
+    <string name="share_card_saved">Disimpan ke Pictures/Meloa Music</string>
     <string name="share_card_save_failed">Tidak dapat menyimpan gambar</string>
     <string name="share_card_share_failed">Tidak dapat membagikan gambar</string>
     <string name="share_card_preview_description">Pratinjau kartu yang akan dibagikan</string>
@@ -24,6 +24,7 @@
     <string name="share_card_theme_polaroid">Polaroid</string>
     <string name="share_card_theme_block">Blok warna</string>
     <string name="share_card_theme_receipt">Struk</string>
+    <string name="share_card_style_classic">Klasik</string>
     <string name="share_card_now_playing">Sedang diputar</string>
     <string name="share_card_song_pick">Dengarkan ini</string>
     <string name="share_card_my_listening">Yang saya dengarkan</string>

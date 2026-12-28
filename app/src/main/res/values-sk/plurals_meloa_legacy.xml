@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="dj_mix_bars_option">
+        <item quantity="one">%d bar</item>
+        <item quantity="other">%d bars</item>
+    </plurals>
+    <plurals name="dj_mix_loop_beats">
+        <item quantity="one">%d-beat loop</item>
+        <item quantity="other">%d-beat loop</item>
+    </plurals>
+    <plurals name="dj_mix_seconds_option">
+        <item quantity="one">%d sec</item>
+        <item quantity="other">%d sec</item>
+    </plurals>
+    <plurals name="n_songs_selected">
+        <item quantity="one">Vybraná %d skladba</item>
+        <item quantity="few">Vybrané %d skladby</item>
+        <item quantity="many">Vo výbere je %d skladby</item>
+        <item quantity="other">Vybraných %d skladieb</item>
+    </plurals>
+    <plurals name="queue_tracks_lined_up">
+        <item quantity="one">Vo fronte je jedna skladba.</item>
+        <item quantity="few">Vo fronte sú %d skladby.</item>
+        <item quantity="many">Vo fronte je %d skladby.</item>
+        <item quantity="other">Vo fronte je %d skladieb.</item>
+    </plurals>
+    <plurals name="songs_dot_duration">
+        <item quantity="one">%1$d skladba • %2$s</item>
+        <item quantity="few">%1$d skladby • %2$s</item>
+        <item quantity="many">%1$d skladby • %2$s</item>
+        <item quantity="other">%1$d skladieb • %2$s</item>
+    </plurals>
+</resources>

@@ -181,6 +181,7 @@ class UserPreferencesRepository(
         val FAVORITE_SONG_IDS = stringSetPreferencesKey("favorite_song_ids")
         val USER_PLAYLISTS = stringPreferencesKey("user_playlists_json_v1")
         val PLAYLIST_SONG_ORDER_MODES = stringPreferencesKey("playlist_song_order_modes")
+        val MIX_ENABLED_PLAYLIST_IDS = stringSetPreferencesKey("mix_enabled_playlist_ids")
 
         val SONGS_SORT_OPTION = stringPreferencesKey("songs_sort_option")
         val SONGS_SECONDARY_SORT_OPTION = stringPreferencesKey("songs_secondary_sort_option")
@@ -254,6 +255,7 @@ class UserPreferencesRepository(
         val SHOW_QUEUE_HISTORY = booleanPreferencesKey("show_queue_history")
         val PLAYBACK_QUEUE_SNAPSHOT = stringPreferencesKey("playback_queue_snapshot_v1")
         val FULL_PLAYER_SHOW_FILE_INFO = booleanPreferencesKey("full_player_show_file_info")
+        val EXPRESSIVE_NOW_PLAYING_ENABLED = booleanPreferencesKey("expressive_now_playing_enabled")
         val FULL_PLAYER_DELAY_ALL = booleanPreferencesKey("full_player_delay_all")
         val FULL_PLAYER_DELAY_ALBUM = booleanPreferencesKey("full_player_delay_album")
         val FULL_PLAYER_DELAY_METADATA = booleanPreferencesKey("full_player_delay_metadata")
@@ -339,7 +341,6 @@ class UserPreferencesRepository(
         val COLLAGE_AUTO_ROTATE = booleanPreferencesKey("collage_auto_rotate")
         val COLLAGE_MOTION = stringPreferencesKey("collage_motion")
         val COLLAGE_SPACING = stringPreferencesKey("collage_spacing")
-        val SIDEBAR_SHORTCUTS = stringSetPreferencesKey("sidebar_shortcuts")
 
         val LAST_PLAYLIST_ID = stringPreferencesKey("last_playlist_id")
         val LAST_PLAYLIST_NAME = stringPreferencesKey("last_playlist_name")
@@ -1141,17 +1142,6 @@ class UserPreferencesRepository(
         }
     }
 
-    val sidebarShortcutsFlow: Flow<Set<String>> =
-        dataStore.data.map { preferences ->
-            preferences[PreferencesKeys.SIDEBAR_SHORTCUTS] ?: SidebarShortcutKeys.DEFAULT
-        }.distinctUntilChanged()
-
-    suspend fun setSidebarShortcuts(shortcuts: Set<String>) {
-        dataStore.edit { preferences ->
-            preferences[PreferencesKeys.SIDEBAR_SHORTCUTS] = shortcuts
-        }
-    }
-
     val lastDailyMixUpdateFlow: Flow<Long> =
             dataStore.data.map { preferences ->
                 preferences[PreferencesKeys.LAST_DAILY_MIX_UPDATE] ?: 0L
@@ -1371,6 +1361,17 @@ class UserPreferencesRepository(
         }
     }
 
+    val expressiveNowPlayingEnabledFlow: Flow<Boolean> =
+        dataStore.data.map { preferences ->
+            preferences[PreferencesKeys.EXPRESSIVE_NOW_PLAYING_ENABLED] ?: false
+        }.distinctUntilChanged()
+
+    suspend fun setExpressiveNowPlayingEnabled(enabled: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[PreferencesKeys.EXPRESSIVE_NOW_PLAYING_ENABLED] = enabled
+        }
+    }
+
     val fullPlayerLoadingTweaksFlow: Flow<FullPlayerLoadingTweaks> = dataStore.data
         .map { preferences ->
             val delayAlbum = preferences[PreferencesKeys.FULL_PLAYER_DELAY_ALBUM] ?: true
@@ -1410,6 +1411,35 @@ class UserPreferencesRepository(
                             .getOrDefault(emptyMap())
                 }
             }
+
+    /** Ids of the playlists the user turned into a DJ-style mix. */
+    val mixEnabledPlaylistIdsFlow: Flow<Set<String>> =
+            dataStore.data.map { preferences ->
+                preferences[PreferencesKeys.MIX_ENABLED_PLAYLIST_IDS] ?: emptySet()
+            }
+
+    /** Replaces the whole set (backup restore); empty clears it. */
+    suspend fun setMixEnabledPlaylistIds(ids: Set<String>) {
+        dataStore.edit { preferences ->
+            if (ids.isEmpty()) {
+                preferences.remove(PreferencesKeys.MIX_ENABLED_PLAYLIST_IDS)
+            } else {
+                preferences[PreferencesKeys.MIX_ENABLED_PLAYLIST_IDS] = ids
+            }
+        }
+    }
+
+    suspend fun setPlaylistMixEnabled(playlistId: String, enabled: Boolean) {
+        dataStore.edit { preferences ->
+            val current = preferences[PreferencesKeys.MIX_ENABLED_PLAYLIST_IDS] ?: emptySet()
+            val updated = if (enabled) current + playlistId else current - playlistId
+            if (updated.isEmpty()) {
+                preferences.remove(PreferencesKeys.MIX_ENABLED_PLAYLIST_IDS)
+            } else {
+                preferences[PreferencesKeys.MIX_ENABLED_PLAYLIST_IDS] = updated
+            }
+        }
+    }
 
     val legacyUserPlaylistsFlow: Flow<List<Playlist>> =
             jsonPrefFlow(PreferencesKeys.USER_PLAYLISTS) { jsonString ->
@@ -1861,7 +1891,7 @@ class UserPreferencesRepository(
         /** Bumped when artist splitting changes, so existing libraries are re-parsed once. */
         private const val ARTIST_PARSING_VERSION = 2
         const val DEFAULT_ALBUM_ART_CACHE_LIMIT_MB = 200
-        private const val FAST_FLAGS_PREFS_NAME = "pixelplayer_fast_flags"
+        private const val FAST_FLAGS_PREFS_NAME = "meloa_fast_flags"
         private const val FAST_FLAG_USE_FOLDER_ALBUM_ART = "use_folder_album_art"
 
         /**

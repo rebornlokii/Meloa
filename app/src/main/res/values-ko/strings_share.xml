@@ -7,7 +7,7 @@
     <string name="share_card_cd_save">갤러리에 저장</string>
     <string name="share_card_cd_share">이미지 공유</string>
     <string name="share_card_chooser_title">카드 공유</string>
-    <string name="share_card_saved">Pictures/PixelPlayer에 저장했습니다</string>
+    <string name="share_card_saved">Pictures/Meloa Music에 저장했습니다</string>
     <string name="share_card_save_failed">이미지를 저장하지 못했습니다</string>
     <string name="share_card_share_failed">이미지를 공유하지 못했습니다</string>
     <string name="share_card_preview_description">공유할 카드 미리보기</string>
@@ -24,6 +24,7 @@
     <string name="share_card_theme_polaroid">폴라로이드</string>
     <string name="share_card_theme_block">컬러 블록</string>
     <string name="share_card_theme_receipt">영수증</string>
+    <string name="share_card_style_classic">클래식</string>
     <string name="share_card_now_playing">지금 재생 중</string>
     <string name="share_card_song_pick">이 곡을 들어보세요</string>
     <string name="share_card_my_listening">나의 청취 기록</string>

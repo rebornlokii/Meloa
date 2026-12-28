@@ -7,7 +7,7 @@
     <string name="share_card_cd_save">Lagre til galleri</string>
     <string name="share_card_cd_share">Del bilde</string>
     <string name="share_card_chooser_title">Del kort</string>
-    <string name="share_card_saved">Lagret i Pictures/PixelPlayer</string>
+    <string name="share_card_saved">Lagret i Pictures/Meloa Music</string>
     <string name="share_card_save_failed">Kunne ikke lagre bildet</string>
     <string name="share_card_share_failed">Kunne ikke dele bildet</string>
     <string name="share_card_preview_description">Forhåndsvisning av kortet som skal deles</string>
@@ -24,6 +24,7 @@
     <string name="share_card_theme_polaroid">Polaroid</string>
     <string name="share_card_theme_block">Fargeblokk</string>
     <string name="share_card_theme_receipt">Kvittering</string>
+    <string name="share_card_style_classic">Klassisk</string>
     <string name="share_card_now_playing">Spilles nå</string>
     <string name="share_card_song_pick">Hør på denne</string>
     <string name="share_card_my_listening">Min lytting</string>

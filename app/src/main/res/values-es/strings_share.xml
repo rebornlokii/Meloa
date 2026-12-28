@@ -7,7 +7,7 @@
     <string name="share_card_cd_save">Guardar en la galería</string>
     <string name="share_card_cd_share">Compartir imagen</string>
     <string name="share_card_chooser_title">Compartir tarjeta</string>
-    <string name="share_card_saved">Guardado en Pictures/PixelPlayer</string>
+    <string name="share_card_saved">Guardado en Pictures/Meloa Music</string>
     <string name="share_card_save_failed">No se pudo guardar la imagen</string>
     <string name="share_card_share_failed">No se pudo compartir la imagen</string>
     <string name="share_card_preview_description">Vista previa de la tarjeta para compartir</string>
@@ -24,6 +24,7 @@
     <string name="share_card_theme_polaroid">Polaroid</string>
     <string name="share_card_theme_block">Bloque de color</string>
     <string name="share_card_theme_receipt">Recibo</string>
+    <string name="share_card_style_classic">Clásico</string>
     <string name="share_card_now_playing">Reproduciendo</string>
     <string name="share_card_song_pick">Escucha esto</string>
     <string name="share_card_my_listening">Mi escucha</string>

@@ -46,6 +46,7 @@ import com.meloa.music.presentation.screens.ArtistDetailScreen
 import com.meloa.music.presentation.screens.ArtistSettingsScreen
 import com.meloa.music.presentation.screens.DailyMixScreen
 import com.meloa.music.presentation.screens.EditTransitionScreen
+import com.meloa.music.presentation.screens.MixEditorScreen
 import com.meloa.music.presentation.screens.EasterEggScreen
 import com.meloa.music.presentation.screens.ExperimentalSettingsScreen
 import com.meloa.music.presentation.screens.LyricsSettingsScreen
@@ -94,8 +95,7 @@ fun AppNavigation(
     navController: NavHostController,
     paddingValues: PaddingValues,
     userPreferencesRepository: UserPreferencesRepository,
-    onSearchBarActiveChange: (Boolean) -> Unit,
-    onOpenSidebar: () -> Unit
+    onSearchBarActiveChange: (Boolean) -> Unit
 ) {
     var startDestination by remember { mutableStateOf<String?>(null) }
 
@@ -175,8 +175,7 @@ fun AppNavigation(
                     HomeScreen(
                         navController = navController, 
                         paddingValuesParent = paddingValues, 
-                        playerViewModel = playerViewModel,
-                        onOpenSidebar = onOpenSidebar
+                        playerViewModel = playerViewModel
                     )
                 }
             }
@@ -556,6 +555,23 @@ fun AppNavigation(
                     EditTransitionScreen(navController = navController)
                 }
             }
+            composable(
+                route = Screen.MixEditor.route,
+                arguments = listOf("playlistId", "fromId", "toId").map { name ->
+                    navArgument(name) {
+                        type = NavType.StringType
+                        nullable = true
+                    }
+                },
+                enterTransition = { enterTransition() },
+                exitTransition = { exitTransition() },
+                popEnterTransition = { popEnterTransition() },
+                popExitTransition = { popExitTransition() },
+            ) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
+                    MixEditorScreen(navController = navController, playerViewModel = playerViewModel)
+                }
+            }
             composable(Screen.About.route) {
                 ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
                     AboutScreen(
@@ -730,7 +746,6 @@ fun AppNavigation(
                 AudioBookmarksScreen(
                     navController = navController,
                     playerViewModel = playerViewModel,
-                    onOpenSidebar = onOpenSidebar,
                     animatedVisibilityScope = this
                 )
             }

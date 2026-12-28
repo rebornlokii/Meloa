@@ -7,7 +7,7 @@
     <string name="share_card_cd_save">保存到相册</string>
     <string name="share_card_cd_share">分享图片</string>
     <string name="share_card_chooser_title">分享卡片</string>
-    <string name="share_card_saved">已保存到 Pictures/PixelPlayer</string>
+    <string name="share_card_saved">已保存到 Pictures/Meloa Music</string>
     <string name="share_card_save_failed">无法保存图片</string>
     <string name="share_card_share_failed">无法分享图片</string>
     <string name="share_card_preview_description">待分享卡片的预览</string>
@@ -24,6 +24,7 @@
     <string name="share_card_theme_polaroid">拍立得</string>
     <string name="share_card_theme_block">色块</string>
     <string name="share_card_theme_receipt">小票</string>
+    <string name="share_card_style_classic">经典</string>
     <string name="share_card_now_playing">正在播放</string>
     <string name="share_card_song_pick">听听这首</string>
     <string name="share_card_my_listening">我的收听</string>

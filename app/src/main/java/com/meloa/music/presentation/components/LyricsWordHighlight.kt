@@ -1,8 +1,10 @@
 package com.meloa.music.presentation.components
 
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -97,6 +99,8 @@ internal data class ClusterHighlightFrame(
 
 /** How long the last syllable of a line sweeps when the file gives no end for it. */
 internal const val MAX_TRAILING_SYLLABLE_SWEEP_MS = 1_200L
+/** Meloa's animated-lyrics word pop: the word being sung scales up by this much. */
+private const val ACTIVE_WORD_SCALE = 1.10f
 
 /** Width of the soft sweep edge, relative to the font size. */
 private const val SWEEP_FEATHER_EM = 0.5f
@@ -367,6 +371,29 @@ private fun LyricWordCluster(
     } else {
         Modifier
     }
+
+    // Meloa's animated-lyrics word pop: the word being sung scales up with a soft spring.
+    val emphasisScale by animateFloatAsState(
+        targetValue = if (motionEnabled && phase.value == LyricWordPhase.Moving) ACTIVE_WORD_SCALE else 1f,
+        animationSpec = if (motionEnabled) {
+            spring<Float>(
+                stiffness = Spring.StiffnessVeryLow,
+                dampingRatio = Spring.DampingRatioMediumBouncy
+            )
+        } else {
+            tween<Float>(durationMillis = 200)
+        },
+        label = "wordScale"
+    )
+
+    val emphasisModifier = if (motionEnabled) {
+        Modifier.graphicsLayer {
+            scaleX = emphasisScale
+            scaleY = emphasisScale
+        }
+    } else {
+        Modifier
+    }
     val sweepModifier = Modifier.drawWithContent {
         drawContent()
         val lineAlpha = highlightAlpha.value
@@ -406,7 +433,7 @@ private fun LyricWordCluster(
         )
     }
 
-    Box(modifier = liftModifier, contentAlignment = Alignment.Center) {
+    Box(modifier = liftModifier.then(emphasisModifier), contentAlignment = Alignment.Center) {
         if (reserveBoldWidth) {
             // The line turns bold while it is sung; reserving the bold width keeps it from rewrapping.
             Text(

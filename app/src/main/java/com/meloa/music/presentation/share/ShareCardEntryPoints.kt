@@ -1,13 +1,7 @@
 package com.meloa.music.presentation.share
 
-import android.content.res.Resources
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Image
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,86 +9,34 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import com.meloa.music.R
 import com.meloa.music.data.model.Song
-import com.meloa.music.data.stats.PlaybackStatsRepository.PlaybackStatsSummary
 import com.meloa.music.presentation.components.SegmentedActionItem
-import com.meloa.music.presentation.stats.displayNameRes
-import com.meloa.music.utils.formatListeningDurationCompact
-import com.meloa.music.utils.formatListeningDurationLong
+import com.meloa.music.presentation.components.SongShareCardBottomSheet
 
 /**
- * Song options row: opens the editor with a song card for [song]. [isCurrentSong] is asked on
- * tap, so the card says "Now playing" only for the song that is playing then.
+ * Song options row: opens Meloa's share card sheet for [song]. [isCurrentSong] is asked on tap,
+ * so the card says "Now playing" only for the song that is playing then.
  */
 @Composable
 fun SongShareCardButton(song: Song, isCurrentSong: () -> Boolean, modifier: Modifier = Modifier) {
-    var content by remember(song) { mutableStateOf<ShareCardContent?>(null) }
+    var showCard by remember(song) { mutableStateOf(false) }
+    var playingSong by remember(song) { mutableStateOf(false) }
     SegmentedActionItem(
         label = stringResource(R.string.song_share_card_action),
         icon = rememberVectorPainter(Icons.Rounded.Image),
-        onClick = { content = ShareCardContent.NowPlaying(song.toShareCardSubject(), isCurrentSong()) },
+        onClick = {
+            playingSong = isCurrentSong()
+            showCard = true
+        },
         modifier = modifier,
     )
-    content?.let { ShareCardEditorDialog(content = it, onDismiss = { content = null }) }
-}
-
-/** Stats top bar action: a listening receipt of the selected range. Hidden until there is data. */
-@Composable
-fun StatsShareCardButton(summary: PlaybackStatsSummary?, modifier: Modifier = Modifier) {
-    val topSongs = summary?.topSongs.orEmpty()
-    if (summary == null || topSongs.isEmpty()) return
-    val resources = LocalResources.current
-    val rangeLabel = stringResource(summary.range.displayNameRes())
-    var content by remember(summary) { mutableStateOf<ShareCardContent?>(null) }
-    FilledIconButton(
-        modifier = modifier,
-        onClick = { content = listeningShareContent(resources, summary, rangeLabel) },
-        colors = IconButtonDefaults.filledIconButtonColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            contentColor = MaterialTheme.colorScheme.onSurface,
-        ),
-    ) {
-        Icon(Icons.Rounded.Share, contentDescription = stringResource(R.string.stats_share_card_cd))
+    if (showCard) {
+        SongShareCardBottomSheet(
+            song = song,
+            onDismiss = { showCard = false },
+            isCurrentSong = playingSong,
+        )
     }
-    content?.let { ShareCardEditorDialog(content = it, onDismiss = { content = null }) }
-}
-
-private fun listeningShareContent(
-    resources: Resources,
-    summary: PlaybackStatsSummary,
-    rangeLabel: String,
-): ShareCardContent.Listening {
-    val top = summary.topSongs.first()
-    val entries = ShareCardAspect.STORY.listeningEntries
-    return ShareCardContent.Listening(
-        subject = ShareCardSubject(
-            title = top.title,
-            artist = top.artist,
-            album = "",
-            artworkUri = top.albumArtUri,
-            durationMs = top.totalDurationMs,
-        ),
-        rangeLabel = rangeLabel,
-        periodEndMillis = summary.endTimestamp,
-        totalTime = formatListeningDurationLong(resources, summary.totalDurationMs),
-        playCount = summary.totalPlayCount,
-        uniqueSongs = summary.uniqueSongs,
-        topSongs = summary.topSongs.take(entries).map { song ->
-            ShareCardRankedEntry(
-                title = song.title,
-                subtitle = song.artist,
-                value = resources.getQuantityString(R.plurals.share_card_play_count, song.playCount, song.playCount),
-            )
-        },
-        topArtists = summary.topArtists.take(entries).map { artist ->
-            ShareCardRankedEntry(
-                title = artist.artist,
-                subtitle = null,
-                value = formatListeningDurationCompact(resources, artist.totalDurationMs),
-            )
-        },
-    )
 }

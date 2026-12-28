@@ -315,7 +315,7 @@ fun DailyMixHeader(thumbnails: ImmutableList<Song>) {
                 )
                 Text(
                     modifier = Modifier.padding(start = 1.dp),
-                    text = stringResource(R.string.presentation_batch_g_daily_mix_based_on_history),
+                    text = stringResource(R.string.daily_mix_based_on_history),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Normal,
                     color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f),
@@ -462,7 +462,7 @@ private fun ViewAllDailyMixButton(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = stringResource(R.string.presentation_batch_g_daily_mix_see_all),
+                text = stringResource(R.string.daily_mix_see_all),
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Medium
             )

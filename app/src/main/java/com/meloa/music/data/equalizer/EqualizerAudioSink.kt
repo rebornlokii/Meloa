@@ -2,7 +2,6 @@ package com.meloa.music.data.equalizer
 
 import androidx.annotation.OptIn
 import androidx.media3.common.C
-import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.audio.AudioSink
@@ -48,14 +47,15 @@ class EqualizerAudioSink(
         const val INV_PCM_32 = 1.0 / 2_147_483_648.0
     }
 
-    override fun configure(inputFormat: Format, specifiedBufferSize: Int, outputChannels: IntArray?) {
+    override fun configure(config: AudioSink.AudioSinkConfig) {
+        val inputFormat = config.format
         val isPcm = inputFormat.sampleMimeType == MimeTypes.AUDIO_RAW &&
             bytesPerSample(inputFormat.pcmEncoding) > 0 &&
             inputFormat.channelCount > 0
         encoding = if (isPcm) inputFormat.pcmEncoding else C.ENCODING_INVALID
         channelCount = inputFormat.channelCount
         if (isPcm) dsp.configure(inputFormat.sampleRate, channelCount)
-        super.configure(inputFormat, specifiedBufferSize, outputChannels)
+        super.configure(config)
     }
 
     override fun handleBuffer(buffer: ByteBuffer, presentationTimeUs: Long, encodedAccessUnitCount: Int): Boolean {

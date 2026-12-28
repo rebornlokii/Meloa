@@ -128,7 +128,7 @@ class Material3IconExporterTest {
             timestampMs = timestampMs,
         )
 
-        assertEquals("pixelplayer_icon_primary_container_square_20261207_173000.png", fileName)
+        assertEquals("meloa_icon_primary_container_square_20261207_173000.png", fileName)
         assertTrue(fileName.matches(Regex("^[a-z0-9_]+\\.png$")))
     }
 
@@ -138,8 +138,8 @@ class Material3IconExporterTest {
         val second = buildShareIconFileName(timestampMs = 1_700_000_000_000L)
 
         assertNotEquals(first, second)
-        assertTrue(first.matches(Regex("^pixelplayer_m3_icon_[0-9]+_[a-z0-9]+\\.png$")))
-        assertTrue(second.matches(Regex("^pixelplayer_m3_icon_[0-9]+_[a-z0-9]+\\.png$")))
+        assertTrue(first.matches(Regex("^meloa_m3_icon_[0-9]+_[a-z0-9]+\\.png$")))
+        assertTrue(second.matches(Regex("^meloa_m3_icon_[0-9]+_[a-z0-9]+\\.png$")))
     }
 
     @Test

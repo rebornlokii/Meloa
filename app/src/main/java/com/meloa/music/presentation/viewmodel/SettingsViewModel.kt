@@ -126,6 +126,7 @@ data class SettingsUiState(
     val appRebrandDialogShown: Boolean = false,
     val fullPlayerLoadingTweaks: FullPlayerLoadingTweaks = FullPlayerLoadingTweaks(),
     val showPlayerFileInfo: Boolean = true,
+    val expressiveNowPlayingEnabled: Boolean = false,
     val showScrollbar: Boolean = true,
     val albumArtQuality: AlbumArtQuality = AlbumArtQuality.MEDIUM,
     val albumArtCacheLimitMb: Int = 200,
@@ -512,6 +513,12 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             userPreferencesRepository.keepScreenAwakeWhilePlayingFlow.collect { enabled ->
                 _uiState.update { it.copy(keepScreenAwakeWhilePlaying = enabled) }
+            }
+        }
+
+        viewModelScope.launch {
+            userPreferencesRepository.expressiveNowPlayingEnabledFlow.collect { enabled ->
+                _uiState.update { it.copy(expressiveNowPlayingEnabled = enabled) }
             }
         }
 
@@ -926,6 +933,12 @@ class SettingsViewModel @Inject constructor(
     fun setShowScrollbar(enabled: Boolean) {
         viewModelScope.launch {
             userPreferencesRepository.setShowScrollbar(enabled)
+        }
+    }
+
+    fun setExpressiveNowPlayingEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            userPreferencesRepository.setExpressiveNowPlayingEnabled(enabled)
         }
     }
 

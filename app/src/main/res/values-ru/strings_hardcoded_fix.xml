@@ -31,8 +31,8 @@
 
     <string name="about_role_foss_maintainer">Сопровождающий FOSS-версии</string>
     <string name="about_role_original_maintainer">Автор / сопровождающий не-FOSS версии</string>
-    <string name="about_maintainer_foss_detail">Сопровождает PixelPlayer. GitHub и Telegram: @lostf1sh.</string>
-    <string name="about_maintainer_original_detail">Автор и сопровождающий оригинальной (не-FOSS) версии PixelPlayer в Google Play.</string>
+    <string name="about_maintainer_foss_detail">Сопровождает Meloa. GitHub и Telegram: @lostf1sh.</string>
+    <string name="about_maintainer_original_detail">Автор и сопровождающий оригинальной (не-FOSS) версии Meloa в Google Play.</string>
     <string name="about_badge_original_app">Оригинальное приложение</string>
 
     <string name="storage_internal">Внутренняя память</string>
@@ -40,7 +40,7 @@
     <string name="storage_usb_numbered">USB-накопитель %1$d</string>
     <string name="file_explorer_preparing">Подготовка папок…</string>
     <string name="file_explorer_loading">Загрузка папок…</string>
-    <string name="file_explorer_preparing_hint">Это может занять некоторое время, пока PixelPlayer сканирует доступные подпапки.</string>
+    <string name="file_explorer_preparing_hint">Это может занять некоторое время, пока Meloa сканирует доступные подпапки.</string>
     <string name="file_explorer_song_count_over_99">99+ треков</string>
 
     <string name="lyrics_import_success">Текст песни импортирован</string>

@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.MoreHoriz
@@ -101,6 +103,65 @@ internal fun PlayerToolbarButton.icon(): Painter = when (this) {
     PlayerToolbarButton.QUEUE -> painterResource(R.drawable.rounded_queue_music_24)
     PlayerToolbarButton.SLEEP_TIMER -> rememberVectorPainter(Icons.Rounded.Timer)
     PlayerToolbarButton.EQUALIZER -> rememberVectorPainter(Icons.Rounded.GraphicEq)
+}
+
+/**
+ * Actions for the player's three-dots menu: saving a bookmark, adding the current song to a
+ * playlist (when the layout provides it), the sleep timer and the equalizer. The row controls
+ * themselves (shuffle, repeat, favorite/lyrics) stay in the bottom row; theming the menu entries
+ * matches the connected toolbar.
+ */
+@Composable
+internal fun playerOverflowMenuActions(
+    onSaveBookmarkClick: () -> Unit,
+    onTimerClick: () -> Unit,
+    isTimerActive: Boolean,
+    onEqualizerClick: () -> Unit,
+    onAddToPlaylistClick: (() -> Unit)? = null
+): ImmutableList<PlayerToolbarAction> {
+    val scheme = LocalMaterialTheme.current
+    val colors = remember(scheme) { PlayerToolbarColors(scheme) }
+    val bookmark = PlayerToolbarAction(
+        icon = rememberVectorPainter(Icons.Rounded.Bookmark),
+        label = stringResource(R.string.audio_bookmarks_cd_add),
+        checked = false,
+        checkedContainerColor = colors.primary.container,
+        checkedContentColor = colors.primary.content,
+        onClick = onSaveBookmarkClick
+    )
+    val timer = PlayerToolbarAction(
+        icon = PlayerToolbarButton.SLEEP_TIMER.icon(),
+        label = stringResource(R.string.presentation_batch_e_cd_sleep_timer),
+        checked = isTimerActive,
+        checkedContainerColor = colors.secondary.container,
+        checkedContentColor = colors.secondary.content,
+        onClick = onTimerClick
+    )
+    val equalizer = PlayerToolbarAction(
+        icon = PlayerToolbarButton.EQUALIZER.icon(),
+        label = stringResource(R.string.settings_category_equalizer_title),
+        checked = false,
+        checkedContainerColor = colors.primary.container,
+        checkedContentColor = colors.primary.content,
+        onClick = onEqualizerClick
+    )
+    val addToPlaylist = onAddToPlaylistClick?.let { onClick ->
+        val label = stringResource(R.string.cd_add_to_playlist)
+        PlayerToolbarAction(
+            icon = rememberVectorPainter(Icons.Rounded.Add),
+            label = label,
+            checked = false,
+            checkedContainerColor = colors.primary.container,
+            checkedContentColor = colors.primary.content,
+            onClick = onClick
+        )
+    }
+    return buildList {
+        if (addToPlaylist != null) add(addToPlaylist)
+        add(bookmark)
+        add(timer)
+        add(equalizer)
+    }.toImmutableList()
 }
 
 /**

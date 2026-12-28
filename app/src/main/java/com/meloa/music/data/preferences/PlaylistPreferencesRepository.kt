@@ -44,6 +44,12 @@ class PlaylistPreferencesRepository @Inject constructor(
     val playlistsSortOptionFlow: Flow<String> = userPreferencesRepository.playlistsSortOptionFlow
     val playlistSearchEnabledFlow: Flow<Boolean> = userPreferencesRepository.playlistSearchEnabledFlow
 
+    /** Ids of the playlists that are DJ-style mixes; backed up with the playlists themselves. */
+    val mixEnabledPlaylistIdsFlow: Flow<Set<String>> = userPreferencesRepository.mixEnabledPlaylistIdsFlow
+
+    suspend fun setMixEnabledPlaylistIds(ids: Set<String>) =
+        userPreferencesRepository.setMixEnabledPlaylistIds(ids)
+
     suspend fun createPlaylist(
         name: String,
         songIds: List<String> = emptyList(),
@@ -89,6 +95,7 @@ class PlaylistPreferencesRepository @Inject constructor(
         transitionDao.deleteRulesForPlaylist(playlistId)
         clearPlaylistSongOrderMode(playlistId)
         equalizerPreferencesRepository.setPlaylistEqPreset(playlistId, null)
+        userPreferencesRepository.setPlaylistMixEnabled(playlistId, false)
     }
 
     private suspend fun getPlaylistWithSongsOnce(playlistId: String): Playlist? {

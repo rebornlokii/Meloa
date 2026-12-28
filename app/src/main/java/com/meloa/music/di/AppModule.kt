@@ -25,6 +25,13 @@ import com.meloa.music.data.database.LyricsDao
 import com.meloa.music.data.database.LocalPlaylistDao
 import com.meloa.music.data.database.ListenBrainzDao
 import com.meloa.music.data.database.AudioBookmarkDao
+import com.meloa.music.data.database.MIGRATION_1_2
+import com.meloa.music.data.database.MIGRATION_2_3
+import com.meloa.music.data.database.MIGRATION_3_4
+import com.meloa.music.data.database.MIGRATION_4_5
+import com.meloa.music.data.database.MIGRATION_5_6
+import com.meloa.music.data.database.MIGRATION_6_7
+import com.meloa.music.data.database.MIGRATION_7_8
 import com.meloa.music.data.database.MusicDao
 import com.meloa.music.data.database.OfflineTrackDao
 import com.meloa.music.data.database.MeloaMusicDatabase
@@ -39,6 +46,7 @@ import com.meloa.music.data.preferences.equalizerDataStore
 import com.meloa.music.data.media.SongMetadataEditor
 import com.meloa.music.data.network.deezer.DeezerApiService
 import com.meloa.music.data.network.lyrics.LrcLibApiService
+import com.meloa.music.data.network.openrouter.OpenRouterApiService
 import com.meloa.music.data.repository.ArtistImageRepository
 import com.meloa.music.data.repository.AudioBookmarkRepository
 import com.meloa.music.data.repository.AudioBookmarkRepositoryImpl
@@ -140,6 +148,15 @@ object AppModule {
             "meloa_database"
         )
             .addCallback(MeloaMusicDatabase.createRuntimeArtifactsCallback())
+            .addMigrations(
+                MIGRATION_1_2,
+                MIGRATION_2_3,
+                MIGRATION_3_4,
+                MIGRATION_4_5,
+                MIGRATION_5_6,
+                MIGRATION_6_7,
+                MIGRATION_7_8,
+            )
             .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
 
         if (BuildConfig.DEBUG) {
@@ -429,7 +446,7 @@ object AppModule {
             .addInterceptor { chain ->
                 val originalRequest = chain.request()
                 val requestWithUserAgent = originalRequest.newBuilder()
-                    .header("User-Agent", "PixelPlayer/1.0 (Android; Music Player)")
+                    .header("User-Agent", "Meloa/1.0 (Android; Music Player)")
                     .build()
                 chain.proceed(requestWithUserAgent)
             }
@@ -489,7 +506,7 @@ object AppModule {
             .addInterceptor { chain ->
                 val originalRequest = chain.request()
                 val requestWithHeaders = originalRequest.newBuilder()
-                    .header("User-Agent", "PixelPlayer/1.0 (Android; Music Player)")
+                    .header("User-Agent", "Meloa/1.0 (Android; Music Player)")
                     .header("Accept", "application/json")
                     .build()
                 chain.proceed(requestWithHeaders)
@@ -547,6 +564,42 @@ object AppModule {
     @Singleton
     fun provideDeezerApiService(@DeezerRetrofit retrofit: Retrofit): DeezerApiService {
         return retrofit.create(DeezerApiService::class.java)
+    }
+
+    /**
+     * Provides a Retrofit instance for OpenRouter.
+     *
+     * The key is an optional build-time value, so a build without one still constructs this
+     * cleanly: the request is never sent, because `MixRequestRefiner` checks for the key and for
+     * a validated connection before it calls in. Own connection pool rather than the shared
+     * client, whose eight-second read timeout is tuned for artwork and would cut a slow model
+     * reply short. The authorization header is a per-request one instead of an interceptor, so a
+     * key can never leak into a request to any other host.
+     */
+    @Provides
+    @Singleton
+    @OpenRouterRetrofit
+    fun provideOpenRouterRetrofit(): Retrofit {
+        val client = OkHttpClient.Builder()
+            .connectTimeout(10, java.util.concurrent.TimeUnit.SECONDS)
+            .readTimeout(20, java.util.concurrent.TimeUnit.SECONDS)
+            .writeTimeout(10, java.util.concurrent.TimeUnit.SECONDS)
+            .retryOnConnectionFailure(false)
+            .build()
+        return Retrofit.Builder()
+            .baseUrl("https://openrouter.ai/")
+            .client(client)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+    }
+
+    /**
+     * Provides the OpenRouter API service.
+     */
+    @Provides
+    @Singleton
+    fun provideOpenRouterApiService(@OpenRouterRetrofit retrofit: Retrofit): OpenRouterApiService {
+        return retrofit.create(OpenRouterApiService::class.java)
     }
 
     /**

@@ -17,7 +17,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.rounded.Cloud
-import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LargeTopAppBar
@@ -104,7 +103,6 @@ fun HomeGradientTopBar(
     onMoreOptionsClick: () -> Unit,
     onBetaClick: () -> Unit,
     onStreamingClick: () -> Unit,
-    onMenuClick: () -> Unit,
     isScrolled: Boolean = false,
     // The What's New dialog grows out of the changelog button and fades it while open.
     onChangelogPositioned: (LayoutCoordinates) -> Unit = {},
@@ -113,7 +111,7 @@ fun HomeGradientTopBar(
     val scrolledColor = MaterialTheme.colorScheme.surfaceContainer
     val buttonShapes = IconButtonDefaults.shapes()
 
-    MeloaMusicStatusBarStyle(color = scrolledColor)
+      MeloaMusicStatusBarStyle(color = scrolledColor)
 
     val scrolledAlpha = animateFloatAsState(
         targetValue = if (isScrolled) 1f else 0f,
@@ -130,20 +128,6 @@ fun HomeGradientTopBar(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 modifier = Modifier.padding(start = 12.dp)
             ) {
-                // Opens the app sidebar (shortcuts such as Listening Stats and Equalizer).
-                FilledIconButton(
-                    colors = IconButtonDefaults.filledIconButtonColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        contentColor = MaterialTheme.colorScheme.onSurface
-                    ),
-                    onClick = onMenuClick,
-                    shapes = buttonShapes
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Menu,
-                        contentDescription = stringResource(R.string.sidebar_open)
-                    )
-                }
                 FilledTonalButton(
                     shapes = ButtonDefaults.shapes(),
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
@@ -183,7 +167,7 @@ fun HomeGradientTopBar(
                 ) {
                     Icon(
                           imageVector = Icons.Rounded.Cloud,
-                          contentDescription = stringResource(R.string.presentation_batch_g_streaming_title)
+                          contentDescription = stringResource(R.string.streaming_title)
                     )
                 }
                 FilledIconButton(
@@ -199,7 +183,7 @@ fun HomeGradientTopBar(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.round_newspaper_24),
-                        contentDescription = stringResource(R.string.presentation_batch_g_topbar_cd_changelog)
+                        contentDescription = stringResource(R.string.topbar_cd_changelog)
                     )
                 }
                 FilledIconButton(

@@ -216,7 +216,7 @@ suspend fun loadArtworkBytesViaCoil(context: Context, uri: Uri): ByteArray? {
             config = ArtworkTransportSanitizer.WIDGET_CONFIG,
         )
     }.getOrElse { error ->
-        Timber.tag("MusicService_PixelPlayer").w(error, "Artwork read failed via Coil for uri=%s", uri)
+        Timber.tag("MusicService_Meloa").w(error, "Artwork read failed via Coil for uri=%s", uri)
         null
     }
 }
@@ -363,7 +363,7 @@ class MusicService : MediaLibraryService() {
     private var temporaryForegroundNotificationVisible = false
 
     companion object {
-        private const val TAG = "MusicService_PixelPlayer"
+        private const val TAG = "MusicService_Meloa"
         const val NOTIFICATION_ID = 101
         const val ACTION_SLEEP_TIMER_EXPIRED = "com.meloa.music.ACTION_SLEEP_TIMER_EXPIRED"
         const val EXTRA_FORCE_FOREGROUND_ON_START =
@@ -1426,7 +1426,7 @@ class MusicService : MediaLibraryService() {
             createSession()
         } catch (e: IllegalStateException) {
             if (e.message?.contains("Session ID must be unique") != true) throw e
-            val fallbackId = "pixelplayer-${UUID.randomUUID()}"
+            val fallbackId = "meloa-${UUID.randomUUID()}"
             Timber.tag(TAG).w(e, "Default MediaLibrarySession id in use; retrying with id=%s", fallbackId)
             createSession(fallbackId)
         }

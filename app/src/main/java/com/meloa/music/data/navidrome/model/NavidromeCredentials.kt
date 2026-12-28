@@ -19,11 +19,13 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
  * @property username The username for authentication
  * @property password The password (stored securely, used to generate tokens), or the API key
  *   when the client authenticates with [NavidromeAuthMethod.API_KEY]
+ * @property clientId The client identifier sent to the server (default: "Meloa")
  */
 data class NavidromeCredentials(
     val serverUrl: String,
     val username: String,
-    val password: String
+    val password: String,
+    val clientId: String = "Meloa"
 ) {
     companion object {
         /**
@@ -37,7 +39,8 @@ data class NavidromeCredentials(
         fun empty() = NavidromeCredentials(
             serverUrl = "",
             username = "",
-            password = ""
+            password = "",
+            clientId = "Meloa"
         )
     }
 

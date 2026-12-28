@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="dj_mix_bars_option">
+        <item quantity="one">%d bar</item>
+        <item quantity="other">%d bars</item>
+    </plurals>
+    <plurals name="dj_mix_loop_beats">
+        <item quantity="one">%d-beat loop</item>
+        <item quantity="other">%d-beat loop</item>
+    </plurals>
+    <plurals name="dj_mix_seconds_option">
+        <item quantity="one">%d sec</item>
+        <item quantity="other">%d sec</item>
+    </plurals>
+    <plurals name="n_songs_selected">
+        <item quantity="zero">لم يتم تحديد أي أغنية</item>
+        <item quantity="one">تم تحديد أغنية واحدة</item>
+        <item quantity="two">تم تحديد أغنيتين</item>
+        <item quantity="few">تم تحديد %d أغانٍ</item>
+        <item quantity="many">تم تحديد %d أغنية</item>
+        <item quantity="other">تم تحديد %d أغنية</item>
+    </plurals>
+    <plurals name="queue_tracks_lined_up">
+        <item quantity="zero">لا توجد مسارات منتظرة.</item>
+        <item quantity="one">مسار واحد منتظر.</item>
+        <item quantity="two">مساران منتظران.</item>
+        <item quantity="few">%d مسارات منتظرة.</item>
+        <item quantity="many">%d مساراً منتظراً.</item>
+        <item quantity="other">%d مسار منتظر.</item>
+    </plurals>
+    <plurals name="songs_dot_duration">
+        <item quantity="zero">لا توجد أغانٍ • %2$s</item>
+        <item quantity="one">أغنية واحدة • %2$s</item>
+        <item quantity="two">أغنيتان • %2$s</item>
+        <item quantity="few">%1$d أغانٍ • %2$s</item>
+        <item quantity="many">%1$d أغنية • %2$s</item>
+        <item quantity="other">%1$d أغنية • %2$s</item>
+    </plurals>
+</resources>

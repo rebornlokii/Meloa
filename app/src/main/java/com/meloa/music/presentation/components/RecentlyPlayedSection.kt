@@ -120,7 +120,7 @@ fun RecentlyPlayedSection(
         ) {
             Text(
                 modifier = Modifier.padding(start = 6.dp),
-                text = stringResource(R.string.presentation_batch_g_recently_played_title),
+                text = stringResource(R.string.recently_played_section_title),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.SemiBold
             )
@@ -297,7 +297,7 @@ private fun RecentlyPlayedPill(
             // Pills have no more-options button, so a long press opens the song options.
             // combinedClickable performs the long-press haptic itself.
             .combinedClickable(
-                onLongClickLabel = stringResource(R.string.presentation_batch_b_more_options),
+                onLongClickLabel = stringResource(R.string.more_options),
                 onLongClick = onLongClick,
                 onClick = onClick
             )

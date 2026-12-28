@@ -37,6 +37,7 @@ import com.meloa.music.R
 import com.meloa.music.data.model.Genre
 import com.meloa.music.ui.theme.GenreThemeUtils
 import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
+import com.meloa.music.ui.theme.RoundedSans
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 

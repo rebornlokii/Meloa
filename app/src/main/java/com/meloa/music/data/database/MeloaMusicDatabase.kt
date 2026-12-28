@@ -28,7 +28,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         OfflineTrackEntity::class,
         PlaybackEventEntity::class
     ],
-    version = 1,
+    version = 8,
     exportSchema = true
 )
 abstract class MeloaMusicDatabase : RoomDatabase() {

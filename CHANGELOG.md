@@ -4,6 +4,15 @@ All notable changes to Meloa Music will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- Synchronized the app with a broad set of updates from upstream PixelPlayer: smarter login and server compatibility, multi-account servers, two-way favorite sync, server-side lyrics, transcoding profiles, playlist write-back, Keep playing radio, playback failure recovery, crossfade/shuffle improvements, per-song speed, play/pause fades, rebuilt equalizer with AutoEQ and advanced DSP, seek bar styles, skip silence and A-B repeat, EBU R128 loudness and rhythm haptics.
+- Material 3 Expressive restyling across the player, sheets, settings and navigation, including blurred cover backgrounds, toolbar customization, animated/word-level lyrics, predictive back animation and motion polish.
+- Library and metadata improvements: more robust scanning, artist credits and splitting, album-artist grouping, stats fixes, metadata batch editing, backup validation, and embedded-lyrics handling.
+- What's New panel, new collage styles, Jump back in and Continue listening rows, Smart Mix home card with "Why this song?", revamped Playlists tab and playlist search, folder play-all with subfolders, tablet/foldable layouts, settings search and navigation polish.
+- Monthly Recaps, Android Auto support, internet radio via Radio Browser, lyrics and pill widgets, sleep timer Live Updates and Quick Settings tile, Bluetooth autoplay, automation app commands, playlist import from Exportify CSV/M3U/text, Jellyfin playlist write-back, cloud download queue, Mix exclusions, cover export and alternate app icons.
+- New share card styles, lyric image sharing, complete translations for all 15 languages, clearer localized errors and plurals.
+- Performance work: Compose/UI state optimizations, startup and baseline profiles, playback/widget/sync/Coil optimizations and render tuning.
+
 ### Changed
 - Smart Mix can now restate a request into the words its engine understands before parsing it. The library is never sent and no song is ever named by that service: it returns a short line of text, and which songs match and in what order they play is still decided on the device. If the call cannot be made — no connection, a timeout, or a reply that does not hold up — the request is parsed exactly as before, so Smart Mix behaves identically offline.
 - Animated Lyrics (Settings → Experimental) now uses PixelPlayer's spring-based motion: the line being sung springs to 1.10× with animated spacing, and each word pops in at 1.10× as it starts. The karaoke sweep, background vocals, and duet layout are unchanged.

@@ -30,8 +30,8 @@
 
     <string name="about_role_foss_maintainer">Manutentore della versione FOSS</string>
     <string name="about_role_original_maintainer">Autore / manutentore della versione non FOSS</string>
-    <string name="about_maintainer_foss_detail">Si occupa della manutenzione di PixelPlayer. GitHub e Telegram: @lostf1sh.</string>
-    <string name="about_maintainer_original_detail">Autore e manutentore della versione originale di PixelPlayer su Google Play (non FOSS).</string>
+    <string name="about_maintainer_foss_detail">Si occupa della manutenzione di Meloa. GitHub e Telegram: @lostf1sh.</string>
+    <string name="about_maintainer_original_detail">Autore e manutentore della versione originale di Meloa su Google Play (non FOSS).</string>
     <string name="about_badge_original_app">App originale</string>
 
     <string name="storage_internal">Archiviazione interna</string>
@@ -39,7 +39,7 @@
     <string name="storage_usb_numbered">Archiviazione USB %1$d</string>
     <string name="file_explorer_preparing">Preparazione delle cartelle…</string>
     <string name="file_explorer_loading">Caricamento delle cartelle…</string>
-    <string name="file_explorer_preparing_hint">Potrebbe volerci un momento mentre PixelPlayer analizza le sottocartelle disponibili.</string>
+    <string name="file_explorer_preparing_hint">Potrebbe volerci un momento mentre Meloa analizza le sottocartelle disponibili.</string>
     <string name="file_explorer_song_count_over_99">99+ brani</string>
 
     <string name="lyrics_import_success">Testi importati correttamente</string>

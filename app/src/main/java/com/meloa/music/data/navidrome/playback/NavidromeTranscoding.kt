@@ -19,7 +19,7 @@ enum class NavidromeStreamFormat(val storageKey: String, val subsonicFormat: Str
 /**
  * What to ask the server for: the original file, or [format] at [bitRateKbps].
  *
- * Original leaves the choice to the server, so a transcoding configured for PixelPlayer's player
+ * Original leaves the choice to the server, so a transcoding configured for Meloa's player
  * entry on the server (Navidrome's per-player settings) still applies.
  */
 data class NavidromeTranscodeProfile(
