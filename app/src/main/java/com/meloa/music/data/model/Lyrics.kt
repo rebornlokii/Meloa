@@ -8,12 +8,15 @@ import kotlinx.serialization.Serializable
  * @param plain List of plain-text lines (unsynced).
  * @param synced List of (milliseconds, line) pairs for synced lyrics.
  * @param areFromRemote Indicates whether the lyrics were fetched from a remote source.
+ * @param isInstrumental True when the whole track is instrumental (for example an
+ * `[instrumental:true]` marker), so there is no sung text to show for it.
  */
 @Serializable
 data class Lyrics(
     val plain: List<String>? = null,
     val synced: List<SyncedLine>? = null,
-    val areFromRemote: Boolean = false
+    val areFromRemote: Boolean = false,
+    val isInstrumental: Boolean = false
 )
 
 @Serializable

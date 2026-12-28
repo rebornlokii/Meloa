@@ -341,7 +341,7 @@ class LyricsStateHolder @Inject constructor(
 
     private fun hasValidLyrics(lyrics: Lyrics?): Boolean {
         if (lyrics == null) return false
-        return !lyrics.synced.isNullOrEmpty() || !lyrics.plain.isNullOrEmpty()
+        return lyrics.isInstrumental || !lyrics.synced.isNullOrEmpty() || !lyrics.plain.isNullOrEmpty()
     }
 
     private fun readEmbeddedLyricsFromFile(song: Song): String? {

@@ -648,6 +648,18 @@ object LyricsUtils {
     private val TRANSLATION_CREDIT_REGEX = Regex("^\\s*by\\s*[:：].+", RegexOption.IGNORE_CASE)
     private val LRC_METADATA_PATTERN = Pattern.compile("^\\[[a-zA-Z]+:.*]$")
 
+    // Whole-track instrumental marker: a payload that is only "[instrumental:true]" means nothing
+    // is sung on this track, mirroring Mornye's [instrumental:true] handling.
+    private const val INSTRUMENTAL_MARKER = "[instrumental:true]"
+
+    // Minimum silence between sung lines before a blank gap counts as an instrumental break.
+    internal const val INSTRUMENTAL_BREAK_MIN_GAP_MS = 3000L
+
+    internal fun isInstrumentalLyricsMarker(text: String?): Boolean {
+        val trimmed = text?.trim() ?: return false
+        return trimmed.length == INSTRUMENTAL_MARKER.length && trimmed.lowercase() == INSTRUMENTAL_MARKER
+    }
+
     // Enhanced-LRC backing vocals for the line above: [bg: <00:12.00>(oh <00:12.40>yeah)]
     private val LRC_BACKGROUND_LINE_REGEX = Regex("^\\[bg:(.*)]$", RegexOption.IGNORE_CASE)
 
@@ -671,6 +683,10 @@ object LyricsUtils {
     fun parseLyrics(lyricsText: String?): Lyrics {
         if (lyricsText.isNullOrEmpty()) {
             return Lyrics(plain = emptyList(), synced = emptyList())
+        }
+        // A whole-track instrumental marker means nothing is sung: no synced or plain lines.
+        if (isInstrumentalLyricsMarker(lyricsText)) {
+            return Lyrics(plain = emptyList(), synced = emptyList(), isInstrumental = true)
         }
 
         val entireLyricsHasKana = lyricsText.any { it in '\u3040'..'\u309F' || it in '\u30A0'..'\u30FF' }
@@ -813,6 +829,54 @@ object LyricsUtils {
         } else {
             Lyrics(plain = plainLines)
         }
+    }
+
+    /**
+     * Returns [lines] with explicit blank-timestamp gaps turned into bounded instrumental-break
+     * rows, mirroring Mornye's `lyricsTimelineWithGaps`:
+     * - Only explicit blank lines count as breaks; gaps are never estimated from held vocals.
+     * - A gap shorter than [INSTRUMENTAL_BREAK_MIN_GAP_MS] is not a break: its blank lines are
+     *   dropped (a short pause between phrases is not an instrumental break).
+     * - Blank lines after the last sung line are dropped (no countdown after the song ends).
+     * - Each qualifying gap becomes one blank row spanning [gapStart, next sung line start].
+     */
+    internal fun syncedLinesWithInstrumentalBreaks(lines: List<SyncedLine>): List<SyncedLine> {
+        val result = mutableListOf<SyncedLine>()
+        var gapStart: Long? = null
+        var lastVocalEnd: Long? = null
+
+        for (line in lines) {
+            if (line.line.isBlank() && line.background == null) {
+                // An explicit blank timestamp: a possible instrumental break.
+                if (gapStart == null) gapStart = line.time.toLong()
+                continue
+            }
+
+            // Sung content: close any open gap.
+            gapStart?.let { start ->
+                val effectiveStart =
+                    if (lastVocalEnd != null && start < lastVocalEnd) lastVocalEnd else start
+                if (line.time.toLong() - effectiveStart >= INSTRUMENTAL_BREAK_MIN_GAP_MS) {
+                    result.add(SyncedLine(time = effectiveStart.coerceAtLeast(0).toInt(), line = ""))
+                }
+            }
+            gapStart = null
+
+            result.add(line)
+            lastVocalEnd = vocalEndMs(line)
+        }
+
+        // Trailing blanks after the last sung line are intentionally omitted.
+        return result
+    }
+
+    /** How far the sung audio of [line] lasts, from its timed words or its own start. */
+    private fun vocalEndMs(line: SyncedLine): Long {
+        var end = line.time.toLong()
+        line.words?.forEach { word ->
+            end = maxOf(end, (word.endTime ?: word.time).toLong())
+        }
+        return end
     }
 
     /** Splits a leading `vN:` singer prefix off a line body, keeping a word tag that came before it. */

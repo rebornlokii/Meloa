@@ -325,6 +325,13 @@ fun LyricsSheet(
 
     val isLoadingLyrics by remember(stablePlayerState) { derivedStateOf { stablePlayerState.isLoadingLyrics } }
     val lyrics by remember(stablePlayerState) { derivedStateOf { stablePlayerState.lyrics } }
+    // Blank instrumental gaps become bounded break rows, mirroring Mornye's
+    // lyricsTimelineWithGaps: only explicit blank gaps of at least 3 s count, trailing blanks are
+    // dropped, and gaps are never estimated from held vocals.
+    val syncedLines = remember(lyrics) {
+        (lyrics?.synced?.let { LyricsUtils.syncedLinesWithInstrumentalBreaks(it) } ?: emptyList())
+            .toImmutableList()
+    }
     val isPlaying by remember(stablePlayerState) { derivedStateOf { stablePlayerState.isPlaying } }
     val currentSong by remember(stablePlayerState) { derivedStateOf { stablePlayerState.currentSong } }
 
@@ -512,6 +519,10 @@ fun LyricsSheet(
 
     val hasSyncedLyrics = remember(lyrics) {
         !lyrics?.synced.isNullOrEmpty()
+    }
+
+    val lyricsIsInstrumental = remember(lyrics) {
+        lyrics?.isInstrumental == true
     }
 
     var immersiveMode by remember { mutableStateOf(false) }
@@ -744,7 +755,7 @@ fun LyricsSheet(
         ) {
             val initialSyncedLineIndex = remember(lyrics, playbackPositionFlow, lyricsSyncOffset) {
                 resolveCurrentLineIndex(
-                    lines = lyrics?.synced.orEmpty(),
+                    lines = syncedLines,
                     position = (playbackPositionFlow.value + lyricsSyncOffset).coerceAtLeast(0L)
                 ).coerceAtLeast(0)
             }
@@ -797,31 +808,44 @@ fun LyricsSheet(
 
                 when (showSyncedLyrics) {
                     null -> {
-                        LazyColumn(
-                            modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(top = 110.dp, bottom = 24.dp, start = 24.dp, end = 24.dp)
-                        ) {
-                            item(key = "loader_or_empty") {
-                                Box(
-                                    modifier = Modifier
-                                        .fillParentMaxSize()
-                                        .padding(top = 48.dp),
-                                    contentAlignment = when (lyricsAlignment) {
-                                        "center" -> Alignment.TopCenter
-                                        "right" -> Alignment.TopEnd
-                                        else -> Alignment.TopStart
-                                    }
-                                ) {
-                                    if (isLoadingLyrics) {
-                                        LyricsLoadingPlaceholder(
-                                            contentColor = contentColor,
-                                            accentColor = lyricHighlightColor,
-                                            horizontalAlignment = when (lyricsAlignment) {
-                                                "center" -> Alignment.CenterHorizontally
-                                                "right" -> Alignment.End
-                                                else -> Alignment.Start
-                                            }
-                                        )
+                        if (lyricsIsInstrumental) {
+                            Box(
+                                modifier = Modifier.fillMaxSize(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.lyrics_instrumental_track),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = contentColor.copy(alpha = 0.6f)
+                                )
+                            }
+                        } else {
+                            LazyColumn(
+                                modifier = Modifier.fillMaxSize(),
+                                contentPadding = PaddingValues(top = 110.dp, bottom = 24.dp, start = 24.dp, end = 24.dp)
+                            ) {
+                                item(key = "loader_or_empty") {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillParentMaxSize()
+                                            .padding(top = 48.dp),
+                                        contentAlignment = when (lyricsAlignment) {
+                                            "center" -> Alignment.TopCenter
+                                            "right" -> Alignment.TopEnd
+                                            else -> Alignment.TopStart
+                                        }
+                                    ) {
+                                        if (isLoadingLyrics) {
+                                            LyricsLoadingPlaceholder(
+                                                contentColor = contentColor,
+                                                accentColor = lyricHighlightColor,
+                                                horizontalAlignment = when (lyricsAlignment) {
+                                                    "center" -> Alignment.CenterHorizontally
+                                                    "right" -> Alignment.End
+                                                    else -> Alignment.Start
+                                                }
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -829,20 +853,18 @@ fun LyricsSheet(
                     }
 
                     true -> {
-                        lyrics?.synced?.let { synced ->
-                            val syncedLines = remember(synced) { synced.toImmutableList() }
-                            SyncedLyricsList(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(horizontal = 24.dp),
-                                contentPadding = PaddingValues(top = 130.dp, bottom = 100.dp),
-                                lines = syncedLines,
-                                listState = syncedListState,
-                                playbackPositionFlow = playbackPositionFlow,
-                                isPlaying = isPlaying,
-                                playbackSpeed = playbackSpeed,
-                                lyricsSyncOffset = lyricsSyncOffset,
-                                positionOverrideMs = previewSeekPositionMs,
+                        SyncedLyricsList(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(horizontal = 24.dp),
+                            contentPadding = PaddingValues(top = 130.dp, bottom = 100.dp),
+                            lines = syncedLines,
+                            listState = syncedListState,
+                            playbackPositionFlow = playbackPositionFlow,
+                            isPlaying = isPlaying,
+                            playbackSpeed = playbackSpeed,
+                            lyricsSyncOffset = lyricsSyncOffset,
+                            positionOverrideMs = previewSeekPositionMs,
                                 accentColor = lyricHighlightColor,
                                 textStyle = scaledTextStyle,
                                 onLineClick = { syncedLine -> 
@@ -894,7 +916,6 @@ fun LyricsSheet(
                                     }
                                 }
                             )
-                        }
                     }
 
                     false -> {

@@ -58,7 +58,7 @@ import kotlinx.coroutines.sync.withPermit
 
 private val EMBEDDED_LYRICS_KEYS = listOf("LYRICS", "SYNCEDLYRICS", "TTML", "UNSYNCEDLYRICS")
 
-private fun Lyrics.isValid(): Boolean = !synced.isNullOrEmpty() || !plain.isNullOrEmpty()
+private fun Lyrics.isValid(): Boolean = isInstrumental || !synced.isNullOrEmpty() || !plain.isNullOrEmpty()
 
 private const val REPLACEMENT_CHARACTER = '\uFFFD'
 
