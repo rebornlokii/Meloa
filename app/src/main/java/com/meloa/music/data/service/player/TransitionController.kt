@@ -93,6 +93,9 @@ class TransitionController @Inject constructor(
 
         /** Listening to a pair's ends should take a second or two; past this the tempo-only mix is used. */
         const val ANALYSIS_TIMEOUT_MS = 6_000L
+
+        const val PREPARE_NEXT_LEAD_TIME_MS = 12_000L
+        const val FINAL_WAKE_MARGIN_MS = 150L
     }
 
     /** Player and song [transitionSchedulerJob] was started for. */
@@ -901,10 +904,5 @@ class TransitionController @Inject constructor(
         currentObservedPlayer = null
         scheduledPlayer = null
         scope.cancel()
-    }
-
-    private companion object {
-        const val PREPARE_NEXT_LEAD_TIME_MS = 12_000L
-        const val FINAL_WAKE_MARGIN_MS = 150L
     }
 }

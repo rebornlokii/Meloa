@@ -1250,16 +1250,6 @@ class PlaylistViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 Timber.tag("PlaylistViewModel").d("Starting export of ${playlistIds.size} playlists")
-                val musicDir = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_MUSIC)
-                if (!musicDir.exists()) {
-                    musicDir.mkdirs()
-                }
-
-                val exportDir = File(musicDir, "Meloa Music Exports")
-                if (!exportDir.exists()) {
-                    exportDir.mkdirs()
-                }
-
                 val playlistsWithSongs = getPlaylistsWithSongs(playlistIds)
                 if (playlistsWithSongs.isEmpty()) {
                     Timber.tag("PlaylistViewModel").w("No playlists found to export")

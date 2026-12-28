@@ -161,7 +161,14 @@ fun UpdatesScreen(
                 switchRelease = null
                 onOpenBackup()
             },
-            onDownload = { context.openUrl(pendingSwitch.apkUrl) },
+            onDownload = {
+                context.openUrl(
+                    if (pendingSwitch.channel == UpdateChannel.STABLE) pendingSwitch.pageUrl else pendingSwitch.apkUrl
+                )
+            },
+            onUninstall = {
+                context.startActivitySafely(Intent(Intent.ACTION_DELETE, "package:${context.packageName}".toUri()))
+            },
             onDismiss = { switchRelease = null }
         )
     }
@@ -296,6 +303,7 @@ private fun ChannelSwitchDialog(
     release: AppRelease,
     onBackup: () -> Unit,
     onDownload: () -> Unit,
+    onUninstall: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     AlertDialog(

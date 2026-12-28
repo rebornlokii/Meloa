@@ -36,7 +36,7 @@ import com.meloa.music.presentation.components.ToggleSegmentButton
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 
 @Composable
-fun BottomToggleRow(
+internal fun BottomToggleRow(
     modifier: Modifier,
     isShuffleEnabled: Boolean,
     isShuffleTransitionInProgress: Boolean = false,

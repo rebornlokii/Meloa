@@ -563,10 +563,6 @@ fun AppNavigation(
                         nullable = true
                     }
                 },
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
             ) {
                 ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     MixEditorScreen(navController = navController, playerViewModel = playerViewModel)

@@ -39,7 +39,7 @@ class JellyfinApiService @Inject constructor(
         private const val ID_CHUNK = 100
 
         /** What a server answers for an endpoint it doesn't have. */
-        private const val DEVICE_ID = "Meloa-Android"
+        private val LEGACY_ENDPOINT_STATUSES = setOf(404, 405)
     }
 
     @Volatile

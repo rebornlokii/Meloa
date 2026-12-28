@@ -2542,7 +2542,7 @@ private data class DelayedContentFrame(
 
 @androidx.annotation.OptIn(UnstableApi::class)
 @Composable
-private fun PlayerSongInfo(
+internal fun PlayerSongInfo(
     title: String,
     artist: String,
     artistId: Long,

@@ -54,6 +54,7 @@ import com.meloa.music.presentation.components.LocalMaterialTheme
 import com.meloa.music.presentation.components.TimerOptionsBottomSheet
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 
 /**
  * Colours of the toolbar on the player, whose background is primaryContainer. Controls that are

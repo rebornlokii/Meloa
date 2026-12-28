@@ -81,6 +81,7 @@ import com.meloa.music.R
 import com.meloa.music.data.model.Artist
 import com.meloa.music.data.model.Song
 import com.meloa.music.data.preferences.AlbumArtQuality
+import com.meloa.music.data.preferences.PlayPauseShapeStyle
 import com.meloa.music.presentation.components.LocalMaterialTheme
 import com.meloa.music.presentation.components.MaxSafeAlbumArtDimensionPx
 import com.meloa.music.presentation.components.player.BottomToggleRow
@@ -614,7 +615,7 @@ private fun ExpressiveTransportControls(
             expansionWeight = 1.12f,
             compressionWeight = 0.85f,
             pressAnimationSpec = tween(durationMillis = 240, easing = FastOutSlowInEasing),
-            playPauseCornerPaused = 24.dp,
+            playPauseShapeStyle = PlayPauseShapeStyle.DEFAULT,
             colorPlayPause = colors.tertiaryFixedDim,
             tintPlayPauseIcon = colors.onTertiaryFixed,
             colorOtherButtons = colors.secondaryFixedDim,

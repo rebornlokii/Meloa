@@ -588,6 +588,9 @@ class DualPlayerEngine @Inject constructor(
     private val transitionRunTracker = TransitionRunTracker()
     private var transitionJob: Job? = null
     private var tempoEaseJob: Job? = null
+    private var activeTransitionBeatmatching = false
+    private var activeTransitionBaseSpeed = 1f
+    private var activeTransitionIncomingSpeed = 1.0
 
     /** Each player's mix EQ/filter processor (none in the unmodified-sink output modes). */
     private val mixDspProcessors = java.util.WeakHashMap<Player, MixDspProcessor>()
@@ -2438,6 +2441,9 @@ class DualPlayerEngine @Inject constructor(
         val baseSpeed = playerA.playbackParameters.speed
         val incomingSpeed = sync?.speed ?: 1.0
         val beatmatching = sync != null
+        activeTransitionBeatmatching = beatmatching
+        activeTransitionBaseSpeed = baseSpeed
+        activeTransitionIncomingSpeed = incomingSpeed
         val outgoingPlayer = playerA
         val incomingPlayer = auxiliaryPlayer
         val lock = sync?.let { BeatLock(it, outgoingPlayer, incomingPlayer, baseSpeed, "TransitionDebug") }
@@ -2555,11 +2561,17 @@ class DualPlayerEngine @Inject constructor(
             delay(stepMs)
         }
 
-        promoteIncomingPlayer(outgoingPlayer, incomingPlayer)
+        promoteIncomingPlayer(outgoingPlayer, incomingPlayer, beatmatching, baseSpeed, incomingSpeed)
     }
 
     /** Makes the presented [incomingPlayer] the master and stops [outgoingPlayer]. */
-    private fun promoteIncomingPlayer(outgoingPlayer: ExoPlayer, incomingPlayer: ExoPlayer) {
+    private fun promoteIncomingPlayer(
+        outgoingPlayer: ExoPlayer,
+        incomingPlayer: ExoPlayer,
+        beatmatching: Boolean = activeTransitionBeatmatching,
+        baseSpeed: Float = activeTransitionBaseSpeed,
+        incomingSpeed: Double = activeTransitionIncomingSpeed,
+    ) {
         stopTrackingIncomingQueue()
         endHold.clear()
         outgoingPlayer.volume = 0f
@@ -2594,6 +2606,9 @@ class DualPlayerEngine @Inject constructor(
             playerA.setPlaybackSpeed((baseSpeed * incomingSpeed).toFloat())
             startTempoEaseBack(playerA, baseSpeed, incomingSpeed)
         }
+        activeTransitionBeatmatching = false
+        activeTransitionBaseSpeed = 1f
+        activeTransitionIncomingSpeed = 1.0
 
         playerB?.pause()
         playerB?.stop()
