@@ -334,7 +334,7 @@ fun LyricsSheet(
     }
     // Index of the last line that has sung text; trailing blank lines after it are end-time
     // boundaries only and are not rendered as bubbles.
-    val lastNonBlankLineIndex = syncedLines.lastIndexOf { it.line.isNotBlank() }
+    val lastNonBlankLineIndex = syncedLines.indexOfLast { it.line.isNotBlank() }
     val isPlaying by remember(stablePlayerState) { derivedStateOf { stablePlayerState.isPlaying } }
     val currentSong by remember(stablePlayerState) { derivedStateOf { stablePlayerState.currentSong } }
 
@@ -1371,6 +1371,8 @@ fun SyncedLyricsList(
     BoxWithConstraints(modifier = modifier) {
         // The list follows the last line being sung.
         val currentLineIndex = litLines.last
+        // Trailing blank rows are end-time boundaries only: never scroll onto them.
+        val scrollTargetIndex = if (lastNonBlankLineIndex >= 0) currentLineIndex.coerceAtMost(lastNonBlankLineIndex) else currentLineIndex
         val metrics = remember(maxHeight, highlightZoneFraction, highlightOffsetDp) {
             calculateHighlightMetrics(maxHeight, highlightZoneFraction, highlightOffsetDp)
         }
@@ -1393,48 +1395,48 @@ fun SyncedLyricsList(
             }
 
             if (!hasAlignedInitialLine) {
-                listState.scrollToItem(currentLineIndex)
+                listState.scrollToItem(scrollTargetIndex)
                 snapToSnapIndex(
                     listState = listState,
                     layoutInfo = snapperLayoutInfo,
-                    targetIndex = currentLineIndex
+                    targetIndex = scrollTargetIndex
                 )
                 hasAlignedInitialLine = true
-                lastAutoScrolledLineIndex = currentLineIndex
+                lastAutoScrolledLineIndex = scrollTargetIndex
                 return@LaunchedEffect
             }
 
             if (listState.isScrollInProgress && !isPreviewSeeking) return@LaunchedEffect
 
             val lineJumpDistance = if (lastAutoScrolledLineIndex >= 0) {
-                abs(currentLineIndex - lastAutoScrolledLineIndex)
+                abs(scrollTargetIndex - lastAutoScrolledLineIndex)
             } else {
                 0
             }
 
             if (isPreviewSeeking) {
                 if (lineJumpDistance > 2) {
-                    listState.scrollToItem(currentLineIndex)
+                    listState.scrollToItem(scrollTargetIndex)
                     snapToSnapIndex(
                         listState = listState,
                         layoutInfo = snapperLayoutInfo,
-                        targetIndex = currentLineIndex
+                        targetIndex = scrollTargetIndex
                     )
                 } else {
                     animateToSnapIndex(
                         listState = listState,
                         layoutInfo = snapperLayoutInfo,
-                        targetIndex = currentLineIndex,
+                        targetIndex = scrollTargetIndex,
                         animationSpec = tween(durationMillis = 110, easing = FastOutSlowInEasing)
                     )
                 }
-                lastAutoScrolledLineIndex = currentLineIndex
+                lastAutoScrolledLineIndex = scrollTargetIndex
                 return@LaunchedEffect
             }
 
             val dynamicAnimationSpec = if (useAnimatedLyrics) {
-                val currentLineTime = lines.getOrNull(currentLineIndex)?.time ?: 0
-                val nextLineTime = lines.getOrNull(currentLineIndex + 1)?.time ?: (currentLineTime + 1000)
+                val currentLineTime = lines.getOrNull(scrollTargetIndex)?.time ?: 0
+                val nextLineTime = lines.getOrNull(scrollTargetIndex + 1)?.time ?: (currentLineTime + 1000)
                 val timeDiff = (nextLineTime - currentLineTime).coerceIn(250, 2000)
                 
                 tween<Float>(
@@ -1448,10 +1450,10 @@ fun SyncedLyricsList(
             animateToSnapIndex(
                 listState = listState,
                 layoutInfo = snapperLayoutInfo,
-                targetIndex = currentLineIndex,
+                targetIndex = scrollTargetIndex,
                 animationSpec = dynamicAnimationSpec
             )
-            lastAutoScrolledLineIndex = currentLineIndex
+            lastAutoScrolledLineIndex = scrollTargetIndex
         }
 
         Box(modifier = Modifier.fillMaxSize()) {
