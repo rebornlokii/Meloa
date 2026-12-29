@@ -32,6 +32,7 @@
 -keep class com.meloa.music.data.preferences.PreferenceBackupEntry { *; }
 -keep class com.meloa.music.data.backup.model.** { *; }
 -keep class com.meloa.music.data.backup.module.** { *; }
+-keepclassmembers class com.meloa.music.data.backup.module.FavoriteBackupEntry { *; }
 -keep class com.meloa.music.data.database.FavoritesEntity { *; }
 -keep class com.meloa.music.data.database.SongEngagementEntity { *; }
 -keep class com.meloa.music.data.database.LyricsEntity { *; }

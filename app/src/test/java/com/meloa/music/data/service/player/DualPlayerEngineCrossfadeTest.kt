@@ -8,6 +8,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
+import androidx.media3.common.TrackSelectionParameters
 import androidx.media3.common.Tracks
 import androidx.media3.exoplayer.ExoPlayer
 import com.google.common.truth.Truth.assertThat
@@ -49,6 +50,7 @@ class DualPlayerEngineCrossfadeTest {
         var volume = 1f
         var repeatMode = Player.REPEAT_MODE_OFF
         var pauseAtEnd = false
+        var trackSelection = TrackSelectionParameters.Builder().build()
         private val listeners = LinkedHashSet<Player.Listener>()
 
         val ids get() = items.map { it.mediaId }
@@ -78,6 +80,8 @@ class DualPlayerEngineCrossfadeTest {
             every { setRepeatMode(any()) } answers { this@ScriptedPlayer.repeatMode = firstArg() }
             every { pauseAtEndOfMediaItems } answers { pauseAtEnd }
             every { pauseAtEndOfMediaItems = any() } answers { pauseAtEnd = firstArg() }
+            every { trackSelectionParameters } answers { trackSelection }
+            every { trackSelectionParameters = any() } answers { trackSelection = firstArg<TrackSelectionParameters>() }
             every { setMediaItems(any(), any(), any()) } answers {
                 edit {
                     clear()
