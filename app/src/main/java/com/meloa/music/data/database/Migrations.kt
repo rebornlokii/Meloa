@@ -225,7 +225,7 @@ val MIGRATION_6_7 = object : Migration(6, 7) {
  */
 val MIGRATION_7_8 = object : Migration(7, 8) {
     override fun migrate(db: SupportSQLiteDatabase) {
-        // Dependency order: drop the child tables that would cascade before rebuilding parents.
+        db.execSQL("DROP TRIGGER IF EXISTS trg_favorites_insert_sync_song"); db.execSQL("DROP TRIGGER IF EXISTS trg_favorites_update_sync_song"); db.execSQL("DROP TRIGGER IF EXISTS trg_favorites_delete_sync_song") // Remove cross-table triggers before rebuilding songs.
         db.execSQL("CREATE TABLE `songs_backup_v8` AS SELECT * FROM `songs`")
         db.execSQL("CREATE TABLE `song_artist_cross_ref_backup_v8` AS SELECT * FROM `song_artist_cross_ref`")
         db.execSQL("DROP TABLE `song_artist_cross_ref`")
