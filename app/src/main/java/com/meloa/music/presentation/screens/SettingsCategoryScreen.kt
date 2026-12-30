@@ -1,9 +1,8 @@
-@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
-
 package com.meloa.music.presentation.screens
 
 import com.meloa.music.presentation.navigation.navigateSafely
 import com.meloa.music.presentation.components.BackupModuleSelectionDialog
+import com.meloa.music.presentation.components.BackupPasswordPromptDialog
 import java.text.SimpleDateFormat
 import java.util.Date
 import androidx.compose.animation.core.animateFloatAsState
@@ -17,18 +16,14 @@ import android.os.Environment
 import android.os.SystemClock
 import android.text.format.Formatter
 import android.widget.Toast
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
-import com.google.accompanist.permissions.isGranted
-import com.google.accompanist.permissions.rememberMultiplePermissionsState
+import com.meloa.music.presentation.components.rememberAppMultiplePermissionsState
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.togetherWith
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.MutableTransitionState
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -79,6 +74,8 @@ import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.BlurOn
+import androidx.compose.material.icons.rounded.SettingsRemote
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Close
@@ -131,14 +128,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.text.KeyboardOptions
@@ -170,14 +165,11 @@ import com.meloa.music.data.backup.model.RestorePlan
 import com.meloa.music.data.model.AudioOutputMode
 import com.meloa.music.data.preferences.AppLanguage
 import com.meloa.music.data.preferences.AppThemeMode
-import com.meloa.music.data.preferences.CollagePattern
-import com.meloa.music.data.preferences.CarouselStyle
 import com.meloa.music.data.preferences.LaunchTab
 import com.meloa.music.data.preferences.LibraryNavigationMode
-import com.meloa.music.data.preferences.NavBarStyle
 import com.meloa.music.data.preferences.PreviousButtonBehavior
+import com.meloa.music.data.preferences.SongTapAction
 import com.meloa.music.data.preferences.SwipeToQueueAction
-import com.meloa.music.data.preferences.ThemePreference
 import com.meloa.music.data.preferences.ThemePreset
 import com.meloa.music.data.preferences.InterfaceAppearance
 import com.meloa.music.utils.isIgnoringBatteryOptimizations
@@ -189,6 +181,7 @@ import com.meloa.music.presentation.components.MiniPlayerHeight
 import com.meloa.music.presentation.components.PlaybackSpeedControls
 import com.meloa.music.presentation.model.SettingsCategory
 import com.meloa.music.presentation.navigation.Screen
+import com.meloa.music.presentation.settings.icons.AppIconSelectorItem
 import com.meloa.music.presentation.settings.search.settingHighlight
 import com.meloa.music.presentation.viewmodel.LyricsRefreshProgress
 import com.meloa.music.presentation.viewmodel.M3uSyncViewModel
@@ -196,15 +189,16 @@ import com.meloa.music.presentation.viewmodel.PlayerViewModel
 import com.meloa.music.presentation.viewmodel.SettingsViewModel
 import com.meloa.music.presentation.viewmodel.SmartMixViewModel
 import com.meloa.music.ui.theme.RoundedSans
+import com.meloa.music.utils.asString
 import com.meloa.music.presentation.components.rememberModalSheetState
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
+import com.meloa.music.presentation.components.rememberCollapsibleTopBarState
 
 @androidx.annotation.OptIn(UnstableApi::class)
 @OptIn(
     ExperimentalMaterial3Api::class,
-    ExperimentalMaterial3ExpressiveApi::class,
-    ExperimentalPermissionsApi::class
+    ExperimentalMaterial3ExpressiveApi::class
 )
 @Composable
 fun SettingsCategoryScreen(
@@ -213,20 +207,33 @@ fun SettingsCategoryScreen(
     navController: NavController,
     playerViewModel: PlayerViewModel,
     settingsViewModel: SettingsViewModel = hiltViewModel(),
-    m3uSyncViewModel: M3uSyncViewModel = hiltViewModel(),
-    statsViewModel: com.meloa.music.presentation.viewmodel.StatsViewModel = hiltViewModel(),
-    smartMixViewModel: SmartMixViewModel = hiltViewModel(),
+    m3uSyncViewModel: M3uSyncViewModel? = null,
+    statsViewModel: com.meloa.music.presentation.viewmodel.StatsViewModel? = null,
+    smartMixViewModel: SmartMixViewModel? = null,
     onBackClick: () -> Unit
 ) {
     val category = SettingsCategory.fromId(categoryId) ?: return
     val context = LocalContext.current
+    // Defer category-specific ViewModels until their category or dialog is actually opened so
+    // browsing Appearance/Playback/etc. never initializes StatsViewModel (playback_history.json),
+    // M3uSyncViewModel, or SmartMixViewModel.
+    val resolvedM3uSyncViewModel = if (category == SettingsCategory.LIBRARY) {
+        m3uSyncViewModel ?: hiltViewModel<M3uSyncViewModel>()
+    } else {
+        m3uSyncViewModel
+    }
+    val resolvedSmartMixViewModel = if (category == SettingsCategory.LIBRARY) {
+        smartMixViewModel ?: hiltViewModel<SmartMixViewModel>()
+    } else {
+        smartMixViewModel
+    }
     
     val uiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
     val playbackSpeed by settingsViewModel.playbackSpeed.collectAsStateWithLifecycle()
     val isSyncing by settingsViewModel.isSyncing.collectAsStateWithLifecycle()
     val syncProgress by settingsViewModel.syncProgress.collectAsStateWithLifecycle()
     val dataTransferProgress by settingsViewModel.dataTransferProgress.collectAsStateWithLifecycle()
-    val m3uSyncState by m3uSyncViewModel.state.collectAsStateWithLifecycle()
+    val m3uSyncState = resolvedM3uSyncViewModel?.state?.collectAsStateWithLifecycle()?.value
     val paletteRegenerateTargets by playerViewModel.paletteRegenerationTargets.collectAsStateWithLifecycle()
     var refreshRequested by remember { mutableStateOf(false) }
     var syncRequestObservedRunning by remember { mutableStateOf(false) }
@@ -273,7 +280,7 @@ fun SettingsCategoryScreen(
     val folderArtPermissions = remember {
         com.meloa.music.utils.folderArtworkPermissions(Build.VERSION.SDK_INT)
     }
-    val imagesPermissionState = rememberMultiplePermissionsState(folderArtPermissions) { grants ->
+    val imagesPermissionState = rememberAppMultiplePermissionsState(folderArtPermissions) { grants ->
         if (grants[folderArtPermissions.first()] == true) {
             enableFolderAlbumArt()
         } else {
@@ -283,7 +290,7 @@ fun SettingsCategoryScreen(
     // Shown as off when the permission is gone even though the preference is still true: the
     // feature genuinely is not working in that state, and tapping it re-requests access.
     val hasImagesPermission = imagesPermissionState.permissions.any {
-        it.permission == folderArtPermissions.first() && it.status.isGranted
+        it.permission == folderArtPermissions.first() && it.isGranted
     }
     val onFolderAlbumArtToggled: (Boolean) -> Unit = { enabled ->
         when {
@@ -314,7 +321,7 @@ fun SettingsCategoryScreen(
     val m3uFolderPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocumentTree()
     ) { uri ->
-        if (uri != null) m3uSyncViewModel.selectFolder(uri)
+        if (uri != null) resolvedM3uSyncViewModel?.selectFolder(uri)
     }
 
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -326,10 +333,12 @@ fun SettingsCategoryScreen(
         }
     }
 
-    LaunchedEffect(m3uSyncViewModel, lifecycleOwner) {
-        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            m3uSyncViewModel.messages.collectLatest { message ->
-                Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+    if (resolvedM3uSyncViewModel != null) {
+        LaunchedEffect(resolvedM3uSyncViewModel, lifecycleOwner) {
+            lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                resolvedM3uSyncViewModel.messages.collectLatest { message ->
+                    Toast.makeText(context, message.resolve(context), Toast.LENGTH_LONG).show()
+                }
             }
         }
     }
@@ -379,73 +388,20 @@ fun SettingsCategoryScreen(
     val minTopBarHeight = 64.dp + statusBarHeight
     val maxTopBarHeight = if (isLongTitle) 200.dp else 180.dp
 
-    val minTopBarHeightPx = with(density) { minTopBarHeight.toPx() }
-    val maxTopBarHeightPx = with(density) { maxTopBarHeight.toPx() }
-    
+    val topBarState = rememberCollapsibleTopBarState(
+        lazyListState = lazyListState,
+        minHeight = minTopBarHeight,
+        maxHeight = maxTopBarHeight
+    )
+    val collapseFraction = topBarState.collapseFraction
+    val nestedScrollConnection = topBarState.nestedScrollConnection
     val titleMaxLines = if (isLongTitle) 2 else 1
-
-    val topBarHeight = remember(maxTopBarHeightPx) { Animatable(maxTopBarHeightPx) }
-    var collapseFraction by remember { mutableStateOf(0f) }
-
-    LaunchedEffect(topBarHeight.value, maxTopBarHeightPx) {
-        collapseFraction =
-                1f -
-                        ((topBarHeight.value - minTopBarHeightPx) /
-                                        (maxTopBarHeightPx - minTopBarHeightPx))
-                                .coerceIn(0f, 1f)
-    }
-
-    val nestedScrollConnection = remember {
-        object : NestedScrollConnection {
-            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                val delta = available.y
-                val isScrollingDown = delta < 0
-
-                if (!isScrollingDown &&
-                                (lazyListState.firstVisibleItemIndex > 0 ||
-                                        lazyListState.firstVisibleItemScrollOffset > 0)
-                ) {
-                    return Offset.Zero
-                }
-
-                val previousHeight = topBarHeight.value
-                val newHeight =
-                        (previousHeight + delta).coerceIn(minTopBarHeightPx, maxTopBarHeightPx)
-                val consumed = newHeight - previousHeight
-
-                if (consumed.roundToInt() != 0) {
-                    coroutineScope.launch { topBarHeight.snapTo(newHeight) }
-                }
-
-                val canConsumeScroll = !(isScrollingDown && newHeight == minTopBarHeightPx)
-                return if (canConsumeScroll) Offset(0f, consumed) else Offset.Zero
-            }
-        }
-    }
-
-    LaunchedEffect(lazyListState.isScrollInProgress) {
-        if (!lazyListState.isScrollInProgress) {
-            val shouldExpand = topBarHeight.value > (minTopBarHeightPx + maxTopBarHeightPx) / 2
-            val canExpand =
-                    lazyListState.firstVisibleItemIndex == 0 &&
-                            lazyListState.firstVisibleItemScrollOffset == 0
-
-            val targetValue =
-                    if (shouldExpand && canExpand) maxTopBarHeightPx else minTopBarHeightPx
-
-            if (topBarHeight.value != targetValue) {
-                coroutineScope.launch {
-                    topBarHeight.animateTo(targetValue, spring(stiffness = Spring.StiffnessMedium))
-                }
-            }
-        }
-    }
 
     Box(
         modifier =
             Modifier.nestedScroll(nestedScrollConnection).fillMaxSize()
     ) {
-        val currentTopBarHeightDp = with(density) { topBarHeight.value.toDp() }
+        val currentTopBarHeightDp = with(density) { topBarState.heightPx.toDp() }
         
         LazyColumn(
             state = lazyListState,
@@ -496,14 +452,14 @@ fun SettingsCategoryScreen(
                                     value = minSongDurationDraft,
                                     valueRange = 0f..120000f,
                                     steps = 23,
-                                    onValueChange = { minSongDurationDraft = it },
+                                    onValueChange = { minSongDurationDraft = ((it / 5000f).roundToInt() * 5000).toFloat() },
                                     onValueChangeFinished = {
-                                        val selectedDuration = minSongDurationDraft.toInt()
+                                        val selectedDuration = ((minSongDurationDraft / 5000f).roundToInt() * 5000).coerceIn(0, 120000)
                                         if (selectedDuration != uiState.minSongDuration) {
                                             settingsViewModel.setMinSongDuration(selectedDuration)
                                         }
                                     },
-                                    valueText = { value -> "${(value / 1000).toInt()}s" },
+                                    valueText = { value -> "${(value / 1000f).roundToInt()}s" },
                                     modifier = Modifier.settingHighlight("item_library_min_duration", highlightKey)
                                 )
                                 SliderSettingsItem(
@@ -511,14 +467,14 @@ fun SettingsCategoryScreen(
                                     value = minTracksPerAlbumDraft,
                                     valueRange = 1f..5f,
                                     steps = 3,
-                                    onValueChange = { minTracksPerAlbumDraft = it },
+                                    onValueChange = { minTracksPerAlbumDraft = it.roundToInt().toFloat() },
                                     onValueChangeFinished = {
-                                        val selectedTracks = minTracksPerAlbumDraft.toInt()
+                                        val selectedTracks = minTracksPerAlbumDraft.roundToInt().coerceIn(1, 5)
                                         if (selectedTracks != uiState.minTracksPerAlbum) {
                                             settingsViewModel.setMinTracksPerAlbum(selectedTracks)
                                         }
                                     },
-                                    valueText = { value -> "${value.toInt()}" },
+                                    valueText = { value -> "${value.roundToInt()}" },
                                     modifier = Modifier.settingHighlight("item_library_min_tracks", highlightKey)
                                 )
                                 SliderSettingsItem(
@@ -526,9 +482,9 @@ fun SettingsCategoryScreen(
                                     value = minTracksPerArtistDraft,
                                     valueRange = 1f..5f,
                                     steps = 3,
-                                    onValueChange = { minTracksPerArtistDraft = it },
+                                    onValueChange = { minTracksPerArtistDraft = it.roundToInt().toFloat() },
                                     onValueChangeFinished = {
-                                        val selectedTracks = minTracksPerArtistDraft.roundToInt()
+                                        val selectedTracks = minTracksPerArtistDraft.roundToInt().coerceIn(1, 5)
                                         if (selectedTracks != uiState.minTracksPerArtist) {
                                             settingsViewModel.setMinTracksPerArtist(selectedTracks)
                                         }
@@ -541,14 +497,14 @@ fun SettingsCategoryScreen(
                                     value = albumArtCacheLimitDraft,
                                     valueRange = 50f..1500f,
                                     steps = 28,
-                                    onValueChange = { albumArtCacheLimitDraft = it },
+                                    onValueChange = { albumArtCacheLimitDraft = ((it / 50f).roundToInt() * 50).toFloat() },
                                     onValueChangeFinished = {
-                                        val selectedLimit = albumArtCacheLimitDraft.toInt()
+                                        val selectedLimit = ((albumArtCacheLimitDraft / 50f).roundToInt() * 50).coerceIn(50, 1500)
                                         if (selectedLimit != uiState.albumArtCacheLimitMb) {
                                             settingsViewModel.setAlbumArtCacheLimitMb(selectedLimit)
                                         }
                                     },
-                                    valueText = { value -> "${value.toInt()} MB" },
+                                    valueText = { value -> "${value.roundToInt()} MB" },
                                     modifier = Modifier.settingHighlight("item_library_album_art_cache", highlightKey)
                                 )
                             }
@@ -599,73 +555,75 @@ fun SettingsCategoryScreen(
                                 )
                             }
 
-                            SettingsSubsection(title = stringResource(R.string.setcat_m3u_sync_section)) {
-                                SwitchSettingItem(
-                                    title = stringResource(R.string.setcat_m3u_sync_title),
-                                    subtitle = if (m3uSyncState.enabled) {
-                                        val folder = remember(m3uSyncState.treeUri) {
-                                            m3uSyncState.treeUri
-                                                ?.let(Uri::parse)
-                                                ?.lastPathSegment
-                                                ?.substringAfterLast(':')
-                                                .orEmpty()
-                                        }
-                                        stringResource(
-                                            R.string.setcat_m3u_sync_enabled_subtitle,
-                                            folder.ifBlank { stringResource(R.string.setcat_m3u_sync_selected_folder) },
-                                        )
-                                    } else {
-                                        stringResource(R.string.setcat_m3u_sync_disabled_subtitle)
-                                    },
-                                    checked = m3uSyncState.enabled,
-                                    onCheckedChange = { enabled ->
-                                        if (enabled) m3uFolderPicker.launch(null) else m3uSyncViewModel.disable()
-                                    },
-                                    leadingIcon = {
-                                        Icon(
-                                            Icons.Outlined.Folder,
-                                            contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.secondary,
-                                        )
-                                    },
-                                    modifier = Modifier.settingHighlight("item_library_m3u_sync", highlightKey),
-                                )
-                                if (m3uSyncState.enabled) {
-                                    SettingsItem(
-                                        title = stringResource(R.string.setcat_m3u_sync_now_title),
-                                        subtitle = when {
-                                            m3uSyncState.error != null -> m3uSyncState.error.orEmpty()
-                                            m3uSyncState.lastReport != null -> {
-                                                val report = m3uSyncState.lastReport!!
-                                                stringResource(
-                                                    R.string.setcat_m3u_sync_result,
-                                                    report.changed,
-                                                    report.conflicts.size,
-                                                    report.unresolvedEntries,
-                                                )
+                            if (resolvedM3uSyncViewModel != null && m3uSyncState != null) {
+                                SettingsSubsection(title = stringResource(R.string.setcat_m3u_sync_section)) {
+                                    SwitchSettingItem(
+                                        title = stringResource(R.string.setcat_m3u_sync_title),
+                                        subtitle = if (m3uSyncState.enabled) {
+                                            val folder = remember(m3uSyncState.treeUri) {
+                                                m3uSyncState.treeUri
+                                                    ?.let(Uri::parse)
+                                                    ?.lastPathSegment
+                                                    ?.substringAfterLast(':')
+                                                    .orEmpty()
                                             }
-                                            else -> stringResource(R.string.setcat_m3u_sync_now_subtitle)
+                                            stringResource(
+                                                R.string.setcat_m3u_sync_enabled_subtitle,
+                                                folder.ifBlank { stringResource(R.string.setcat_m3u_sync_selected_folder) },
+                                            )
+                                        } else {
+                                            stringResource(R.string.setcat_m3u_sync_disabled_subtitle)
+                                        },
+                                        checked = m3uSyncState.enabled,
+                                        onCheckedChange = { enabled ->
+                                            if (enabled) m3uFolderPicker.launch(null) else resolvedM3uSyncViewModel.disable()
                                         },
                                         leadingIcon = {
                                             Icon(
-                                                Icons.Rounded.Restore,
+                                                Icons.Outlined.Folder,
                                                 contentDescription = null,
                                                 tint = MaterialTheme.colorScheme.secondary,
                                             )
                                         },
-                                        trailingIcon = {
-                                            if (m3uSyncState.isSyncing) {
-                                                LoadingIndicator(modifier = Modifier.size(20.dp))
-                                            }
-                                        },
-                                        modifier = Modifier.settingHighlight(
-                                            "item_library_m3u_sync_now",
-                                            highlightKey,
-                                        ),
-                                        onClick = {
-                                            if (!m3uSyncState.isSyncing) m3uSyncViewModel.syncNow()
-                                        },
+                                        modifier = Modifier.settingHighlight("item_library_m3u_sync", highlightKey),
                                     )
+                                    if (m3uSyncState.enabled) {
+                                        SettingsItem(
+                                            title = stringResource(R.string.setcat_m3u_sync_now_title),
+                                            subtitle = when {
+                                                m3uSyncState.syncFailed -> stringResource(R.string.m3u_sync_error)
+                                                m3uSyncState.lastReport != null -> {
+                                                    val report = m3uSyncState.lastReport
+                                                    stringResource(
+                                                        R.string.setcat_m3u_sync_result,
+                                                        report.changed,
+                                                        report.conflicts.size,
+                                                        report.unresolvedEntries,
+                                                    )
+                                                }
+                                                else -> stringResource(R.string.setcat_m3u_sync_now_subtitle)
+                                            },
+                                            leadingIcon = {
+                                                Icon(
+                                                    Icons.Rounded.Restore,
+                                                    contentDescription = null,
+                                                    tint = MaterialTheme.colorScheme.secondary,
+                                                )
+                                            },
+                                            trailingIcon = {
+                                                if (m3uSyncState.isSyncing) {
+                                                    LoadingIndicator(modifier = Modifier.size(20.dp))
+                                                }
+                                            },
+                                            modifier = Modifier.settingHighlight(
+                                                "item_library_m3u_sync_now",
+                                                highlightKey,
+                                            ),
+                                            onClick = {
+                                                if (!m3uSyncState.isSyncing) resolvedM3uSyncViewModel.syncNow()
+                                            },
+                                        )
+                                    }
                                 }
                             }
 
@@ -677,7 +635,7 @@ fun SettingsCategoryScreen(
                                     icon = { Icon(Icons.Rounded.History, null, tint = MaterialTheme.colorScheme.secondary) },
                                     primaryActionLabel = stringResource(R.string.setcat_smart_mix_history_action),
                                     onPrimaryAction = {
-                                        smartMixViewModel.clearHistory {
+                                        resolvedSmartMixViewModel?.clearHistory {
                                             Toast.makeText(context, smartMixHistoryCleared, Toast.LENGTH_SHORT).show()
                                         }
                                     },
@@ -784,6 +742,14 @@ fun SettingsCategoryScreen(
                                     leadingIcon = { Icon(painterResource(R.drawable.rounded_rounded_corner_24), null, tint = MaterialTheme.colorScheme.secondary) },
                                     modifier = Modifier.settingHighlight("item_appearance_smooth_corners", highlightKey)
                                 )
+                                SettingsItem(
+                                    title = stringResource(R.string.blur_settings_title),
+                                    subtitle = stringResource(R.string.blur_settings_subtitle),
+                                    leadingIcon = { Icon(Icons.Rounded.BlurOn, null, tint = MaterialTheme.colorScheme.secondary) },
+                                    trailingIcon = { Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                    onClick = { navController.navigateSafely(Screen.BlurSettings.createRoute()) },
+                                    modifier = Modifier.settingHighlight("item_appearance_blur_settings", highlightKey)
+                                )
                                 SwitchSettingItem(
                                     title = stringResource(R.string.setcat_show_scrollbar_title),
                                     subtitle = stringResource(R.string.setcat_show_scrollbar_subtitle),
@@ -794,103 +760,38 @@ fun SettingsCategoryScreen(
                                 )
                             }
 
+                            SettingsSubsection(title = stringResource(R.string.app_icon_section)) {
+                                AppIconSelectorItem(
+                                    modifier = Modifier.settingHighlight("item_appearance_app_icon", highlightKey)
+                                )
+                            }
+
                             SettingsSubsection(title = stringResource(R.string.setcat_now_playing)) {
-                                ThemeSelectorItem(
-                                    label = stringResource(R.string.setcat_player_theme_label),
-                                    description = stringResource(R.string.setcat_player_theme_desc),
-                                    options = mapOf(
-                                        ThemePreference.ALBUM_ART to stringResource(R.string.setcat_player_theme_album_art),
-                                        ThemePreference.DYNAMIC to stringResource(R.string.setcat_player_theme_dynamic)
-                                    ),
-                                    selectedKey = uiState.playerThemePreference,
-                                    onSelectionChanged = { settingsViewModel.setPlayerThemePreference(it) },
-                                    leadingIcon = { Icon(Icons.Outlined.PlayCircle, null, tint = MaterialTheme.colorScheme.secondary) },
-                                    modifier = Modifier.settingHighlight("item_appearance_player_theme", highlightKey)
-                                )
-                                SwitchSettingItem(
-                                    title = stringResource(R.string.setcat_show_player_file_info_title),
-                                    subtitle = stringResource(R.string.setcat_show_player_file_info_subtitle),
-                                    checked = uiState.showPlayerFileInfo,
-                                    onCheckedChange = { settingsViewModel.setShowPlayerFileInfo(it) },
-                                    leadingIcon = { Icon(painterResource(R.drawable.rounded_attach_file_24), null, tint = MaterialTheme.colorScheme.secondary) },
-                                    modifier = Modifier.settingHighlight("item_appearance_show_player_file_info", highlightKey)
-                                )
                                 SettingsItem(
-                                    title = stringResource(R.string.setcat_album_art_palette_title),
-                                    subtitle = stringResource(R.string.setcat_album_art_palette_subtitle, uiState.albumArtPaletteStyle.label),
-                                    leadingIcon = { Icon(Icons.Outlined.Style, null, tint = MaterialTheme.colorScheme.secondary) },
+                                    title = stringResource(R.string.setcat_now_playing),
+                                    subtitle = stringResource(R.string.now_playing_settings_entry_subtitle),
+                                    leadingIcon = { Icon(Icons.Outlined.PlayCircle, null, tint = MaterialTheme.colorScheme.secondary) },
                                     trailingIcon = { Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
-                                    onClick = { navController.navigateSafely(Screen.PaletteStyle.createRoute()) }
-                                )
-                                ThemeSelectorItem(
-                                    label = stringResource(R.string.setcat_carousel_style_label),
-                                    description = stringResource(R.string.setcat_carousel_style_desc),
-                                    options = mapOf(
-                                        CarouselStyle.NO_PEEK to stringResource(R.string.setcat_carousel_no_peek),
-                                        CarouselStyle.ONE_PEEK to stringResource(R.string.setcat_carousel_one_peek)
-                                    ),
-                                    selectedKey = uiState.carouselStyle,
-                                    onSelectionChanged = { settingsViewModel.setCarouselStyle(it) },
-                                    leadingIcon = { Icon(painterResource(R.drawable.rounded_view_carousel_24), null, tint = MaterialTheme.colorScheme.secondary) },
-                                    modifier = Modifier.settingHighlight("item_appearance_carousel_style", highlightKey)
+                                    onClick = { navController.navigateSafely(Screen.NowPlayingSettings.createRoute()) },
+                                    modifier = Modifier.settingHighlight("item_appearance_now_playing", highlightKey)
                                 )
                             }
 
                             SettingsSubsection(title = stringResource(R.string.setcat_home_collage)) {
-                                ThemeSelectorItem(
+                                CollageSelectorItem(
                                     label = stringResource(R.string.setcat_collage_pattern_label),
                                     description = stringResource(R.string.setcat_collage_pattern_desc),
-                                    options = CollagePattern.entries.associate { it.storageKey to stringResource(it.labelRes) },
-                                    selectedKey = uiState.collagePattern.storageKey,
-                                    onSelectionChanged = { key ->
-                                        settingsViewModel.setCollagePattern(CollagePattern.fromStorageKey(key))
-                                    },
+                                    pattern = uiState.collagePattern,
+                                    onClick = { navController.navigateSafely(Screen.CollageSettings.createRoute()) },
                                     leadingIcon = { Icon(painterResource(R.drawable.rounded_view_column_24), null, tint = MaterialTheme.colorScheme.secondary) },
                                     modifier = Modifier.settingHighlight("item_appearance_collage_pattern", highlightKey)
-                                )
-                                SwitchSettingItem(
-                                    title = stringResource(R.string.setcat_auto_rotate_patterns_title),
-                                    subtitle = stringResource(R.string.setcat_auto_rotate_patterns_subtitle),
-                                    checked = uiState.collageAutoRotate,
-                                    onCheckedChange = { settingsViewModel.setCollageAutoRotate(it) },
-                                    leadingIcon = { Icon(painterResource(R.drawable.rounded_shuffle_24), null, tint = MaterialTheme.colorScheme.secondary) },
-                                    modifier = Modifier.settingHighlight("item_appearance_collage_auto_rotate", highlightKey)
                                 )
                             }
 
                             SettingsSubsection(title = stringResource(R.string.setcat_navigation_bar)) {
-                                ThemeSelectorItem(
-                                    label = stringResource(R.string.setcat_navbar_style_label),
-                                    description = stringResource(R.string.setcat_navbar_style_desc),
-                                    options = mapOf(
-                                        NavBarStyle.DEFAULT to stringResource(R.string.setcat_navbar_style_default),
-                                        NavBarStyle.FULL_WIDTH to stringResource(R.string.setcat_navbar_style_full_width)
-                                    ),
-                                    selectedKey = uiState.navBarStyle,
-                                    onSelectionChanged = { settingsViewModel.setNavBarStyle(it) },
-                                    leadingIcon = { Icon(Icons.Outlined.Style, null, tint = MaterialTheme.colorScheme.secondary) },
-                                    modifier = Modifier.settingHighlight("item_appearance_navbar_style", highlightKey)
-                                )
-                                SwitchSettingItem(
-                                    title = stringResource(R.string.setcat_compact_mode_title),
-                                    subtitle = stringResource(R.string.setcat_compact_mode_subtitle),
-                                    checked = uiState.navBarCompactMode,
-                                    onCheckedChange = { settingsViewModel.setNavBarCompactMode(it) },
-                                    leadingIcon = {
-                                        Icon(
-                                            painterResource(R.drawable.rounded_view_week_24),
-                                            null,
-                                            tint = MaterialTheme.colorScheme.secondary
-                                        )
-                                    },
-                                    modifier = Modifier.settingHighlight("item_appearance_navbar_compact", highlightKey)
-                                )
-                                SettingsItem(
-                                    title = stringResource(R.string.setcat_navbar_corner_title),
-                                    subtitle = stringResource(R.string.setcat_navbar_corner_subtitle),
-                                    leadingIcon = { Icon(painterResource(R.drawable.rounded_rounded_corner_24), null, tint = MaterialTheme.colorScheme.secondary) },
-                                    trailingIcon = { Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
-                                    onClick = { navController.navigateSafely(Screen.NavBarCrRad.createRoute()) }
+                                NavBarStyleSelectorItem(
+                                    selectedStyle = uiState.navBarStyle,
+                                    onOpenScreen = { navController.navigateSafely(Screen.NavBarStyleSettings.createRoute()) }
                                 )
                             }
 
@@ -1029,6 +930,11 @@ fun SettingsCategoryScreen(
                                         modifier = Modifier.settingHighlight("item_playback_gain_mode", highlightKey)
                                     )
                                 }
+                                LoudnessAnalysisSettingItems(uiState, settingsViewModel, highlightKey)
+                            }
+
+                            SettingsSubsection(title = stringResource(R.string.engine_playback_extras_section)) {
+                                PlaybackExtrasSettingItems(uiState, settingsViewModel, highlightKey)
                             }
 
                             SettingsSubsection(title = stringResource(R.string.setcat_headphones)) {
@@ -1039,6 +945,19 @@ fun SettingsCategoryScreen(
                                     onCheckedChange = { settingsViewModel.setResumeOnHeadsetReconnect(it) },
                                     leadingIcon = { Icon(painterResource(R.drawable.rounded_headphones_24), null, tint = MaterialTheme.colorScheme.secondary) },
                                     modifier = Modifier.settingHighlight("item_playback_headset_resume", highlightKey)
+                                )
+                                BluetoothAutoPlaySettingItems(uiState, settingsViewModel, highlightKey)
+                            }
+
+                            SettingsSubsection(title = stringResource(R.string.setcat_qs_tile_section)) {
+                                PlayMusicTileSettingItem(uiState, settingsViewModel, highlightKey)
+                                SwitchSettingItem(
+                                    title = stringResource(R.string.automation_allow_title),
+                                    subtitle = stringResource(R.string.automation_allow_subtitle),
+                                    checked = uiState.allowAutomationApps,
+                                    onCheckedChange = { settingsViewModel.setAllowAutomationApps(it) },
+                                    leadingIcon = { Icon(Icons.Rounded.SettingsRemote, null, tint = MaterialTheme.colorScheme.secondary) },
+                                    modifier = Modifier.settingHighlight("item_playback_allow_automation", highlightKey)
                                 )
                             }
 
@@ -1057,9 +976,12 @@ fun SettingsCategoryScreen(
                                         label = stringResource(R.string.setcat_crossfade_duration),
                                         value = uiState.crossfadeDuration.toFloat(),
                                         valueRange = 1000f..12000f,
-                                        steps= 10,
-                                        onValueChange = { settingsViewModel.setCrossfadeDuration(it.toInt()) },
-                                        valueText = { value -> "${(value / 1000).toInt()}s" },
+                                        steps = 10,
+                                        onValueChange = {
+                                            val snappedMs = ((it / 1000f).roundToInt() * 1000).coerceIn(1000, 12000)
+                                            settingsViewModel.setCrossfadeDuration(snappedMs)
+                                        },
+                                        valueText = { value -> "${(value / 1000f).roundToInt()}s" },
                                         modifier = Modifier.settingHighlight("item_playback_crossfade_duration", highlightKey)
                                     )
                                     SwitchSettingItem(
@@ -1071,6 +993,34 @@ fun SettingsCategoryScreen(
                                         modifier = Modifier.settingHighlight("item_playback_smart_crossfade", highlightKey)
                                     )
                                 }
+                                val playPauseFadeDisabledLabel =
+                                    stringResource(R.string.label_disabled)
+                                val playPauseFadeResources = LocalResources.current
+                                SliderSettingsItem(
+                                    label = stringResource(R.string.setcat_play_pause_fade_duration),
+                                    value = uiState.playPauseFadeDurationMs.toFloat(),
+                                    valueRange = 0f..2000f,
+                                    steps = 19,
+                                    onValueChange = {
+                                        val snappedMs = ((it / 100f).roundToInt() * 100).coerceIn(0, 2000)
+                                        settingsViewModel.setPlayPauseFadeDurationMs(snappedMs)
+                                    },
+                                    valueText = { value ->
+                                        val roundedMs = value.roundToInt()
+                                        if (roundedMs <= 0) {
+                                            playPauseFadeDisabledLabel
+                                        } else {
+                                            playPauseFadeResources.getString(
+                                                R.string.setcat_play_pause_fade_duration_value,
+                                                roundedMs
+                                            )
+                                        }
+                                    },
+                                    modifier = Modifier.settingHighlight(
+                                        "item_playback_play_pause_fade_duration",
+                                        highlightKey
+                                    )
+                                )
                                 Surface(
                                     color = MaterialTheme.colorScheme.surfaceContainer,
                                     modifier = Modifier
@@ -1136,6 +1086,38 @@ fun SettingsCategoryScreen(
                                     leadingIcon = { Icon(painterResource(R.drawable.rounded_shuffle_24), null, tint = MaterialTheme.colorScheme.secondary) },
                                     modifier = Modifier.settingHighlight("item_playback_persistent_shuffle", highlightKey)
                                 )
+                                SettingsItem(
+                                    title = stringResource(R.string.shuffle_mode_title),
+                                    subtitle = shuffleModeName(uiState.shuffleMode),
+                                    leadingIcon = { Icon(painterResource(R.drawable.rounded_shuffle_24), null, tint = MaterialTheme.colorScheme.secondary) },
+                                    trailingIcon = { Icon(Icons.Rounded.ChevronRight, stringResource(R.string.cd_open), tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                    modifier = Modifier.settingHighlight("item_playback_shuffle_mode", highlightKey),
+                                    onClick = { navController.navigateSafely(Screen.ShuffleModeSettings.route) }
+                                )
+                                SwitchSettingItem(
+                                    title = stringResource(R.string.shuffle_rule_favor_liked_title),
+                                    subtitle = stringResource(R.string.shuffle_rule_favor_liked_subtitle),
+                                    checked = uiState.shuffleFavorLiked,
+                                    onCheckedChange = { settingsViewModel.setShuffleFavorLiked(it) },
+                                    leadingIcon = { Icon(painterResource(R.drawable.rounded_favorite_24), null, tint = MaterialTheme.colorScheme.secondary) },
+                                    modifier = Modifier.settingHighlight("item_playback_shuffle_favor_liked", highlightKey)
+                                )
+                                SwitchSettingItem(
+                                    title = stringResource(R.string.shuffle_rule_spread_artists_title),
+                                    subtitle = stringResource(R.string.shuffle_rule_spread_artists_subtitle),
+                                    checked = uiState.shuffleSpreadArtists,
+                                    onCheckedChange = { settingsViewModel.setShuffleSpreadArtists(it) },
+                                    leadingIcon = { Icon(painterResource(R.drawable.rounded_person_24), null, tint = MaterialTheme.colorScheme.secondary) },
+                                    modifier = Modifier.settingHighlight("item_playback_shuffle_spread_artists", highlightKey)
+                                )
+                                SwitchSettingItem(
+                                    title = stringResource(R.string.search_continuous_playback),
+                                    subtitle = stringResource(R.string.search_continuous_playback_description),
+                                    checked = uiState.searchContinuousPlayback,
+                                    onCheckedChange = { settingsViewModel.setSearchContinuousPlayback(it) },
+                                    leadingIcon = { Icon(painterResource(R.drawable.rounded_queue_music_24), null, tint = MaterialTheme.colorScheme.secondary) },
+                                    modifier = Modifier.settingHighlight("item_playback_search_continuous", highlightKey)
+                                )
                                 SwitchSettingItem(
                                     title = stringResource(R.string.setcat_show_queue_history_title),
                                     subtitle = stringResource(R.string.setcat_show_queue_history_subtitle),
@@ -1143,6 +1125,22 @@ fun SettingsCategoryScreen(
                                     onCheckedChange = { settingsViewModel.setShowQueueHistory(it) },
                                     leadingIcon = { Icon(painterResource(R.drawable.rounded_queue_music_24), null, tint = MaterialTheme.colorScheme.secondary) },
                                     modifier = Modifier.settingHighlight("item_playback_show_queue_history", highlightKey)
+                                )
+                                SwitchSettingItem(
+                                    title = stringResource(R.string.settings_circular_queue_title),
+                                    subtitle = stringResource(R.string.settings_circular_queue_subtitle),
+                                    checked = uiState.circularQueuePlayback,
+                                    onCheckedChange = { settingsViewModel.setCircularQueuePlayback(it) },
+                                    leadingIcon = { Icon(painterResource(R.drawable.rounded_all_inclusive_24), null, tint = MaterialTheme.colorScheme.secondary) },
+                                    modifier = Modifier.settingHighlight("item_playback_circular_queue", highlightKey)
+                                )
+                                SwitchSettingItem(
+                                    title = stringResource(R.string.settings_keep_playing_title),
+                                    subtitle = stringResource(R.string.settings_keep_playing_subtitle),
+                                    checked = uiState.keepPlayingSimilarSongs,
+                                    onCheckedChange = { settingsViewModel.setKeepPlayingSimilarSongs(it) },
+                                    leadingIcon = { Icon(painterResource(R.drawable.rounded_queue_music_24), null, tint = MaterialTheme.colorScheme.secondary) },
+                                    modifier = Modifier.settingHighlight("item_playback_keep_playing_similar", highlightKey)
                                 )
                             }
 
@@ -1216,6 +1214,38 @@ fun SettingsCategoryScreen(
                                     },
                                     leadingIcon = { Icon(painterResource(R.drawable.rounded_queue_music_24), null, tint = MaterialTheme.colorScheme.secondary) },
                                     modifier = Modifier.settingHighlight("item_behavior_swipe_to_queue", highlightKey)
+                                )
+                                ThemeSelectorItem(
+                                    label = stringResource(R.string.setcat_song_tap_action_title),
+                                    description = stringResource(R.string.setcat_song_tap_action_description),
+                                    options = linkedMapOf(
+                                        SongTapAction.PLAY_NOW.storageKey to
+                                            stringResource(R.string.setcat_song_tap_action_play_now),
+                                        SongTapAction.PLAY_NEXT.storageKey to
+                                            stringResource(R.string.setcat_swipe_to_queue_next),
+                                        SongTapAction.ADD_TO_QUEUE.storageKey to
+                                            stringResource(R.string.setcat_swipe_to_queue_add),
+                                        SongTapAction.ASK.storageKey to
+                                            stringResource(R.string.setcat_song_tap_action_ask)
+                                    ),
+                                    optionDescriptions = mapOf(
+                                        SongTapAction.PLAY_NOW.storageKey to
+                                            stringResource(R.string.setcat_song_tap_action_play_now_description),
+                                        SongTapAction.PLAY_NEXT.storageKey to
+                                            stringResource(R.string.setcat_swipe_to_queue_next_description),
+                                        SongTapAction.ADD_TO_QUEUE.storageKey to
+                                            stringResource(R.string.setcat_swipe_to_queue_add_description),
+                                        SongTapAction.ASK.storageKey to
+                                            stringResource(R.string.setcat_song_tap_action_ask_description)
+                                    ),
+                                    selectedKey = uiState.songTapAction.storageKey,
+                                    onSelectionChanged = { key ->
+                                        settingsViewModel.setSongTapAction(
+                                            SongTapAction.fromStorageKey(key)
+                                        )
+                                    },
+                                    leadingIcon = { Icon(painterResource(R.drawable.rounded_touch_app_24), null, tint = MaterialTheme.colorScheme.secondary) },
+                                    modifier = Modifier.settingHighlight("item_behavior_song_tap_action", highlightKey)
                                 )
                             }
                             SettingsSubsection(
@@ -1441,7 +1471,7 @@ fun SettingsCategoryScreen(
 
         var isTransitioning by remember { mutableStateOf(true) }
         LaunchedEffect(Unit) {
-            kotlinx.coroutines.delay(com.meloa.music.presentation.navigation.TRANSITION_DURATION.toLong())
+            kotlinx.coroutines.delay(com.meloa.music.presentation.navigation.SCREEN_OPEN_DURATION.toLong())
             isTransitioning = false
         }
         
@@ -1672,6 +1702,8 @@ fun SettingsCategoryScreen(
     }
 
     if (showRegenerateStatsDialog) {
+        val resolvedStatsViewModel = statsViewModel
+            ?: hiltViewModel<com.meloa.music.presentation.viewmodel.StatsViewModel>()
         AlertDialog(
             icon = { Icon(painterResource(R.drawable.rounded_monitoring_24), null, tint = MaterialTheme.colorScheme.primary) },
             title = { Text(stringResource(R.string.dialog_regenerate_stats_title)) },
@@ -1681,7 +1713,7 @@ fun SettingsCategoryScreen(
                 TextButton(
                     onClick = {
                         showRegenerateStatsDialog = false
-                        statsViewModel.forceRegenerateStats()
+                        resolvedStatsViewModel.forceRegenerateStats()
                         Toast.makeText(context, context.getString(R.string.toast_stats_regeneration_started), Toast.LENGTH_SHORT).show()
                     }
                 ) {
@@ -1848,7 +1880,7 @@ private fun BackupInfoNoticeCard(
 }
 
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun BackupSectionSelectionDialog(
     operation: BackupOperationType,
@@ -2090,7 +2122,7 @@ private fun BackupSectionSelectionDialog(
                                 contentPadding = PaddingValues(bottom = 18.dp),
                                 verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                items(BackupSection.entries, key = { it.key }) { section ->
+                                items(BackupSection.entries, key = { it.key }, contentType = { "backup_section" }) { section ->
                                     val isSelected = section in selectedSections
                                     BackupSectionSelectableCard(
                                         section = section,
@@ -2188,7 +2220,7 @@ private fun BackupSectionSelectableCard(
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     Text(
-                        text = section.label,
+                        text = stringResource(section.labelRes),
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontFamily = RoundedSans
                         ),
@@ -2196,7 +2228,7 @@ private fun BackupSectionSelectableCard(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = section.description,
+                        text = stringResource(section.descriptionRes),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -2359,7 +2391,7 @@ private fun BackupTransferProgressDialog(progress: BackupTransferProgressUpdate)
                 )
 
                 Text(
-                    text = progress.title,
+                    text = progress.title.asString(),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.Medium,
@@ -2374,7 +2406,7 @@ private fun BackupTransferProgressDialog(progress: BackupTransferProgressUpdate)
                 )
 
                 AnimatedContent(
-                    targetState = progress.detail,
+                    targetState = progress.detail.asString(),
                     transitionSpec = { fadeIn() togetherWith fadeOut() },
                     label = "BackupStepDetail"
                 ) { animatedDetail ->
@@ -2388,7 +2420,7 @@ private fun BackupTransferProgressDialog(progress: BackupTransferProgressUpdate)
 
                 progress.section?.let { section ->
                     Text(
-                        text = section.label,
+                        text = stringResource(section.labelRes),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
                         textAlign = TextAlign.Center
@@ -2399,7 +2431,7 @@ private fun BackupTransferProgressDialog(progress: BackupTransferProgressUpdate)
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ImportFileSelectionDialog(
     backupHistory: ImmutableList<BackupHistoryEntry>,
@@ -2603,7 +2635,7 @@ private fun ImportFileSelectionDialog(
                                         }
                                     }
                                 } else {
-                                    items(backupHistory, key = { it.uri }) { entry ->
+                                    items(backupHistory, key = { it.uri }, contentType = { "backup_history_card" }) { entry ->
                                         BackupHistoryCard(
                                             entry = entry,
                                             context = context,
@@ -2621,6 +2653,9 @@ private fun ImportFileSelectionDialog(
     }
 }
 
+private val BackupHistoryDateFormatters =
+    java.util.concurrent.ConcurrentHashMap<java.util.Locale, java.time.format.DateTimeFormatter>()
+
 @Composable
 private fun BackupHistoryCard(
     entry: BackupHistoryEntry,
@@ -2630,8 +2665,15 @@ private fun BackupHistoryCard(
 ) {
     val unknownShort = stringResource(R.string.unknown_short)
     val dateText = remember(entry.createdAt) {
-        val sdf = java.text.SimpleDateFormat("MMM d, yyyy 'at' h:mm a", java.util.Locale.getDefault())
-        sdf.format(java.util.Date(entry.createdAt))
+        val locale = java.util.Locale.getDefault()
+        val formatter = BackupHistoryDateFormatters.computeIfAbsent(locale) {
+            java.time.format.DateTimeFormatter
+            .ofLocalizedDateTime(java.time.format.FormatStyle.MEDIUM, java.time.format.FormatStyle.SHORT)
+            .withLocale(it)
+        }
+        java.time.Instant.ofEpochMilli(entry.createdAt)
+            .atZone(java.time.ZoneId.systemDefault())
+            .format(formatter)
     }
     val sizeText = remember(entry.sizeBytes) {
         if (entry.sizeBytes > 0) Formatter.formatShortFileSize(context, entry.sizeBytes) else ""
@@ -2730,7 +2772,6 @@ private fun BackupHistoryCard(
 }
 
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ImportModuleSelectionDialog(
     plan: RestorePlan,
@@ -2839,7 +2880,7 @@ private fun PaletteRegenerateSongSheetContent(
                     }
                 }
             } else {
-                items(songs, key = { it.id }) { song ->
+                items(songs, key = { it.id }, contentType = { "song_item" }) { song ->
                     Surface(
                         color = MaterialTheme.colorScheme.surfaceContainer,
                         shape = RoundedCornerShape(12.dp),
@@ -2960,63 +3001,6 @@ private fun BackupEncryptionDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel), maxLines = 1, overflow = TextOverflow.Ellipsis) }
-        }
-    )
-}
-
-/** Password prompt for opening an encrypted backup. */
-@Composable
-private fun BackupPasswordPromptDialog(
-    wrongPassword: Boolean,
-    isInspecting: Boolean,
-    onDismiss: () -> Unit,
-    onConfirm: (String) -> Unit
-) {
-    var password by remember { mutableStateOf("") }
-
-    AlertDialog(
-        onDismissRequest = { if (!isInspecting) onDismiss() },
-        title = { Text(stringResource(R.string.backup_encrypted_prompt_title)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(
-                    text = stringResource(R.string.backup_encrypted_prompt_body),
-                    style = MaterialTheme.typography.bodyMedium
-                )
-                OutlinedTextField(
-                    value = password,
-                    onValueChange = { password = it },
-                    label = { Text(stringResource(R.string.backup_password_hint)) },
-                    singleLine = true,
-                    enabled = !isInspecting,
-                    isError = wrongPassword,
-                    supportingText = if (wrongPassword) {
-                        { Text(stringResource(R.string.backup_wrong_password)) }
-                    } else null,
-                    visualTransformation = PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    modifier = Modifier.fillMaxWidth()
-                )
-                if (isInspecting) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.Center
-                    ) {
-                        LoadingIndicator(modifier = Modifier.size(24.dp))
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                enabled = password.isNotEmpty() && !isInspecting,
-                onClick = { onConfirm(password) }
-            ) { Text(stringResource(R.string.backup_unlock), maxLines = 1, overflow = TextOverflow.Ellipsis) }
-        },
-        dismissButton = {
-            TextButton(enabled = !isInspecting, onClick = onDismiss) {
-                Text(stringResource(R.string.cancel), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
         }
     )
 }

@@ -3,6 +3,7 @@ package com.meloa.music.presentation.components.scoped
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -16,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import com.meloa.music.presentation.viewmodel.PlayerSheetState
 import kotlinx.coroutines.CoroutineScope
 
+@Stable
 internal data class QueueSheetState(
     val showQueueSheet: Boolean,
     val allowQueueSheetInteraction: Boolean,
@@ -42,7 +44,10 @@ internal fun rememberQueueSheetState(
         }
     }
     val queueSheetOffset = remember(screenHeightPx) { Animatable(screenHeightPx) }
-    var queueSheetHeightPx by remember { mutableFloatStateOf(0f) }
+    // A new screen height drops the old measurement in the same composition. Clearing it from an
+    // effect could land between measuring and recomposing, and onSizeChanged would not report the
+    // unchanged size again, which left the queue unable to open.
+    var queueSheetHeightPx by remember(screenHeightPx) { mutableFloatStateOf(0f) }
     val queueHiddenOffsetPx by remember(currentBottomPadding, queueSheetHeightPx, density) {
         derivedStateOf {
             val basePadding = with(density) { currentBottomPadding.toPx() }

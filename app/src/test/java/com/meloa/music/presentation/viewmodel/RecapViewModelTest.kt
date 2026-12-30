@@ -7,15 +7,24 @@ import com.google.common.truth.Truth.assertThat
 import com.meloa.music.MainCoroutineExtension
 import com.meloa.music.R
 import com.meloa.music.data.model.Song
+import com.meloa.music.data.preferences.MixExclusions
+import com.meloa.music.data.preferences.MixPreferences
+import com.meloa.music.data.preferences.RecapChapter
+import com.meloa.music.data.preferences.RecapColorSource
+import com.meloa.music.data.preferences.RecapPreferencesRepository
+import com.meloa.music.data.preferences.RecapSettings
 import com.meloa.music.data.repository.ArtistImageRepository
 import com.meloa.music.data.repository.MusicRepository
 import com.meloa.music.data.stats.PlaybackStatsRepository
 import com.meloa.music.data.stats.PlaybackStatsRepository.PlaybackEvent
+import com.meloa.music.data.stats.RecapMixRepository
+import com.meloa.music.data.stats.RecapPeriod
 import com.meloa.music.di.DispatcherProvider
 import com.meloa.music.presentation.recap.RecapSlide
 import com.meloa.music.presentation.recap.RecapUiModel
 import com.meloa.music.presentation.recap.RecapUiState
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import java.time.LocalDateTime
@@ -26,6 +35,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
@@ -47,7 +57,7 @@ class RecapViewModelTest {
     private val recapBuilder = PlaybackStatsRepository(
         mockk(relaxed = true) {
             every { filesDir } returns createTempDirectory("recap-view-model-test-").toFile()
-            every { getString(R.string.stats_week_label, *anyVararg()) } returns "Week"
+            every { getString(R.string.presentation_batch_g_stats_week_label, *anyVararg()) } returns "Week"
         }
     )
 
@@ -55,9 +65,17 @@ class RecapViewModelTest {
     private var events: List<PlaybackEvent> = emptyList()
 
     private val playbackStatsRepository = mockk<PlaybackStatsRepository> {
+        coEvery { loadRecapSongIds(any(), any()) } coAnswers {
+            recapBuilder.recapSongIdsFromEvents(
+                period = firstArg(),
+                nowMillis = millis(now),
+                allEvents = events,
+                zoneId = zone
+            )
+        }
         coEvery { loadRecap(any(), any(), any()) } coAnswers {
             recapBuilder.buildRecapFromEvents(
-                year = firstArg(),
+                period = firstArg(),
                 songs = secondArg(),
                 nowMillis = millis(now),
                 allEvents = events,
@@ -72,12 +90,33 @@ class RecapViewModelTest {
     )
 
     private val musicRepository = mockk<MusicRepository>(relaxed = true) {
-        coEvery { getAllSongsOnce() } returns librarySongs
+        coEvery { getSongsByIdsOnce(any()) } answers {
+            val requested = firstArg<Collection<String>>().toSet()
+            librarySongs.filter { it.id in requested }
+        }
         coEvery { getArtistIdByName(any()) } returns null
     }
 
     private val artistImageRepository = mockk<ArtistImageRepository> {
         coEvery { getEffectiveArtistImageUrl(any(), any()) } returns null
+    }
+
+    private var excludedFromMixes = MixExclusions()
+
+    private val mixPreferences = mockk<MixPreferences> {
+        coEvery { mixExclusions() } answers { excludedFromMixes }
+    }
+
+    private val settings = MutableStateFlow(RecapSettings())
+
+    private val recapPreferencesRepository = mockk<RecapPreferencesRepository> {
+        every { settingsFlow } returns settings
+    }
+
+    private val artworkScheme = mockk<ColorSchemePair>()
+
+    private val themeStateHolder = mockk<ThemeStateHolder> {
+        coEvery { getOrGenerateColorScheme(any()) } returns artworkScheme
     }
 
     private val dispatchers = object : DispatcherProvider {
@@ -91,7 +130,7 @@ class RecapViewModelTest {
         events = listOf(play("a", LocalDateTime.of(2025, 5, 1, 10, 0), minutes = 20))
 
         createViewModel(year = 2025).uiState.test {
-            assertThat(awaitResult()).isEqualTo(RecapUiState.NotEnoughData(2025))
+            assertThat(awaitResult()).isEqualTo(RecapUiState.NotEnoughData(RecapPeriod.Year(2025)))
         }
     }
 
@@ -102,12 +141,12 @@ class RecapViewModelTest {
         createViewModel(year = 2025).uiState.test {
             val model = (awaitResult() as RecapUiState.Ready).model
 
-            assertThat(model.year).isEqualTo(2025)
+            assertThat(model.period).isEqualTo(RecapPeriod.Year(2025))
             assertThat(model.isSoFar).isFalse()
-            assertThat(model.slides.first()).isEqualTo(RecapSlide.Intro(year = 2025, isSoFar = false))
+            assertThat(model.slides.first()).isEqualTo(RecapSlide.Intro(period = RecapPeriod.Year(2025), isSoFar = false))
             val summary = model.slides.last() as RecapSlide.Summary
             assertThat(summary.topSong?.songId).isEqualTo("a")
-            assertThat(summary.canPlayTopSongs).isTrue()
+            assertThat(summary.hasMix).isTrue()
         }
     }
 
@@ -119,19 +158,75 @@ class RecapViewModelTest {
             val model = (awaitResult() as RecapUiState.Ready).model
 
             assertThat(model.isSoFar).isTrue()
-            assertThat(model.slides.first()).isEqualTo(RecapSlide.Intro(year = 2026, isSoFar = true))
+            assertThat(model.slides.first()).isEqualTo(RecapSlide.Intro(period = RecapPeriod.Year(2026), isSoFar = true))
         }
     }
 
     @Test
-    fun `topSongsQueue keeps recap order and drops songs missing from the library`() = runTest {
+    fun `a month recap tells only that month and has no month chart`() = runTest {
+        events = yearOfListening() + play("c", LocalDateTime.of(2025, 6, 20, 21, 0), minutes = 40)
+
+        createViewModel(period = RecapPeriod.Month(2025, 6)).uiState.test {
+            val model = (awaitResult() as RecapUiState.Ready).model
+
+            assertThat(model.period).isEqualTo(RecapPeriod.Month(2025, 6))
+            assertThat(model.isSoFar).isFalse()
+            assertThat(model.slides.filterIsInstance<RecapSlide.Months>()).isEmpty()
+            val minutes = model.slides.filterIsInstance<RecapSlide.Minutes>().single()
+            // June holds "b" (90 minutes, since deleted) and "c" (40 minutes).
+            assertThat(minutes.totalMs).isEqualTo(TimeUnit.MINUTES.toMillis(130))
+        }
+    }
+
+    @Test
+    fun `mix keeps recap order and drops songs missing from the library`() = runTest {
         events = yearOfListening()
         val viewModel = createViewModel(year = 2025)
 
         viewModel.uiState.test {
             awaitResult()
             // "b" was the second most played song but has since been deleted.
-            assertThat(viewModel.topSongsQueue.map { it.id }).containsExactly("a", "c").inOrder()
+            assertThat(viewModel.mix.map { it.id }).containsExactly("a", "c").inOrder()
+        }
+    }
+
+    @Test
+    fun `mix leaves out songs excluded from mixes`() = runTest {
+        events = yearOfListening()
+        excludedFromMixes = MixExclusions(songIds = setOf("a"))
+        val viewModel = createViewModel(year = 2025)
+
+        viewModel.uiState.test {
+            awaitResult()
+            assertThat(viewModel.mix.map { it.id }).containsExactly("c")
+        }
+    }
+
+    @Test
+    fun `story follows the recap settings for slides and auto-advance`() = runTest {
+        events = yearOfListening()
+        settings.value = RecapSettings(autoAdvance = false, hiddenChapters = setOf(RecapChapter.CLOCK))
+
+        createViewModel(year = 2025).uiState.test {
+            val model = (awaitResult() as RecapUiState.Ready).model
+
+            assertThat(model.autoAdvance).isFalse()
+            assertThat(model.slides.map { it.chapter }).doesNotContain(RecapChapter.CLOCK)
+            assertThat(model.artworkScheme).isNull()
+            coVerify(exactly = 0) { themeStateHolder.getOrGenerateColorScheme(any()) }
+        }
+    }
+
+    @Test
+    fun `artwork colour source paints the story from the top song cover`() = runTest {
+        events = yearOfListening()
+        settings.value = RecapSettings(colorSource = RecapColorSource.TOP_SONG_ARTWORK)
+
+        createViewModel(year = 2025).uiState.test {
+            val model = (awaitResult() as RecapUiState.Ready).model
+
+            assertThat(model.artworkScheme).isSameInstanceAs(artworkScheme)
+            coVerify { themeStateHolder.getOrGenerateColorScheme("content://art/a") }
         }
     }
 
@@ -198,18 +293,29 @@ class RecapViewModelTest {
 
     @Test
     fun `a failed load ends in NotEnoughData instead of loading forever`() = runTest {
-        coEvery { musicRepository.getAllSongsOnce() } throws IllegalStateException("library unavailable")
+        events = yearOfListening()
+        coEvery { musicRepository.getSongsByIdsOnce(any()) } throws IllegalStateException("library unavailable")
 
         createViewModel(year = 2025).uiState.test {
-            assertThat(awaitResult()).isEqualTo(RecapUiState.NotEnoughData(2025))
+            assertThat(awaitResult()).isEqualTo(RecapUiState.NotEnoughData(RecapPeriod.Year(2025)))
         }
     }
 
-    private fun createViewModel(year: Int) = RecapViewModel(
-        savedStateHandle = SavedStateHandle(mapOf(RecapViewModel.YEAR_ARG to year)),
+    private fun createViewModel(year: Int) = createViewModel(RecapPeriod.Year(year))
+
+    private fun createViewModel(period: RecapPeriod) = RecapViewModel(
+        savedStateHandle = SavedStateHandle(mapOf(RecapViewModel.PERIOD_ARG to period.id)),
         playbackStatsRepository = playbackStatsRepository,
         musicRepository = musicRepository,
         artistImageRepository = artistImageRepository,
+        recapPreferencesRepository = recapPreferencesRepository,
+        recapMixRepository = RecapMixRepository(
+            playbackStatsRepository = playbackStatsRepository,
+            musicRepository = musicRepository,
+            playlistPreferencesRepository = mockk(),
+            mixPreferences = mixPreferences
+        ),
+        themeStateHolder = themeStateHolder,
         dispatchers = dispatchers
     )
 

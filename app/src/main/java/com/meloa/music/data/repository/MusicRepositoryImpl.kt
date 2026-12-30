@@ -24,6 +24,7 @@ import com.meloa.music.data.database.MusicDao
 import com.meloa.music.data.database.MeloaMusicDatabase
 import com.meloa.music.data.database.SearchHistoryDao
 import com.meloa.music.data.database.SearchHistoryEntity
+import com.meloa.music.data.database.SongEntity
 import com.meloa.music.data.database.toAlbum
 import com.meloa.music.data.database.toArtist
 import com.meloa.music.data.database.toSearchHistoryItem
@@ -83,7 +84,10 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.CoroutineScope
+import com.meloa.music.data.favorites.CloudFavoriteSync
 import com.meloa.music.data.jellyfin.JellyfinRepository
+import com.meloa.music.data.navidrome.NavidromeAccounts
+import com.meloa.music.data.navidrome.NavidromeSongUri
 import timber.log.Timber
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -100,7 +104,11 @@ class MusicRepositoryImpl @Inject constructor(
     private val favoritesDao: FavoritesDao,
     private val artistImageRepository: ArtistImageRepository,
     private val folderTreeBuilder: FolderTreeBuilder,
-    private val jellyfinRepository: JellyfinRepository? = null
+    private val jellyfinRepository: JellyfinRepository? = null,
+    private val navidromeAccounts: NavidromeAccounts? = null,
+    // Resolved on first use so building the repository does not instantiate the server graphs.
+    private val jellyfinRepositoryProvider: () -> JellyfinRepository? = { jellyfinRepository },
+    private val navidromeAccountsProvider: () -> NavidromeAccounts? = { navidromeAccounts }
 ) : MusicRepository {
 
     companion object {
@@ -121,6 +129,7 @@ class MusicRepositoryImpl @Inject constructor(
         maxSize = 250
     )
     @Volatile private var prefetchJob: Job? = null
+    @Volatile private var activePrefetchArtistIds: Set<Long> = emptySet()
     @Volatile private var currentSongArtistPrefetchJob: Job? = null
     @Volatile private var currentSongArtistPrefetchSongId: Long? = null
 
@@ -132,7 +141,18 @@ class MusicRepositoryImpl @Inject constructor(
 
     private fun Flow<List<Artist>>.withFolderArtwork(): Flow<List<Artist>> =
         combine(this, artistImageRepository.folderArtworkRevision) { artists, _ ->
-            artists.map { it.withFolderArtwork() }
+            if (artists.isEmpty() || !artistImageRepository.isFolderArtworkEnabled()) {
+                artists
+            } else {
+                artists.map { artist ->
+                    if (!artist.customImageUri.isNullOrBlank()) {
+                        artist
+                    } else {
+                        val folderImage = artistImageRepository.getFolderArtistImageUrlAssumeEnabled(artist.id, artist.name)
+                        if (folderImage != null) artist.copy(imageUrl = folderImage) else artist
+                    }
+                }
+            }
         }
 
     private fun normalizePath(path: String): String =
@@ -201,6 +221,28 @@ class MusicRepositoryImpl @Inject constructor(
         }.map { entities ->
             entities.map { it.toSong() }
         }.distinctUntilChanged().conflate().flowOn(Dispatchers.IO)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    override fun isLibraryEmpty(): Flow<Boolean> {
+        return combine(
+            userPreferencesRepository.allowedDirectoriesFlow,
+            userPreferencesRepository.blockedDirectoriesFlow
+        ) { allowedDirs, blockedDirs ->
+            allowedDirs to blockedDirs
+        }.flatMapLatest { (allowedDirs, blockedDirs) ->
+            flow {
+                val (allowedParentDirs, applyDirectoryFilter) =
+                    computeAllowedDirs(allowedDirs, blockedDirs)
+                emit(
+                    musicDao.hasAnySong(
+                        allowedParentDirs = allowedParentDirs,
+                        applyDirectoryFilter = applyDirectoryFilter
+                    )
+                )
+            }.flatMapLatest { it }
+        }.map { hasAny -> !hasAny }
+            .distinctUntilChanged().conflate().flowOn(Dispatchers.IO)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -475,9 +517,19 @@ class MusicRepositoryImpl @Inject constructor(
                 .map { artists ->
                     val missingImages = artists.missingImageCandidates()
                     if (missingImages.isNotEmpty()) {
-                        prefetchJob?.cancel()
-                        prefetchJob = repositoryScope.launch {
-                            artistImageRepository.prefetchArtistImages(missingImages)
+                        val missingIds = missingImages.mapTo(HashSet(missingImages.size)) { it.first }
+                        val alreadyCovering = prefetchJob?.isActive == true &&
+                            activePrefetchArtistIds.containsAll(missingIds)
+                        if (!alreadyCovering) {
+                            prefetchJob?.cancel()
+                            activePrefetchArtistIds = missingIds
+                            prefetchJob = repositoryScope.launch {
+                                try {
+                                    artistImageRepository.prefetchArtistImages(missingImages)
+                                } finally {
+                                    activePrefetchArtistIds = emptySet()
+                                }
+                            }
                         }
                     }
                     artists
@@ -528,17 +580,13 @@ class MusicRepositoryImpl @Inject constructor(
             .flowOn(Dispatchers.IO)
     }
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     override fun getSongsForArtist(artistId: Long): Flow<List<Song>> {
-        return userPreferencesRepository.groupByAlbumArtistFlow.flatMapLatest { groupByAlbumArtist ->
-            if (groupByAlbumArtist) {
-                musicDao.getSongsForArtistByAlbumArtist(artistId)
-            } else {
-                musicDao.getSongsForArtist(artistId)
-            }
-        }.map { entities ->
-            entities.map { it.toSong() }
-        }.flowOn(Dispatchers.IO)
+        // "Group by Album Artist" only collapses the Artists tab; an artist's songs are the
+        // union of their track-artist and album-artist songs in both modes (issues #292/#299).
+        return musicDao.getSongsForArtist(artistId)
+            .map { entities ->
+                entities.map { it.toSong() }
+            }.flowOn(Dispatchers.IO)
     }
 
     override suspend fun getAllUniqueAudioDirectories(): Set<String> = withContext(Dispatchers.IO) {
@@ -751,7 +799,21 @@ class MusicRepositoryImpl @Inject constructor(
         if (songIds.isEmpty()) return flowOf(emptyList())
         val longIds = songIds.mapNotNull { it.toLongOrNull() }
         if (longIds.isEmpty()) return flowOf(emptyList())
-        return musicDao.getSongsByIds(longIds, emptyList(), false).map { entities ->
+        val uniqueLongIds = longIds.distinct()
+        val entitiesFlow: Flow<List<SongEntity>> = if (uniqueLongIds.size <= SONGS_BY_ID_BATCH_SIZE) {
+            musicDao.getSongsByIds(uniqueLongIds, emptyList(), false)
+        } else {
+            val chunkFlows = uniqueLongIds.chunked(SONGS_BY_ID_BATCH_SIZE).map { batch ->
+                musicDao.getSongsByIds(batch, emptyList(), false)
+            }
+            combine(chunkFlows) { chunks ->
+                val totalSize = chunks.sumOf { it.size }
+                ArrayList<SongEntity>(totalSize).apply {
+                    chunks.forEach { addAll(it) }
+                }
+            }
+        }
+        return entitiesFlow.map { entities ->
             val songMap = entities.associate { it.id.toString() to it.toSong() }
             songIds.mapNotNull { songMap[it] }
         }.flowOn(Dispatchers.IO)
@@ -869,16 +931,27 @@ class MusicRepositoryImpl @Inject constructor(
         ).first().map { it.toArtist().withFolderArtwork() }
     }
 
-    override suspend fun setFavoriteStatus(songId: String, isFavorite: Boolean) = withContext(Dispatchers.IO) {
-        val id = songId.toLongOrNull() ?: return@withContext
-        val repo = jellyfinRepository
-        val jellyfinId = if (id < 0L && repo != null) {
-            val contentUri = musicDao.getJellyfinContentUriBySongId(id)
+    /** The server favourite sync and server song id behind a cloud song, or null for local songs. */
+    private suspend fun cloudFavoriteTarget(songId: Long): Pair<CloudFavoriteSync, String>? {
+        if (songId >= 0L) return null
+        jellyfinRepositoryProvider()?.let { repo ->
+            val contentUri = musicDao.getJellyfinContentUriBySongId(songId)
             contentUri?.removePrefix("jellyfin://")
                 ?.takeIf { it.isNotBlank() && it != contentUri }
-        } else {
-            null
+                ?.let { return repo.favoriteSync to it }
         }
+        navidromeAccountsProvider()?.let { accounts ->
+            // The like goes to the server of the song's own account.
+            val ref = NavidromeSongUri.parse(musicDao.getNavidromeContentUriBySongId(songId))
+            val repo = accounts.forSong(ref)
+            if (ref != null && repo != null) return repo.favoriteSync.engine to ref.songId
+        }
+        return null
+    }
+
+    override suspend fun setFavoriteStatus(songId: String, isFavorite: Boolean) = withContext(Dispatchers.IO) {
+        val id = songId.toLongOrNull() ?: return@withContext
+        val cloudTarget = cloudFavoriteTarget(id)
 
         val writeLocalFavorite: suspend () -> Unit = {
             if (isFavorite) {
@@ -893,24 +966,25 @@ class MusicRepositoryImpl @Inject constructor(
             }
         }
 
-        if (jellyfinId != null && repo != null) {
+        if (cloudTarget != null) {
+            val (favoriteSync, remoteId) = cloudTarget
             // Record the account-bound mutation, update Room, and launch the push atomically under
-            // localFavoritesMutex; if the Room write fails or is cancelled, clean up immediately so
+            // the sync's local lock; if the Room write fails or is cancelled, clean up immediately so
             // later sync passes are never blocked for this song.
-            repo.withLocalFavoriteLock {
-                val token = repo.recordLocalFavoriteMutation(jellyfinId, isFavorite)
+            favoriteSync.withLocalLock {
+                val token = favoriteSync.recordLocalMutation(remoteId, isFavorite)
                 var pushLaunched = false
                 try {
                     writeLocalFavorite()
                     if (token != null) {
                         repositoryScope.launch {
-                            repo.pushFavoriteChange(jellyfinId, isFavorite, token)
+                            favoriteSync.pushChange(remoteId, isFavorite, token)
                         }
                         pushLaunched = true
                     }
                 } finally {
                     if (token != null && !pushLaunched) {
-                        repo.clearLocalFavoriteMutation(jellyfinId, isFavorite, token)
+                        favoriteSync.clearLocalMutation(remoteId, isFavorite, token)
                     }
                 }
             }
@@ -1020,12 +1094,13 @@ class MusicRepositoryImpl @Inject constructor(
         )
     }
 
-    override suspend fun getLyrics(
+    override suspend fun resolveLyrics(
         song: Song,
         sourcePreference: LyricsSourcePreference,
+        embeddedFallback: com.meloa.music.data.model.EmbeddedLyricsFallbackPolicy,
         forceRefresh: Boolean
-    ): Lyrics? {
-        return lyricsRepository.getLyrics(song, sourcePreference, forceRefresh)
+    ): com.meloa.music.data.model.LyricsResolution {
+        return lyricsRepository.resolveLyrics(song, sourcePreference, embeddedFallback, forceRefresh)
     }
 
     override suspend fun getStoredLyrics(song: Song): Pair<Lyrics, String>? {

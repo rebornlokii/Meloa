@@ -10,9 +10,11 @@ import com.meloa.music.data.offline.OfflineDownloadStatus
 import com.meloa.music.data.model.Song
 import com.meloa.music.data.repository.MusicRepository
 import app.cash.turbine.test
+import io.mockk.Runs
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
+import io.mockk.just
 import io.mockk.mockk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flowOf
@@ -147,6 +149,7 @@ class CloudDownloadsViewModelTest {
     ): CloudDownloadsViewModel {
         val exports = mockk<CloudDownloadExports>()
         every { exports.folder } returns flowOf(null)
+        coEvery { repository.resumePendingDownloads() } just Runs
         return CloudDownloadsViewModel(repository, music, exports)
     }
 

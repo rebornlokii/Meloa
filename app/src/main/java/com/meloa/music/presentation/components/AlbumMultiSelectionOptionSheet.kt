@@ -1,35 +1,23 @@
 package com.meloa.music.presentation.components
 
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -37,24 +25,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.res.stringResource
 import coil.size.Size
 import com.meloa.music.R
 import com.meloa.music.data.model.Album
-import com.meloa.music.presentation.components.subcomps.AutoSizingTextToFill
-import com.meloa.music.presentation.components.subcomps.TightWrapText
-import com.meloa.music.ui.theme.RoundedSans
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import androidx.compose.runtime.remember
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AlbumMultiSelectionOptionSheet(
     selectedAlbums: ImmutableList<Album>,
@@ -74,7 +57,7 @@ fun AlbumMultiSelectionOptionSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .animateContentSize(animationSpec = tween(durationMillis = 200))
+                .animateContentSize(animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec())
                 .padding(horizontal = 16.dp, vertical = 8.dp)
         ) {
             Row(
@@ -87,26 +70,11 @@ fun AlbumMultiSelectionOptionSheet(
 
                 Spacer(modifier = Modifier.width(10.dp))
 
-                Column {
-                    AutoSizingTextToFill(
-                        text = stringResource(R.string.album_sel_count, selectedAlbums.size),
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                        fontFamily = RoundedSans,
-                        minFontSize = 16.sp,
-                        maxFontSizeLimit = 24.sp,
-                        maxLines = 2,
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(R.string.album_sel_selected),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontFamily = RoundedSans,
-                        overflow = TextOverflow.Ellipsis,
-                        maxLines = 1,
-                    )
-                }
+                SheetTitle(
+                    text = stringResource(R.string.audio_bookmarks_selected_count, selectedAlbums.size),
+                    modifier = Modifier.weight(1f),
+                    contentPadding = PaddingValues()
+                )
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -124,137 +92,46 @@ fun AlbumMultiSelectionOptionSheet(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(IntrinsicSize.Min),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                AlbumSelectionActionButton(
-                    onClick = {
-                        onPlay()
-                        onDismiss()
-                    },
-                    modifier = Modifier
-                        .weight(0.5f)
-                        .fillMaxHeight(),
-                    colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                    ),
-                    icon = {
-                        Icon(
-                            imageVector = Icons.Rounded.PlayArrow,
-                            contentDescription = stringResource(R.string.cd_play_selected_albums)
-                        )
-                    },
-                    text = stringResource(R.string.play_playback)
-                )
+            SheetPlayButton(
+                onClick = {
+                    onPlay()
+                    onDismiss()
+                },
+                contentDescription = stringResource(R.string.cd_play_selected_albums),
+                label = stringResource(R.string.play_playback),
+                modifier = Modifier.fillMaxWidth()
+            )
 
-                AlbumSelectionActionButton(
+            Spacer(modifier = Modifier.height(12.dp))
+
+            QueueActionPair(
+                onPlayNext = {
+                    onPlayNext()
+                    onDismiss()
+                },
+                onAddToQueue = {
+                    onAddToQueue()
+                    onDismiss()
+                },
+                playNextDescription = stringResource(R.string.cd_play_selected_albums_next),
+                addToQueueDescription = stringResource(R.string.cd_add_selected_albums_to_queue)
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            SegmentedActionGroup {
+                SegmentedActionItem(
+                    label = stringResource(R.string.cd_add_to_playlist),
+                    icon = rememberVectorPainter(Icons.AutoMirrored.Rounded.PlaylistAdd),
                     onClick = {
                         onAddToPlaylist()
                         onDismiss()
-                    },
-                    modifier = Modifier
-                        .weight(0.5f)
-                        .fillMaxHeight(),
-                    colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                    ),
-                    icon = {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.PlaylistAdd,
-                            contentDescription = stringResource(R.string.cd_add_to_playlist)
-                        )
-                    },
-                    text = stringResource(R.string.shortcut_playlist_short)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(IntrinsicSize.Min),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                AlbumSelectionActionButton(
-                    onClick = {
-                        onPlayNext()
-                        onDismiss()
-                    },
-                    modifier = Modifier
-                        .weight(0.4f)
-                        .fillMaxHeight(),
-                    colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = MaterialTheme.colorScheme.tertiary,
-                        contentColor = MaterialTheme.colorScheme.onTertiary
-                    ),
-                    icon = {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.QueueMusic,
-                            contentDescription = stringResource(R.string.cd_play_selected_albums_next)
-                        )
-                    },
-                    text = stringResource(R.string.action_queue_next)
-                )
-
-                AlbumSelectionActionButton(
-                    onClick = {
-                        onAddToQueue()
-                        onDismiss()
-                    },
-                    modifier = Modifier
-                        .weight(0.6f)
-                        .fillMaxHeight(),
-                    colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onTertiaryContainer
-                    ),
-                    icon = {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.QueueMusic,
-                            contentDescription = stringResource(R.string.cd_add_selected_albums_to_queue)
-                        )
-                    },
-                    text = stringResource(R.string.action_add_to_queue)
+                    }
                 )
             }
 
             Spacer(modifier = Modifier.height(20.dp))
         }
-    }
-}
-
-@Composable
-private fun AlbumSelectionActionButton(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    colors: androidx.compose.material3.ButtonColors,
-    icon: @Composable () -> Unit,
-    text: String
-) {
-    FilledTonalButton(
-        onClick = onClick,
-        modifier = modifier.heightIn(min = 66.dp),
-        contentPadding = PaddingValues(horizontal = 10.dp),
-        colors = colors,
-        shape = CircleShape
-    ) {
-        icon()
-        Spacer(modifier = Modifier.width(6.dp))
-        TightWrapText(
-            text = text,
-            modifier = Modifier.padding(end = 4.dp),
-            overflow = TextOverflow.Ellipsis,
-            maxLines = 2,
-            lineHeight = 20.sp,
-        )
     }
 }
 

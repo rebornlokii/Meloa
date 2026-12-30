@@ -1,7 +1,6 @@
 package com.meloa.music.presentation.screens
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -9,8 +8,9 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DeleteForever
@@ -35,7 +36,6 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Slider
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -57,7 +57,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -76,7 +75,14 @@ import androidx.compose.ui.res.vectorResource
 import androidx.core.view.HapticFeedbackConstantsCompat
 import com.meloa.music.presentation.utils.LocalAppHapticsConfig
 import com.meloa.music.presentation.utils.performAppCompatHapticFeedback
+import com.meloa.music.presentation.components.SheetTitle
+import com.meloa.music.presentation.components.pressMorphClip
 import com.meloa.music.presentation.components.rememberSyncedSliderState
+import com.meloa.music.ui.theme.SegmentedGroupCorner
+import com.meloa.music.ui.theme.SegmentedRowCorner
+import com.meloa.music.ui.theme.SegmentedRowGap
+
+private val SettingsRowShape = RoundedCornerShape(SegmentedRowCorner)
 
 @Composable
 fun SettingsSection(title: String, icon: @Composable () -> Unit, content: @Composable () -> Unit) {
@@ -106,12 +112,17 @@ fun SettingsItem(
         modifier: Modifier = Modifier,
         onClick: () -> Unit
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
     Surface(
             color = MaterialTheme.colorScheme.surfaceContainer,
             modifier =
                     modifier.fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .clickable(onClick = onClick)
+                            .pressMorphClip(interactionSource)
+                            .clickable(
+                                    interactionSource = interactionSource,
+                                    indication = LocalIndication.current,
+                                    onClick = onClick
+                            )
     ) {
         Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -148,7 +159,7 @@ fun SettingsItem(
 @Composable
 fun SwitchSettingItem(
         title: String,
-        subtitle: String,
+        subtitle: String?,
         checked: Boolean,
         onCheckedChange: (Boolean) -> Unit,
         leadingIcon: @Composable (() -> Unit)? = null,
@@ -157,10 +168,29 @@ fun SwitchSettingItem(
 ) {
     val view = LocalView.current
     val appHapticsConfig = LocalAppHapticsConfig.current
+    val interactionSource = remember { MutableInteractionSource() }
 
     Surface(
             color = MaterialTheme.colorScheme.surfaceContainer,
-            modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+            modifier =
+                    modifier.fillMaxWidth()
+                            .pressMorphClip(interactionSource)
+                            .toggleable(
+                                    value = checked,
+                                    interactionSource = interactionSource,
+                                    indication = LocalIndication.current,
+                                    enabled = enabled,
+                                    role = Role.Switch,
+                                    onValueChange = { newValue ->
+                                        performAppCompatHapticFeedback(
+                                                view,
+                                                appHapticsConfig,
+                                                if (newValue) HapticFeedbackConstantsCompat.TOGGLE_ON
+                                                else HapticFeedbackConstantsCompat.TOGGLE_OFF
+                                        )
+                                        onCheckedChange(newValue)
+                                    }
+                            )
     ) {
         Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -185,32 +215,28 @@ fun SwitchSettingItem(
                                 if (enabled) MaterialTheme.colorScheme.onSurface
                                 else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                 )
-                Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color =
-                                if (enabled) MaterialTheme.colorScheme.onSurfaceVariant
-                                else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
-                )
+                if (subtitle != null) {
+                    Text(
+                            text = subtitle,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color =
+                                    if (enabled) MaterialTheme.colorScheme.onSurfaceVariant
+                                    else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                    )
+                }
             }
 
             Switch(
                 checked = checked,
-                onCheckedChange = { newValue ->
-                    if (enabled) {
-                        performAppCompatHapticFeedback(
-                            view,
-                            appHapticsConfig,
-                            HapticFeedbackConstantsCompat.GESTURE_START
-                        )
-                        onCheckedChange(newValue)
-                    }
-                },
+                // The whole row toggles; the switch only shows the state.
+                onCheckedChange = null,
                 enabled = enabled,
+                interactionSource = interactionSource,
                 thumbContent = {
+                    val iconFade = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
                     AnimatedContent(
                         targetState = checked,
-                        transitionSpec = { fadeIn(tween(100)) togetherWith fadeOut(tween(100)) },
+                        transitionSpec = { fadeIn(iconFade) togetherWith fadeOut(iconFade) },
                         label = "switch_thumb_icon"
                     ) { isChecked ->
                         Icon(
@@ -233,7 +259,6 @@ fun SwitchSettingItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ThemeSelectorItem(
         label: String,
@@ -248,13 +273,17 @@ fun ThemeSelectorItem(
 ) {
     var showSheet by remember { mutableStateOf(false) }
     val selectedOption = options[selectedKey] ?: selectedKey
+    val interactionSource = remember { MutableInteractionSource() }
 
     Surface(
             color = MaterialTheme.colorScheme.surfaceContainer,
             modifier =
-                    modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable {
-                        showSheet = true
-                    }
+                    modifier.fillMaxWidth()
+                            .pressMorphClip(interactionSource)
+                            .clickable(
+                                    interactionSource = interactionSource,
+                                    indication = LocalIndication.current
+                            ) { showSheet = true }
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
@@ -332,29 +361,29 @@ fun OptionSelectionSheet(
         disabledOptionKeys: Set<String> = emptySet()
 ) {
     androidx.compose.material3.ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        containerColor = MaterialTheme.colorScheme.surface,
-        contentColor = MaterialTheme.colorScheme.onSurface
+        onDismissRequest = onDismiss
     ) {
         Column(modifier = Modifier.padding(bottom = 24.dp)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp),
-                fontWeight = FontWeight.Bold
-            )
+            SheetTitle(title)
 
+            val optionEntries = remember(options) { options.entries.toList() }
             LazyColumn(
                 modifier = Modifier
                     .padding(horizontal = 16.dp)
-                    .heightIn(max = 400.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                    .heightIn(max = 400.dp)
+                    .clip(RoundedCornerShape(SegmentedGroupCorner)),
+                verticalArrangement = Arrangement.spacedBy(SegmentedRowGap)
             ) {
-                items(options.entries.toList()) { (key, optionLabel) ->
+                items(
+                    items = optionEntries,
+                    key = { it.key },
+                    contentType = { "option_item" }
+                ) { (key, optionLabel) ->
                     val isSelected = key == selectedKey
                     val isEnabled = key !in disabledOptionKeys
                     val optionDescription = optionDescriptions[key]
-                    val containerColor = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer
+                    val interactionSource = remember { MutableInteractionSource() }
+                    val containerColor = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh
                     val contentColor = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
                     val resolvedContentColor = if (isEnabled) {
                         contentColor
@@ -368,11 +397,15 @@ fun OptionSelectionSheet(
                     Surface(
                         onClick = { onSelect(key) },
                         enabled = isEnabled,
-                        shape = RoundedCornerShape(24.dp),
                         color = containerColor,
+                        interactionSource = interactionSource,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .heightIn(min = 72.dp)
+                            .heightIn(min = 64.dp)
+                            .pressMorphClip(
+                                interactionSource = interactionSource,
+                                restCorner = if (isSelected) SegmentedGroupCorner else SegmentedRowCorner
+                            )
                             .semantics(mergeDescendants = true) {
                                 role = Role.RadioButton
                                 selected = isSelected
@@ -425,8 +458,8 @@ fun ExpressiveSettingsGroup(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(24.dp))
-            .background(Color.Transparent),
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(SegmentedGroupCorner))
     ) {
         content()
     }
@@ -445,7 +478,7 @@ fun SliderSettingsItem(
 ) {
     Surface(
             color = MaterialTheme.colorScheme.surfaceContainer,
-            modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+            modifier = modifier.fillMaxWidth().clip(SettingsRowShape)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
@@ -480,7 +513,6 @@ fun SliderSettingsItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun RefreshLibraryItem(
         isSyncing: Boolean,
@@ -491,7 +523,7 @@ fun RefreshLibraryItem(
 ) {
     Surface(
             color = MaterialTheme.colorScheme.surfaceContainer,
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+            modifier = Modifier.fillMaxWidth().clip(SettingsRowShape)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
@@ -530,6 +562,7 @@ fun RefreshLibraryItem(
             
             FilledTonalButton(
                     onClick = onFullSync,
+                    shapes = ButtonDefaults.shapes(),
                     enabled = !isSyncing,
                     modifier = Modifier.fillMaxWidth()
             ) {
@@ -552,6 +585,7 @@ fun RefreshLibraryItem(
             
             OutlinedButton(
                     onClick = onRebuild,
+                    shapes = ButtonDefaults.shapes(),
                     enabled = !isSyncing,
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.outlinedButtonColors(
@@ -631,7 +665,6 @@ private fun syncPhaseLabel(phase: SyncProgress.SyncPhase): String =
                 }
         )
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun RefreshLyricsItem(
         isRefreshing: Boolean,
@@ -639,8 +672,8 @@ fun RefreshLyricsItem(
         onRefresh: () -> Unit
 ) {
     Surface(
-            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            modifier = Modifier.fillMaxWidth().clip(SettingsRowShape)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
@@ -676,6 +709,7 @@ fun RefreshLyricsItem(
 
                 FilledIconButton(
                         onClick = onRefresh,
+                        shapes = IconButtonDefaults.shapes(),
                         enabled = !isRefreshing,
                         colors =
                                 IconButtonDefaults.filledIconButtonColors(
@@ -725,7 +759,7 @@ fun ActionSettingsItem(
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
-        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+        modifier = modifier.fillMaxWidth().clip(SettingsRowShape)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
@@ -760,6 +794,7 @@ fun ActionSettingsItem(
 
             FilledTonalButton(
                 onClick = onPrimaryAction,
+                shapes = ButtonDefaults.shapes(),
                 enabled = enabled,
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -770,6 +805,7 @@ fun ActionSettingsItem(
                 Spacer(modifier = Modifier.height(8.dp))
                 OutlinedButton(
                     onClick = onSecondaryAction,
+                    shapes = ButtonDefaults.shapes(),
                     enabled = enabled,
                     modifier = Modifier.fillMaxWidth()
                 ) {

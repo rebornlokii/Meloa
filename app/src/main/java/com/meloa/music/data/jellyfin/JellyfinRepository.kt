@@ -9,7 +9,6 @@ import com.meloa.music.BuildConfig
 import com.meloa.music.data.database.AlbumEntity
 import com.meloa.music.data.database.ArtistEntity
 import com.meloa.music.data.database.FavoritesDao
-import com.meloa.music.data.database.FavoritesEntity
 import com.meloa.music.data.database.JellyfinDao
 import com.meloa.music.data.database.JellyfinPlaylistEntity
 import com.meloa.music.data.database.JellyfinSongEntity
@@ -19,9 +18,14 @@ import com.meloa.music.data.database.SongEntity
 import com.meloa.music.data.database.SourceType
 import com.meloa.music.data.database.toEntity
 import com.meloa.music.data.database.toSong
+import com.meloa.music.data.favorites.CloudFavoriteSync
+import com.meloa.music.data.favorites.FavoriteFirstLinkMode
+import com.meloa.music.data.favorites.FavoritePushOutcome
+import com.meloa.music.data.favorites.FavoriteRemote
 import com.meloa.music.data.jellyfin.model.JellyfinCredentials
 import com.meloa.music.data.jellyfin.model.JellyfinLibrary
 import com.meloa.music.data.jellyfin.model.JellyfinSong
+import com.meloa.music.data.jellyfin.playlist.JellyfinPlaylistWriteBack
 import com.meloa.music.data.model.Song
 import com.meloa.music.data.network.jellyfin.JellyfinApiService
 import com.meloa.music.data.network.jellyfin.JellyfinResponseParser
@@ -29,6 +33,10 @@ import com.meloa.music.data.preferences.PlaylistPreferencesRepository
 import com.meloa.music.data.preferences.UserPreferencesRepository
 import com.meloa.music.data.stream.BulkSyncResult
 import com.meloa.music.data.stream.CloudMusicUtils
+import com.meloa.music.data.stream.ServerUrlException
+import com.meloa.music.data.stream.CloudArtistParsingSettings
+import com.meloa.music.data.stream.cloudArtistCreditOf
+import com.meloa.music.data.stream.resolveCloudSongArtists
 import com.meloa.music.utils.GenreParser
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
@@ -38,13 +46,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import timber.log.Timber
-import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.math.absoluteValue
@@ -58,6 +65,8 @@ class JellyfinRepository @Inject constructor(
     private val favoritesDao: FavoritesDao,
     private val playlistPreferencesRepository: PlaylistPreferencesRepository,
     private val userPreferencesRepository: UserPreferencesRepository,
+    private val artistCreditsStore: JellyfinArtistCreditsStore,
+    private val playlistWriteBack: JellyfinPlaylistWriteBack,
     @ApplicationContext private val context: Context
 ) {
     private companion object {
@@ -70,11 +79,6 @@ class JellyfinRepository @Inject constructor(
         private const val KEY_LAST_FULL_SYNC = "last_full_sync"
         private const val KEY_SONG_CACHE_REVISION = "song_cache_revision"
         private const val KEY_UNIFIED_LIBRARY_STATE = "unified_library_state"
-        private const val KEY_LAST_SYNCED_FAVORITE_IDS = "last_synced_favorite_ids"
-        private const val KEY_HAS_FAVORITE_SYNC_BASELINE = "has_favorite_sync_baseline"
-        private const val KEY_FAVORITE_SYNC_ACCOUNT = "favorite_sync_account"
-        private const val KEY_PENDING_FAVORITE_ADDS = "pending_favorite_adds"
-        private const val KEY_PENDING_FAVORITE_REMOVES = "pending_favorite_removes"
 
         private const val JELLYFIN_SONG_ID_OFFSET = 12_000_000_000_000L
         private const val JELLYFIN_ALBUM_ID_OFFSET = 13_000_000_000_000L
@@ -118,6 +122,7 @@ class JellyfinRepository @Inject constructor(
 
     init {
         initFromSavedCredentials()
+        if (isLoggedIn) playlistWriteBack.onLoggedIn(currentAccountKey())
     }
 
     private fun initFromSavedCredentials() {
@@ -165,41 +170,25 @@ class JellyfinRepository @Inject constructor(
      * rebuild never reads a write's new revision together with the rows from before it.
      */
     private val songCacheMutex = Mutex()
-    private val favoritesSyncMutex = Mutex()
-    private val localFavoritesMutex = Mutex()
-    private val accountSessionGeneration = AtomicLong(0L)
-    private val favoriteMutationGeneration = AtomicLong(0L)
-    private val inFlightLocalFavoriteMutations = ConcurrentHashMap<String, Pair<Long, Boolean>>()
 
-    data class FavoriteMutationToken(
-        val sessionGen: Long,
-        val accountKey: String,
-        val mutationGen: Long
+    /** Two-way sync of Liked songs with the account's Jellyfin favourites. */
+    val favoriteSync = CloudFavoriteSync(
+        tag = TAG,
+        prefs = prefs,
+        favoritesDao = favoritesDao,
+        remote = JellyfinFavoriteRemote(),
+        currentAccountKey = ::currentAccountKey,
+        isLoggedIn = { isLoggedIn },
+        activeMode = {
+            if (userPreferencesRepository.jellyfinSyncFavoritesFlow.first()) FavoriteFirstLinkMode.MERGE else null
+        },
+        loadMappings = ::loadFavoriteMappings
     )
-
-    suspend fun <T> withLocalFavoriteLock(block: suspend () -> T): T =
-        localFavoritesMutex.withLock { block() }
 
     private fun currentAccountKey(): String? {
         val server = prefs.getString(KEY_SERVER_URL, null)?.takeIf { it.isNotBlank() } ?: return null
         val user = prefs.getString(KEY_USER_ID, null)?.takeIf { it.isNotBlank() } ?: return null
         return "$server|$user"
-    }
-
-    private fun isFavoriteSessionCurrent(sessionGen: Long, accountKey: String): Boolean {
-        return isLoggedIn &&
-            accountSessionGeneration.get() == sessionGen &&
-            currentAccountKey() == accountKey
-    }
-
-    private fun clearFavoriteSyncPrefs() {
-        prefs.edit()
-            .remove(KEY_FAVORITE_SYNC_ACCOUNT)
-            .remove(KEY_HAS_FAVORITE_SYNC_BASELINE)
-            .remove(KEY_LAST_SYNCED_FAVORITE_IDS)
-            .remove(KEY_PENDING_FAVORITE_ADDS)
-            .remove(KEY_PENDING_FAVORITE_REMOVES)
-            .apply()
     }
 
     /** Runs a write to the cached Jellyfin songs. Logout clears them along with this state. */
@@ -226,7 +215,7 @@ class JellyfinRepository @Inject constructor(
                 val validationError = credentials.connectionValidationError()
                 if (validationError != null) {
                     api.clearCredentials()
-                    return@withContext Result.failure(IllegalArgumentException(validationError))
+                    return@withContext Result.failure(ServerUrlException(validationError))
                 }
 
                 val authResult = api.authenticateByName(
@@ -241,24 +230,22 @@ class JellyfinRepository @Inject constructor(
 
                 val (accessToken, userId) = authResult.getOrThrow()
                 val fullCredentials = credentials.copy(accessToken = accessToken, userId = userId)
-                favoritesSyncMutex.withLock {
-                    accountSessionGeneration.incrementAndGet()
-                    inFlightLocalFavoriteMutations.clear()
+                favoriteSync.withSyncLock {
+                    favoriteSync.beginNewSession()
                     api.setCredentials(fullCredentials)
 
-                    prefs.edit()
+                    val editor = prefs.edit()
                         .putString(KEY_SERVER_URL, fullCredentials.normalizedServerUrl)
                         .putString(KEY_USERNAME, username)
                         .putString(KEY_ACCESS_TOKEN, accessToken)
                         .putString(KEY_USER_ID, userId)
-                        .remove(KEY_FAVORITE_SYNC_ACCOUNT)
-                        .remove(KEY_HAS_FAVORITE_SYNC_BASELINE)
-                        .remove(KEY_LAST_SYNCED_FAVORITE_IDS)
-                        .remove(KEY_PENDING_FAVORITE_ADDS)
-                        .remove(KEY_PENDING_FAVORITE_REMOVES)
-                        .apply()
+                    favoriteSync.removeStoredState(
+                        editor,
+                        "${fullCredentials.normalizedServerUrl}|$userId"
+                    ).apply()
 
                     _isLoggedInFlow.value = true
+                    playlistWriteBack.onLoggedIn(currentAccountKey())
                 }
                 Timber.d("$TAG: Login successful for $username@$serverUrl")
                 Result.success(username)
@@ -276,11 +263,11 @@ class JellyfinRepository @Inject constructor(
         Timber.d("$TAG: Logging out")
         // Invalidate the current session immediately so any in-flight favourite push or sync
         // discards its result instead of persisting retries after credentials are cleared.
-        accountSessionGeneration.incrementAndGet()
-        inFlightLocalFavoriteMutations.clear()
+        favoriteSync.beginNewSession()
         _isLoggedInFlow.value = false
+        playlistWriteBack.onLoggedOut()
 
-        favoritesSyncMutex.withLock {
+        favoriteSync.withSyncLock {
             api.clearCredentials()
             prefs.edit().clear().apply()
             userPreferencesRepository.clearJellyfinSelectedLibraryIds()
@@ -293,6 +280,7 @@ class JellyfinRepository @Inject constructor(
         }
 
         dao.clearAllSongs()
+        artistCreditsStore.clear()
         musicDao.clearAllJellyfinSongs()
         dao.clearAllPlaylists()
     }
@@ -305,304 +293,62 @@ class JellyfinRepository @Inject constructor(
 
     suspend fun setSyncFavoritesEnabled(enabled: Boolean) {
         userPreferencesRepository.setJellyfinSyncFavorites(enabled)
-        if (!enabled) {
-            inFlightLocalFavoriteMutations.clear()
-            favoritesSyncMutex.withLock {
-                clearFavoriteSyncPrefs()
-            }
-        }
+        if (!enabled) favoriteSync.resetStoredState()
     }
 
-    /**
-     * Records a local favourite toggle synchronously before awaiting the network lock, binding
-     * the pending push to the currently logged-in account session so neither an in-flight
-     * [syncFavorites] pass nor a subsequent logout/account-switch can misapply it.
-     */
-    fun recordLocalFavoriteMutation(jellyfinId: String, isFavorite: Boolean): FavoriteMutationToken? {
-        val sessionGen = accountSessionGeneration.get()
-        val accountKey = currentAccountKey()
-        if (!isLoggedIn || accountKey == null || jellyfinId.isBlank()) return null
-        val gen = favoriteMutationGeneration.incrementAndGet()
-        inFlightLocalFavoriteMutations[jellyfinId] = gen to isFavorite
-        return FavoriteMutationToken(
-            sessionGen = sessionGen,
-            accountKey = accountKey,
-            mutationGen = gen
-        )
-    }
+    suspend fun syncFavorites(): Result<Unit> = favoriteSync.sync()
 
-    fun clearLocalFavoriteMutation(
-        jellyfinId: String,
-        isFavorite: Boolean,
-        token: FavoriteMutationToken
-    ) {
-        inFlightLocalFavoriteMutations.remove(jellyfinId, token.mutationGen to isFavorite)
-    }
-
-    suspend fun pushFavoriteChange(
-        jellyfinId: String,
-        isFavorite: Boolean,
-        recordedToken: FavoriteMutationToken? = null
-    ) {
-        val token = recordedToken ?: recordLocalFavoriteMutation(jellyfinId, isFavorite) ?: return
-        val sessionGen = token.sessionGen
-        val accountKey = token.accountKey
-        val mutationGen = token.mutationGen
-
-        try {
-            if (!isFavoriteSessionCurrent(sessionGen, accountKey)) return
-            val enabled = userPreferencesRepository.jellyfinSyncFavoritesFlow.first()
-            if (!enabled) return
-
-            favoritesSyncMutex.withLock {
-                withContext(Dispatchers.IO) {
-                    if (!isFavoriteSessionCurrent(sessionGen, accountKey)) return@withContext
-                    if (!userPreferencesRepository.jellyfinSyncFavoritesFlow.first()) return@withContext
-                    // Skip superseded pushes when the user toggled the same song again while waiting.
-                    val latest = inFlightLocalFavoriteMutations[jellyfinId]
-                    if (latest != null && latest.first != mutationGen) return@withContext
-
-                    val result = if (isFavorite) {
-                        api.markFavorite(jellyfinId)
-                    } else {
-                        api.unmarkFavorite(jellyfinId)
-                    }
-
-                    // Re-check session after network I/O so logout/account-switch never stores stale retries.
-                    if (!isFavoriteSessionCurrent(sessionGen, accountKey)) return@withContext
-                    if (!userPreferencesRepository.jellyfinSyncFavoritesFlow.first()) return@withContext
-
-                    val storedAccount = prefs.getString(KEY_FAVORITE_SYNC_ACCOUNT, null)
-                    if (storedAccount != null && storedAccount != accountKey) {
-                        clearFavoriteSyncPrefs()
-                    }
-
-                    val pendingAdds = prefs.getStringSet(KEY_PENDING_FAVORITE_ADDS, null)
-                        .orEmpty().toMutableSet()
-                    val pendingRemoves = prefs.getStringSet(KEY_PENDING_FAVORITE_REMOVES, null)
-                        .orEmpty().toMutableSet()
-
-                    if (result.isSuccess) {
-                        pendingAdds.remove(jellyfinId)
-                        pendingRemoves.remove(jellyfinId)
-                        val editor = prefs.edit()
-                            .putString(KEY_FAVORITE_SYNC_ACCOUNT, accountKey)
-                            .putStringSet(KEY_PENDING_FAVORITE_ADDS, pendingAdds)
-                            .putStringSet(KEY_PENDING_FAVORITE_REMOVES, pendingRemoves)
-                        if (prefs.getBoolean(KEY_HAS_FAVORITE_SYNC_BASELINE, false)) {
-                            val baseline = prefs.getStringSet(KEY_LAST_SYNCED_FAVORITE_IDS, null)
-                                .orEmpty().toMutableSet()
-                            if (isFavorite) baseline.add(jellyfinId) else baseline.remove(jellyfinId)
-                            editor.putStringSet(KEY_LAST_SYNCED_FAVORITE_IDS, baseline)
-                        }
-                        editor.apply()
-                    } else {
-                        Timber.w(
-                            result.exceptionOrNull(),
-                            "$TAG: Failed pushing favorite=$isFavorite for $jellyfinId; queueing retry"
-                        )
-                        if (isFavorite) {
-                            pendingAdds.add(jellyfinId)
-                            pendingRemoves.remove(jellyfinId)
-                        } else {
-                            pendingRemoves.add(jellyfinId)
-                            pendingAdds.remove(jellyfinId)
-                        }
-                        prefs.edit()
-                            .putString(KEY_FAVORITE_SYNC_ACCOUNT, accountKey)
-                            .putStringSet(KEY_PENDING_FAVORITE_ADDS, pendingAdds)
-                            .putStringSet(KEY_PENDING_FAVORITE_REMOVES, pendingRemoves)
-                            .apply()
-                    }
+    private inner class JellyfinFavoriteRemote : FavoriteRemote {
+        override suspend fun setFavorite(
+            ids: List<String>,
+            favorite: Boolean,
+            isCurrent: () -> Boolean
+        ): FavoritePushOutcome {
+            val applied = HashSet<String>()
+            val retry = HashSet<String>()
+            var lastError: Throwable? = null
+            ids.forEachIndexed { index, id ->
+                if (!isCurrent()) {
+                    retry.addAll(ids.subList(index, ids.size))
+                    return FavoritePushOutcome(applied = applied, retry = retry, lastError = lastError)
+                }
+                val result = if (favorite) api.markFavorite(id) else api.unmarkFavorite(id)
+                if (result.isSuccess) {
+                    applied += id
+                } else {
+                    retry += id
+                    lastError = result.exceptionOrNull()
                 }
             }
-        } finally {
-            inFlightLocalFavoriteMutations.remove(jellyfinId, mutationGen to isFavorite)
+            return FavoritePushOutcome(applied = applied, retry = retry, lastError = lastError)
+        }
+
+        override suspend fun fetchFavorites(isCurrent: () -> Boolean): Result<Map<String, Long?>> {
+            val remoteFavoriteIds = HashMap<String, Long?>()
+            var startIndex = 0
+            val pageSize = 500
+            while (isCurrent()) {
+                val (_, ids) = api.getFavoriteAudioIds(startIndex = startIndex, limit = pageSize)
+                    .getOrElse { return Result.failure(it) }
+                if (ids.isEmpty()) break
+                ids.forEach { remoteFavoriteIds[it] = null }
+                startIndex += ids.size
+                if (ids.size < pageSize) break
+            }
+            return Result.success(remoteFavoriteIds)
         }
     }
 
-    suspend fun syncFavorites(): Result<Unit> {
-        val sessionGen = accountSessionGeneration.get()
-        val accountKey = currentAccountKey()
-        if (!isLoggedIn || accountKey == null) return Result.success(Unit)
-        val enabled = userPreferencesRepository.jellyfinSyncFavoritesFlow.first()
-        if (!enabled) return Result.success(Unit)
-
-        return favoritesSyncMutex.withLock {
-            withContext(Dispatchers.IO) {
-                try {
-                    if (!isFavoriteSessionCurrent(sessionGen, accountKey)) return@withContext Result.success(Unit)
-                    if (!userPreferencesRepository.jellyfinSyncFavoritesFlow.first()) return@withContext Result.success(Unit)
-
-                    val storedAccount = prefs.getString(KEY_FAVORITE_SYNC_ACCOUNT, null)
-                    if (storedAccount != null && storedAccount != accountKey) {
-                        clearFavoriteSyncPrefs()
-                    }
-
-                    // 1. Flush pending offline favorite mutations first (only for this account).
-                    val pendingAdds = prefs.getStringSet(KEY_PENDING_FAVORITE_ADDS, null)
-                        .orEmpty().toMutableSet()
-                    val pendingRemoves = prefs.getStringSet(KEY_PENDING_FAVORITE_REMOVES, null)
-                        .orEmpty().toMutableSet()
-                    val stillPending = mutableSetOf<String>()
-                    val hasBaseline = prefs.getBoolean(KEY_HAS_FAVORITE_SYNC_BASELINE, false)
-                    val baselineSet = if (hasBaseline) {
-                        prefs.getStringSet(KEY_LAST_SYNCED_FAVORITE_IDS, null).orEmpty().toMutableSet()
-                    } else {
-                        null
-                    }
-
-                    pendingAdds.toList().forEach { id ->
-                        if (!isFavoriteSessionCurrent(sessionGen, accountKey)) return@withContext Result.success(Unit)
-                        if (inFlightLocalFavoriteMutations.containsKey(id)) {
-                            stillPending.add(id)
-                            return@forEach
-                        }
-                        if (api.markFavorite(id).isSuccess) {
-                            pendingAdds.remove(id)
-                            baselineSet?.add(id)
-                        } else {
-                            stillPending.add(id)
-                        }
-                    }
-                    pendingRemoves.toList().forEach { id ->
-                        if (!isFavoriteSessionCurrent(sessionGen, accountKey)) return@withContext Result.success(Unit)
-                        if (inFlightLocalFavoriteMutations.containsKey(id)) {
-                            stillPending.add(id)
-                            return@forEach
-                        }
-                        if (api.unmarkFavorite(id).isSuccess) {
-                            pendingRemoves.remove(id)
-                            baselineSet?.remove(id)
-                        } else {
-                            stillPending.add(id)
-                        }
-                    }
-
-                    // 2. Fetch all remote Jellyfin favorite audio IDs.
-                    val remoteFavoriteIds = mutableSetOf<String>()
-                    var startIndex = 0
-                    val pageSize = 500
-                    while (true) {
-                        if (!isFavoriteSessionCurrent(sessionGen, accountKey)) return@withContext Result.success(Unit)
-                        val page = api.getFavoriteAudioIds(startIndex = startIndex, limit = pageSize)
-                        val (_, ids) = page.getOrElse { error ->
-                            if (isFavoriteSessionCurrent(sessionGen, accountKey)) {
-                                prefs.edit()
-                                    .putString(KEY_FAVORITE_SYNC_ACCOUNT, accountKey)
-                                    .putStringSet(KEY_PENDING_FAVORITE_ADDS, pendingAdds)
-                                    .putStringSet(KEY_PENDING_FAVORITE_REMOVES, pendingRemoves)
-                                    .apply()
-                            }
-                            Timber.w(error, "$TAG: Failed fetching Jellyfin favourites")
-                            return@withContext Result.failure(error)
-                        }
-                        if (ids.isEmpty()) break
-                        remoteFavoriteIds.addAll(ids)
-                        startIndex += ids.size
-                        if (ids.size < pageSize) break
-                    }
-
-                    if (!isFavoriteSessionCurrent(sessionGen, accountKey)) return@withContext Result.success(Unit)
-
-                    // 3. Map synced unified Jellyfin songs and read current local favourites.
-                    val syncedMappings = musicDao.getAllJellyfinSongUriMappings()
-                    val jellyfinIdToSongId = HashMap<String, Long>(syncedMappings.size)
-                    syncedMappings.forEach { mapping ->
-                        val jellyfinId = mapping.contentUriString.removePrefix("jellyfin://")
-                        if (jellyfinId.isNotBlank() && jellyfinId != mapping.contentUriString) {
-                            jellyfinIdToSongId[jellyfinId] = mapping.id
-                        }
-                    }
-
-                    // 3–5. Atomically snapshot local favourites + in-flight toggles, compute the
-                    // diff, and apply local Room updates under localFavoritesMutex so concurrent
-                    // setFavoriteStatus calls cannot interleave between read and write.
-                    val (diff, agreedFavorites) = localFavoritesMutex.withLock {
-                        if (!isFavoriteSessionCurrent(sessionGen, accountKey)) {
-                            return@withContext Result.success(Unit)
-                        }
-
-                        val allLocalFavIds = favoritesDao.getFavoriteSongIdsOnce().toHashSet()
-                        val localJellyfinFavs = jellyfinIdToSongId
-                            .filterValues { songId -> songId in allLocalFavIds }
-                            .keys
-                            .toSet()
-
-                        // Protect both failed offline retries and any local toggles that happened
-                        // while the network request was in flight so the merge never resurrects an unlike.
-                        val protectedIds = stillPending + inFlightLocalFavoriteMutations.keys
-
-                        val computedDiff = computeJellyfinFavoriteSyncDiff(
-                            knownJellyfinIds = jellyfinIdToSongId.keys,
-                            localFavorites = localJellyfinFavs,
-                            remoteFavorites = remoteFavoriteIds,
-                            baseline = baselineSet,
-                            protectedPendingIds = protectedIds
-                        )
-
-                        val agreed = computedDiff.resultingFavorites.toMutableSet()
-                        computedDiff.addLocally.forEach { jellyfinId ->
-                            if (inFlightLocalFavoriteMutations.containsKey(jellyfinId)) {
-                                agreed.remove(jellyfinId)
-                                return@forEach
-                            }
-                            val songId = jellyfinIdToSongId[jellyfinId] ?: return@forEach
-                            favoritesDao.setFavorite(FavoritesEntity(songId = songId, isFavorite = true))
-                        }
-                        computedDiff.removeLocally.forEach { jellyfinId ->
-                            if (inFlightLocalFavoriteMutations.containsKey(jellyfinId)) {
-                                agreed.add(jellyfinId)
-                                return@forEach
-                            }
-                            val songId = jellyfinIdToSongId[jellyfinId] ?: return@forEach
-                            favoritesDao.removeFavorite(songId)
-                        }
-                        computedDiff to agreed
-                    }
-
-                    // 6. Push local changes to Jellyfin; queue failures for retry.
-                    diff.addRemotely.forEach { jellyfinId ->
-                        if (!isFavoriteSessionCurrent(sessionGen, accountKey)) return@withContext Result.success(Unit)
-                        if (inFlightLocalFavoriteMutations.containsKey(jellyfinId)) return@forEach
-                        if (api.markFavorite(jellyfinId).isFailure) {
-                            pendingAdds.add(jellyfinId)
-                            pendingRemoves.remove(jellyfinId)
-                            agreedFavorites.remove(jellyfinId)
-                        }
-                    }
-                    diff.removeRemotely.forEach { jellyfinId ->
-                        if (!isFavoriteSessionCurrent(sessionGen, accountKey)) return@withContext Result.success(Unit)
-                        if (inFlightLocalFavoriteMutations.containsKey(jellyfinId)) return@forEach
-                        if (api.unmarkFavorite(jellyfinId).isFailure) {
-                            pendingRemoves.add(jellyfinId)
-                            pendingAdds.remove(jellyfinId)
-                            agreedFavorites.add(jellyfinId)
-                        }
-                    }
-
-                    if (!isFavoriteSessionCurrent(sessionGen, accountKey)) return@withContext Result.success(Unit)
-
-                    prefs.edit()
-                        .putString(KEY_FAVORITE_SYNC_ACCOUNT, accountKey)
-                        .putBoolean(KEY_HAS_FAVORITE_SYNC_BASELINE, true)
-                        .putStringSet(KEY_LAST_SYNCED_FAVORITE_IDS, agreedFavorites)
-                        .putStringSet(KEY_PENDING_FAVORITE_ADDS, pendingAdds)
-                        .putStringSet(KEY_PENDING_FAVORITE_REMOVES, pendingRemoves)
-                        .apply()
-
-                    Timber.d(
-                        "$TAG: Favourites synced (+${diff.addLocally.size}/-${diff.removeLocally.size} local, " +
-                            "+${diff.addRemotely.size}/-${diff.removeRemotely.size} remote)"
-                    )
-                    Result.success(Unit)
-                } catch (e: Exception) {
-                    if (e is CancellationException) throw e
-                    Timber.e(e, "$TAG: Failed to sync Jellyfin favourites")
-                    Result.failure(e)
-                }
+    private suspend fun loadFavoriteMappings(): Map<String, Long> {
+        val syncedMappings = musicDao.getAllJellyfinSongUriMappings()
+        val jellyfinIdToSongId = HashMap<String, Long>(syncedMappings.size)
+        syncedMappings.forEach { mapping ->
+            val jellyfinId = mapping.contentUriString.removePrefix("jellyfin://")
+            if (jellyfinId.isNotBlank() && jellyfinId != mapping.contentUriString) {
+                jellyfinIdToSongId[jellyfinId] = mapping.id
             }
         }
+        return jellyfinIdToSongId
     }
 
     /**
@@ -631,6 +377,8 @@ class JellyfinRepository @Inject constructor(
         return withContext(Dispatchers.IO) {
             try {
                 Timber.d("$TAG: Syncing playlists")
+                // Local edits go first, so the list below already has them.
+                playlistWriteBack.flush()
                 val result = api.getPlaylists()
                 if (result.isFailure) {
                     return@withContext Result.failure(
@@ -639,12 +387,16 @@ class JellyfinRepository @Inject constructor(
                 }
 
                 val jsonObjects = result.getOrThrow()
-                val playlists = JellyfinResponseParser.parsePlaylists(jsonObjects)
+                val parsed = JellyfinResponseParser.parsePlaylists(jsonObjects)
 
-                if (playlists.isEmpty() && jsonObjects.isNotEmpty()) {
+                if (parsed.isEmpty() && jsonObjects.isNotEmpty()) {
                     Timber.w("$TAG: Parser returned empty playlists but JSON had items. Aborting.")
                     return@withContext Result.failure(Exception("Playlist parsing error"))
                 }
+                playlistWriteBack.onServerPlaylistsSynced(parsed.mapTo(HashSet()) { it.id })
+                // A deletion that couldn't be sent yet must not bring the playlist back.
+                val pendingDeletes = playlistWriteBack.pendingDeletes()
+                val playlists = parsed.filter { it.id !in pendingDeletes }
 
                 if (playlists.isEmpty()) {
                     val localCount = dao.getPlaylistCount()
@@ -682,7 +434,12 @@ class JellyfinRepository @Inject constructor(
                     }
                 }
 
-                entities.forEach { dao.insertPlaylist(it) }
+                entities.forEach { entity ->
+                    // A rename still on its way keeps its new name.
+                    val keepName = playlistWriteBack.hasPendingChanges(entity.id)
+                    val name = if (keepName) dao.getPlaylistById(entity.id)?.name ?: entity.name else entity.name
+                    dao.insertPlaylist(entity.copy(name = name))
+                }
 
                 if (stalePlaylists.isNotEmpty()) {
                     syncUnifiedLibrarySongsFromJellyfin()
@@ -701,6 +458,10 @@ class JellyfinRepository @Inject constructor(
     suspend fun syncPlaylistSongs(playlistId: String): Result<Int> {
         return withContext(Dispatchers.IO) {
             try {
+                if (playlistWriteBack.hasPendingChanges(playlistId)) {
+                    Timber.d("$TAG: Playlist $playlistId has unsent edits, keeping the local copy")
+                    return@withContext Result.success(0)
+                }
                 Timber.d("$TAG: Syncing songs for playlist $playlistId")
                 val result = api.getPlaylistItems(playlistId)
                 if (result.isFailure) {
@@ -804,8 +565,16 @@ class JellyfinRepository @Inject constructor(
 
                 val uniqueSongs = allSongs.distinctBy { it.id }
                 val entities = uniqueSongs.map { song -> song.toEntity(LIBRARY_PLAYLIST_ID) }
+                val artistCredits = uniqueSongs.mapNotNull { song ->
+                    cloudArtistCreditOf(song.artist, song.albumArtist, song.artists, song.albumArtists)
+                        ?.let { song.id to it }
+                }.toMap()
 
-                writeSongCache { dao.replaceLibrarySongs(entities) }
+                writeSongCache {
+                    dao.replaceLibrarySongs(entities)
+                    // Under the same revision bump as the rows they describe.
+                    artistCreditsStore.write(artistCredits)
+                }
 
                 Timber.d("$TAG: Synced ${entities.size} library songs")
                 Result.success(entities.size)
@@ -888,9 +657,12 @@ class JellyfinRepository @Inject constructor(
         }
     }
 
+    /** Deletes the playlist here and on the server; playlists the server won't let this account change stay. */
     suspend fun deletePlaylist(playlistId: String) {
+        if (!playlistWriteBack.enqueueDelete(playlistId)) return
         writeSongCache { dao.clearSongsByPlaylist(playlistId) }
         dao.deletePlaylist(playlistId)
+        deleteAppPlaylistForJellyfinPlaylist(playlistId)
         syncUnifiedLibrarySongsFromJellyfin()
     }
 
@@ -945,22 +717,6 @@ class JellyfinRepository @Inject constructor(
             .takeIf { it != albumArtUri && it.isNotBlank() }
     }
 
-    suspend fun getLyrics(songId: String): Result<String> {
-        return withContext(Dispatchers.IO) {
-            try {
-                val result = api.getLyrics(songId)
-                if (result.isSuccess && !result.getOrNull().isNullOrBlank()) {
-                    return@withContext result
-                }
-                Result.failure(Exception("No lyrics found"))
-            } catch (e: Exception) {
-                if (e is CancellationException) throw e
-                Timber.e(e, "$TAG: Failed to get lyrics for song $songId")
-                Result.failure(e)
-            }
-        }
-    }
-
     /**
      * [syncUnifiedLibrarySongsFromJellyfin], skipped while nothing it reads has changed since the
      * last rebuild. Every sync worker run calls this, including the one queued on each cold
@@ -969,9 +725,11 @@ class JellyfinRepository @Inject constructor(
      */
     suspend fun syncUnifiedLibrarySongsFromJellyfinIfChanged() = songCacheMutex.withLock {
         val groupByAlbumArtist = userPreferencesRepository.groupByAlbumArtistFlow.first()
+        val artistSettings = CloudArtistParsingSettings.read(userPreferencesRepository)
         val currentState = unifiedJellyfinLibraryState(
             songCacheRevision = songCacheRevision,
             groupByAlbumArtist = groupByAlbumArtist,
+            artistSettings = artistSettings.stateValue(),
             appBuild = APP_BUILD,
             unifiedSongCount = musicDao.getJellyfinSongCount()
         )
@@ -990,17 +748,22 @@ class JellyfinRepository @Inject constructor(
         // Under the lock no cache write is under way, so this revision describes the rows read.
         val revision = songCacheRevision
         val groupByAlbumArtist = userPreferencesRepository.groupByAlbumArtistFlow.first()
-        rebuildUnifiedLibrary(groupByAlbumArtist)
+        val artistSettings = CloudArtistParsingSettings.read(userPreferencesRepository)
+        rebuildUnifiedLibrary(groupByAlbumArtist, artistSettings)
         val state = unifiedJellyfinLibraryState(
             songCacheRevision = revision,
             groupByAlbumArtist = groupByAlbumArtist,
+            artistSettings = artistSettings.stateValue(),
             appBuild = APP_BUILD,
             unifiedSongCount = musicDao.getJellyfinSongCount()
         )
         prefs.edit().putString(KEY_UNIFIED_LIBRARY_STATE, state).apply()
     }
 
-    private suspend fun rebuildUnifiedLibrary(groupByAlbumArtist: Boolean) {
+    private suspend fun rebuildUnifiedLibrary(
+        groupByAlbumArtist: Boolean,
+        artistSettings: CloudArtistParsingSettings
+    ) {
         val jellyfinSongs = dao.getDistinctJellyfinSongs(LIBRARY_PLAYLIST_ID)
         val existingUnifiedIds = musicDao.getAllJellyfinSongIds()
 
@@ -1016,17 +779,24 @@ class JellyfinRepository @Inject constructor(
         val artists = LinkedHashMap<Long, ArtistEntity>()
         val albums = LinkedHashMap<Long, AlbumEntity>()
         val crossRefs = mutableListOf<SongArtistCrossRef>()
+        val artistCredits = artistCreditsStore.read()
 
         jellyfinSongs.forEach { jellyfinSong ->
             val songId = toUnifiedSongId(jellyfinSong.jellyfinId)
-            val artistNames = parseArtistNames(jellyfinSong.artist)
-            val primaryArtistName = artistNames.firstOrNull() ?: "Unknown Artist"
+            val songArtists = resolveCloudSongArtists(
+                artist = jellyfinSong.artist,
+                albumArtist = jellyfinSong.albumArtist,
+                title = jellyfinSong.title,
+                credit = artistCredits[jellyfinSong.jellyfinId],
+                settings = artistSettings
+            )
+            val artistNames = songArtists.artistNames
+            val primaryArtistName = artistNames.first()
             val primaryArtistId = toUnifiedArtistId(primaryArtistName)
 
-            val effectiveAlbumArtistName = jellyfinSong.albumArtist
-                ?.trim()
-                ?.takeIf { it.isNotBlank() }
-                ?: primaryArtistName
+            val albumArtistCredit = jellyfinSong.albumArtist?.trim()?.takeIf { it.isNotBlank() }
+            // The Artists tab groups under the credit's first artist; albums keep the full credit.
+            val effectiveAlbumArtistName = songArtists.albumArtistName ?: primaryArtistName
             val albumArtistId = toUnifiedArtistId(effectiveAlbumArtistName)
             artists.putIfAbsent(
                 albumArtistId,
@@ -1037,7 +807,8 @@ class JellyfinRepository @Inject constructor(
                     imageUrl = null
                 )
             )
-            val albumDisplayArtistName = if (groupByAlbumArtist) effectiveAlbumArtistName else primaryArtistName
+            val albumDisplayArtistName =
+                if (groupByAlbumArtist) albumArtistCredit ?: primaryArtistName else primaryArtistName
             val albumDisplayArtistId = if (groupByAlbumArtist) albumArtistId else primaryArtistId
 
             artistNames.forEachIndexed { index, artistName ->
@@ -1124,9 +895,6 @@ class JellyfinRepository @Inject constructor(
             deletedSongIds = deletedUnifiedIds
         )
     }
-
-    private fun parseArtistNames(rawArtist: String): List<String> =
-        CloudMusicUtils.parseArtistNames(rawArtist)
 
     private fun toUnifiedSongId(jellyfinId: String): Long {
         return -(JELLYFIN_SONG_ID_OFFSET + jellyfinId.hashCode().toLong().absoluteValue)
@@ -1215,15 +983,17 @@ private val APP_BUILD = "${BuildConfig.VERSION_CODE}-${BuildConfig.VERSION_NAME}
 
 /**
  * What a unified-library rebuild depends on: the cached songs (through their write count), the
- * album-artist grouping, the app build, and how many Jellyfin songs the unified library holds,
- * since other code can remove them. Equal states mean a rebuild would change nothing.
+ * album-artist grouping, the artist parsing settings, the app build, and how many Jellyfin songs
+ * the unified library holds, since other code can remove them. Equal states mean a rebuild would
+ * change nothing.
  */
 internal fun unifiedJellyfinLibraryState(
     songCacheRevision: Long,
     groupByAlbumArtist: Boolean,
+    artistSettings: String,
     appBuild: String,
     unifiedSongCount: Int
-): String = "$songCacheRevision|$groupByAlbumArtist|$appBuild|$unifiedSongCount"
+): String = "$songCacheRevision|$groupByAlbumArtist|$artistSettings|$appBuild|$unifiedSongCount"
 
 /**
  * Whether opening the Jellyfin dashboard should sync again. A full sync of a large library
@@ -1242,56 +1012,4 @@ internal fun selectedJellyfinLibraryIds(
 
     val validSavedIds = savedLibraryIds.intersect(availableIds)
     return validSavedIds.ifEmpty { availableIds }
-}
-
-internal data class JellyfinFavoriteSyncDiff(
-    val addLocally: Set<String>,
-    val removeLocally: Set<String>,
-    val addRemotely: Set<String>,
-    val removeRemotely: Set<String>,
-    val resultingFavorites: Set<String>
-)
-
-internal fun computeJellyfinFavoriteSyncDiff(
-    knownJellyfinIds: Set<String>,
-    localFavorites: Set<String>,
-    remoteFavorites: Set<String>,
-    baseline: Set<String>?,
-    protectedPendingIds: Set<String> = emptySet()
-): JellyfinFavoriteSyncDiff {
-    val scopedLocal = localFavorites.intersect(knownJellyfinIds)
-    val scopedRemote = remoteFavorites.intersect(knownJellyfinIds)
-
-    if (baseline == null) {
-        val addLocally = (scopedRemote - scopedLocal) - protectedPendingIds
-        val addRemotely = (scopedLocal - scopedRemote) - protectedPendingIds
-        val resulting = (scopedLocal + addLocally)
-        return JellyfinFavoriteSyncDiff(
-            addLocally = addLocally,
-            removeLocally = emptySet(),
-            addRemotely = addRemotely,
-            removeRemotely = emptySet(),
-            resultingFavorites = resulting
-        )
-    }
-
-    val scopedBaseline = baseline.intersect(knownJellyfinIds)
-    val addedRemotely = (scopedRemote - scopedBaseline) - protectedPendingIds
-    val removedRemotely = (scopedBaseline - scopedRemote) - protectedPendingIds
-    val addedLocally = (scopedLocal - scopedBaseline) - protectedPendingIds
-    val removedLocally = (scopedBaseline - scopedLocal) - protectedPendingIds
-
-    val addLocally = addedRemotely - scopedLocal
-    val removeLocally = (removedRemotely.intersect(scopedLocal)) - addedLocally
-    val addRemotely = addedLocally - scopedRemote
-    val removeRemotely = (removedLocally.intersect(scopedRemote)) - addedRemotely
-
-    val resulting = ((scopedLocal + addLocally) - removeLocally)
-    return JellyfinFavoriteSyncDiff(
-        addLocally = addLocally,
-        removeLocally = removeLocally,
-        addRemotely = addRemotely,
-        removeRemotely = removeRemotely,
-        resultingFavorites = resulting
-    )
 }

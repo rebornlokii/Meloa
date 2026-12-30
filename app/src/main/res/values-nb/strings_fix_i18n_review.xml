@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <plurals name="cloud_download_selected_started">
+        <item quantity="one">Klargjør %1$d sang fra skyen for avspilling uten nett</item>
+        <item quantity="other">Klargjør %1$d sanger fra skyen for avspilling uten nett</item>
+    </plurals>
+</resources>

@@ -50,21 +50,29 @@ import com.meloa.music.data.model.Song
 import com.meloa.music.data.model.SortOption
 import com.meloa.music.data.model.toLibraryTabIdOrNull
 import com.meloa.music.data.provider.SharedArtworkContentProvider
+import com.meloa.music.data.radio.RadioStationMedia
 import com.meloa.music.data.preferences.CarouselStyle
+import com.meloa.music.data.preferences.BlurPreferences
 import com.meloa.music.data.preferences.LibraryNavigationMode
 import com.meloa.music.data.preferences.NavBarStyle
 import com.meloa.music.data.preferences.FullPlayerLoadingTweaks
+import com.meloa.music.data.preferences.NowPlayingControlsPreferences
 import com.meloa.music.data.preferences.AlbumArtPaletteStyle
 import com.meloa.music.data.preferences.ThemePreferencesRepository
 import com.meloa.music.data.preferences.UserPreferencesRepository
 import com.meloa.music.data.preferences.AlbumArtQuality
 import com.meloa.music.data.preferences.ThemePreference
 import com.meloa.music.data.preferences.restartsAtPosition
+import com.meloa.music.data.preferences.SongTapAction
 import com.meloa.music.data.preferences.SwipeToQueueAction
+import com.meloa.music.data.preferences.ShuffleMode
+import com.meloa.music.utils.PlaybackSpeedUtils
+import com.meloa.music.utils.SearchPlaybackQueue
 import com.meloa.music.data.repository.LyricsSearchResult
 import com.meloa.music.data.repository.MusicRepository
 import com.meloa.music.data.service.MusicNotificationProvider
 import com.meloa.music.data.service.MusicService
+import com.meloa.music.data.service.SleepTimerSession
 import com.meloa.music.data.service.player.DualPlayerEngine
 import com.meloa.music.data.worker.SyncManager
 import com.meloa.music.di.DispatcherProvider
@@ -74,6 +82,7 @@ import com.meloa.music.utils.QueueUtils
 import com.meloa.music.utils.MediaItemBuilder
 import com.meloa.music.utils.LocalArtworkUri
 import com.meloa.music.utils.LyricsUtils
+import com.meloa.music.utils.OnDemandIpadicTokenizer
 import com.meloa.music.utils.StorageType
 import com.meloa.music.utils.StorageUtils
 import com.meloa.music.utils.traceSection
@@ -106,6 +115,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
@@ -134,11 +144,9 @@ private const val MAX_ALBUM_BATCH_SELECTION = 6
 private const val SONG_ID_QUERY_CHUNK_SIZE = 900
 private const val HOME_MIX_PREVIEW_LIMIT = 48
 private const val EXTERNAL_SONG_ID_PREFIX = "external:"
+/** How long a shuffle toggle waits for the controller to see a queue that was just attached. */
+private const val QUEUE_ATTACH_SYNC_TIMEOUT_MS = 1_000L
 private val LOCAL_PLAYBACK_SCHEMES = setOf("content", "file", "android.resource")
-// Shuffle All, the shuffle tile and play-random queue up to this many random songs. The queue is
-// attached in batches and the crossfade window is spliced back after each swap, so large queues
-// stay intact.
-private const val SHUFFLE_ALL_SONG_LIMIT = 10_000
 // How long the current queue index has to hold still before the neighbours' palettes are preloaded.
 internal const val PALETTE_NEIGHBOR_PRELOAD_DEBOUNCE_MS = 220L
 
@@ -186,6 +194,12 @@ private data class QueueTimelineSignature(
     val orderHash: Long,
     val firstMediaId: String?,
     val lastMediaId: String?
+)
+
+@androidx.compose.runtime.Immutable
+data class PlaybackHighlightState(
+    val currentSongId: String? = null,
+    val isPlaying: Boolean = false
 )
 
 data class PlaybackAudioMetadata(
@@ -317,6 +331,40 @@ class PlayerViewModel @Inject constructor(
         )
 
     val stablePlayerState: StateFlow<StablePlayerState> = playbackStateHolder.stablePlayerState
+    val playbackHighlightState: StateFlow<PlaybackHighlightState> = playbackStateHolder.stablePlayerState
+        .map { state ->
+            PlaybackHighlightState(
+                currentSongId = state.currentSong?.id,
+                isPlaying = state.isPlaying
+            )
+        }
+        .distinctUntilChanged()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = PlaybackHighlightState(
+                currentSongId = playbackStateHolder.stablePlayerState.value.currentSong?.id,
+                isPlaying = playbackStateHolder.stablePlayerState.value.isPlaying
+            )
+        )
+    val hasCurrentSongState: StateFlow<Boolean> = playbackStateHolder.stablePlayerState
+        .map { it.currentSong != null && it.currentSong != Song.emptySong() }
+        .distinctUntilChanged()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = playbackStateHolder.stablePlayerState.value.let {
+                it.currentSong != null && it.currentSong != Song.emptySong()
+            }
+        )
+    val isBufferingState: StateFlow<Boolean> = playbackStateHolder.stablePlayerState
+        .map { it.isBuffering }
+        .distinctUntilChanged()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = playbackStateHolder.stablePlayerState.value.isBuffering
+        )
     val albumArtPaletteStyle: StateFlow<AlbumArtPaletteStyle> = themePreferencesRepository
         .albumArtPaletteStyleFlow
         .stateIn(
@@ -446,6 +494,13 @@ class PlayerViewModel @Inject constructor(
             initialValue = ThemePreference.ALBUM_ART
         )
 
+    val blurPreferences: StateFlow<BlurPreferences> = themePreferencesRepository.blurPreferencesFlow
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = BlurPreferences()
+        )
+
     val navBarCornerRadius: StateFlow<Int> = userPreferencesRepository.navBarCornerRadiusFlow.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 32)
 
     val navBarStyle: StateFlow<String> = userPreferencesRepository.navBarStyleFlow
@@ -461,6 +516,47 @@ class PlayerViewModel @Inject constructor(
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = SwipeToQueueAction.OFF
         )
+
+    // Eagerly: the tap decision reads this value synchronously, with no UI subscriber guaranteed.
+    val songTapAction: StateFlow<SongTapAction> = userPreferencesRepository.songTapActionFlow
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = SongTapAction.DEFAULT
+        )
+
+    /** A list tap waiting for the user to pick Play now / Play next / Add to queue (ASK setting). */
+    data class PendingSongTap(val song: Song, val playNow: () -> Unit)
+
+    private val _pendingSongTap = MutableStateFlow<PendingSongTap?>(null)
+    val pendingSongTap: StateFlow<PendingSongTap?> = _pendingSongTap.asStateFlow()
+
+    val homeCollageSettings: StateFlow<HomeCollageSettings> = combine(
+        userPreferencesRepository.collagePatternFlow,
+        userPreferencesRepository.collageAutoRotateFlow,
+        userPreferencesRepository.collageMotionFlow,
+        userPreferencesRepository.collageSpacingFlow,
+    ) { pattern, autoRotate, motion, spacing ->
+        HomeCollageSettings(
+            pattern = pattern,
+            autoRotate = autoRotate,
+            motion = motion,
+            spacing = spacing,
+        )
+    }
+        .distinctUntilChanged()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = HomeCollageSettings()
+        )
+
+    fun refreshLibrary() {
+        viewModelScope.launch {
+            if (isSyncingStateFlow.value) return@launch
+            syncManager.forceRefresh()
+        }
+    }
 
     val navBarCompactMode: StateFlow<Boolean> = userPreferencesRepository.navBarCompactModeFlow
         .stateIn(
@@ -489,6 +585,14 @@ class PlayerViewModel @Inject constructor(
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = FullPlayerLoadingTweaks()
         )
+
+    val nowPlayingControls: StateFlow<NowPlayingControlsPreferences> =
+        userPreferencesRepository.nowPlayingControlsFlow
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5000),
+                initialValue = NowPlayingControlsPreferences()
+            )
 
     val showPlayerFileInfo: StateFlow<Boolean> = userPreferencesRepository.showPlayerFileInfoFlow
         .stateIn(
@@ -565,10 +669,30 @@ class PlayerViewModel @Inject constructor(
 
     val isEndOfTrackTimerActive: StateFlow<Boolean> = sleepTimerStateHolder.isEndOfTrackTimerActive
     val activeTimerValueDisplay: StateFlow<String?> = sleepTimerStateHolder.activeTimerValueDisplay
-    val activeTimerDurationMinutes: StateFlow<Int?> = sleepTimerStateHolder.activeTimerDurationMinutes
+    val activeDurationTimer: StateFlow<SleepTimerSession.Timer.Duration?> = sleepTimerStateHolder.activeDurationTimer
     val playCount: StateFlow<Float> = sleepTimerStateHolder.playCount
 
     val lyricsSearchUiState: StateFlow<LyricsSearchUiState> = lyricsStateHolder.searchUiState
+
+    /** Non-null while the user is being asked what to do about a song's unreadable embedded lyrics. */
+    val embeddedLyricsIssue: StateFlow<com.meloa.music.data.model.EmbeddedLyricsIssue?> =
+        lyricsStateHolder.embeddedLyricsIssue
+
+    fun useOnlineLyricsForUnreadableEmbedded() {
+        lyricsStateHolder.answerEmbeddedLyricsIssue(
+            com.meloa.music.data.model.EmbeddedLyricsFallbackPolicy.GO_ONLINE
+        )
+    }
+
+    fun keepEmbeddedLyricsOnly() {
+        lyricsStateHolder.answerEmbeddedLyricsIssue(
+            com.meloa.music.data.model.EmbeddedLyricsFallbackPolicy.KEEP_EMBEDDED
+        )
+    }
+
+    fun dismissEmbeddedLyricsIssue() {
+        lyricsStateHolder.dismissEmbeddedLyricsIssue()
+    }
 
     private var bufferingDebounceJob: Job? = null
 
@@ -621,6 +745,13 @@ class PlayerViewModel @Inject constructor(
     private var directPlaybackJob: Job? = null
     private var directPlaybackToken: Long = 0L
     private var pendingQueueSegmentsJob: Job? = null
+
+    private val playbackSpeedScope = PlaybackSpeedScope()
+    private val _currentSongPlaybackSpeed = MutableStateFlow<Float?>(null)
+    private var songPlaybackSpeedToggleJob: Job? = null
+
+    /** The playing song's own speed from "this song only", or null when it plays at the default speed. */
+    val currentSongPlaybackSpeed: StateFlow<Float?> = _currentSongPlaybackSpeed.asStateFlow()
 
     /**
      * Finds the current song in [tab]'s list and emits its index on [scrollToIndexEvent].
@@ -701,6 +832,18 @@ class PlayerViewModel @Inject constructor(
             currentEffectiveLibraryStorageFilter(state),
         )
         return resolvePlaybackQueueFromSortedIds(sortedIds)
+    }
+
+    suspend fun getAlbumsForCurrentLibrarySelection(): List<Album> {
+        val state = playerUiState.value
+        val minTracks = userPreferencesRepository.minTracksPerAlbumFlow.first()
+        return musicRepository.getAlbumsPage(
+            limit = -1,
+            offset = 0,
+            sortOption = state.currentAlbumSortOption,
+            storageFilter = currentEffectiveLibraryStorageFilter(state),
+            minTracks = minTracks
+        )
     }
 
     suspend fun getArtistsForCurrentLibrarySelection(): List<Artist> {
@@ -824,6 +967,7 @@ class PlayerViewModel @Inject constructor(
 
         val orderedIds = sortedIds.map(Long::toString)
         val cachedSongsById = libraryStateHolder.allSongsById.value
+            .ifEmpty { libraryStateHolder.snapshotCachedSongsById() }
         val missingIds = ArrayList<String>()
         val cachedQueue = ArrayList<Song>(orderedIds.size)
 
@@ -842,7 +986,9 @@ class PlayerViewModel @Inject constructor(
             return cachedQueue
         }
 
-        val missingSongsById = getSongsByIdsChunked(missingIds).associateBy { it.id }
+        val fetchedMissing = getSongsByIdsChunked(missingIds)
+        libraryStateHolder.cacheSongs(fetchedMissing)
+        val missingSongsById = fetchedMissing.associateBy { it.id }
         return withContext(dispatchers.default) {
             val finalQueue = ArrayList<Song>(orderedIds.size)
             orderedIds.forEach { songId ->
@@ -891,6 +1037,19 @@ class PlayerViewModel @Inject constructor(
         listeningStatsTracker.initialize(viewModelScope)
         dailyMixStateHolder.initialize(viewModelScope)
         lyricsStateHolder.initialize(viewModelScope, lyricsLoadCallback, playbackStateHolder.stablePlayerState)
+        viewModelScope.launch {
+            // Lyrics parsed before the Kanji dictionary arrived have no reading for their kanji lines.
+            OnDemandIpadicTokenizer.installedNow.first { it }
+            playbackStateHolder.stablePlayerState.map { it.lyrics }.distinctUntilChanged().collectLatest { lyrics ->
+                if (lyrics == null) return@collectLatest
+                val filled = withContext(dispatchers.default) { LyricsUtils.fillJapaneseRomanization(lyrics) }
+                if (filled !== lyrics) {
+                    playbackStateHolder.updateStablePlayerState { state ->
+                        if (state.lyrics === lyrics) state.copy(lyrics = filled) else state
+                    }
+                }
+            }
+        }
         playbackStateHolder.initialize(coroutineScope = viewModelScope)
         themeStateHolder.initialize(viewModelScope)
 
@@ -980,6 +1139,19 @@ class PlayerViewModel @Inject constructor(
             stablePlayerState
                 .map { it.currentSong?.id }
                 .distinctUntilChanged()
+                .collect { songId ->
+                    // MusicService drops a song's own speed when another song starts, so only a
+                    // song coming back to its saved speed needs telling.
+                    val songSpeed = playbackSpeedScope.onCurrentSongChanged(songId)
+                    _currentSongPlaybackSpeed.value = songSpeed
+                    if (songId != null && songSpeed != null) sendSongPlaybackSpeed(songId, songSpeed)
+                }
+        }
+
+        viewModelScope.launch {
+            stablePlayerState
+                .map { it.currentSong?.id }
+                .distinctUntilChanged()
                 .flatMapLatest { songId ->
                     if (songId.isNullOrBlank()) flowOf(null)
                     else musicRepository.getSong(songId)
@@ -992,7 +1164,13 @@ class PlayerViewModel @Inject constructor(
                     }
 
                     val hydratedSong = currentSong.withRepositoryHydration(repositorySong)
-                    val persistedLyrics = parsePersistedLyrics(hydratedSong.lyrics)
+                    val persistedLyrics = if (currentState.lyrics == null && !hydratedSong.lyrics.isNullOrBlank()) {
+                        withContext(dispatchers.default) {
+                            parsePersistedLyrics(hydratedSong.lyrics)
+                        }
+                    } else {
+                        null
+                    }
                     val shouldApplyPersistedLyrics = currentState.lyrics == null && persistedLyrics != null
                     val shouldRefreshSong = hydratedSong != currentSong
                     val shouldReloadLyrics =
@@ -1091,6 +1269,20 @@ class PlayerViewModel @Inject constructor(
             initialValue = SortOption.SONGS
         )
 
+    val showQueueHistory: StateFlow<Boolean> = userPreferencesRepository.showQueueHistoryFlow
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = true
+        )
+
+    val defaultPlaybackSpeed: StateFlow<Float> = userPreferencesRepository.playbackSpeedFlow
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = 1.0f
+        )
+
     val isSyncingStateFlow: StateFlow<Boolean> = syncManager.isSyncing
         .stateIn(
             scope = viewModelScope,
@@ -1184,6 +1376,16 @@ class PlayerViewModel @Inject constructor(
     private val _isMediaControllerReady = MutableStateFlow(false)
     val isMediaControllerReady: StateFlow<Boolean> = _isMediaControllerReady.asStateFlow()
     private val mediaControllerListener = object : MediaController.Listener {
+        override fun onDisconnected(controller: MediaController) {
+            if (mediaController === controller) {
+                mediaControllerPlaybackListener?.let(controller::removeListener)
+                mediaControllerPlaybackListener = null
+                playbackStateHolder.clearMediaController(controller)
+                mediaController = null
+                _isMediaControllerReady.value = false
+            }
+        }
+
         override fun onCustomCommand(
             controller: MediaController,
             command: SessionCommand,
@@ -1201,16 +1403,34 @@ class PlayerViewModel @Inject constructor(
                 }
                 return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
             }
+            if (command.customAction == MusicNotificationProvider.CUSTOM_COMMAND_SYNC_SONG_PLAYBACK_SPEED) {
+                val songId = args.getString(MusicNotificationProvider.EXTRA_SONG_ID)
+                val speed = if (args.containsKey(MusicNotificationProvider.EXTRA_SONG_PLAYBACK_SPEED)) {
+                    PlaybackSpeedUtils.normalize(
+                        args.getFloat(MusicNotificationProvider.EXTRA_SONG_PLAYBACK_SPEED)
+                    )
+                } else {
+                    null
+                }
+                val currentSongId = playbackStateHolder.stablePlayerState.value.currentSong?.id
+                _currentSongPlaybackSpeed.value = playbackSpeedScope.syncFromService(
+                    serviceSongId = songId,
+                    serviceSpeed = speed,
+                    currentSongId = currentSongId,
+                )
+                return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
+            }
             return Futures.immediateFuture(SessionResult(SessionError.ERROR_NOT_SUPPORTED))
         }
     }
-    private val mediaControllerFuture: ListenableFuture<MediaController> =
+    private var mediaControllerFuture: ListenableFuture<MediaController> =
         mediaControllerFactory.create(context, sessionToken, mediaControllerListener)
     private var pendingRepeatMode: Int? = null
 
     private var pendingPlaybackAction: (() -> Unit)? = null
     private var metadataProbeJob: Job? = null
     private var metadataProbeMediaId: String? = null
+    private val playbackAudioMetadataResolver = PlaybackAudioMetadataResolver()
 
     private val _playbackAudioMetadata = MutableStateFlow(PlaybackAudioMetadata())
     val playbackAudioMetadata: StateFlow<PlaybackAudioMetadata> = _playbackAudioMetadata.asStateFlow()
@@ -1390,11 +1610,29 @@ class PlayerViewModel @Inject constructor(
 
 
 
+    /**
+     * Your Mix shuffle: plays the shown mix, or a random library sample when Home falls back to
+     * the library ([fromLibrary]), never songs or albums excluded from mixes.
+     */
+    fun shuffleYourMix(songs: List<Song>, queueName: String, fromLibrary: Boolean) {
+        viewModelScope.launch {
+            val source = if (fromLibrary) {
+                musicRepository.getRandomSongs(limit = QueueStateHolder.SHUFFLE_ALL_SONG_LIMIT)
+            } else {
+                songs
+            }
+            val eligible = dailyMixStateHolder.eligibleMixSongs(source)
+            if (eligible.isNotEmpty()) {
+                playSongsShuffled(eligible, queueName, startAtZero = true)
+            }
+        }
+    }
+
     fun shuffleAllSongs(queueName: String = context.getString(R.string.queue_name_all_songs_shuffled)) {
         Timber.tag("ShuffleDebug").d("shuffleAllSongs called.")
         
         viewModelScope.launch {
-            val randomSongs = musicRepository.getRandomSongs(limit = SHUFFLE_ALL_SONG_LIMIT)
+            val randomSongs = musicRepository.getRandomSongs(limit = QueueStateHolder.SHUFFLE_ALL_SONG_LIMIT)
             if (randomSongs.isNotEmpty()) {
                 playSongsShuffled(randomSongs, queueName, startAtZero = true)
             }
@@ -1414,7 +1652,7 @@ class PlayerViewModel @Inject constructor(
         val action: () -> Unit = {
             Timber.d("[TileDebug] action() invoked")
             viewModelScope.launch {
-                var songs = musicRepository.getRandomSongs(limit = SHUFFLE_ALL_SONG_LIMIT)
+                var songs = musicRepository.getRandomSongs(limit = QueueStateHolder.SHUFFLE_ALL_SONG_LIMIT)
                 Timber.d("[TileDebug] Repository returned ${songs.size} random songs immediately")
 
                 if (songs.isEmpty()) {
@@ -1423,7 +1661,7 @@ class PlayerViewModel @Inject constructor(
                     songs = withTimeoutOrNull(30_000L) {
                         var refreshedSongs = emptyList<Song>()
                         while (refreshedSongs.isEmpty()) {
-                            refreshedSongs = musicRepository.getRandomSongs(limit = SHUFFLE_ALL_SONG_LIMIT)
+                            refreshedSongs = musicRepository.getRandomSongs(limit = QueueStateHolder.SHUFFLE_ALL_SONG_LIMIT)
                             if (refreshedSongs.isEmpty()) {
                                 delay(500L)
                             }
@@ -1459,7 +1697,7 @@ class PlayerViewModel @Inject constructor(
 
     fun playRandomSong() {
         viewModelScope.launch {
-            val randomSongs = musicRepository.getRandomSongs(limit = SHUFFLE_ALL_SONG_LIMIT)
+            val randomSongs = musicRepository.getRandomSongs(limit = QueueStateHolder.SHUFFLE_ALL_SONG_LIMIT)
             if (randomSongs.isNotEmpty()) {
                 playSongsShuffled(
                     randomSongs,
@@ -1487,7 +1725,15 @@ class PlayerViewModel @Inject constructor(
 
     /** Only the album pick is random; its tracks play in album order. */
     fun playRandomAlbum() {
-        libraryStateHolder.albums.value.randomOrNull()?.let(::playAlbum)
+        val cachedAlbum = libraryStateHolder.albums.value.randomOrNull()
+        if (cachedAlbum != null) {
+            playAlbum(cachedAlbum)
+            return
+        }
+        viewModelScope.launch {
+            val album = getAlbumsForCurrentLibrarySelection().randomOrNull() ?: return@launch
+            playAlbum(album)
+        }
     }
 
     fun shuffleRandomGenre() {
@@ -1507,13 +1753,12 @@ class PlayerViewModel @Inject constructor(
 
     fun shuffleRandomArtist() {
         viewModelScope.launch {
-            val allArtists = libraryStateHolder.artists.value
-            if (allArtists.isNotEmpty()) {
-                val randomArtist = allArtists.random()
-                val artistSongs = musicRepository.getSongsForArtist(randomArtist.id).first()
-                if (artistSongs.isNotEmpty()) {
-                    playSongsShuffled(artistSongs, randomArtist.name, startAtZero = true)
-                }
+            val randomArtist = libraryStateHolder.artists.value.randomOrNull()
+                ?: getArtistsForCurrentLibrarySelection().randomOrNull()
+                ?: return@launch
+            val artistSongs = musicRepository.getSongsForArtist(randomArtist.id).first()
+            if (artistSongs.isNotEmpty()) {
+                playSongsShuffled(artistSongs, randomArtist.name, startAtZero = true)
             }
         }
     }
@@ -1573,7 +1818,8 @@ class PlayerViewModel @Inject constructor(
             ?.path
             ?.path
             ?: android.os.Environment.getExternalStorageDirectory().path
-        val sdPath = StorageUtils.getSdCardStorage(context)
+        val sdPath = storages
+            .firstOrNull { it.storageType == StorageType.SD_CARD }
             ?.path
             ?.path
 
@@ -1631,7 +1877,9 @@ class PlayerViewModel @Inject constructor(
 
             viewModelScope.launch {
                 userPreferencesRepository.foldersSourceFlow.collect { preferredSource ->
-                    val resolved = resolveFolderSourceState(preferredSource)
+                    val resolved = withContext(dispatchers.io) {
+                        resolveFolderSourceState(preferredSource)
+                    }
                     if (resolved.source != preferredSource) {
                         userPreferencesRepository.setFoldersSource(resolved.source)
                     }
@@ -1694,56 +1942,9 @@ class PlayerViewModel @Inject constructor(
                 }
             }
 
-            viewModelScope.launch {
-                val initialSongSort = resolveSortOption(
-                    userPreferencesRepository.songsSortOptionFlow.first(),
-                    SortOption.SONGS,
-                    SortOption.SongTitleAZ
-                )
-                val initialAlbumSort = resolveSortOption(
-                    userPreferencesRepository.albumsSortOptionFlow.first(),
-                    SortOption.ALBUMS,
-                    SortOption.AlbumTitleAZ
-                )
-                val initialArtistSort = resolveSortOption(
-                    userPreferencesRepository.artistsSortOptionFlow.first(),
-                    SortOption.ARTISTS,
-                    SortOption.ArtistNameAZ
-                )
-                val initialFolderSort = resolveSortOption(
-                    userPreferencesRepository.foldersSortOptionFlow.first(),
-                    SortOption.FOLDERS,
-                    SortOption.FolderNameAZ
-                )
-                val initialFolderSongSort = resolveSortOption(
-                    userPreferencesRepository.folderSongsSortOptionFlow.first(),
-                    SortOption.FOLDER_SONGS,
-                    SortOption.FolderSongTitleAZ
-                )
-                val initialLikedSort = resolveSortOption(
-                    userPreferencesRepository.likedSongsSortOptionFlow.first(),
-                    SortOption.LIKED,
-                    SortOption.LikedSongDateLiked
-                )
-
-                _playerUiState.update {
-                    it.copy(
-                        currentSongSortOption = initialSongSort,
-                        currentAlbumSortOption = initialAlbumSort,
-                        currentArtistSortOption = initialArtistSort,
-                        currentFolderSortOption = initialFolderSort,
-                        currentFolderSongSortOption = initialFolderSongSort,
-                        currentFavoriteSortOption = initialLikedSort
-                    )
-                }
-
-                sortSongs(initialSongSort, persist = false)
-                sortAlbums(initialAlbumSort, persist = false)
-                sortArtists(initialArtistSort, persist = false)
-                sortFolders(initialFolderSort, persist = false)
-                sortFolderSongs(initialFolderSongSort, persist = false)
-                sortFavoriteSongs(initialLikedSort, persist = false)
-            }
+            // LibraryStateHolder.initialize() below loads all persisted sort options once and
+            // feeds them into _playerUiState via the sort-option collectors, avoiding duplicate
+            // DataStore reads and empty-list sorts during cold start.
 
             viewModelScope.launch {
                 val isPersistent = userPreferencesRepository.persistentShuffleEnabledFlow.first()
@@ -1754,7 +1955,13 @@ class PlayerViewModel @Inject constructor(
             }
 
             loadPersistedDailyMix()
-            loadSearchHistory()
+
+            // The library follows the excluded folders at once; the mixes must not wait for the
+            // sync that comes later, which may also fail.
+            userPreferencesRepository.directoryRulesVersionFlow
+                .drop(1)
+                .onEach { checkAndUpdateDailyMixIfNeeded() }
+                .launchIn(viewModelScope)
 
             viewModelScope.launch {
                 isSyncingStateFlow.collect { isSyncing ->
@@ -1775,23 +1982,7 @@ class PlayerViewModel @Inject constructor(
                 }
             }
 
-            mediaControllerFuture.addListener({
-                try {
-                    mediaController = mediaControllerFuture.get()
-                    playbackStateHolder.setMediaController(mediaController)
-                    _isMediaControllerReady.value = true
-
-
-                    setupMediaControllerListeners()
-                    flushPendingRepeatMode()
-                    syncShuffleStateWithSession(playbackStateHolder.stablePlayerState.value.isShuffleEnabled)
-                    pendingPlaybackAction?.invoke()
-                    pendingPlaybackAction = null
-                } catch (e: Exception) {
-                    _playerUiState.update { it.copy(isLoadingInitialSongs = false, isLoadingLibraryCategories = false) }
-                    Timber.tag("PlayerViewModel").e(e, "Error setting up MediaController")
-                }
-            }, ContextCompat.getMainExecutor(context))
+            attachMediaControllerFutureListener(mediaControllerFuture)
 
 
             connectivityStateHolder.initialize(viewModelScope)
@@ -1800,7 +1991,13 @@ class PlayerViewModel @Inject constructor(
                 scope = viewModelScope,
                 toastEmitter = { msg -> _toastEvents.emit(msg) },
                 mediaControllerProvider = { mediaController },
-                songTitleResolver = { songId -> libraryStateHolder.allSongsById.value[songId]?.title }
+                songTitleResolver = { songId ->
+                    songId?.let { id ->
+                        libraryStateHolder.allSongsById.value[id]?.title
+                            ?: libraryStateHolder.lookupCachedSong(id)?.title
+                            ?: _playerUiState.value.currentPlaybackQueue.find { it.id == id }?.title
+                    }
+                }
             )
 
             searchStateHolder.initialize(viewModelScope)
@@ -1904,9 +2101,73 @@ class PlayerViewModel @Inject constructor(
         }
     }
 
+    private fun attachMediaControllerFutureListener(future: ListenableFuture<MediaController>) {
+        future.addListener({
+            if (mediaControllerFuture !== future) return@addListener
+            try {
+                mediaController = future.get()
+                playbackStateHolder.setMediaController(mediaController)
+                _isMediaControllerReady.value = true
+
+                setupMediaControllerListeners()
+                flushPendingRepeatMode()
+                syncShuffleStateWithSession(playbackStateHolder.stablePlayerState.value.isShuffleEnabled)
+                pendingPlaybackAction?.invoke()
+                pendingPlaybackAction = null
+            } catch (e: Exception) {
+                _playerUiState.update { it.copy(isLoadingInitialSongs = false, isLoadingLibraryCategories = false) }
+                Timber.tag("PlayerViewModel").e(e, "Error setting up MediaController")
+            }
+        }, ContextCompat.getMainExecutor(context))
+    }
+
+    private fun reconnectMediaControllerIfNeeded() {
+        val current = mediaController
+        if (current != null && current.isConnected) return
+        if (!mediaControllerFuture.isDone) return
+        if (current != null) {
+            mediaControllerPlaybackListener?.let(current::removeListener)
+            mediaControllerPlaybackListener = null
+            playbackStateHolder.clearMediaController(current)
+            runCatching { current.release() }
+            mediaController = null
+            _isMediaControllerReady.value = false
+        }
+        val newFuture = mediaControllerFactory.create(context, sessionToken, mediaControllerListener)
+        mediaControllerFuture = newFuture
+        attachMediaControllerFutureListener(newFuture)
+    }
+
+    private fun syncPlaybackStateOnForeground() {
+        reconnectMediaControllerIfNeeded()
+        val player = mediaController?.takeIf { it.isConnected } ?: dualPlayerEngine.masterPlayer
+        if (player.mediaItemCount <= 0) return
+
+        syncDisplayedMediaItemIfChanged(player)
+        val reportedPosition = player.currentPosition.coerceAtLeast(0L)
+        val songDurationHint = playbackStateHolder.stablePlayerState.value.currentSong?.duration ?: 0L
+        val resolvedDuration = playbackStateHolder.resolveDurationForPlaybackState(
+            reportedDurationMs = player.duration,
+            songDurationHintMs = songDurationHint,
+            currentPositionMs = reportedPosition
+        )
+        playbackStateHolder.updateStablePlayerState {
+            it.copy(
+                isPlaying = player.isPlaying,
+                playWhenReady = player.playWhenReady,
+                totalDuration = if (resolvedDuration > 0L) resolvedDuration else it.totalDuration
+            )
+        }
+        syncPlaybackPositionFromPlayer(player.currentMediaItem?.mediaId, reportedPosition)
+        if (playbackStateHolder.shouldSampleLocalProgress(player)) {
+            playbackStateHolder.ensureProgressUpdatesRunning()
+        }
+    }
+
     fun onMainActivityStart() {
         Trace.beginSection("PlayerViewModel.onMainActivityStart")
         try {
+            syncPlaybackStateOnForeground()
             preloadThemesAndInitialData()
             checkAndUpdateDailyMixIfNeeded()
         } finally {
@@ -1938,10 +2199,12 @@ class PlayerViewModel @Inject constructor(
     }
 
     private fun loadInitialLibraryDataParallel() {
-        libraryStateHolder.loadSongsFromRepository()
-        libraryStateHolder.loadAlbumsFromRepository()
-        libraryStateHolder.loadArtistsFromRepository()
-        libraryStateHolder.loadFoldersFromRepository()
+        // Songs, Albums, and Artists tabs are served lazily by Room Paging 3.
+        // Only refresh the Folders observer if the user has already opened the Folders tab.
+        if (libraryStateHolder.isObservingFolders()) {
+            libraryStateHolder.loadFoldersFromRepository()
+        }
+        _isInitialDataLoaded.value = true
     }
 
     private fun resetAndLoadInitialData(caller: String = "Unknown") {
@@ -1991,7 +2254,8 @@ class PlayerViewModel @Inject constructor(
         isVoluntaryPlay: Boolean = true,
         cancelPendingQueueBuild: Boolean = true,
         playlistId: String? = null,
-        indexInQueue: Int? = null
+        indexInQueue: Int? = null,
+        source: PlaybackQueueSource? = null
     ) {
         if (cancelPendingQueueBuild) {
             cancelPendingFullQueuePlayback()
@@ -2029,7 +2293,7 @@ class PlayerViewModel @Inject constructor(
             }
         } else {
             if (isVoluntaryPlay) incrementSongScore(song)
-            playSongs(playbackContext, song, queueName, playlistId)
+            playSongs(playbackContext, song, queueName, playlistId, source = source)
         }
         resetPredictiveBackState()
     }
@@ -2122,7 +2386,13 @@ class PlayerViewModel @Inject constructor(
                             .thenBy { it.title.lowercase() }
                     )
 
-                    playSongs(sortedSongs, sortedSongs.first(), album.title, null)
+                    playSongs(
+                        sortedSongs,
+                        sortedSongs.first(),
+                        album.title,
+                        null,
+                        source = PlaybackQueueSource.Album(album.id)
+                    )
                     _isSheetVisible.value = true
                 } else {
                     Timber.tag("PlayerViewModel").w("Album '${album.title}' has no playable songs.")
@@ -2142,7 +2412,13 @@ class PlayerViewModel @Inject constructor(
                 }
 
                 if (songsList.isNotEmpty()) {
-                    playSongs(songsList, songsList.first(), artist.name, null)
+                    playSongs(
+                        songsList,
+                        songsList.first(),
+                        artist.name,
+                        null,
+                        source = PlaybackQueueSource.Artist(artist.id)
+                    )
                     _isSheetVisible.value = true
                 } else {
                     Timber.tag("PlayerViewModel").w("Artist '${artist.name}' has no playable songs.")
@@ -2332,6 +2608,7 @@ class PlayerViewModel @Inject constructor(
         val resolvedSong =
             allSongsById?.get(mediaItem.mediaId)
                 ?: libraryStateHolder.allSongsById.value[mediaItem.mediaId]
+                ?: libraryStateHolder.lookupCachedSong(mediaItem.mediaId)
                 ?: _playerUiState.value.currentPlaybackQueue.find { it.id == mediaItem.mediaId }
                 ?: mediaMapper.resolveSongFromMediaItem(mediaItem)
 
@@ -2364,22 +2641,19 @@ class PlayerViewModel @Inject constructor(
         lastQueueUpdateJob = viewModelScope.launch {
             delay(100)
 
-            val isWindowed = dualPlayerEngine.isUsingWindowedQueue()
-            val mediaItems = if (isWindowed) {
-                dualPlayerEngine.getFullQueue()
-            } else {
-                val timeline = currentMediaController.currentTimeline
-                val windowCount = timeline.windowCount
-                val list = ArrayList<MediaItem>(windowCount)
-                val window = Timeline.Window()
-                for (i in 0 until windowCount) {
-                    list.add(timeline.getWindow(i, window).mediaItem)
-                    if (i % 500 == 0) yield()
-                }
-                list
-            }
+            // Playback publishes the full queue before attaching the rest of it to the player
+            // in batches. Reading the timeline before that finishes would truncate the queue.
+            pendingQueueSegmentsJob?.join()
+            if (requestId != lastQueueUpdateRequestId) return@launch
 
-            val count = mediaItems.size
+            val timeline = currentMediaController.currentTimeline
+            val count = timeline.windowCount
+            val mediaItems = ArrayList<MediaItem>(count)
+            val window = Timeline.Window()
+            for (i in 0 until count) {
+                mediaItems.add(timeline.getWindow(i, window).mediaItem)
+                if (i % 500 == 0) yield()
+            }
             if (count == 0) {
                 if (requestId != lastQueueUpdateRequestId) return@launch
                 val emptySignature = QueueTimelineSignature(
@@ -2417,11 +2691,28 @@ class PlayerViewModel @Inject constructor(
             if (requestId != lastQueueUpdateRequestId) return@launch
             if (signature == lastQueueSignature) return@launch
 
-            val allSongsById = libraryStateHolder.allSongsById.value
-            
+            val baseSongsById = HashMap<String, Song>().apply {
+                putAll(libraryStateHolder.allSongsById.value.ifEmpty { libraryStateHolder.snapshotCachedSongsById() })
+                _playerUiState.value.currentPlaybackQueue.forEach { putIfAbsent(it.id, it) }
+            }
+            val missingNumericIds = mediaItems
+                .asSequence()
+                .map { it.mediaId }
+                .filter { id -> id !in baseSongsById && id.toLongOrNull() != null }
+                .distinct()
+                .toList()
+            if (missingNumericIds.isNotEmpty()) {
+                val hydrated = runCatching { getSongsByIdsChunked(missingNumericIds) }
+                    .getOrDefault(emptyList())
+                if (hydrated.isNotEmpty()) {
+                    libraryStateHolder.cacheSongs(hydrated)
+                    hydrated.forEach { baseSongsById[it.id] = it }
+                }
+            }
+
             val queue = withContext(dispatchers.default) {
                 mediaItems.mapNotNull { mediaItem ->
-                    resolveSongFromMediaItem(mediaItem, allSongsById)
+                    resolveSongFromMediaItem(mediaItem, baseSongsById)
                 }
             }
 
@@ -2458,6 +2749,7 @@ class PlayerViewModel @Inject constructor(
         metadataProbeJob?.cancel()
         metadataProbeJob = null
         metadataProbeMediaId = null
+        playbackAudioMetadataResolver.reset()
         _playbackAudioMetadata.value = PlaybackAudioMetadata()
     }
 
@@ -2473,50 +2765,28 @@ class PlayerViewModel @Inject constructor(
         _playbackAudioMetadata.value = PlaybackAudioMetadata(mediaId = mediaId)
     }
 
-    private fun extractBitDepthFromPcmEncoding(pcmEncoding: Int): Int? {
-        return when (pcmEncoding) {
-            C.ENCODING_PCM_8BIT -> 8
-            C.ENCODING_PCM_16BIT -> 16
-            C.ENCODING_PCM_24BIT -> 24
-            C.ENCODING_PCM_32BIT -> 32
-            C.ENCODING_PCM_FLOAT -> 32
-            else -> null
-        }
-    }
-
-    private fun refreshPlaybackAudioMetadata(player: Player, tracks: Tracks = player.currentTracks) {
+    /**
+     * [tracksReported] marks [tracks] as reported for the current item (tracks-changed event or a
+     * fresh controller snapshot). Other refreshes only reuse tracks already reported for that item.
+     */
+    private fun refreshPlaybackAudioMetadata(
+        player: Player,
+        tracks: Tracks = player.currentTracks,
+        tracksReported: Boolean = false
+    ) {
         runCatching {
             val mediaId = player.currentMediaItem?.mediaId
             if (mediaId == null) {
                 resetPlaybackAudioMetadata()
                 return@runCatching
             }
+            if (tracksReported) playbackAudioMetadataResolver.onTracksReported(mediaId)
 
-            val selectedAudioFormat = tracks.groups
-                .asSequence()
-                .filter { it.type == C.TRACK_TYPE_AUDIO }
-                .flatMap { group ->
-                    (0 until group.length)
-                        .asSequence()
-                        .filter { index -> group.isTrackSelected(index) }
-                        .map { index -> group.getTrackFormat(index) }
-                }
-                .firstOrNull()
-
-            val current = _playbackAudioMetadata.value.takeIf { it.mediaId == mediaId }
-            val metadata = PlaybackAudioMetadata(
+            val metadata = playbackAudioMetadataResolver.resolve(
                 mediaId = mediaId,
-                mimeType = selectedAudioFormat?.sampleMimeType
-                    ?: selectedAudioFormat?.containerMimeType
-                    ?: current?.mimeType,
-                bitrate = selectedAudioFormat?.bitrate?.takeIf { it > 0 }
-                    ?: current?.bitrate,
-                sampleRate = selectedAudioFormat?.sampleRate?.takeIf { it > 0 }
-                    ?: current?.sampleRate,
-                channelCount = selectedAudioFormat?.channelCount?.takeIf { it > 0 } ?: current?.channelCount,
-                bitDepth = selectedAudioFormat?.pcmEncoding?.let(::extractBitDepthFromPcmEncoding) ?: current?.bitDepth
+                tracks = tracks,
+                current = _playbackAudioMetadata.value
             )
-
             _playbackAudioMetadata.value = metadata
             maybeProbeMissingPlaybackAudioMetadata(player, metadata)
         }.onFailure { throwable ->
@@ -2533,6 +2803,8 @@ class PlayerViewModel @Inject constructor(
 
         val mediaItem = player.currentMediaItem ?: return
         val mediaId = mediaItem.mediaId
+        // Probing a live stream would open a second, endless connection to the station.
+        if (RadioStationMedia.isStation(mediaId)) return
         val uri = mediaItem.localConfiguration?.uri ?: return
 
         if (metadataProbeMediaId == mediaId && metadataProbeJob?.isActive == true) return
@@ -2593,11 +2865,7 @@ class PlayerViewModel @Inject constructor(
         val mediaItem = player.currentMediaItem ?: return
         val currentSongId = playbackStateHolder.stablePlayerState.value.currentSong?.id
         val currentIndex = playbackStateHolder.stablePlayerState.value.currentMediaItemIndex
-        val expectedIndex = if (dualPlayerEngine.isUsingWindowedQueue()) {
-            dualPlayerEngine.getCurrentAbsoluteIndex()
-        } else {
-            player.currentMediaItemIndex
-        }
+        val expectedIndex = player.currentMediaItemIndex
         if (currentSongId == mediaItem.mediaId && currentIndex == expectedIndex) return
 
         playbackStateHolder.onPlaybackOccurrenceTransition(mediaItem.mediaId)
@@ -2630,6 +2898,9 @@ class PlayerViewModel @Inject constructor(
             )
         }
         syncPlaybackPositionFromPlayer(mediaItem.mediaId, currentPosition)
+        if (playbackStateHolder.shouldSampleLocalProgress(player)) {
+            playbackStateHolder.ensureProgressUpdatesRunning()
+        }
 
         song?.let { currentSongValue ->
             viewModelScope.launch {
@@ -2638,6 +2909,22 @@ class PlayerViewModel @Inject constructor(
                 themeStateHolder.extractAndGenerateColorScheme(uri, currentUri)
             }
             loadLyricsForCurrentSong()
+        }
+    }
+
+    /**
+     * A live station keeps its media id while the stream announces new songs; MusicService puts
+     * the announced title and artist on the station's item, and the player shows them here.
+     */
+    private fun syncRadioNowPlaying(player: Player) {
+        val mediaItem = player.currentMediaItem ?: return
+        if (!RadioStationMedia.isStation(mediaItem.mediaId)) return
+        val title = mediaItem.mediaMetadata.title?.toString()?.takeIf { it.isNotBlank() } ?: return
+        val artist = mediaItem.mediaMetadata.artist?.toString().orEmpty()
+        playbackStateHolder.updateStablePlayerState { state ->
+            val song = state.currentSong?.takeIf { it.id == mediaItem.mediaId } ?: return@updateStablePlayerState state
+            val updated = RadioStationMedia.withNowPlaying(song, title, artist)
+            if (updated === song) state else state.copy(currentSong = updated)
         }
     }
 
@@ -2652,7 +2939,7 @@ class PlayerViewModel @Inject constructor(
             )
         }
         preparePlaybackAudioMetadataForMedia(playerCtrl.currentMediaItem?.mediaId)
-        refreshPlaybackAudioMetadata(playerCtrl)
+        refreshPlaybackAudioMetadata(playerCtrl, tracksReported = true)
 
         updateCurrentPlaybackQueueFromPlayer(playerCtrl)
 
@@ -2682,7 +2969,9 @@ class PlayerViewModel @Inject constructor(
                 loadLyricsForCurrentSong()
                 if (playerCtrl.isPlaying) {
                     _isSheetVisible.value = true
-                    startProgressUpdates()
+                }
+                if (playbackStateHolder.shouldSampleLocalProgress(playerCtrl)) {
+                    playbackStateHolder.ensureProgressUpdatesRunning()
                 }
             } else {
                 playbackStateHolder.updateStablePlayerState {
@@ -2701,6 +2990,8 @@ class PlayerViewModel @Inject constructor(
         mediaControllerPlaybackListener?.let(playerCtrl::removeListener)
         mediaControllerPlaybackListener = object : Player.Listener {
             override fun onPlayerError(error: PlaybackException) {
+                // A decoder fallback retries the same item, so nothing is skipped.
+                if (dualPlayerEngine.isRecoveringFrom(error)) return
                 viewModelScope.launch {
                     _toastEvents.emit(context.getString(R.string.player_error_skipping))
                 }
@@ -2713,13 +3004,12 @@ class PlayerViewModel @Inject constructor(
                         playWhenReady = playerCtrl.playWhenReady
                     )
                 }
-                val shouldKeepSampling = playerCtrl.playWhenReady &&
-                    playerCtrl.playbackState != Player.STATE_IDLE &&
-                    playerCtrl.playbackState != Player.STATE_ENDED
-                if (isPlaying || shouldKeepSampling) {
-                    _isSheetVisible.value = true
+                if (playbackStateHolder.shouldSampleLocalProgress(playerCtrl)) {
                     if (isPlaying) {
+                        _isSheetVisible.value = true
                         clearPreparingSongIfMatching(playerCtrl.currentMediaItem?.mediaId)
+                    } else if (playerCtrl.playWhenReady) {
+                        _isSheetVisible.value = true
                     }
                     startProgressUpdates()
                 } else {
@@ -2746,8 +3036,7 @@ class PlayerViewModel @Inject constructor(
                 if (
                     reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO &&
                     playerCtrl.repeatMode == Player.REPEAT_MODE_ALL &&
-                    playerCtrl.currentMediaItemIndex == 0 &&
-                    !dualPlayerEngine.isUsingWindowedQueue()
+                    playerCtrl.currentMediaItemIndex == 0
                 ) {
                     reshuffleForRepeat()
                 }
@@ -2771,11 +3060,7 @@ class PlayerViewModel @Inject constructor(
                         playbackStateHolder.updateStablePlayerState {
                             it.copy(
                                 currentSong = song,
-                                currentMediaItemIndex = if (dualPlayerEngine.isUsingWindowedQueue()) {
-                                    dualPlayerEngine.getCurrentAbsoluteIndex()
-                                } else {
-                                    playerCtrl.currentMediaItemIndex
-                                },
+                                currentMediaItemIndex = playerCtrl.currentMediaItemIndex,
                                 totalDuration = resolvedDuration,
                                 lyrics = null,
                                 isLoadingLyrics = song != null,
@@ -2833,14 +3118,21 @@ class PlayerViewModel @Inject constructor(
 
                 if (playbackState == Player.STATE_READY) {
                     clearPreparingSongIfMatching(playerCtrl.currentMediaItem?.mediaId)
-                    val readyPosition = playerCtrl.currentPosition.coerceAtLeast(0L)
+                    val appliedPendingSeek = playbackStateHolder.consumePendingIdleSeekIfNeeded(playerCtrl)
+                    val readyPosition = if (appliedPendingSeek) {
+                        playbackStateHolder.currentPosition.value
+                    } else {
+                        playerCtrl.currentPosition.coerceAtLeast(0L)
+                    }
                     val songDurationHint = playbackStateHolder.stablePlayerState.value.currentSong?.duration ?: 0L
                     val resolvedDuration = playbackStateHolder.resolveDurationForPlaybackState(
                         reportedDurationMs = playerCtrl.duration,
                         songDurationHintMs = songDurationHint,
                         currentPositionMs = readyPosition
                     )
-                    syncPlaybackPositionFromPlayer(playerCtrl.currentMediaItem?.mediaId, readyPosition)
+                    if (!appliedPendingSeek) {
+                        syncPlaybackPositionFromPlayer(playerCtrl.currentMediaItem?.mediaId, readyPosition)
+                    }
                     playbackStateHolder.updateStablePlayerState { it.copy(totalDuration = resolvedDuration) }
                     startProgressUpdates()
                 }
@@ -2863,10 +3155,11 @@ class PlayerViewModel @Inject constructor(
                 }
             }
             override fun onTracksChanged(tracks: Tracks) {
-                refreshPlaybackAudioMetadata(playerCtrl, tracks)
+                refreshPlaybackAudioMetadata(playerCtrl, tracks, tracksReported = true)
             }
             override fun onMediaMetadataChanged(mediaMetadata: MediaMetadata) {
                 syncDisplayedMediaItemIfChanged(playerCtrl)
+                syncRadioNowPlaying(playerCtrl)
             }
             override fun onShuffleModeEnabledChanged(shuffleModeEnabled: Boolean) {
                 if (shuffleModeEnabled) {
@@ -2882,7 +3175,14 @@ class PlayerViewModel @Inject constructor(
             }
             override fun onTimelineChanged(timeline: Timeline, reason: Int) {
                 syncDisplayedMediaItemIfChanged(playerCtrl)
-                if (dualPlayerEngine.isTransitionRunning()) return
+                if (dualPlayerEngine.isTransitionRunning()) {
+                    // Nothing changes the timeline again once the crossfade is over, so an edit
+                    // made during it has to reach the queue now.
+                    if (reason == Player.TIMELINE_CHANGE_REASON_PLAYLIST_CHANGED) {
+                        updateCurrentPlaybackQueueFromPlayer(mediaController)
+                    }
+                    return
+                }
 
                 transitionSchedulerJob?.cancel()
                 
@@ -2897,14 +3197,76 @@ class PlayerViewModel @Inject constructor(
     }
 
 
-    fun playSongs(songsToPlay: List<Song>, startSong: Song, queueName: String = "None", playlistId: String? = null) {
+    val searchContinuousPlayback: StateFlow<Boolean> = userPreferencesRepository.searchContinuousPlaybackFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    fun setSearchContinuousPlayback(enabled: Boolean) {
+        viewModelScope.launch { userPreferencesRepository.setSearchContinuousPlayback(enabled) }
+    }
+
+    /**
+     * Plays a search result. With continuous search playback on, the results are followed by
+     * the rest of the library, each song once; otherwise only the results are queued.
+     */
+    fun showAndPlaySearchSong(song: Song, results: List<Song>, queueName: String) {
+        playSongs(results, song, queueName, searchPlayback = true)
+    }
+
+    fun playSongs(
+        songsToPlay: List<Song>,
+        startSong: Song,
+        queueName: String = "None",
+        playlistId: String? = null,
+        searchPlayback: Boolean = false,
+        source: PlaybackQueueSource? = null
+    ) {
         cancelPendingFullQueuePlayback()
         val requestToken = beginDirectPlaybackRequest()
         directPlaybackJob = viewModelScope.launch {
+            val continueIntoLibrary = searchPlayback &&
+                userPreferencesRepository.searchContinuousPlaybackFlow.first()
+            throwIfDirectPlaybackRequestIsStale(requestToken)
+            if (searchPlayback && !continueIntoLibrary) {
+                // Without continuation a search plays like any other list, reusing the loaded
+                // queue when it already holds the results.
+                showAndPlaySong(startSong, songsToPlay, queueName)
+                return@launch
+            }
+            if (searchPlayback) {
+                incrementSongScore(startSong)
+                resetPredictiveBackState()
+            }
             transitionSchedulerJob?.cancel()
 
-            val validSongs = hydrateSongsIfNeeded(songsToPlay)
+            val searchSongs = hydrateSongsIfNeeded(songsToPlay)
             throwIfDirectPlaybackRequestIsStale(requestToken)
+            val validSongs = if (continueIntoLibrary && searchSongs.isNotEmpty()) {
+                val library = try {
+                    val state = playerUiState.value
+                    val sortedIds = musicRepository.getSongIdsSorted(
+                        state.currentSongSortOption,
+                        currentEffectiveLibraryStorageFilter(state)
+                    )
+                    val libraryBudget = (QueueStateHolder.SHUFFLE_ALL_SONG_LIMIT - searchSongs.size).coerceAtLeast(0)
+                    val boundedIds = if (sortedIds.size > libraryBudget) {
+                        sortedIds.take(libraryBudget)
+                    } else {
+                        sortedIds
+                    }
+                    throwIfDirectPlaybackRequestIsStale(requestToken)
+                    resolvePlaybackQueueFromSortedIds(boundedIds)
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    Timber.e(error, "Failed to load the library to continue search playback")
+                    sendToast(context.getString(R.string.search_continuous_playback_unavailable))
+                    emptyList()
+                }
+                throwIfDirectPlaybackRequestIsStale(requestToken)
+                withContext(dispatchers.default) { SearchPlaybackQueue.build(searchSongs, library) }
+            } else {
+                searchSongs
+            }
 
             if (validSongs.isEmpty()) {
                 _toastEvents.emit(context.getString(R.string.no_valid_songs))
@@ -2914,10 +3276,9 @@ class PlayerViewModel @Inject constructor(
             val validStartSong =
                 validSongs.firstOrNull { it.id == startSong.id } ?: validSongs.first()
 
-            // Every entry is queued from playlistId, so shuffle off can put each tag back in place.
-            queueStateHolder.setOriginalQueueOrder(validSongs, List(validSongs.size) { playlistId })
-
-            val isPersistent = userPreferencesRepository.persistentShuffleEnabledFlow.first()
+            // A continued search plays its results before the library, so it is never shuffled.
+            val isPersistent = !continueIntoLibrary &&
+                userPreferencesRepository.persistentShuffleEnabledFlow.first()
             throwIfDirectPlaybackRequestIsStale(requestToken)
             val isShuffleOn = playbackStateHolder.stablePlayerState.value.isShuffleEnabled
 
@@ -2925,19 +3286,46 @@ class PlayerViewModel @Inject constructor(
                 playbackStateHolder.updateStablePlayerState { it.copy(isShuffleEnabled = false) }
             }
 
+            // Shuffle that stays on with the whole-library mode mixes the library after the song.
+            val librarySource = if (
+                isPersistent && isShuffleOn &&
+                userPreferencesRepository.shuffleModeFlow.first() == ShuffleMode.WHOLE_LIBRARY
+            ) {
+                loadLibraryShuffleSource(validStartSong)
+            } else {
+                null
+            }
+            throwIfDirectPlaybackRequestIsStale(requestToken)
+            val sourceSongs = librarySource ?: validSongs
+            val effectiveQueueName =
+                if (librarySource != null) context.getString(R.string.shuffle_mode_library_queue_name) else queueName
+            val effectivePlaylistId = if (librarySource != null) null else playlistId
+
+            // Every entry is queued from playlistId, so shuffle off can put each tag back in place.
+            queueStateHolder.setOriginalQueueOrder(sourceSongs, List(sourceSongs.size) { effectivePlaylistId })
+
             val finalSongsToPlay = if (isPersistent && isShuffleOn) {
+                val rules = queueStateHolder.shuffleRules()
                 withContext(dispatchers.default) {
                     QueueUtils.buildAnchoredShuffleQueueSuspending(
-                        validSongs,
-                        validSongs.indexOfFirst { it.id == validStartSong.id }.coerceAtLeast(0)
+                        sourceSongs,
+                        sourceSongs.indexOfFirst { it.id == validStartSong.id }.coerceAtLeast(0),
+                        startAtZero = librarySource != null,
+                        rules = rules
                     )
                 }
             } else {
-                validSongs
+                sourceSongs
             }
             throwIfDirectPlaybackRequestIsStale(requestToken)
 
-            internalPlaySongs(finalSongsToPlay, validStartSong, queueName, playlistId)
+            internalPlaySongs(
+                finalSongsToPlay,
+                validStartSong,
+                effectiveQueueName,
+                effectivePlaylistId,
+                source = queueSourceFor(librarySource != null, source, playlistId)
+            )
             if (requestToken == directPlaybackToken) {
                 directPlaybackJob = null
             }
@@ -2948,15 +3336,26 @@ class PlayerViewModel @Inject constructor(
         songsToPlay: List<Song>, 
         queueName: String = "None", 
         playlistId: String? = null,
-        startAtZero: Boolean = false
+        startAtZero: Boolean = false,
+        source: PlaybackQueueSource? = null
     ) {
         cancelPendingFullQueuePlayback()
         val requestToken = beginDirectPlaybackRequest()
         directPlaybackJob = viewModelScope.launch {
+            // With the whole-library mode a random song of the list leads and the library follows.
+            val libraryStart = songsToPlay.randomOrNull()?.takeIf {
+                userPreferencesRepository.shuffleModeFlow.first() == ShuffleMode.WHOLE_LIBRARY
+            }
+            val librarySource = libraryStart?.let { loadLibraryShuffleSource(it) }
+            throwIfDirectPlaybackRequestIsStale(requestToken)
+            val effectiveQueueName =
+                if (librarySource != null) context.getString(R.string.shuffle_mode_library_queue_name) else queueName
+            val effectivePlaylistId = if (librarySource != null) null else playlistId
             val result = queueStateHolder.prepareShuffledQueueSuspending(
-                songsToPlay,
-                startAtZero,
-                playlistId
+                librarySource ?: songsToPlay,
+                startAtZero || librarySource != null,
+                effectivePlaylistId,
+                startSong = if (librarySource != null) libraryStart else null
             )
             throwIfDirectPlaybackRequestIsStale(requestToken)
             if (result == null) {
@@ -2970,11 +3369,82 @@ class PlayerViewModel @Inject constructor(
             playbackStateHolder.updateStablePlayerState { it.copy(isShuffleEnabled = true) }
             launch { userPreferencesRepository.setShuffleOn(true) }
 
-            internalPlaySongs(shuffledQueue, startSong, queueName, playlistId)
+            internalPlaySongs(
+                shuffledQueue,
+                startSong,
+                effectiveQueueName,
+                effectivePlaylistId,
+                source = queueSourceFor(librarySource != null, source, playlistId)
+            )
             if (requestToken == directPlaybackToken) {
                 directPlaybackJob = null
             }
         }
+    }
+
+    /**
+     * Sets the playback speed from the player. With "this song only" on for the playing song it
+     * changes that song's speed; otherwise it changes the persisted default speed.
+     */
+    fun setPlaybackSpeed(speed: Float) {
+        val normalized = PlaybackSpeedUtils.normalize(speed)
+        val songId = stablePlayerState.value.currentSong?.id
+        if (songId != null && playbackSpeedScope.onSpeedChanged(songId, normalized)) {
+            songPlaybackSpeedToggleJob?.cancel()
+            _currentSongPlaybackSpeed.value = normalized
+            sendSongPlaybackSpeed(songId, normalized)
+        } else {
+            viewModelScope.launch { userPreferencesRepository.setPlaybackSpeed(normalized) }
+        }
+    }
+
+    /**
+     * Turns "this song only" on or off for the playing song at [currentSpeed]. Off keeps the
+     * speed playing by making it the default for every song.
+     */
+    fun setPlaybackSpeedCurrentSongOnly(enabled: Boolean, currentSpeed: Float) {
+        val songId = stablePlayerState.value.currentSong?.id ?: return
+        val normalized = PlaybackSpeedUtils.normalize(currentSpeed)
+        songPlaybackSpeedToggleJob?.cancel()
+        val songSpeed = playbackSpeedScope.setCurrentSongOnlyEnabled(enabled, songId, normalized)
+        _currentSongPlaybackSpeed.value = songSpeed
+        if (songSpeed != null) {
+            sendSongPlaybackSpeed(songId, songSpeed)
+        } else {
+            // Tell MusicService the new default speed atomically alongside dropping the override
+            // so playback never jumps while DataStore propagates the persisted default.
+            sendSongPlaybackSpeed(songId, speed = null, defaultSpeed = normalized)
+            songPlaybackSpeedToggleJob = viewModelScope.launch {
+                userPreferencesRepository.setPlaybackSpeed(normalized)
+            }
+        }
+    }
+
+    private fun sendSongPlaybackSpeed(
+        songId: String,
+        speed: Float?,
+        defaultSpeed: Float? = null,
+    ) {
+        val controller = mediaController ?: return
+        val args = Bundle().apply {
+            putString(MusicNotificationProvider.EXTRA_SONG_ID, songId)
+            speed?.let { putFloat(MusicNotificationProvider.EXTRA_SONG_PLAYBACK_SPEED, it) }
+            defaultSpeed?.let { putFloat(MusicNotificationProvider.EXTRA_DEFAULT_PLAYBACK_SPEED, it) }
+        }
+        controller.sendCustomCommand(
+            SessionCommand(MusicNotificationProvider.CUSTOM_COMMAND_SET_SONG_PLAYBACK_SPEED, Bundle.EMPTY),
+            args
+        )
+    }
+
+    /** The library to shuffle around [anchor], or null when it cannot be loaded. */
+    private suspend fun loadLibraryShuffleSource(anchor: Song): List<Song>? = try {
+        queueStateHolder.libraryShuffleSource(anchor)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Timber.e(error, "Could not load the library to shuffle")
+        null
     }
 
     fun playExternalUri(uri: Uri) {
@@ -2994,6 +3464,7 @@ class PlayerViewModel @Inject constructor(
                 state.copy(
                     currentPlaybackQueue = immutableQueue,
                     currentQueueSourceName = context.getString(R.string.external_queue_label),
+                    currentQueueSource = null,
                     showDismissUndoBar = false,
                     dismissedSong = null,
                     dismissedQueue = persistentListOf(),
@@ -3073,12 +3544,10 @@ class PlayerViewModel @Inject constructor(
     private suspend fun preparePlaybackQueueSegments(
         songsToPlay: List<Song>,
         startSongId: String,
-        playlistId: String?
+        playlistId: String?,
+        startIndex: Int? = null
     ): PreparedPlaybackQueueSegments = withContext(dispatchers.default) {
-        val currentIndex = songsToPlay
-            .indexOfFirst { it.id == startSongId }
-            .takeIf { it >= 0 }
-            ?: 0
+        val currentIndex = resolvePlaybackStartIndex(songsToPlay, startSongId, startIndex)
 
         val beforeCurrent = List(currentIndex) { index ->
             buildPlaybackMediaItem(songsToPlay[index], playlistId)
@@ -3135,12 +3604,57 @@ class PlayerViewModel @Inject constructor(
 
 
 
-    private suspend fun internalPlaySongs(songsToPlay: List<Song>, startSong: Song, queueName: String = "None", playlistId: String? = null) {
+    /**
+     * Replaces the queue with [songs] and plays from [startIndex] at [positionMs], unshuffled:
+     * "Continue from server" for a play queue saved on a Navidrome/Subsonic server.
+     */
+    fun resumeQueue(songs: List<Song>, startIndex: Int, positionMs: Long, queueName: String) {
+        val startSong = songs.getOrNull(startIndex) ?: return
+        cancelPendingFullQueuePlayback()
+        val requestToken = beginDirectPlaybackRequest()
+        directPlaybackJob = viewModelScope.launch {
+            transitionSchedulerJob?.cancel()
+            playbackStateHolder.updateStablePlayerState { it.copy(isShuffleEnabled = false) }
+            queueStateHolder.setOriginalQueueOrder(songs, List(songs.size) { null })
+            internalPlaySongs(
+                songsToPlay = songs,
+                startSong = startSong,
+                queueName = queueName,
+                startPositionMs = positionMs,
+                startIndex = startIndex
+            )
+            if (requestToken == directPlaybackToken) {
+                directPlaybackJob = null
+            }
+        }
+    }
+
+    /** A queue padded with the whole library no longer comes from one page. */
+    private fun queueSourceFor(
+        mixedWithLibrary: Boolean,
+        source: PlaybackQueueSource?,
+        playlistId: String?
+    ): PlaybackQueueSource? = when {
+        mixedWithLibrary -> null
+        source != null -> source
+        else -> playlistId?.let(PlaybackQueueSource::Playlist)
+    }
+
+    private suspend fun internalPlaySongs(
+        songsToPlay: List<Song>,
+        startSong: Song,
+        queueName: String = "None",
+        playlistId: String? = null,
+        startPositionMs: Long = 0L,
+        source: PlaybackQueueSource? = playlistId?.let(PlaybackQueueSource::Playlist),
+        startIndex: Int? = null
+    ) {
         if (songsToPlay.isEmpty()) {
             clearPreparingSongIfMatching()
             return
         }
-        val effectiveStartSong = songsToPlay.firstOrNull { it.id == startSong.id } ?: songsToPlay.first()
+        val resolvedStartIndex = resolvePlaybackStartIndex(songsToPlay, startSong.id, startIndex)
+        val effectiveStartSong = songsToPlay[resolvedStartIndex]
 
         if (playlistId != null && queueName != "None") {
             appShortcutManager.updateLastPlaylistShortcut(playlistId, queueName)
@@ -3150,7 +3664,8 @@ class PlayerViewModel @Inject constructor(
         _playerUiState.update {
             it.copy(
                 currentPlaybackQueue = songsToPlay.toPlaybackQueue(),
-                currentQueueSourceName = queueName
+                currentQueueSourceName = queueName,
+                currentQueueSource = source
             )
         }
         playbackStateHolder.updateStablePlayerState {
@@ -3170,7 +3685,7 @@ class PlayerViewModel @Inject constructor(
             dualPlayerEngine.cancelNext()
             val enginePlayer = dualPlayerEngine.masterPlayer
 
-            enginePlayer.setMediaItem(startMediaItem, 0L)
+            enginePlayer.setMediaItem(startMediaItem, startPositionMs.coerceAtLeast(0L))
             enginePlayer.prepare()
             enginePlayer.play()
             _playerUiState.update { it.copy(isLoadingInitialSongs = false) }
@@ -3181,7 +3696,8 @@ class PlayerViewModel @Inject constructor(
                     val preparedSegments = preparePlaybackQueueSegments(
                         songsToPlay = songsToPlay,
                         startSongId = effectiveStartSong.id,
-                        playlistId = playlistId
+                        playlistId = playlistId,
+                        startIndex = resolvedStartIndex
                     )
                     withContext(Dispatchers.Main.immediate) {
                         attachPreparedQueueSegmentsIfCurrent(
@@ -3266,6 +3782,27 @@ class PlayerViewModel @Inject constructor(
 
     fun toggleShuffle(currentSongOverride: Song? = null) {
         cancelPendingFullQueuePlayback()
+        val pendingSegments = pendingQueueSegmentsJob?.takeIf { it.isActive }
+        if (pendingSegments == null) {
+            toggleShuffleOfAttachedQueue(currentSongOverride)
+            return
+        }
+        // Until the rest of a new queue is attached, the player looks as if it had been removed.
+        viewModelScope.launch {
+            pendingSegments.join()
+            withTimeoutOrNull(QUEUE_ATTACH_SYNC_TIMEOUT_MS) {
+                while (mediaController?.mediaItemCount != dualPlayerEngine.masterPlayer.mediaItemCount) delay(16)
+            }
+            // Another queue was started meanwhile. The toggle was meant for the one it replaced.
+            if (pendingQueueSegmentsJob !== pendingSegments) {
+                syncShuffleStateWithSession(playbackStateHolder.stablePlayerState.value.isShuffleEnabled)
+                return@launch
+            }
+            toggleShuffleOfAttachedQueue(currentSongOverride)
+        }
+    }
+
+    private fun toggleShuffleOfAttachedQueue(currentSongOverride: Song?) {
         val currentQueue = _playerUiState.value.currentPlaybackQueue.toList()
         val currentSong = currentSongOverride
             ?: playbackStateHolder.stablePlayerState.value.currentSong
@@ -3275,6 +3812,14 @@ class PlayerViewModel @Inject constructor(
         playbackStateHolder.toggleShuffle(
             currentSongs = currentQueue,
             currentSong = currentSong,
+            updateQueueNameCallback = { name ->
+                _playerUiState.update { it.copy(currentQueueSourceName = name) }
+            },
+            resolveSong = { mediaItem -> resolveSongFromMediaItem(mediaItem) },
+            // A notification or widget toggle has already changed the state the session shows.
+            onShuffleUnchanged = {
+                syncShuffleStateWithSession(playbackStateHolder.stablePlayerState.value.isShuffleEnabled)
+            },
             updateQueueCallback = { newQueue ->
                 _playerUiState.update { it.copy(currentPlaybackQueue = newQueue.toPlaybackQueue()) }
             }
@@ -3356,6 +3901,106 @@ class PlayerViewModel @Inject constructor(
     private fun parseFileUriPath(uriString: String): String? {
         val uri = runCatching { Uri.parse(uriString) }.getOrNull() ?: return null
         return uri.takeIf { it.scheme == "file" }?.path?.takeIf { it.isNotBlank() }
+    }
+
+    /**
+     * Entry point for tapping a song in a list. When another song is loaded
+     * (playing or paused) the Song tap action setting decides; otherwise, and
+     * when tapping the current song, [playNow] runs exactly as before.
+     * Play all/Shuffle, the song menu Play button and the player queue do not
+     * come through here and stay unchanged.
+     */
+    private fun handleSongListTap(song: Song, playNow: () -> Unit) {
+        // A finished or idle queue still reports its last song as current, but
+        // there is no session left to protect: play the tap as before.
+        val playbackState = mediaController?.playbackState
+        val hasActiveSession = playbackState != null &&
+            playbackState != Player.STATE_ENDED &&
+            playbackState != Player.STATE_IDLE
+        val action = songTapAction.value.effectiveFor(
+            tappedSongId = song.id,
+            currentSongId = stablePlayerState.value.currentSong?.id,
+            hasActiveSession = hasActiveSession
+        )
+        performSongTapAction(action, song, playNow)
+    }
+
+    private fun performSongTapAction(action: SongTapAction, song: Song, playNow: () -> Unit) {
+        when (action) {
+            SongTapAction.PLAY_NOW -> playNow()
+            SongTapAction.PLAY_NEXT -> {
+                addSongNextToQueue(song)
+                sendToast(context.getString(R.string.toast_playing_next))
+            }
+            SongTapAction.ADD_TO_QUEUE -> {
+                addSongToQueue(song)
+                sendToast(context.getString(R.string.toast_added_to_queue))
+            }
+            SongTapAction.ASK -> _pendingSongTap.value = PendingSongTap(song, playNow)
+        }
+    }
+
+    fun onSongListTap(
+        song: Song,
+        contextSongs: List<Song>,
+        queueName: String = "Current Context",
+        isVoluntaryPlay: Boolean = true,
+        playlistId: String? = null,
+        source: PlaybackQueueSource? = null
+    ) {
+        handleSongListTap(song) {
+            showAndPlaySong(
+                song,
+                contextSongs,
+                queueName,
+                isVoluntaryPlay,
+                playlistId = playlistId,
+                source = source
+            )
+        }
+    }
+
+    /** Library list tap: decides before the full queue is built asynchronously. */
+    fun onSongListTapFromLibrary(
+        song: Song,
+        queueName: String = context.getString(R.string.tab_library),
+        isVoluntaryPlay: Boolean = true
+    ) {
+        handleSongListTap(song) { showAndPlaySongFromLibrary(song, queueName, isVoluntaryPlay) }
+    }
+
+    /** Favorites list tap: decides before the full queue is built asynchronously. */
+    fun onSongListTapFromFavorites(
+        song: Song,
+        queueName: String = context.getString(R.string.queue_name_liked_songs),
+        isVoluntaryPlay: Boolean = true
+    ) {
+        handleSongListTap(song) { showAndPlaySongFromFavorites(song, queueName, isVoluntaryPlay) }
+    }
+
+    /** List tap on surfaces that call [playSongs] directly (Playlist, Recently Played, Home). */
+    fun onSongListTapPlaySongs(
+        songsToPlay: List<Song>,
+        startSong: Song,
+        queueName: String = "None",
+        playlistId: String? = null
+    ) {
+        handleSongListTap(startSong) { playSongs(songsToPlay, startSong, queueName, playlistId) }
+    }
+
+    /** Search result tap: Play now keeps continuous search playback ([showAndPlaySearchSong]). */
+    fun onSearchSongTap(song: Song, results: List<Song>, queueName: String) {
+        handleSongListTap(song) { showAndPlaySearchSong(song, results, queueName) }
+    }
+
+    fun resolvePendingSongTap(action: SongTapAction) {
+        val pending = _pendingSongTap.value ?: return
+        _pendingSongTap.value = null
+        if (action != SongTapAction.ASK) performSongTapAction(action, pending.song, pending.playNow)
+    }
+
+    fun dismissPendingSongTap() {
+        _pendingSongTap.value = null
     }
 
     /** Queues [song] the way the swipe-to-queue setting says, and confirms it with a toast. */
@@ -3807,8 +4452,10 @@ class PlayerViewModel @Inject constructor(
                 }
                 if (deleteRequests.size == deletableSongs.size) {
                     val uris = deleteRequests.map { it.second }.distinctBy { it.toString() }
-                    val deleteRequest = com.meloa.music.utils.MediaStorePermissionHelper
-                        .createDeleteRequest(activity, uris)
+                    val deleteRequest = withContext(dispatchers.io) {
+                        com.meloa.music.utils.MediaStorePermissionHelper
+                            .createDeleteRequest(activity, uris)
+                    }
                     if (deleteRequest != null) {
                         val acceptedUriStrings = deleteRequest.acceptedUris
                             .mapTo(mutableSetOf()) { it.toString() }
@@ -4020,7 +4667,8 @@ class PlayerViewModel @Inject constructor(
         _playerUiState.update { currentState ->
             currentState.copy(
                 currentPlaybackQueue = currentState.currentPlaybackQueue.removeSongById(song.id),
-                currentQueueSourceName = ""
+                currentQueueSourceName = "",
+                currentQueueSource = null
             )
         }
         _isSheetVisible.value = false
@@ -4092,6 +4740,7 @@ class PlayerViewModel @Inject constructor(
                 }
             } else {
                 if (controller.playbackState == Player.STATE_IDLE && controller.mediaItemCount > 0) {
+                    playbackStateHolder.applyPendingIdleSeekBeforePrepare(controller)
                     controller.prepare()
                 }
                 controller.play()
@@ -4205,7 +4854,9 @@ class PlayerViewModel @Inject constructor(
             path = path,
             getUiState = { _playerUiState.value },
             updateUiState = { mutation -> _playerUiState.update(mutation) },
-            cachedSongsById = { libraryStateHolder.allSongsById.value },
+            cachedSongsById = {
+                libraryStateHolder.allSongsById.value.ifEmpty { libraryStateHolder.snapshotCachedSongsById() }
+            },
             onFolderChanged = { folderPath ->
                 folderNavigationStateHolder.hydrateCurrentFolderSongsIfNeeded(
                     scope = viewModelScope,
@@ -4223,7 +4874,9 @@ class PlayerViewModel @Inject constructor(
         folderNavigationStateHolder.navigateBackFolder(
             getUiState = { _playerUiState.value },
             updateUiState = { mutation -> _playerUiState.update(mutation) },
-            cachedSongsById = { libraryStateHolder.allSongsById.value },
+            cachedSongsById = {
+                libraryStateHolder.allSongsById.value.ifEmpty { libraryStateHolder.snapshotCachedSongsById() }
+            },
             onFolderChanged = { folderPath ->
                 folderNavigationStateHolder.hydrateCurrentFolderSongsIfNeeded(
                     scope = viewModelScope,
@@ -4323,6 +4976,18 @@ class PlayerViewModel @Inject constructor(
 
     fun setSleepTimer(durationMinutes: Int) {
         sleepTimerStateHolder.setSleepTimer(durationMinutes)
+    }
+
+    fun pauseSleepTimer() {
+        sleepTimerStateHolder.pauseSleepTimer()
+    }
+
+    fun resumeSleepTimer() {
+        sleepTimerStateHolder.resumeSleepTimer()
+    }
+
+    fun extendSleepTimer(minutes: Int) {
+        sleepTimerStateHolder.extendSleepTimer(minutes)
     }
 
     fun playCounted(count: Int) {
@@ -4487,8 +5152,10 @@ class PlayerViewModel @Inject constructor(
                 }
 
                 if (uris.isNotEmpty()) {
-                    val intentSender = com.meloa.music.utils.MediaStorePermissionHelper
-                        .createWriteRequestIntentSender(context, uris)
+                    val intentSender = withContext(dispatchers.io) {
+                        com.meloa.music.utils.MediaStorePermissionHelper
+                            .createWriteRequestIntentSender(context, uris)
+                    }
 
                     if (intentSender != null) {
                         pendingBatchMetadataEdit = PendingBatchMetadataEdit(
@@ -4541,8 +5208,17 @@ class PlayerViewModel @Inject constructor(
         var failureCount = 0
         val previousAlbumArts = mutableSetOf<String?>()
 
-        songs.forEach { song ->
-            previousAlbumArts.add(song.albumArtUriString)
+        songs.forEach { listSong ->
+            previousAlbumArts.add(listSong.albumArtUriString)
+            // Library lists load songs without lyrics; an unchanged lyrics field must keep the
+            // stored lyrics instead of clearing the tag.
+            val song = if (lyrics != null || listSong.lyrics != null) {
+                listSong
+            } else {
+                withContext(dispatchers.io) {
+                    musicRepository.getSong(listSong.id).first()
+                } ?: listSong
+            }
 
             val result = metadataEditStateHolder.saveMetadata(
                 song = song,
@@ -4659,8 +5335,10 @@ class PlayerViewModel @Inject constructor(
 
             val songId = song.id.toLongOrNull()
             if (songId != null && songId > 0 && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
-                val intentSender = com.meloa.music.utils.MediaStorePermissionHelper
-                    .createWriteRequestForSong(context, songId)
+                val intentSender = withContext(dispatchers.io) {
+                    com.meloa.music.utils.MediaStorePermissionHelper
+                        .createWriteRequestForSong(context, songId)
+                }
                 if (intentSender != null) {
                     pendingMetadataEdit = PendingMetadataEdit(
                         song = song,
@@ -4796,8 +5474,10 @@ class PlayerViewModel @Inject constructor(
                 if (!otherWriteRequestPending()) break
                 answeredWriteRequests.first { it != answered }
             }
-            val intentSender = com.meloa.music.utils.MediaStorePermissionHelper
-                .createWriteRequestIntentSender(context, uris) ?: return@collectLatest
+            val intentSender = withContext(dispatchers.io) {
+                com.meloa.music.utils.MediaStorePermissionHelper
+                    .createWriteRequestIntentSender(context, uris)
+            } ?: return@collectLatest
             uris.mapTo(askedInterruptedSaveRestoreUris) { it.toString() }
             pendingInterruptedSaveRestore = true
             _toastEvents.emit(context.getString(R.string.metadata_restore_permission_prompt))
@@ -4830,22 +5510,31 @@ class PlayerViewModel @Inject constructor(
             return
         }
 
-        val songFile = java.io.File(song.path)
-        val lrcFile = java.io.File(songFile.parentFile, "${songFile.nameWithoutExtension}.lrc")
-
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R && lrcFile.exists() && !lrcFile.canWrite()) {
-            val uri = com.meloa.music.utils.MediaStorePermissionHelper.getMediaStoreUri(context, lrcFile.absolutePath)
-            if (uri != null) {
-                val intentSender = com.meloa.music.utils.MediaStorePermissionHelper.createWriteRequestIntentSender(context, listOf(uri))
+        viewModelScope.launch {
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+                val intentSender = withContext(dispatchers.io) {
+                    val songFile = java.io.File(song.path)
+                    val lrcFile = java.io.File(songFile.parentFile, "${songFile.nameWithoutExtension}.lrc")
+                    if (lrcFile.exists() && !lrcFile.canWrite()) {
+                        val uri = com.meloa.music.utils.MediaStorePermissionHelper
+                            .getMediaStoreUri(context, lrcFile.absolutePath)
+                        uri?.let {
+                            com.meloa.music.utils.MediaStorePermissionHelper
+                                .createWriteRequestIntentSender(context, listOf(it))
+                        }
+                    } else {
+                        null
+                    }
+                }
                 if (intentSender != null) {
                     pendingLyricsSave = PendingLyricsSave(song, lyrics, preferSynced)
-                    viewModelScope.launch { _writePermissionRequest.emit(intentSender) }
-                    return
+                    _writePermissionRequest.emit(intentSender)
+                    return@launch
                 }
             }
-        }
 
-        performLyricsSave(song, lyrics, preferSynced)
+            performLyricsSave(song, lyrics, preferSynced)
+        }
     }
 
     private fun performLyricsSave(song: Song, lyrics: Lyrics, preferSynced: Boolean) {
@@ -5121,19 +5810,21 @@ class PlayerViewModel @Inject constructor(
 
         viewModelScope.launch {
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
-                val uris = songs.mapNotNull { song ->
-                    song.id.toLongOrNull()?.takeIf { it > 0 }?.let { id ->
-                        com.meloa.music.utils.MediaStorePermissionHelper.getMediaStoreUri(context, id)
+                val intentSender = withContext(dispatchers.io) {
+                    val songIds = songs.mapNotNull { it.id.toLongOrNull()?.takeIf { id -> id > 0 } }
+                    val uris = com.meloa.music.utils.MediaStorePermissionHelper
+                        .getMediaStoreUris(context, songIds)
+                    if (uris.isNotEmpty()) {
+                        com.meloa.music.utils.MediaStorePermissionHelper
+                            .createWriteRequestIntentSender(context, uris)
+                    } else {
+                        null
                     }
                 }
-                if (uris.isNotEmpty()) {
-                    val intentSender = com.meloa.music.utils.MediaStorePermissionHelper
-                        .createWriteRequestIntentSender(context, uris)
-                    if (intentSender != null) {
-                        pendingBatchGenreEdit = songs to newGenre
-                        _writePermissionRequest.emit(intentSender)
-                        return@launch
-                    }
+                if (intentSender != null) {
+                    pendingBatchGenreEdit = songs to newGenre
+                    _writePermissionRequest.emit(intentSender)
+                    return@launch
                 }
             }
 
@@ -5292,4 +5983,22 @@ internal fun parsePersistedLyrics(rawLyrics: String?): Lyrics? {
     return parsedLyrics.takeIf {
         !it.synced.isNullOrEmpty() || !it.plain.isNullOrEmpty()
     }
+}
+
+/**
+ * Resolves the index of the starting song in [songsToPlay]. Honors [explicitStartIndex] when it
+ * points to [startSongId] so index-based play queues with repeated songs resume at the exact copy.
+ */
+internal fun resolvePlaybackStartIndex(
+    songsToPlay: List<Song>,
+    startSongId: String,
+    explicitStartIndex: Int? = null
+): Int {
+    if (explicitStartIndex != null &&
+        explicitStartIndex in songsToPlay.indices &&
+        songsToPlay[explicitStartIndex].id == startSongId
+    ) {
+        return explicitStartIndex
+    }
+    return songsToPlay.indexOfFirst { it.id == startSongId }.takeIf { it >= 0 } ?: 0
 }

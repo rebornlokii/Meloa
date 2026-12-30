@@ -12,7 +12,8 @@ import com.google.common.truth.Truth.assertThat
 import com.meloa.music.data.database.OfflineTrackDao
 import com.meloa.music.data.database.OfflineTrackEntity
 import com.meloa.music.data.jellyfin.JellyfinRepository
-import com.meloa.music.data.navidrome.NavidromeRepository
+import com.meloa.music.data.navidrome.NavidromeAccounts
+import com.meloa.music.data.navidrome.playback.NavidromeStreamProfileSelector
 import com.meloa.music.data.offline.CloudDownloadExports
 import com.meloa.music.data.offline.CloudExportResult
 import com.meloa.music.data.offline.OfflineDownloadStatus
@@ -50,7 +51,7 @@ class CloudTrackDownloadWorkerTest {
                 updatedAt = 0L
             )
             val dao = mockk<OfflineTrackDao>()
-            val navidrome = mockk<NavidromeRepository>()
+            val navidrome = mockk<NavidromeAccounts>()
             val jellyfin = mockk<JellyfinRepository>()
             val exports = mockk<CloudDownloadExports>()
             coEvery { dao.getByDownloadId(entity.downloadId) } returns entity
@@ -65,7 +66,9 @@ class CloudTrackDownloadWorkerTest {
                     workerParameters: WorkerParameters
                 ): ListenableWorker =
                     CloudTrackDownloadWorker(
-                        appContext, workerParameters, dao, navidrome, jellyfin, exports, OkHttpClient()
+                        appContext, workerParameters, dao, navidrome,
+                        mockk<NavidromeStreamProfileSelector>(relaxed = true), jellyfin, exports,
+                        mockk(relaxed = true), OkHttpClient()
                     )
             }
             fun worker() = TestListenableWorkerBuilder<CloudTrackDownloadWorker>(context)
@@ -83,7 +86,7 @@ class CloudTrackDownloadWorkerTest {
             assertThat(file.readText()).isEqualTo("offline audio fixture")
             coVerify(exactly = 2) { exports.exportDownloadedTrack(file, entity.title, entity.attemptId, true) }
             verify(exactly = 0) {
-                navidrome.getStreamUrl(any(), any())
+                navidrome.forSong(any())
                 jellyfin.getStreamUrl(any(), any())
             }
         } finally {

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_role_meloa_maintainer">Maintainer</string>
+    <string name="about_maintainer_meloa_detail">github.com/rebornlokii</string>
+    <string name="about_role_original_oss_maintainer">Original OSS maintainer of PixelPlayerOSS</string>
+    <string name="about_maintainer_original_oss_detail">This app is based on PixelPlayerOSS by lostfish.</string>
+</resources>

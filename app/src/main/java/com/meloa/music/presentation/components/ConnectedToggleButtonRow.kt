@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -26,7 +25,8 @@ import kotlinx.collections.immutable.ImmutableList
 
 /**
  * Single-choice row of Material 3 connected toggle buttons: the ends are fully rounded, the inner
- * corners stay tight, and the selected option shows a check.
+ * corners stay tight, and the selected option becomes a full pill. There is no check: next to it,
+ * longer labels were cut off when three options shared the row.
  */
 @Composable
 fun ConnectedToggleButtonRow(
@@ -35,7 +35,7 @@ fun ConnectedToggleButtonRow(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
     showCheck: Boolean = true,
-    contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
+    contentPadding: PaddingValues = PaddingValues(horizontal = 12.dp),
 ) {
     Row(
         modifier = modifier,

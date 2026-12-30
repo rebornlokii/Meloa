@@ -1,8 +1,4 @@
-@file:OptIn(
-    ExperimentalLayoutApi::class,
-    ExperimentalMaterial3Api::class,
-    ExperimentalMaterial3ExpressiveApi::class
-)
+@file:OptIn(ExperimentalLayoutApi::class)
 
 package com.meloa.music.presentation.components
 
@@ -46,8 +42,6 @@ import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -91,7 +85,19 @@ fun PlaylistCreationTypeDialog(
     visible: Boolean,
     onDismiss: () -> Unit,
     onManualSelected: () -> Unit,
-    onSmartMixSelected: () -> Unit
+    onSmartMixSelected: () -> Unit,
+    /** Imports a CSV, M3U or text list from another app. */
+    onImportListSelected: (() -> Unit)? = null,
+    /** Shown when a Navidrome/Subsonic server is connected: a playlist saved on the server. */
+    onServerSelected: (() -> Unit)? = null,
+    /**
+     * With several servers connected: one choice per server (id to "<account> on <server>")
+     * instead of [onServerSelected].
+     */
+    serverAccounts: List<Pair<String, String>> = emptyList(),
+    onServerAccountSelected: (String) -> Unit = {},
+    /** Shown when a Jellyfin server is connected: a playlist saved on that server. */
+    onJellyfinSelected: (() -> Unit)? = null
 ) {
     if (!visible) return
 
@@ -175,6 +181,78 @@ fun PlaylistCreationTypeDialog(
                     containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                     contentColor = MaterialTheme.colorScheme.onTertiaryContainer
                 )
+
+                if (onImportListSelected != null) {
+                    CreationModeCard(
+                        title = stringResource(R.string.import_list_creation_title),
+                        subtitle = stringResource(R.string.import_list_creation_subtitle),
+                        icon = {
+                            Icon(
+                                painter = painterResource(R.drawable.rounded_upload_file_24),
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSecondaryContainer
+                            )
+                        },
+                        onClick = onImportListSelected,
+                        enabled = true,
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                }
+
+                if (serverAccounts.size > 1) {
+                    serverAccounts.forEach { (accountId, label) ->
+                        CreationModeCard(
+                            title = stringResource(R.string.subsonic_playlist_create_title),
+                            subtitle = label,
+                            icon = {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_navidrome),
+                                    contentDescription = null,
+                                    tint = Color.Unspecified
+                                )
+                            },
+                            onClick = { onServerAccountSelected(accountId) },
+                            enabled = true,
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                        )
+                    }
+                } else if (onServerSelected != null) {
+                    CreationModeCard(
+                        title = stringResource(R.string.subsonic_playlist_create_title),
+                        subtitle = stringResource(R.string.subsonic_playlist_create_subtitle),
+                        icon = {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_navidrome),
+                                contentDescription = null,
+                                tint = Color.Unspecified
+                            )
+                        },
+                        onClick = onServerSelected,
+                        enabled = true,
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                }
+
+                if (onJellyfinSelected != null) {
+                    CreationModeCard(
+                        title = stringResource(R.string.jellyfin_playlist_create_title),
+                        subtitle = stringResource(R.string.jellyfin_playlist_create_subtitle),
+                        icon = {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_jellyfin),
+                                contentDescription = null,
+                                tint = Color.Unspecified
+                            )
+                        },
+                        onClick = onJellyfinSelected,
+                        enabled = true,
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                }
             }
         }
     }

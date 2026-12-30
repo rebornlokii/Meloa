@@ -3,15 +3,16 @@ package com.meloa.music.presentation.screens
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
-import androidx.compose.animation.core.Animatable
+import androidx.annotation.StringRes
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.MutableTransitionState
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDp
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.rememberTransition
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.LocalIndication
@@ -48,6 +49,7 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Balance
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -61,12 +63,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -74,8 +76,6 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -100,21 +100,28 @@ import coil.request.ImageRequest
 import coil.size.Size
 import com.meloa.music.R
 import com.meloa.music.presentation.components.CollapsibleCommonTopBar
+import com.meloa.music.presentation.components.Material3IconExportDialog
 import com.meloa.music.presentation.components.MiniPlayerHeight
 import com.meloa.music.presentation.components.SmartImage
 import com.meloa.music.presentation.navigation.Screen
 import com.meloa.music.presentation.navigation.navigateSafely
+import com.meloa.music.presentation.settings.icons.ShapeGachaLogo
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
+import com.meloa.music.utils.IconExportSpec
+import com.meloa.music.utils.deleteDocumentQuietly
+import com.meloa.music.utils.saveMaterial3IconToUri
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
-import kotlin.math.roundToInt
+import com.meloa.music.presentation.components.rememberCollapsibleTopBarState
 
 private data class Contributor(
     val id: String,
     val displayName: String,
-    val role: String,
-    val detail: String? = null,
-    val badge: String? = null,
+    @StringRes val roleRes: Int,
+    @StringRes val detailRes: Int? = null,
+    @StringRes val badgeRes: Int? = null,
     val avatarUrl: String? = null,
     @DrawableRes val iconRes: Int? = null,
     val githubUrl: String? = null,
@@ -125,8 +132,8 @@ private data class Contributor(
 private val CoreMaintainer = Contributor(
     id = "rebornlokii",
     displayName = "rebornlokii",
-    role = "Maintainer",
-    detail = "github.com/rebornlokii",
+    roleRes = R.string.about_role_meloa_maintainer,
+    detailRes = R.string.about_maintainer_meloa_detail,
     avatarUrl = "https://github.com/rebornlokii.png",
     iconRes = R.drawable.round_developer_board_24,
     githubUrl = "https://github.com/rebornlokii",
@@ -135,8 +142,8 @@ private val CoreMaintainer = Contributor(
 private val OriginalMaintainer = Contributor(
     id = "lostfish",
     displayName = "lostfish",
-    role = "Original OSS maintainer of PixelPlayerOSS",
-    detail = "This app is based on PixelPlayerOSS by lostfish.",
+    roleRes = R.string.about_role_original_oss_maintainer,
+    detailRes = R.string.about_maintainer_original_oss_detail,
     avatarUrl = "https://github.com/lostf1sh.png",
     iconRes = R.drawable.round_developer_board_24,
     githubUrl = "https://github.com/lostf1sh",
@@ -145,9 +152,9 @@ private val OriginalMaintainer = Contributor(
 private val NonFossMaintainer = Contributor(
     id = "theovilardo",
     displayName = "@theovilardo",
-    role = "Original author of PixelPlayer",
-    detail = "Author of the original Google Play / non-FOSS PixelPlayer release.",
-    badge = "Original app",
+    roleRes = R.string.about_role_original_maintainer,
+    detailRes = R.string.about_maintainer_original_detail,
+    badgeRes = R.string.about_badge_original_app,
     avatarUrl = "https://github.com/theovilardo.png",
     iconRes = R.drawable.round_developer_board_24,
     githubUrl = "https://github.com/theovilardo",
@@ -178,11 +185,10 @@ fun AboutScreen(
     onNavigationIconClick: () -> Unit,
 ) {
     val context = LocalContext.current
-    val versionName: String = try {
-        val packageInfo = context.packageManager.getPackageInfo(context.packageName, 0)
-        packageInfo.versionName ?: "N/A"
+    val versionName: String? = try {
+        context.packageManager.getPackageInfo(context.packageName, 0).versionName
     } catch (_: Exception) {
-        "N/A"
+        null
     }
 
     val projectLinks = listOf(
@@ -208,12 +214,12 @@ fun AboutScreen(
     }
     val transition = rememberTransition(transitionState, label = "AboutAppearTransition")
 
-    val contentAlpha by transition.animateFloat(
+    val contentAlphaState = transition.animateFloat(
         label = "ContentAlpha",
         transitionSpec = { tween(durationMillis = 500) },
     ) { if (it) 1f else 0f }
 
-    val contentOffset by transition.animateDp(
+    val contentOffsetState = transition.animateDp(
         label = "ContentOffset",
         transitionSpec = { tween(durationMillis = 400, easing = FastOutSlowInEasing) },
     ) { if (it) 0.dp else 40.dp }
@@ -228,59 +234,39 @@ fun AboutScreen(
     val minTopBarHeight = 64.dp + statusBarHeight
     val maxTopBarHeight = 170.dp
 
-    val minTopBarHeightPx = with(density) { minTopBarHeight.toPx() }
-    val maxTopBarHeightPx = with(density) { maxTopBarHeight.toPx() }
+    val topBarState = rememberCollapsibleTopBarState(
+        lazyListState = lazyListState,
+        minHeight = minTopBarHeight,
+        maxHeight = maxTopBarHeight
+    )
+    val collapseFraction = topBarState.collapseFraction
+    val nestedScrollConnection = topBarState.nestedScrollConnection
 
-    val topBarHeight = remember { Animatable(maxTopBarHeightPx) }
-    var collapseFraction by remember { mutableStateOf(0f) }
+    var showIconExportDialog by rememberSaveable { mutableStateOf(false) }
+    // Survives activity recreation while the document picker is open.
+    var pendingIconSaveSpec by rememberSaveable { mutableStateOf<IconExportSpec?>(null) }
+    var isSavingIconToUri by remember { mutableStateOf(false) }
 
-    LaunchedEffect(topBarHeight.value) {
-        collapseFraction = 1f - (
-            (topBarHeight.value - minTopBarHeightPx) / (maxTopBarHeightPx - minTopBarHeightPx)
-            ).coerceIn(0f, 1f)
-    }
+    val exportedFileMessage = stringResource(R.string.toast_about_icon_exported_file)
+    val exportFailedMessage = stringResource(R.string.toast_about_icon_export_failed)
 
-    val nestedScrollConnection = remember {
-        object : NestedScrollConnection {
-            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                val delta = available.y
-                val isScrollingDown = delta < 0
-
-                if (
-                    !isScrollingDown &&
-                    (lazyListState.firstVisibleItemIndex > 0 || lazyListState.firstVisibleItemScrollOffset > 0)
-                ) {
-                    return Offset.Zero
-                }
-
-                val previousHeight = topBarHeight.value
-                val newHeight = (previousHeight + delta).coerceIn(minTopBarHeightPx, maxTopBarHeightPx)
-                val consumed = newHeight - previousHeight
-
-                if (consumed.roundToInt() != 0) {
-                    coroutineScope.launch {
-                        topBarHeight.snapTo(newHeight)
-                    }
-                }
-
-                val canConsumeScroll = !(isScrollingDown && newHeight == minTopBarHeightPx)
-                return if (canConsumeScroll) Offset(0f, consumed) else Offset.Zero
+    val iconSaveAsLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("image/png"),
+    ) { uri ->
+        val specToSave = pendingIconSaveSpec
+        pendingIconSaveSpec = null
+        if (uri == null) return@rememberLauncherForActivityResult
+        val appContext = context.applicationContext
+        coroutineScope.launch {
+            val saved = if (specToSave == null) {
+                // Nothing to write (the spec was lost): don't leave an empty file behind.
+                withContext(Dispatchers.IO) { deleteDocumentQuietly(appContext, uri) }
+                false
+            } else {
+                isSavingIconToUri = true
+                saveMaterial3IconToUri(appContext, uri, specToSave).isSuccess.also { isSavingIconToUri = false }
             }
-        }
-    }
-
-    LaunchedEffect(lazyListState.isScrollInProgress) {
-        if (!lazyListState.isScrollInProgress) {
-            val shouldExpand = topBarHeight.value > (minTopBarHeightPx + maxTopBarHeightPx) / 2
-            val canExpand =
-                lazyListState.firstVisibleItemIndex == 0 && lazyListState.firstVisibleItemScrollOffset == 0
-            val targetValue = if (shouldExpand && canExpand) maxTopBarHeightPx else minTopBarHeightPx
-
-            if (topBarHeight.value != targetValue) {
-                coroutineScope.launch {
-                    topBarHeight.animateTo(targetValue, spring(stiffness = Spring.StiffnessMedium))
-                }
-            }
+            Toast.makeText(appContext, if (saved) exportedFileMessage else exportFailedMessage, Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -289,11 +275,11 @@ fun AboutScreen(
             .nestedScroll(nestedScrollConnection)
             .fillMaxSize()
             .graphicsLayer {
-                alpha = contentAlpha
-                translationY = contentOffset.toPx()
+                alpha = contentAlphaState.value
+                translationY = contentOffsetState.value.toPx()
             },
     ) {
-        val currentTopBarHeightDp = with(density) { topBarHeight.value.toDp() }
+        val currentTopBarHeightDp = with(density) { topBarState.heightPx.toDp() }
         LazyColumn(
             state = lazyListState,
             contentPadding = PaddingValues(
@@ -309,6 +295,7 @@ fun AboutScreen(
             item(key = "hero_card") {
                 AboutHeroCard(
                     versionName = versionName,
+                    onIconClick = { showIconExportDialog = true },
                     onVersionLongPress = {
                         navController.navigateSafely(Screen.EasterEgg.route)
                     },
@@ -330,6 +317,7 @@ fun AboutScreen(
             itemsIndexed(
                 items = projectLinks,
                 key = { _, link -> "project_${link.id}" },
+                contentType = { _, _ -> "project_link" },
             ) { index, link ->
                 AboutLinkCard(
                     link = link,
@@ -353,6 +341,7 @@ fun AboutScreen(
             itemsIndexed(
                 items = AboutMaintainers,
                 key = { _, contributor -> "maintainer_${contributor.id}" },
+                contentType = { _, _ -> "maintainer" },
             ) { index, contributor ->
                 ContributorCard(
                     contributor = contributor,
@@ -380,11 +369,29 @@ fun AboutScreen(
             collapsedTitleStartPadding = 68.dp
         )
     }
+
+    if (showIconExportDialog) {
+        Material3IconExportDialog(
+            isExternalExporting = isSavingIconToUri,
+            onSaveAsRequest = { spec, suggestedFileName ->
+                if (isSavingIconToUri) return@Material3IconExportDialog
+                pendingIconSaveSpec = spec
+                try {
+                    iconSaveAsLauncher.launch(suggestedFileName)
+                } catch (_: ActivityNotFoundException) {
+                    pendingIconSaveSpec = null
+                    Toast.makeText(context, exportFailedMessage, Toast.LENGTH_SHORT).show()
+                }
+            },
+            onDismiss = { showIconExportDialog = false },
+        )
+    }
 }
 
 @Composable
 private fun AboutHeroCard(
-    versionName: String,
+    versionName: String?,
+    onIconClick: () -> Unit,
     onVersionLongPress: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -409,17 +416,11 @@ private fun AboutHeroCard(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Surface(
-                        shape = CircleShape,
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.meloa_base_monochrome),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                            modifier = Modifier.padding(10.dp).size(28.dp),
-                        )
-                    }
+                    ShapeGachaLogo(
+                        modifier = Modifier.size(48.dp),
+                        onClickLabel = stringResource(R.string.cd_about_export_icon),
+                        onClick = onIconClick,
+                    )
 
                     Spacer(modifier = Modifier.width(12.dp))
 
@@ -460,7 +461,11 @@ private fun AboutHeroCard(
                         },
                 ) {
                     Text(
-                        text = stringResource(R.string.about_version_format, versionName),
+                        text = if (versionName != null) {
+                            stringResource(R.string.about_version_format, versionName)
+                        } else {
+                            stringResource(R.string.unknown_version)
+                        },
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -673,7 +678,7 @@ private fun ContributorCard(
                 )
 
                 Text(
-                    text = contributor.role,
+                    text = stringResource(contributor.roleRes),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -681,9 +686,9 @@ private fun ContributorCard(
                     modifier = Modifier.padding(top = 1.dp),
                 )
 
-                contributor.detail?.takeIf { it.isNotBlank() }?.let { detail ->
+                contributor.detailRes?.let { detailRes ->
                     Text(
-                        text = detail,
+                        text = stringResource(detailRes),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 2,
@@ -697,8 +702,8 @@ private fun ContributorCard(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    contributor.badge?.let { badge ->
-                        ContributorLabel(text = badge)
+                    contributor.badgeRes?.let { badgeRes ->
+                        ContributorLabel(text = stringResource(badgeRes))
                     }
                     if (showContributionCount && contributor.contributions != null) {
                         ContributorLabel(
@@ -772,11 +777,15 @@ private fun ContributorAvatar(
                 )
             }
             !avatarUrl.isNullOrBlank() -> {
-                SmartImage(
-                    model = ImageRequest.Builder(LocalContext.current)
+                val context = LocalContext.current
+                val avatarRequest = remember(context, avatarUrl) {
+                    ImageRequest.Builder(context)
                         .data(avatarUrl)
                         .crossfade(true)
-                        .build(),
+                        .build()
+                }
+                SmartImage(
+                    model = avatarRequest,
                     contentDescription = stringResource(R.string.cd_contributor_avatar, name),
                     modifier = Modifier.fillMaxSize(),
                     shape = CircleShape,
@@ -835,6 +844,7 @@ private fun SocialIconButton(
     val context = LocalContext.current
     IconButton(
         onClick = { openUrl(context, url) },
+        shapes = IconButtonDefaults.shapes(),
         modifier = modifier.size(40.dp),
     ) {
         Icon(

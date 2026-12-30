@@ -9,10 +9,13 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import com.meloa.music.data.diagnostics.PerformanceMetrics
+import com.meloa.music.data.image.RemoteArtworkCache
+import com.meloa.music.data.media.AudioMetadataArtwork
 import com.meloa.music.data.media.AudioMetadataReader
 import com.meloa.music.data.preferences.UserPreferencesRepository
 import kotlinx.coroutines.CancellationException
@@ -22,7 +25,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.updateAndGet
 import timber.log.Timber
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -52,6 +55,17 @@ object AlbumArtUtils {
     // whole into memory to be bounded.
     private const val MAX_EXTERNAL_ART_BYTES = 20L * 1024 * 1024
 
+    // Throttle LRU mtime updates on cached cover files so scrolling and library scans avoid
+    // issuing thousands of synchronous utimensat metadata writes on flash storage.
+    private const val ARTWORK_MTIME_TOUCH_INTERVAL_MS = 6L * 60L * 60L * 1000L
+
+    private fun touchCachedFileIfStale(file: File) {
+        val now = System.currentTimeMillis()
+        if (now - file.lastModified() >= ARTWORK_MTIME_TOUCH_INTERVAL_MS) {
+            file.setLastModified(now)
+        }
+    }
+
     /**
      * Mirrors `UserPreferencesRepository.useFolderAlbumArtFlow`. AlbumArtUtils is a plain object
      * reached from a Coil fetcher and a ContentProvider, so it cannot take a DI dependency; the
@@ -78,10 +92,14 @@ object AlbumArtUtils {
     private val artworkCacheGeneration = AtomicLong()
     private val _artworkCacheVersion = MutableStateFlow(0L)
     val artworkCacheVersion = _artworkCacheVersion.asStateFlow()
+    private val _artworkCacheVersionState = mutableLongStateOf(0L)
+    internal val artworkCacheVersionState: Long
+        get() = _artworkCacheVersionState.longValue
 
     /** Publish only after file and Coil caches are cleared, so mounted images can reload safely. */
     internal fun notifyArtworkCacheInvalidated() {
-        _artworkCacheVersion.update { it + 1L }
+        val next = _artworkCacheVersion.updateAndGet { it + 1L }
+        _artworkCacheVersionState.longValue = next
     }
 
     /** Prevent in-flight reads from restoring covers or miss markers after settings invalidate them. */
@@ -163,7 +181,7 @@ object AlbumArtUtils {
 
         val hasCachedArtwork = cachedFile.exists() && cachedFile.length() > 0
         if (hasCachedArtwork) {
-            cachedFile.setLastModified(System.currentTimeMillis())
+            touchCachedFileIfStale(cachedFile)
         }
 
         return resolveAlbumArtUriForLibraryScan(
@@ -181,7 +199,7 @@ object AlbumArtUtils {
         val cachedFile = getCachedAlbumArtFile(appContext, songId)
         if (!cachedFile.exists()) return null
 
-        cachedFile.setLastModified(System.currentTimeMillis())
+        touchCachedFileIfStale(cachedFile)
         return shareableCacheUri(appContext, cachedFile)
     }
 
@@ -250,7 +268,7 @@ object AlbumArtUtils {
 
         if (!forceRefresh) {
             if (cachedFile.exists() && cachedFile.length() > 0) {
-                cachedFile.setLastModified(System.currentTimeMillis())
+                touchCachedFileIfStale(cachedFile)
                 PerformanceMetrics.increment(PerformanceMetrics.Counters.ARTWORK_CACHE_HIT)
                 scheduleOversizedArtworkShrink(cachedFile)
                 return cachedFile
@@ -286,6 +304,19 @@ object AlbumArtUtils {
             }
         }
         return null
+    }
+
+    /**
+     * The original cover bytes of the audio file at [filePath], for export: not the bounded display
+     * cache. Folder covers win when enabled, mirroring [ensureAlbumArtCachedFile]. The MIME type is
+     * read from the image signature, or null when it isn't recognized.
+     */
+    fun readOriginalAlbumArt(appContext: Context, filePath: String): AudioMetadataArtwork? {
+        if (filePath.isBlank() || !File(filePath).exists()) return null
+        val bytes = readExternalAlbumArtBytes(filePath, isFolderAlbumArtEnabled(appContext))
+            ?: extractEmbeddedAlbumArtBytesInternal(filePath)
+            ?: return null
+        return AudioMetadataArtwork(bytes, RemoteArtworkCache.imageMimeType(bytes))
     }
 
     fun openArtworkInputStream(

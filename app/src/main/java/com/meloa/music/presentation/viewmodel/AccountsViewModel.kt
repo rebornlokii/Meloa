@@ -2,12 +2,17 @@ package com.meloa.music.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.meloa.music.R
 import com.meloa.music.data.jellyfin.JellyfinRepository
 import com.meloa.music.data.listenbrainz.InvalidServerUrlException
 import com.meloa.music.data.listenbrainz.ListenBrainzProfileStats
 import com.meloa.music.data.listenbrainz.ListenBrainzRepository
-import com.meloa.music.data.navidrome.NavidromeRepository
+import com.meloa.music.data.navidrome.NavidromeAccountSummary
+import com.meloa.music.data.navidrome.NavidromeAccounts
+import com.meloa.music.data.network.navidrome.ServerCapabilities
 import com.meloa.music.data.preferences.ListenBrainzPreferencesRepository
+import com.meloa.music.utils.UserText
+import com.meloa.music.utils.userText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -40,9 +45,12 @@ enum class ExternalServiceAccount {
 data class ExternalAccountUiModel(
     val service: ExternalServiceAccount,
     val title: String,
-    val accountLabel: String,
-    val syncedContentLabel: String,
-    val isLoggingOut: Boolean
+    /** Null while the service has not told the user's name. */
+    val accountLabel: String?,
+    val syncedContentLabel: UserText,
+    val isLoggingOut: Boolean,
+    /** Navidrome / Subsonic only: server type, version and extensions; null until known. */
+    val serverCapabilities: ServerCapabilities? = null
 )
 
 data class ListenBrainzUiModel(
@@ -81,7 +89,7 @@ data class AccountsUiState(
 
 @HiltViewModel
 class AccountsViewModel @Inject constructor(
-    private val navidromeRepository: NavidromeRepository,
+    private val navidromeAccounts: NavidromeAccounts,
     private val jellyfinRepository: JellyfinRepository,
     private val listenBrainzRepository: ListenBrainzRepository,
     private val listenBrainzPreferences: ListenBrainzPreferencesRepository
@@ -89,11 +97,16 @@ class AccountsViewModel @Inject constructor(
 
     private val loggingOutServices = MutableStateFlow<Set<ExternalServiceAccount>>(emptySet())
 
-    private val navidromeStateFlow = combine(
-        navidromeRepository.isLoggedInFlow,
-        navidromeRepository.getPlaylists().map { it.size }
-    ) { connected, playlistCount ->
-        connected to playlistCount
+    /** The saved Navidrome / Subsonic accounts and their playlists, all servers together. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val navidromeStateFlow = navidromeAccounts.repositories.flatMapLatest { repositories ->
+        if (repositories.isEmpty()) {
+            flowOf(emptyList<NavidromeAccountSummary>() to 0)
+        } else {
+            combine(repositories.map { repository -> repository.getPlaylists().map { it.size } }) { counts ->
+                counts.sum()
+            }.combine(navidromeAccounts.summaries) { playlistCount, summaries -> summaries to playlistCount }
+        }
     }
 
     private val jellyfinStateFlow = combine(
@@ -166,33 +179,26 @@ class AccountsViewModel @Inject constructor(
         _listenBrainzConnectState.asStateFlow()
 
     val uiState: StateFlow<AccountsUiState> = combine(
-        combine(
-            listOf(
-                navidromeStateFlow,
-                jellyfinStateFlow
-            )
-        ) { it.toList() },
+        navidromeStateFlow,
+        jellyfinStateFlow,
         listenBrainzStateFlow,
         loggingOutServices
-    ) { states, listenBrainz, activeLogouts ->
-        val (navidromeConnected, navidromePlaylistCount) = states[0]
-        val (jellyfinConnected, jellyfinPlaylistCount) = states[1]
+    ) { navidromeState, jellyfinState, listenBrainz, activeLogouts ->
+        val (navidromeSummaries, navidromePlaylistCount) = navidromeState
+        val navidromeConnected = navidromeSummaries.isNotEmpty()
+        val (jellyfinConnected, jellyfinPlaylistCount) = jellyfinState
 
         val connectedAccounts = buildList {
             if (navidromeConnected) {
                 add(
                     ExternalAccountUiModel(
                         service = ExternalServiceAccount.NAVIDROME,
-                        title = "Subsonic",
-                        accountLabel = navidromeRepository.username
-                            ?.takeIf { it.isNotBlank() }
-                            ?: "Subsonic account connected",
-                        syncedContentLabel = formatCount(
-                            count = navidromePlaylistCount,
-                            singular = "synced playlist",
-                            plural = "synced playlists"
-                        ),
-                        isLoggingOut = ExternalServiceAccount.NAVIDROME in activeLogouts
+                        title = "Navidrome / Subsonic",
+                        accountLabel = navidromeSummaries.joinToString { it.displayName },
+                        syncedContentLabel = userText(R.string.synced_playlists_count, navidromePlaylistCount),
+                        isLoggingOut = ExternalServiceAccount.NAVIDROME in activeLogouts,
+                        // Server details only describe a single server.
+                        serverCapabilities = navidromeSummaries.singleOrNull()?.capabilities
                     )
                 )
             }
@@ -201,14 +207,8 @@ class AccountsViewModel @Inject constructor(
                     ExternalAccountUiModel(
                         service = ExternalServiceAccount.JELLYFIN,
                         title = "Jellyfin",
-                        accountLabel = jellyfinRepository.username
-                            ?.takeIf { it.isNotBlank() }
-                            ?: "Jellyfin account connected",
-                        syncedContentLabel = formatCount(
-                            count = jellyfinPlaylistCount,
-                            singular = "synced playlist",
-                            plural = "synced playlists"
-                        ),
+                        accountLabel = jellyfinRepository.username?.takeIf { it.isNotBlank() },
+                        syncedContentLabel = userText(R.string.synced_playlists_count, jellyfinPlaylistCount),
                         isLoggingOut = ExternalServiceAccount.JELLYFIN in activeLogouts
                     )
                 )
@@ -218,17 +218,11 @@ class AccountsViewModel @Inject constructor(
                     ExternalAccountUiModel(
                         service = ExternalServiceAccount.LISTENBRAINZ,
                         title = "ListenBrainz",
-                        accountLabel = listenBrainz.userName
-                            ?.takeIf { it.isNotBlank() }
-                            ?: "ListenBrainz account connected",
+                        accountLabel = listenBrainz.userName?.takeIf { it.isNotBlank() },
                         syncedContentLabel = if (listenBrainz.pendingCount > 0) {
-                            formatCount(
-                                count = listenBrainz.pendingCount,
-                                singular = "queued listen",
-                                plural = "queued listens"
-                            )
+                            userText(R.string.accounts_queued_listens_count, listenBrainz.pendingCount)
                         } else {
-                            "Scrobbling listens as you play"
+                            userText(R.string.accounts_scrobbling)
                         },
                         isLoggingOut = ExternalServiceAccount.LISTENBRAINZ in activeLogouts
                     )
@@ -257,7 +251,9 @@ class AccountsViewModel @Inject constructor(
             try {
                 runCatching {
                     when (service) {
-                        ExternalServiceAccount.NAVIDROME -> navidromeRepository.logout()
+                        // Disconnecting the service removes every server, each with only its own data.
+                        ExternalServiceAccount.NAVIDROME -> navidromeAccounts.repositories.value
+                            .forEach { navidromeAccounts.remove(it.accountId) }
                         ExternalServiceAccount.JELLYFIN -> jellyfinRepository.logout()
                         ExternalServiceAccount.LISTENBRAINZ -> listenBrainzRepository.disconnect()
                     }
@@ -297,13 +293,5 @@ class AccountsViewModel @Inject constructor(
 
     fun setListenBrainzScrobbleJellyfin(enabled: Boolean) {
         viewModelScope.launch { listenBrainzPreferences.setScrobbleJellyfin(enabled) }
-    }
-
-    private fun formatCount(count: Int, singular: String, plural: String): String {
-        return if (count == 1) {
-            "1 $singular"
-        } else {
-            "$count $plural"
-        }
     }
 }

@@ -3,14 +3,17 @@ package com.meloa.music.data.jellyfin
 import android.content.Context
 import android.content.SharedPreferences
 import com.google.common.truth.Truth.assertThat
+import com.meloa.music.data.database.ArtistEntity
 import com.meloa.music.data.database.FavoritesDao
 import com.meloa.music.data.database.JellyfinDao
 import com.meloa.music.data.database.JellyfinSongEntity
 import com.meloa.music.data.database.MusicDao
+import com.meloa.music.data.database.SongArtistCrossRef
 import com.meloa.music.data.database.SongEntity
 import com.meloa.music.data.database.SourceType
 import com.meloa.music.data.network.jellyfin.JellyfinApiService
 import com.meloa.music.data.preferences.UserPreferencesRepository
+import com.meloa.music.data.stream.CloudArtistCredit
 import io.mockk.Runs
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -27,6 +30,8 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.io.TempDir
+import java.io.File
 
 class JellyfinRepositoryUnifiedSyncTest {
 
@@ -35,7 +40,14 @@ class JellyfinRepositoryUnifiedSyncTest {
     private val favoritesDao: FavoritesDao = mockk(relaxed = true)
     private val userPreferencesRepository: UserPreferencesRepository = mockk(relaxed = true)
     private val syncedSongs = slot<List<SongEntity>>()
+    private val syncedArtists = slot<List<ArtistEntity>>()
     private val groupByAlbumArtist = MutableStateFlow(true)
+    private val artistDelimiters = MutableStateFlow(UserPreferencesRepository.DEFAULT_ARTIST_DELIMITERS)
+    private val crossRefs = slot<List<SongArtistCrossRef>>()
+
+    @TempDir
+    lateinit var creditsDir: File
+    private val artistCredits by lazy { JellyfinArtistCreditsStore(File(creditsDir, "credits.json")) }
     private val api: JellyfinApiService = mockk(relaxed = true)
 
     @Volatile
@@ -47,12 +59,16 @@ class JellyfinRepositoryUnifiedSyncTest {
 
     private fun repository(): JellyfinRepository {
         every { userPreferencesRepository.groupByAlbumArtistFlow } returns groupByAlbumArtist
+        userPreferencesRepository.stubDefaultArtistParsing()
+        every { userPreferencesRepository.artistDelimitersFlow } returns artistDelimiters
         every { userPreferencesRepository.jellyfinSyncFavoritesFlow } returns flowOf(false)
         coEvery { favoritesDao.getFavoriteSongIdsOnce() } returns emptyList()
         coEvery { musicDao.getAllJellyfinSongIds() } returns emptyList()
         coEvery { musicDao.getJellyfinSongCount() } answers { unifiedSongCount }
         coEvery {
-            musicDao.incrementalSyncMusicData(capture(syncedSongs), any(), any(), any(), any())
+            musicDao.incrementalSyncMusicData(
+                capture(syncedSongs), any(), capture(syncedArtists), capture(crossRefs), any()
+            )
         } answers { unifiedSongCount = syncedSongs.captured.size }
         return JellyfinRepository(
             api = api,
@@ -63,6 +79,8 @@ class JellyfinRepositoryUnifiedSyncTest {
                 every { userPlaylistsFlow } returns flowOf(emptyList())
             },
             userPreferencesRepository = userPreferencesRepository,
+            artistCreditsStore = artistCredits,
+            playlistWriteBack = idleJellyfinPlaylistWriteBack(),
             context = mockk<Context>(relaxed = true) {
                 every { getSharedPreferences(any(), any()) } returns prefs
             }
@@ -124,6 +142,32 @@ class JellyfinRepositoryUnifiedSyncTest {
         repository().syncUnifiedLibrarySongsFromJellyfin()
 
         assertThat(syncedSongs.captured.single().discNumber).isNull()
+    }
+
+    @Test
+    fun `unified library sync groups word-delimited album artists and protects band names`() = runTest {
+        coEvery { jellyfinDao.getDistinctJellyfinSongs(any()) } returns listOf(
+            cachedSong("s1", "Collab", track = 1, disc = 1).copy(
+                artist = "1tbsp feat. Beaks",
+                albumArtist = "1tbsp feat. Beaks"
+            ),
+            cachedSong("s2", "Thunderstruck", track = 2, disc = 1).copy(
+                artist = "AC/DC",
+                albumArtist = "AC/DC"
+            ),
+            cachedSong("s3", "September", track = 3, disc = 1).copy(
+                artist = "Earth, Wind & Fire",
+                albumArtist = "Earth, Wind & Fire"
+            )
+        )
+
+        repository().syncUnifiedLibrarySongsFromJellyfin()
+
+        val artistNames = syncedArtists.captured.map { it.name }
+        assertThat(artistNames).containsAtLeast("1tbsp", "Beaks", "AC/DC", "Earth, Wind & Fire")
+        assertThat(artistNames).doesNotContain("1tbsp feat. Beaks")
+        assertThat(artistNames).doesNotContain("AC")
+        assertThat(artistNames).doesNotContain("Earth")
     }
 
     @Test
@@ -206,6 +250,59 @@ class JellyfinRepositoryUnifiedSyncTest {
         repository.syncUnifiedLibrarySongsFromJellyfinIfChanged()
 
         coVerify(exactly = 2) { musicDao.incrementalSyncMusicData(any(), any(), any(), any(), any()) }
+    }
+
+    @Test
+    fun `startup rebuild runs when the artist delimiters changed`() = runTest {
+        coEvery { jellyfinDao.getDistinctJellyfinSongs(any()) } returns listOf(
+            cachedSong("d1t1", "Alexander Hamilton", track = 1, disc = 1)
+        )
+        val repository = repository()
+        repository.syncUnifiedLibrarySongsFromJellyfin()
+
+        artistDelimiters.value = listOf(";")
+        repository.syncUnifiedLibrarySongsFromJellyfinIfChanged()
+
+        coVerify(exactly = 2) { musicDao.incrementalSyncMusicData(any(), any(), any(), any(), any()) }
+    }
+
+    @Test
+    fun `artists split like local tags, so unspaced band names stay whole`() = runTest {
+        coEvery { jellyfinDao.getDistinctJellyfinSongs(any()) } returns listOf(
+            cachedSong("acdc", "Thunderstruck", track = 1, disc = 1).copy(artist = "AC/DC", albumArtist = "AC/DC"),
+            cachedSong("duet", "Duet", track = 2, disc = 1).copy(artist = "Alice / Bob", albumArtist = null)
+        )
+        artistDelimiters.value = listOf("/", ",", "&")
+
+        repository().syncUnifiedLibrarySongsFromJellyfin()
+
+        assertThat(artistNamesOf("acdc")).containsExactly("AC/DC")
+        assertThat(artistNamesOf("duet")).containsExactly("Alice", "Bob").inOrder()
+    }
+
+    @Test
+    fun `the server's own artist list wins over its joined credit`() = runTest {
+        coEvery { jellyfinDao.getDistinctJellyfinSongs(any()) } returns listOf(
+            cachedSong("song", "Song", track = 1, disc = 1)
+                .copy(artist = "Tyler, The Creator, Kali Uchis", albumArtist = "Tyler, The Creator")
+        )
+        // Commas don't split here, so only the server's list tells the two artists apart.
+        artistDelimiters.value = listOf(";")
+        artistCredits.write(
+            mapOf("song" to CloudArtistCredit(artists = listOf("Tyler, The Creator", "Kali Uchis")))
+        )
+
+        repository().syncUnifiedLibrarySongsFromJellyfin()
+
+        assertThat(artistNamesOf("song")).containsExactly("Tyler, The Creator", "Kali Uchis").inOrder()
+        val song = syncedSongs.captured.single()
+        assertThat(syncedArtists.captured.single { it.id == song.albumArtistId }.name).isEqualTo("Tyler, The Creator")
+    }
+
+    private fun artistNamesOf(jellyfinId: String): List<String> {
+        val song = syncedSongs.captured.single { it.contentUriString == "jellyfin://$jellyfinId" }
+        val artistNames = syncedArtists.captured.associate { it.id to it.name }
+        return crossRefs.captured.filter { it.songId == song.id }.map { artistNames.getValue(it.artistId) }
     }
 
     @Test

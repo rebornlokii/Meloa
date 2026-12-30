@@ -108,14 +108,17 @@ class MeloaMusicApplication : Application(), ImageLoaderFactory, Configuration.P
         override fun onStop(owner: LifecycleOwner) {
             advancedPerformanceDiagnosticsController.get().onAppBackground()
         }
-    }
+    }@Inject
+lateinit var loudnessScanScheduler: dagger.Lazy<com.meloa.music.data.loudness.LoudnessScanScheduler>
+
+
 
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(AppLocaleManager.wrapContext(base))
     }
 
     override fun onCreate() {
-        super.onCreate()
+        super.onCreate(); com.meloa.music.utils.OnDemandIpadicTokenizer.initialize(this)
 
         if (BuildConfig.BUILD_TYPE != "benchmark") {
             CrashHandler.install(this)
@@ -145,7 +148,7 @@ class MeloaMusicApplication : Application(), ImageLoaderFactory, Configuration.P
 
         m3uSyncCoordinator.get().start()
 
-        updateCheckScheduler.get().start()
+        updateCheckScheduler.get().start(); loudnessScanScheduler.get().start()
 
         advancedPerformanceDiagnosticsController.get().start(startupScope)
 

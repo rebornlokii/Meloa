@@ -7,17 +7,13 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
-import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
@@ -54,7 +50,6 @@ import androidx.compose.material.icons.rounded.Dataset
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -103,7 +98,7 @@ private enum class LibraryToolbarMode { SHUFFLE, PLAYLIST, BREADCRUMBS }
 private data class LibraryToolbarContent(
     val isFoldersTab: Boolean,
     val isPlaylistTab: Boolean,
-    val showImportButton: Boolean,
+    val showMainActionButton: Boolean,
     val showSortButton: Boolean,
     val showLocateButton: Boolean,
     val showStorageFilterButton: Boolean,
@@ -111,7 +106,8 @@ private data class LibraryToolbarContent(
     val folderRootPath: String,
     val folderRootLabel: String,
     val currentStorageFilter: StorageFilter,
-    val iconRotation: Float
+    val iconRotation: Float,
+    val showFolderPlayAllButton: Boolean
 ) {
     val mode: LibraryToolbarMode
         get() = when {
@@ -129,9 +125,8 @@ fun LibraryActionRow(
     onLocateClick: () -> Unit = {},
     showSortButton: Boolean,
     showLocateButton: Boolean = false,
-    showImportButton: Boolean = true,
+    showMainActionButton: Boolean = true,
     isPlaylistTab: Boolean,
-    onImportM3uClick: () -> Unit = {},
     isFoldersTab: Boolean,
     modifier: Modifier = Modifier,
     currentFolder: MusicFolder?,
@@ -142,14 +137,16 @@ fun LibraryActionRow(
     isShuffleEnabled: Boolean = false,
     showStorageFilterButton: Boolean = false,
     currentStorageFilter: StorageFilter = StorageFilter.ALL,
-    onStorageFilterClick: () -> Unit = {}
+    onStorageFilterClick: () -> Unit = {},
+    showFolderPlayAllButton: Boolean = false,
+    onFolderPlayAllClick: () -> Unit = {}
 ) {
     // Animate complete arrangements so departing controls keep their tab's labels and width.
     AnimatedContent(
         targetState = LibraryToolbarContent(
             isFoldersTab = isFoldersTab,
             isPlaylistTab = isPlaylistTab,
-            showImportButton = showImportButton,
+            showMainActionButton = showMainActionButton,
             showSortButton = showSortButton,
             showLocateButton = showLocateButton,
             showStorageFilterButton = showStorageFilterButton,
@@ -157,7 +154,8 @@ fun LibraryActionRow(
             folderRootPath = folderRootPath,
             folderRootLabel = folderRootLabel,
             currentStorageFilter = currentStorageFilter,
-            iconRotation = iconRotation
+            iconRotation = iconRotation,
+            showFolderPlayAllButton = showFolderPlayAllButton
         ),
         contentKey = { it.mode },
         contentAlignment = Alignment.CenterStart,
@@ -176,25 +174,25 @@ fun LibraryActionRow(
             onMainActionClick = onMainActionClick,
             onSortClick = onSortClick,
             onLocateClick = onLocateClick,
-            onImportM3uClick = onImportM3uClick,
             onFolderClick = onFolderClick,
             onNavigateBack = onNavigateBack,
-            onStorageFilterClick = onStorageFilterClick
+            onStorageFilterClick = onStorageFilterClick,
+            onFolderPlayAllClick = onFolderPlayAllClick
         )
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LibraryActionRowContent(
     content: LibraryToolbarContent,
     onMainActionClick: () -> Unit,
     onSortClick: () -> Unit,
     onLocateClick: () -> Unit,
-    onImportM3uClick: () -> Unit,
     onFolderClick: (String) -> Unit,
     onNavigateBack: () -> Unit,
-    onStorageFilterClick: () -> Unit
+    onStorageFilterClick: () -> Unit,
+    onFolderPlayAllClick: () -> Unit
 ) {
     val isPlaylistTab = content.isPlaylistTab
     val showSortButton = content.showSortButton
@@ -202,7 +200,6 @@ private fun LibraryActionRowContent(
     val showStorageFilterButton = content.showStorageFilterButton
     val currentStorageFilter = content.currentStorageFilter
     val iconRotation = content.iconRotation
-    val shouldShowImport = isPlaylistTab && content.showImportButton
 
     Row(
         modifier = Modifier
@@ -214,36 +211,60 @@ private fun LibraryActionRowContent(
     ) {
         Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
             if (content.isFoldersTab) {
-                Breadcrumbs(
-                    currentFolderPath = content.currentFolderPath,
-                    rootPath = content.folderRootPath,
-                    rootLabel = content.folderRootLabel,
-                    onFolderClick = onFolderClick,
-                    onNavigateBack = onNavigateBack
-                )
-            } else {
-                val outerCorner = 26.dp
-                val innerCorner = 8.dp
-
-                val newButtonEndCorner by animateDpAsState(
-                    targetValue = if (shouldShowImport) innerCorner else outerCorner,
-                    label = "NewButtonEndCorner"
-                )
-
-                val importButtonStartCorner by animateDpAsState(
-                    targetValue = innerCorner,
-                    label = "ImportButtonStartCorner"
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(modifier = Modifier.weight(1f)) {
+                        Breadcrumbs(
+                            currentFolderPath = content.currentFolderPath,
+                            rootPath = content.folderRootPath,
+                            rootLabel = content.folderRootLabel,
+                            onFolderClick = onFolderClick,
+                            onNavigateBack = onNavigateBack
+                        )
+                    }
+                    if (content.showFolderPlayAllButton) {
+                        Spacer(modifier = Modifier.width(8.dp))
+                        FilledTonalButton(
+                            onClick = onFolderPlayAllClick,
+                            shape = RoundedCornerShape(26.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onTertiaryContainer
+                            ),
+                            elevation = ButtonDefaults.buttonElevation(
+                                defaultElevation = 4.dp,
+                                pressedElevation = 6.dp
+                            ),
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+                            modifier = Modifier.height(genHeight)
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.rounded_play_arrow_24),
+                                    contentDescription = stringResource(R.string.cd_play_all),
+                                    modifier = Modifier.size(20.dp)
+                                )
+                                Text(
+                                    text = stringResource(R.string.action_play_all),
+                                    overflow = TextOverflow.Ellipsis,
+                                    maxLines = 1,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Medium
+                                )
+                            }
+                        }
+                    }
+                }
+            } else if (content.showMainActionButton) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     val buttonContainerColor = MaterialTheme.colorScheme.tertiaryContainer
                     val buttonContentColor = MaterialTheme.colorScheme.onTertiaryContainer
                     
                     FilledTonalButton(
                         onClick = onMainActionClick,
-                        shape = RoundedCornerShape(
-                            topStart = 26.dp, bottomStart = 26.dp,
-                            topEnd =  newButtonEndCorner, bottomEnd = newButtonEndCorner
-                        ),
+                        shape = defaultShape,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = buttonContainerColor,
                             contentColor = buttonContentColor
@@ -271,7 +292,9 @@ private fun LibraryActionRowContent(
                             Icon(
                                 imageVector = icon,
                                 contentDescription = contentDesc,
-                                modifier = Modifier.size(20.dp).rotate(iconRotation)
+                                modifier = Modifier
+                                    .size(20.dp)
+                                    .graphicsLayer { rotationZ = iconRotation }
                             )
                             Text(
                                 modifier = Modifier.animateContentSize(),
@@ -280,70 +303,6 @@ private fun LibraryActionRowContent(
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.Medium
                             )
-                        }
-                    }
-
-                    AnimatedVisibility(
-                        visible = shouldShowImport,
-                        enter = fadeIn() + expandHorizontally(
-                            expandFrom = Alignment.Start,
-                            clip = false,
-                            animationSpec = spring(
-                                dampingRatio = Spring.DampingRatioMediumBouncy,
-                                stiffness = Spring.StiffnessLow
-                            )
-                        ),
-                        exit = fadeOut() + shrinkHorizontally(
-                            shrinkTowards = Alignment.Start,
-                            clip = false,
-                            animationSpec = spring(
-                                dampingRatio = Spring.DampingRatioNoBouncy,
-                                stiffness = Spring.StiffnessMedium
-                            )
-                        )
-                    ) {
-                        Row(modifier = Modifier.height(genHeight), verticalAlignment = Alignment.CenterVertically) {
-                            Spacer(modifier = Modifier.width(8.dp))
-
-                            FilledTonalButton(
-                                onClick = onImportM3uClick,
-                                shape = RoundedCornerShape(
-                                    topStart = importButtonStartCorner,
-                                    bottomStart = importButtonStartCorner,
-                                    topEnd = 26.dp,
-                                    bottomEnd = 26.dp
-                                ),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                                ),
-                                elevation = ButtonDefaults.buttonElevation(
-                                    defaultElevation = 4.dp,
-                                    pressedElevation = 6.dp
-                                ),
-                                contentPadding = PaddingValues(
-                                    horizontal = 14.dp,
-                                    vertical = 10.dp
-                                ),
-                                modifier = Modifier.height(genHeight)
-                            ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.rounded_upload_file_24),
-                                        contentDescription = stringResource(R.string.cd_import_m3u_playlist),
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                    Text(
-                                        text = stringResource(R.string.import_file),
-                                        overflow = TextOverflow.Ellipsis,
-                                        style = MaterialTheme.typography.labelLarge,
-                                        fontWeight = FontWeight.Medium
-                                    )
-                                }
-                            }
                         }
                     }
                 }
@@ -622,7 +581,7 @@ fun Breadcrumbs(
         ) {
             item { Spacer(modifier = Modifier.width(12.dp)) }
 
-            items(pathSegments.size, key = { pathSegments[it].second }) { index ->
+            items(pathSegments.size, key = { pathSegments[it].second }, contentType = { "path_segment" }) { index ->
                 val (name, path) = pathSegments[index]
                 val isLast = index == pathSegments.lastIndex
                 Text(

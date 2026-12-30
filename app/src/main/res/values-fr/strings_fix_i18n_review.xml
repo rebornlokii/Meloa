@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <plurals name="cloud_download_selected_started">
+        <item quantity="one">Préparation de %1$d titre du cloud pour l\'écoute hors ligne</item>
+        <item quantity="many">Préparation de %1$d titres du cloud pour l\'écoute hors ligne</item>
+        <item quantity="other">Préparation de %1$d titres du cloud pour l\'écoute hors ligne</item>
+    </plurals>
+</resources>

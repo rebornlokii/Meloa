@@ -28,7 +28,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -67,7 +66,6 @@ import androidx.compose.runtime.remember
  * @param onShareClick Callback to share all selected songs
  * @param modifier Modifier for the header
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SelectionHeader(
     selectedSongs: ImmutableList<Song>,
@@ -199,20 +197,11 @@ private fun StackedCoverArts(
     ) {
         songs.forEachIndexed { index, song ->
             val offsetX = index * (imageSize.value - overlap.value)
-            val scale by animateFloatAsState(
-                targetValue = 1f,
-                animationSpec = spring(
-                    dampingRatio = Spring.DampingRatioMediumBouncy,
-                    stiffness = Spring.StiffnessMedium
-                ),
-                label = "coverScale$index"
-            )
-            
+
             Box(
                 modifier = Modifier
                     .offset { IntOffset(offsetX.dp.roundToPx(), 0) }
                     .zIndex((songs.size - index).toFloat())
-                    .graphicsLayer { scaleX = scale; scaleY = scale }
                     .size(imageSize)
                     .shadow(2.dp, CircleShape)
                     .clip(CircleShape)

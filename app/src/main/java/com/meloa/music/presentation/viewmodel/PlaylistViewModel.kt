@@ -13,6 +13,9 @@ import com.meloa.music.data.model.SortOption
 import com.meloa.music.data.model.fromPlaylistSource
 import com.meloa.music.data.model.isSmartPlaylist
 import com.meloa.music.data.model.toPlaylistSource
+import com.meloa.music.data.navidrome.NavidromeAccountSummary
+import com.meloa.music.data.navidrome.playlist.NavidromePlaylistWriteBack
+import com.meloa.music.data.jellyfin.playlist.JellyfinPlaylistWriteBack
 import com.meloa.music.data.playlist.M3uManager
 import com.meloa.music.data.playlist.SmartPlaylistBuilder
 import com.meloa.music.data.preferences.PlaylistPreferencesRepository
@@ -27,7 +30,10 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -62,7 +68,7 @@ data class PlaylistUiState(
     val currentPlaylistSongsSortOption: SortOption = SortOption.SongTitleAZ,
     val playlistSongsOrderMode: PlaylistSongsOrderMode = PlaylistSongsOrderMode.Sorted(SortOption.SongTitleAZ),
     val playlistOrderModes: Map<String, PlaylistSongsOrderMode> = emptyMap(),
-
+    val isPlaylistSearchEnabled: Boolean = true,
 )
 
 sealed class PlaylistSongsOrderMode {
@@ -76,9 +82,34 @@ class PlaylistViewModel @Inject constructor(
     private val musicRepository: MusicRepository,
     private val dailyMixManager: DailyMixManager,
     private val m3uManager: M3uManager,
+    private val serverPlaylists: NavidromePlaylistWriteBack,
+    private val jellyfinPlaylists: JellyfinPlaylistWriteBack,
     private val transitionRepository: TransitionRepository,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
+
+    /**
+     * App ids of server playlists this account can't edit: Navidrome/Subsonic ones it doesn't
+     * own or that are smart, and Jellyfin ones the server refused to change.
+     */
+    val readOnlyServerPlaylistIds: StateFlow<Set<String>> = combine(
+        serverPlaylists.readOnlyPlaylistIds,
+        jellyfinPlaylists.readOnlyPlaylistIds
+    ) { subsonic, jellyfin -> subsonic + jellyfin }
+        .stateIn(
+            viewModelScope,
+            SharingStarted.Eagerly,
+            serverPlaylists.readOnlyPlaylistIds.value + jellyfinPlaylists.readOnlyPlaylistIds.value
+        )
+
+    /** The Navidrome/Subsonic servers a new playlist can go to; more than one asks which. */
+    val serverPlaylistAccounts: StateFlow<List<NavidromeAccountSummary>> = serverPlaylists.playlistAccounts
+
+    /** Whether playlists can be created on a Navidrome/Subsonic server. */
+    val canCreateServerPlaylists: StateFlow<Boolean> = serverPlaylists.isAvailable
+
+    /** Whether playlists can be created on a Jellyfin server. */
+    val canCreateJellyfinPlaylists: StateFlow<Boolean> = jellyfinPlaylists.isAvailable
 
     /** Whether [playlistId] is a DJ-style mix. */
     fun isMixEnabled(playlistId: String): Flow<Boolean> = transitionRepository.isMixEnabled(playlistId)
@@ -128,6 +159,23 @@ class PlaylistViewModel @Inject constructor(
     init {
         loadPlaylistsAndInitialSortOption()
         observePlaylistOrderModes()
+        observePlaylistSearchEnabled()
+    }
+
+    private fun observePlaylistSearchEnabled() {
+        viewModelScope.launch {
+            playlistPreferencesRepository.playlistSearchEnabledFlow.collect { enabled ->
+                _uiState.update { it.copy(isPlaylistSearchEnabled = enabled) }
+            }
+        }
+    }
+
+    fun setPlaylistSearchEnabled(enabled: Boolean) {
+        if (_uiState.value.isPlaylistSearchEnabled == enabled) return
+        _uiState.update { it.copy(isPlaylistSearchEnabled = enabled) }
+        viewModelScope.launch {
+            playlistPreferencesRepository.setPlaylistSearchEnabled(enabled)
+        }
     }
 
     private fun observePlaylistOrderModes() {
@@ -294,7 +342,11 @@ class PlaylistViewModel @Inject constructor(
         coverShapeDetail3: Float? = null,
         coverShapeDetail4: Float? = null,
         source: String = "LOCAL",
-        smartRuleKey: String? = null
+        smartRuleKey: String? = null,
+        onServer: Boolean = false,
+        onJellyfin: Boolean = false,
+        /** The server for [onServer]; null picks the one holding most of [songIds]. */
+        serverAccountId: String? = null
     ) {
         viewModelScope.launch {
             var savedCoverPath: String? = null
@@ -319,11 +371,36 @@ class PlaylistViewModel @Inject constructor(
             } else {
                 songIds
             }
-            val resolvedSource = resolvedSmartRule?.toPlaylistSource() ?: source
+            // A smart playlist is rebuilt here, so it can't live on the server.
+            val serverAccountId = if (onServer && resolvedSmartRule == null) {
+                serverAccountId ?: serverPlaylists.accountForNewPlaylist(resolvedSongIds)
+            } else {
+                null
+            }
+            val createOnServer = serverAccountId != null
+            val createOnJellyfin = !createOnServer && onJellyfin && resolvedSmartRule == null &&
+                jellyfinPlaylists.isAvailable.value
+            val serverSongIds = when {
+                serverAccountId != null -> serverPlaylists.serverSongsOnly(serverAccountId, resolvedSongIds)
+                createOnJellyfin -> jellyfinPlaylists.serverSongsOnly(resolvedSongIds)
+                else -> resolvedSongIds
+            }
+            val resolvedSource = when {
+                resolvedSmartRule != null -> resolvedSmartRule.toPlaylistSource()
+                createOnServer -> NavidromePlaylistWriteBack.PLAYLIST_SOURCE
+                createOnJellyfin -> JellyfinPlaylistWriteBack.PLAYLIST_SOURCE
+                else -> source
+            }
+            val customId = when {
+                serverAccountId != null -> serverPlaylists.newPendingPlaylistId(serverAccountId)
+                createOnJellyfin -> jellyfinPlaylists.newPendingPlaylistId()
+                else -> null
+            }
 
             playlistPreferencesRepository.createPlaylist(
                 name = name,
-                songIds = resolvedSongIds,
+                songIds = serverSongIds,
+                customId = customId,
                 isQueueGenerated = isQueueGenerated,
                 coverImageUri = savedCoverPath,
                 coverColorArgb = coverColor,
@@ -335,8 +412,47 @@ class PlaylistViewModel @Inject constructor(
                 coverShapeDetail4 = coverShapeDetail4,
                 source = resolvedSource
             )
+            if (customId != null) {
+                if (createOnServer) serverPlaylists.enqueueCreate(customId) else jellyfinPlaylists.enqueueCreate(customId)
+                showSongsNotOnServer(resolvedSongIds.size - serverSongIds.size)
+            }
             _playlistCreationEvent.emit(true)
         }
+    }
+
+    /** Whether [playlistId] isn't a server playlist the account can't change. */
+    private fun canEditOnServer(playlistId: String): Boolean =
+        serverPlaylists.canEdit(playlistId) && jellyfinPlaylists.canEdit(playlistId)
+
+    /**
+     * Runs [edit] and queues the matching changes for the Navidrome/Subsonic and Jellyfin
+     * playlists among [playlistIds] (all of them when null).
+     *
+     * @return how many added songs were taken back out because they aren't on that server.
+     */
+    private suspend fun trackServerEdits(playlistIds: Collection<String>?, edit: suspend () -> Unit): Int {
+        var notOnJellyfin = 0
+        val notOnSubsonic = serverPlaylists.trackEdits(playlistIds) {
+            notOnJellyfin = jellyfinPlaylists.trackEdits(playlistIds, edit)
+        }
+        return notOnSubsonic + notOnJellyfin
+    }
+
+    /** Whether the user can change [playlist]'s songs: not smart, and not read-only on its server. */
+    private fun isSongListEditable(playlist: Playlist): Boolean =
+        !playlist.isSmartPlaylist && canEditOnServer(playlist.id)
+
+    private fun showSongsNotOnServer(count: Int) {
+        if (count <= 0) return
+        Toast.makeText(
+            context,
+            context.resources.getQuantityString(R.plurals.subsonic_playlist_songs_not_on_server, count, count),
+            Toast.LENGTH_SHORT
+        ).show()
+    }
+
+    private fun showReadOnlyServerPlaylist() {
+        Toast.makeText(context, context.getString(R.string.subsonic_playlist_read_only), Toast.LENGTH_SHORT).show()
     }
 
     private suspend fun buildSmartPlaylistSongIds(
@@ -454,8 +570,20 @@ class PlaylistViewModel @Inject constructor(
     fun deletePlaylist(playlistId: String) {
         if (isFolderPlaylistId(playlistId)) return
         viewModelScope.launch {
-            playlistPreferencesRepository.deletePlaylist(playlistId)
+            deletePlaylistHereAndOnServer(playlistId)
         }
+    }
+
+    /** @return false when [playlistId] is a read-only server playlist, which stays. */
+    private suspend fun deletePlaylistHereAndOnServer(playlistId: String): Boolean {
+        if (serverPlaylists.isServerPlaylist(playlistId)) {
+            return serverPlaylists.deletePlaylist(playlistId)
+        }
+        if (jellyfinPlaylists.isServerPlaylist(playlistId)) {
+            return jellyfinPlaylists.deletePlaylist(playlistId)
+        }
+        playlistPreferencesRepository.deletePlaylist(playlistId)
+        return true
     }
 
     fun importM3u(uri: Uri) {
@@ -475,10 +603,12 @@ class PlaylistViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 val songs = musicRepository.getSongsByIds(playlist.songIds).first()
-                val m3uContent = m3uManager.generateM3u(playlist, songs)
-                context.contentResolver.openOutputStream(uri)?.use { outputStream ->
-                    OutputStreamWriter(outputStream).use { writer ->
-                        writer.write(m3uContent)
+                withContext(Dispatchers.IO) {
+                    val m3uContent = m3uManager.generateM3u(playlist, songs)
+                    context.contentResolver.openOutputStream(uri)?.use { outputStream ->
+                        OutputStreamWriter(outputStream).use { writer ->
+                            writer.write(m3uContent)
+                        }
                     }
                 }
             } catch (e: Exception) {
@@ -489,8 +619,14 @@ class PlaylistViewModel @Inject constructor(
 
     fun renamePlaylist(playlistId: String, newName: String) {
         if (isFolderPlaylistId(playlistId)) return
+        if (!canEditOnServer(playlistId)) {
+            showReadOnlyServerPlaylist()
+            return
+        }
         viewModelScope.launch {
-            playlistPreferencesRepository.renamePlaylist(playlistId, newName)
+            trackServerEdits(listOf(playlistId)) {
+                playlistPreferencesRepository.renamePlaylist(playlistId, newName)
+            }
             if (_uiState.value.currentPlaylistDetails?.id == playlistId) {
                 _uiState.update {
                     it.copy(
@@ -540,7 +676,9 @@ class PlaylistViewModel @Inject constructor(
                 if (newPath != null) {
                     currentPlaylist.coverImageUri?.let { oldPath ->
                         if (oldPath.contains("playlist_cover_")) {
-                            try { File(oldPath).delete() } catch (e: Exception) {}
+                            withContext(Dispatchers.IO) {
+                                try { File(oldPath).delete() } catch (_: Exception) {}
+                            }
                         }
                     }
                     savedCoverPath = newPath
@@ -548,7 +686,9 @@ class PlaylistViewModel @Inject constructor(
             } else if (coverImageUri == null) {
                 currentPlaylist.coverImageUri?.let { oldPath ->
                     if (oldPath.contains("playlist_cover_")) {
-                        try { File(oldPath).delete() } catch (e: Exception) {}
+                        withContext(Dispatchers.IO) {
+                            try { File(oldPath).delete() } catch (_: Exception) {}
+                        }
                     }
                 }
                 savedCoverPath = null
@@ -556,7 +696,8 @@ class PlaylistViewModel @Inject constructor(
 
 
             val updatedPlaylist = currentPlaylist.copy(
-                name = name,
+                // A read-only server playlist keeps the server's name; its cover is ours to change.
+                name = if (canEditOnServer(playlistId)) name else currentPlaylist.name,
                 coverImageUri = savedCoverPath,
                 coverColorArgb = coverColor,
                 coverIconName = coverIcon,
@@ -571,17 +712,22 @@ class PlaylistViewModel @Inject constructor(
                 it.copy(currentPlaylistDetails = updatedPlaylist)
             }
 
-            playlistPreferencesRepository.updatePlaylist(updatedPlaylist)
+            trackServerEdits(listOf(playlistId)) {
+                playlistPreferencesRepository.updatePlaylist(updatedPlaylist)
+            }
         }
     }
 
     fun addSongsToPlaylist(playlistId: String, songIdsToAdd: List<String>) {
         if (isFolderPlaylistId(playlistId)) return
         viewModelScope.launch {
-            if (playlistPreferencesRepository.getPlaylistsOnce().any { it.id == playlistId && it.isSmartPlaylist }) {
+            if (playlistPreferencesRepository.getPlaylistsOnce().any { it.id == playlistId && !isSongListEditable(it) }) {
                 return@launch
             }
-            playlistPreferencesRepository.addSongsToPlaylist(playlistId, songIdsToAdd)
+            val notOnServer = trackServerEdits(listOf(playlistId)) {
+                playlistPreferencesRepository.addSongsToPlaylist(playlistId, songIdsToAdd)
+            }
+            showSongsNotOnServer(notOnServer)
             if (_uiState.value.currentPlaylistDetails?.id == playlistId) {
                 loadPlaylistDetails(playlistId)
             }
@@ -597,13 +743,19 @@ class PlaylistViewModel @Inject constructor(
         currentPlaylistId: String?
     ) {
         viewModelScope.launch {
-            val smartPlaylistIds = playlistPreferencesRepository.getPlaylistsOnce()
-                .filter { it.isSmartPlaylist }
+            val playlists = playlistPreferencesRepository.getPlaylistsOnce()
+            val lockedPlaylistIds = playlists.filterNot { isSongListEditable(it) }.map { it.id }.toSet()
+            // Read-only server playlists aren't offered, so they'd count as "remove": keep their song.
+            val keptReadOnlyIds = playlists
+                .filter { !it.isSmartPlaylist && !canEditOnServer(it.id) && songId in it.songIds }
                 .map { it.id }
-                .toSet()
-            val editablePlaylistIds = playlistIds.filterNot { it in smartPlaylistIds }
-            val removedFromPlaylists =
-                playlistPreferencesRepository.addOrRemoveSongFromPlaylists(songId, editablePlaylistIds)
+            val editablePlaylistIds = playlistIds.filterNot { it in lockedPlaylistIds } + keptReadOnlyIds
+            var removedFromPlaylists: List<String> = emptyList()
+            val notOnServer = trackServerEdits(null) {
+                removedFromPlaylists =
+                    playlistPreferencesRepository.addOrRemoveSongFromPlaylists(songId, editablePlaylistIds)
+            }
+            showSongsNotOnServer(notOnServer)
             if (currentPlaylistId != null && removedFromPlaylists.contains (currentPlaylistId)) {
                 removeSongFromPlaylist(currentPlaylistId, songId)
             }
@@ -612,23 +764,29 @@ class PlaylistViewModel @Inject constructor(
 
     fun addSongsToPlaylists(songIds: List<String>, playlistIds: List<String>) {
         viewModelScope.launch {
-            val smartPlaylistIds = playlistPreferencesRepository.getPlaylistsOnce()
-                .filter { it.isSmartPlaylist }
+            val lockedPlaylistIds = playlistPreferencesRepository.getPlaylistsOnce()
+                .filterNot { isSongListEditable(it) }
                 .map { it.id }
                 .toSet()
-            playlistIds.filterNot { it in smartPlaylistIds }.forEach { playlistId ->
-                playlistPreferencesRepository.addSongsToPlaylist(playlistId, songIds)
+            val targetIds = playlistIds.filterNot { it in lockedPlaylistIds }
+            val notOnServer = trackServerEdits(targetIds) {
+                targetIds.forEach { playlistId ->
+                    playlistPreferencesRepository.addSongsToPlaylist(playlistId, songIds)
+                }
             }
+            showSongsNotOnServer(notOnServer)
         }
     }
 
     fun removeSongFromPlaylist(playlistId: String, songIdToRemove: String) {
         if (isFolderPlaylistId(playlistId)) return
         viewModelScope.launch {
-            if (playlistPreferencesRepository.getPlaylistsOnce().any { it.id == playlistId && it.isSmartPlaylist }) {
+            if (playlistPreferencesRepository.getPlaylistsOnce().any { it.id == playlistId && !isSongListEditable(it) }) {
                 return@launch
             }
-            playlistPreferencesRepository.removeSongFromPlaylist(playlistId, songIdToRemove)
+            trackServerEdits(listOf(playlistId)) {
+                playlistPreferencesRepository.removeSongFromPlaylist(playlistId, songIdToRemove)
+            }
             if (_uiState.value.currentPlaylistDetails?.id == playlistId) {
                 _uiState.update {
                     it.copy(
@@ -645,7 +803,7 @@ class PlaylistViewModel @Inject constructor(
     fun reorderSongsInPlaylist(playlistId: String, fromIndex: Int, toIndex: Int) {
         if (isFolderPlaylistId(playlistId)) return
         val currentPlaylist = _uiState.value.currentPlaylistDetails ?: return
-        if (currentPlaylist.id != playlistId || currentPlaylist.isSmartPlaylist) return
+        if (currentPlaylist.id != playlistId || !isSongListEditable(currentPlaylist)) return
         viewModelScope.launch {
             val currentSongs = _uiState.value.currentPlaylistSongs.toMutableList()
             if (fromIndex in currentSongs.indices && toIndex in currentSongs.indices) {
@@ -653,10 +811,14 @@ class PlaylistViewModel @Inject constructor(
                 currentSongs.add(toIndex, item)
                 // The repository merges the visible order into the stored one, so songs that
                 // are unavailable right now keep their place instead of being dropped.
-                val fullOrder = playlistPreferencesRepository.reorderSongsInPlaylist(
-                    playlistId,
-                    currentSongs.map { it.id }
-                )
+                var savedOrder: List<String>? = null
+                trackServerEdits(listOf(playlistId)) {
+                    savedOrder = playlistPreferencesRepository.reorderSongsInPlaylist(
+                        playlistId,
+                        currentSongs.map { it.id }
+                    )
+                }
+                val fullOrder = savedOrder
                 if (fullOrder == null) {
                     Timber.tag("PlaylistVM").w("Reorder of playlist $playlistId rejected; reloading it.")
                     if (_uiState.value.currentPlaylistDetails?.id == playlistId) {
@@ -892,11 +1054,13 @@ class PlaylistViewModel @Inject constructor(
      */
     fun deletePlaylistsInBatch(playlistIds: List<String>) {
         viewModelScope.launch {
+            var keptReadOnly = 0
             playlistIds.forEach { playlistId ->
-                if (!isFolderPlaylistId(playlistId)) {
-                    playlistPreferencesRepository.deletePlaylist(playlistId)
+                if (!isFolderPlaylistId(playlistId) && !deletePlaylistHereAndOnServer(playlistId)) {
+                    keptReadOnly++
                 }
             }
+            if (keptReadOnly > 0) showReadOnlyServerPlaylist()
         }
     }
 
@@ -961,55 +1125,59 @@ class PlaylistViewModel @Inject constructor(
                     return@launch
                 }
 
-                val shareFile: File
-                val shareFileName: String
-                val shareMimeType: String
+                val sharePayload = withContext(Dispatchers.IO) {
+                    val file: File
+                    val fileName: String
+                    val mimeType: String
 
-                if (playlistsWithSongs.size == 1) {
-                    val (playlist, songs) = playlistsWithSongs.first()
-                    val m3uContent = m3uManager.generateM3u(playlist, songs)
-                    val sanitizedName = sanitizeFileName(playlist.name)
-                    shareFileName = "$sanitizedName.m3u"
-                    shareFile = File(context.cacheDir, shareFileName)
-                    shareFile.writeText(m3uContent)
-                    shareMimeType = "audio/mpegurl"
-                    Timber.tag("PlaylistViewModel").d("Created M3U file: ${shareFile.absolutePath}, size: ${shareFile.length()} bytes")
-                } else {
-                    val firstPlaylistName = sanitizeFileName(playlistsWithSongs.first().first.name)
-                    val zipFileName = "Playlists_${firstPlaylistName}_and_${playlistsWithSongs.size - 1}_more.zip"
-                    shareFile = File(context.cacheDir, zipFileName)
-                    val outputStream = FileOutputStream(shareFile)
+                    if (playlistsWithSongs.size == 1) {
+                        val (playlist, songs) = playlistsWithSongs.first()
+                        val m3uContent = m3uManager.generateM3u(playlist, songs)
+                        val sanitizedName = sanitizeFileName(playlist.name)
+                        fileName = "$sanitizedName.m3u"
+                        file = File(context.cacheDir, fileName)
+                        file.writeText(m3uContent)
+                        mimeType = "audio/mpegurl"
+                        Timber.tag("PlaylistViewModel").d("Created M3U file: ${file.absolutePath}, size: ${file.length()} bytes")
+                    } else {
+                        val firstPlaylistName = sanitizeFileName(playlistsWithSongs.first().first.name)
+                        val zipFileName = "Playlists_${firstPlaylistName}_and_${playlistsWithSongs.size - 1}_more.zip"
+                        file = File(context.cacheDir, zipFileName)
+                        FileOutputStream(file).use { outputStream ->
+                            java.util.zip.ZipOutputStream(outputStream).use { zipOut ->
+                                val usedNames = mutableSetOf<String>()
+                                playlistsWithSongs.forEach { (playlist, songs) ->
+                                    val m3uContent = m3uManager.generateM3u(playlist, songs)
+                                    val baseName = sanitizeFileName(playlist.name)
+                                    var entryName = "$baseName.m3u"
+                                    var counter = 1
+                                    while (usedNames.contains(entryName)) {
+                                        entryName = "${baseName}_$counter.m3u"
+                                        counter++
+                                    }
+                                    usedNames.add(entryName)
 
-                    java.util.zip.ZipOutputStream(outputStream).use { zipOut ->
-                        val usedNames = mutableSetOf<String>()
-                        playlistsWithSongs.forEach { (playlist, songs) ->
-                            val m3uContent = m3uManager.generateM3u(playlist, songs)
-                            val baseName = sanitizeFileName(playlist.name)
-                            var entryName = "$baseName.m3u"
-                            var counter = 1
-                            while (usedNames.contains(entryName)) {
-                                entryName = "${baseName}_$counter.m3u"
-                                counter++
+                                    val entry = java.util.zip.ZipEntry(entryName)
+                                    zipOut.putNextEntry(entry)
+                                    zipOut.write(m3uContent.toByteArray())
+                                    zipOut.closeEntry()
+                                }
                             }
-                            usedNames.add(entryName)
-
-                            val entry = java.util.zip.ZipEntry(entryName)
-                            zipOut.putNextEntry(entry)
-                            zipOut.write(m3uContent.toByteArray())
-                            zipOut.closeEntry()
                         }
+
+                        fileName = zipFileName
+                        mimeType = "application/zip"
+                        Timber.tag("PlaylistViewModel").d("Created ZIP file: ${file.absolutePath}, size: ${file.length()} bytes")
                     }
 
-                    shareFileName = zipFileName
-                    shareMimeType = "application/zip"
-                    Timber.tag("PlaylistViewModel").d("Created ZIP file: ${shareFile.absolutePath}, size: ${shareFile.length()} bytes")
+                    val contentUri = androidx.core.content.FileProvider.getUriForFile(
+                        context,
+                        "${context.packageName}.provider",
+                        file
+                    )
+                    Triple(fileName, mimeType, contentUri)
                 }
-
-                val uri = androidx.core.content.FileProvider.getUriForFile(
-                    context,
-                    "${context.packageName}.provider",
-                    shareFile
-                )
+                val (shareFileName, shareMimeType, uri) = sharePayload
 
                 val shareIntent = Intent(Intent.ACTION_SEND).apply {
                     type = shareMimeType
@@ -1082,16 +1250,6 @@ class PlaylistViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 Timber.tag("PlaylistViewModel").d("Starting export of ${playlistIds.size} playlists")
-                val musicDir = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_MUSIC)
-                if (!musicDir.exists()) {
-                    musicDir.mkdirs()
-                }
-
-                val exportDir = File(musicDir, "Meloa Music Exports")
-                if (!exportDir.exists()) {
-                    exportDir.mkdirs()
-                }
-
                 val playlistsWithSongs = getPlaylistsWithSongs(playlistIds)
                 if (playlistsWithSongs.isEmpty()) {
                     Timber.tag("PlaylistViewModel").w("No playlists found to export")
@@ -1099,17 +1257,30 @@ class PlaylistViewModel @Inject constructor(
                     return@launch
                 }
 
-                playlistsWithSongs.forEach { (playlist, songs) ->
-                    val m3uContent = m3uManager.generateM3u(playlist, songs)
-                    val baseName = sanitizeFileName(playlist.name)
-                    var file = File(exportDir, "$baseName.m3u")
-                    var counter = 1
-                    while (file.exists()) {
-                        file = File(exportDir, "${baseName}_$counter.m3u")
-                        counter++
+                val exportDir = withContext(Dispatchers.IO) {
+                    val musicDir = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_MUSIC)
+                    if (!musicDir.exists()) {
+                        musicDir.mkdirs()
                     }
-                    file.writeText(m3uContent)
-                    Timber.tag("PlaylistViewModel").d("Exported playlist '${playlist.name}' to ${file.absolutePath}")
+
+                    val targetDir = File(musicDir, "Meloa Music Exports")
+                    if (!targetDir.exists()) {
+                        targetDir.mkdirs()
+                    }
+
+                    playlistsWithSongs.forEach { (playlist, songs) ->
+                        val m3uContent = m3uManager.generateM3u(playlist, songs)
+                        val baseName = sanitizeFileName(playlist.name)
+                        var file = File(targetDir, "$baseName.m3u")
+                        var counter = 1
+                        while (file.exists()) {
+                            file = File(targetDir, "${baseName}_$counter.m3u")
+                            counter++
+                        }
+                        file.writeText(m3uContent)
+                        Timber.tag("PlaylistViewModel").d("Exported playlist '${playlist.name}' to ${file.absolutePath}")
+                    }
+                    targetDir
                 }
 
                 Timber.tag("PlaylistViewModel").d("Successfully exported ${playlistIds.size} playlists to $exportDir")

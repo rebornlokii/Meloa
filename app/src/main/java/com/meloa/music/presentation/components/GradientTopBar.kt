@@ -1,7 +1,6 @@
 package com.meloa.music.presentation.components
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -13,7 +12,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -28,10 +26,13 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults.topAppBarColors
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -39,11 +40,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.meloa.music.BuildConfig
 import com.meloa.music.R
+import com.meloa.music.data.update.UpdateChannel
 import com.meloa.music.ui.theme.RoundedSans
 import com.meloa.music.ui.theme.MeloaMusicStatusBarStyle
 import androidx.compose.ui.res.stringResource
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GenreGradientTopBar(
     title: String,
@@ -96,7 +97,6 @@ fun GenreGradientTopBar(
 }
 
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeGradientTopBar(
     onNavigationIconClick: () -> Unit,
@@ -104,19 +104,23 @@ fun HomeGradientTopBar(
     onBetaClick: () -> Unit,
     onStreamingClick: () -> Unit,
     isScrolled: Boolean = false,
+    // The What's New dialog grows out of the changelog button and fades it while open.
+    onChangelogPositioned: (LayoutCoordinates) -> Unit = {},
+    changelogProgress: () -> Float = { 0f },
 ) {
-    val surfaceContainerHigh = MaterialTheme.colorScheme.surfaceContainerHighest
+    val scrolledColor = MaterialTheme.colorScheme.surfaceContainer
+    val buttonShapes = IconButtonDefaults.shapes()
 
-    MeloaMusicStatusBarStyle(color = surfaceContainerHigh)
+      MeloaMusicStatusBarStyle(color = scrolledColor)
 
-    val animatedAlpha by animateFloatAsState(
+    val scrolledAlpha = animateFloatAsState(
         targetValue = if (isScrolled) 1f else 0f,
-        animationSpec = tween(durationMillis = 300),
+        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
         label = "topbar_alpha_transition"
     )
 
     TopAppBar(
-        modifier = Modifier.background(surfaceContainerHigh.copy(alpha = animatedAlpha)),
+        modifier = Modifier.drawBehind { drawRect(scrolledColor, alpha = scrolledAlpha.value) },
         title = { },
         navigationIcon = {
             Row(
@@ -125,7 +129,7 @@ fun HomeGradientTopBar(
                 modifier = Modifier.padding(start = 12.dp)
             ) {
                 FilledTonalButton(
-                    shape = CircleShape,
+                    shapes = ButtonDefaults.shapes(),
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
                     colors = ButtonDefaults.filledTonalButtonColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -135,8 +139,11 @@ fun HomeGradientTopBar(
                 ) {
                     Text(
                         text = when (BuildConfig.BUILD_TYPE) {
-                            "release" -> stringResource(R.string.topbar_build_stable)
-                            "debug" -> stringResource(R.string.topbar_build_debug)
+                            "release" -> when (UpdateChannel.ofVersionName(BuildConfig.VERSION_NAME)) {
+                                UpdateChannel.ALPHA -> stringResource(R.string.updates_channel_alpha)
+                                UpdateChannel.STABLE -> stringResource(R.string.presentation_batch_g_topbar_build_stable)
+                            }
+                            "debug" -> stringResource(R.string.presentation_batch_g_topbar_build_debug)
                             else -> BuildConfig.BUILD_TYPE.replaceFirstChar { it.uppercase() }
                         },
                         style = MaterialTheme.typography.titleSmall,
@@ -155,7 +162,8 @@ fun HomeGradientTopBar(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                         contentColor = MaterialTheme.colorScheme.onSurface
                     ),
-                    onClick = onStreamingClick
+                    onClick = onStreamingClick,
+                    shapes = buttonShapes
                 ) {
                     Icon(
                           imageVector = Icons.Rounded.Cloud,
@@ -167,7 +175,11 @@ fun HomeGradientTopBar(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                         contentColor = MaterialTheme.colorScheme.onSurface
                     ),
-                    onClick = onMoreOptionsClick
+                    onClick = onMoreOptionsClick,
+                    shapes = buttonShapes,
+                    modifier = Modifier
+                        .onGloballyPositioned(onChangelogPositioned)
+                        .graphicsLayer { alpha = (1f - changelogProgress() / 0.3f).coerceIn(0f, 1f) }
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.round_newspaper_24),
@@ -179,7 +191,8 @@ fun HomeGradientTopBar(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                         contentColor = MaterialTheme.colorScheme.onSurface
                     ),
-                    onClick = onNavigationIconClick
+                    onClick = onNavigationIconClick,
+                    shapes = buttonShapes
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.rounded_settings_24),

@@ -6,8 +6,10 @@ import androidx.lifecycle.viewModelScope
 import com.meloa.music.R
 import com.meloa.music.data.database.JellyfinPlaylistEntity
 import com.meloa.music.data.model.Song
+import com.meloa.music.presentation.jellyfin.jellyfinErrorText
 import com.meloa.music.data.jellyfin.JellyfinRepository
 import com.meloa.music.data.jellyfin.model.JellyfinLibrary
+import com.meloa.music.data.jellyfin.playlist.JellyfinPlaylistWriteBack
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,8 +28,14 @@ import kotlinx.coroutines.flow.map
 @HiltViewModel
 class JellyfinDashboardViewModel @Inject constructor(
     private val repository: JellyfinRepository,
+    private val playlistWriteBack: JellyfinPlaylistWriteBack,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
+
+    /** Server ids of the playlists this account can't edit or delete. */
+    val readOnlyPlaylistIds: StateFlow<Set<String>> = playlistWriteBack.readOnlyPlaylistIds
+        .map { appIds -> appIds.mapTo(HashSet()) { it.removePrefix(JellyfinPlaylistWriteBack.APP_PLAYLIST_PREFIX) } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
 
     val playlists: StateFlow<ImmutableList<JellyfinPlaylistEntity>> = repository.getPlaylists()
         .map { it.toImmutableList() }
@@ -106,18 +114,23 @@ class JellyfinDashboardViewModel @Inject constructor(
     fun syncAllPlaylistsAndSongs() {
         viewModelScope.launch {
             _isSyncing.value = true
-            _syncMessage.value = "Syncing all playlists and songs..."
+            _syncMessage.value = context.getString(R.string.jellyfin_sync_all_running)
             val result = repository.syncAllPlaylistsAndSongs()
             result.fold(
                 onSuccess = { summary ->
                     _librarySelectionNeedsSync.value = false
                     _syncMessage.value = if (summary.failedPlaylistCount == 0) {
-                        "Synced ${summary.playlistCount} playlists, ${summary.syncedSongCount} songs"
+                        context.getString(R.string.jellyfin_sync_all_done, summary.playlistCount, summary.syncedSongCount)
                     } else {
-                        "Synced ${summary.playlistCount} playlists, ${summary.syncedSongCount} songs (${summary.failedPlaylistCount} failed)"
+                        context.getString(
+                            R.string.jellyfin_sync_all_partly_done,
+                            summary.playlistCount,
+                            summary.syncedSongCount,
+                            summary.failedPlaylistCount
+                        )
                     }
                 },
-                onFailure = { _syncMessage.value = "Sync failed: ${it.message}" }
+                onFailure = { _syncMessage.value = syncFailedMessage(it) }
             )
             _isSyncing.value = false
         }
@@ -126,11 +139,11 @@ class JellyfinDashboardViewModel @Inject constructor(
     fun syncPlaylists() {
         viewModelScope.launch {
             _isSyncing.value = true
-            _syncMessage.value = "Syncing playlists..."
+            _syncMessage.value = context.getString(R.string.jellyfin_sync_playlists_running)
             val result = repository.syncPlaylists()
             result.fold(
-                onSuccess = { _syncMessage.value = "Synced ${it.size} playlists" },
-                onFailure = { _syncMessage.value = "Sync failed: ${it.message}" }
+                onSuccess = { _syncMessage.value = context.getString(R.string.synced_playlists_count, it.size) },
+                onFailure = { _syncMessage.value = syncFailedMessage(it) }
             )
             _isSyncing.value = false
         }
@@ -139,7 +152,7 @@ class JellyfinDashboardViewModel @Inject constructor(
     fun syncPlaylistSongs(playlistId: String) {
         viewModelScope.launch {
             _isSyncing.value = true
-            _syncMessage.value = "Syncing songs..."
+            _syncMessage.value = context.getString(R.string.jellyfin_sync_songs_running)
             val result = repository.syncPlaylistSongs(playlistId)
             result.fold(
                 onSuccess = { count ->
@@ -148,13 +161,18 @@ class JellyfinDashboardViewModel @Inject constructor(
                     } catch (e: Exception) {
                         Timber.e(e, "Failed to sync unified library after playlist sync")
                     }
-                    _syncMessage.value = "Synced $count songs"
+                    _syncMessage.value = context.getString(R.string.synced_songs_count, count)
                 },
-                onFailure = { _syncMessage.value = "Sync failed: ${it.message}" }
+                onFailure = { _syncMessage.value = syncFailedMessage(it) }
             )
             _isSyncing.value = false
         }
     }
+
+    private fun syncFailedMessage(error: Throwable): String = context.getString(
+        R.string.jellyfin_sync_failed,
+        jellyfinErrorText(error, signingIn = false).resolve(context)
+    )
 
     fun loadPlaylistSongs(playlistId: String) {
         viewModelScope.launch {

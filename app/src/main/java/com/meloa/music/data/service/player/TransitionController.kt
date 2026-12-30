@@ -3,6 +3,7 @@ package com.meloa.music.data.service.player
 import androidx.annotation.OptIn
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
 import androidx.media3.common.util.UnstableApi
@@ -47,6 +48,18 @@ private data class TransitionSettingsSnapshot(
 )
 
 /**
+ * Whether a crossfade dropped by a queue edit can still be prepared again before the song ends:
+ * scheduling waits a moment and the next song then loads from scratch. An unknown duration
+ * leaves the time.
+ */
+internal fun hasTimeToRescheduleTransition(durationMs: Long, positionMs: Long, speed: Float): Boolean {
+    if (durationMs == C.TIME_UNSET || durationMs <= 0L) return true
+    return (durationMs - positionMs) / speed.coerceAtLeast(0.1f) >= MIN_RESCHEDULE_TIME_MS
+}
+
+private const val MIN_RESCHEDULE_TIME_MS = 2_000L
+
+/**
  * Orchestrates song transitions by observing the player state and
  * commanding the DualPlayerEngine.
  */
@@ -80,7 +93,17 @@ class TransitionController @Inject constructor(
 
         /** Listening to a pair's ends should take a second or two; past this the tempo-only mix is used. */
         const val ANALYSIS_TIMEOUT_MS = 6_000L
+
+        const val PREPARE_NEXT_LEAD_TIME_MS = 12_000L
+        const val FINAL_WAKE_MARGIN_MS = 150L
     }
+
+    /** Player and song [transitionSchedulerJob] was started for. */
+    private var scheduledPlayer: Player? = null
+    private var scheduledMediaId: String? = null
+
+    /** Counts schedules, so a cancelled one cannot release the pause its successor relies on. */
+    private var scheduleGeneration = 0L
 
     private val swapListener: (Player) -> Unit = { newPlayer ->
         Timber.tag("TransitionDebug").d("Controller detected player swap. Moving listener.")
@@ -126,10 +149,41 @@ class TransitionController @Inject constructor(
             }
 
             override fun onIsPlayingChanged(isPlaying: Boolean) {
+                if (!isPlaying) {
+                    if (!engine.isTransitionRunning()) {
+                        transitionSchedulerJob?.cancel()
+                        // Also ends the hold of a song that reached its end before the crossfade
+                        // could start; the job may not have got far enough to release it.
+                        engine.setPauseAtEndOfMediaItems(shouldPause = false)
+                    }
+                    return
+                }
                 val job = transitionSchedulerJob
-                if (isPlaying && (job == null || job.isCompleted || needsDurationReschedule)) {
+                if (job == null || !job.isActive || needsDurationReschedule ||
+                    scheduledPlayer !== engine.masterPlayer
+                ) {
                     needsDurationReschedule = false
                     Timber.tag("TransitionDebug").d("Playback resumed. Checking if transition needs scheduling.")
+                    engine.masterPlayer.currentMediaItem?.let { scheduleTransitionFor(it) }
+                }
+            }
+
+            override fun onPositionDiscontinuity(
+                oldPosition: Player.PositionInfo,
+                newPosition: Player.PositionInfo,
+                reason: Int
+            ) {
+                if ((reason == Player.DISCONTINUITY_REASON_SEEK ||
+                        reason == Player.DISCONTINUITY_REASON_SEEK_ADJUSTMENT) &&
+                    !engine.isTransitionRunning() &&
+                    engine.masterPlayer.isPlaying
+                ) {
+                    engine.masterPlayer.currentMediaItem?.let { scheduleTransitionFor(it) }
+                }
+            }
+
+            override fun onPlaybackParametersChanged(playbackParameters: PlaybackParameters) {
+                if (!engine.isTransitionRunning() && engine.masterPlayer.isPlaying) {
                     engine.masterPlayer.currentMediaItem?.let { scheduleTransitionFor(it) }
                 }
             }
@@ -150,9 +204,23 @@ class TransitionController @Inject constructor(
                 if (reason == Player.TIMELINE_CHANGE_REASON_PLAYLIST_CHANGED) {
                     Timber.tag("TransitionDebug").d("Timeline changed (reason=%d). Cancelling pending transition.", reason)
                     transitionSchedulerJob?.cancel()
-                    engine.cancelNext()
 
-                    engine.masterPlayer.currentMediaItem?.let { scheduleTransitionFor(it) }
+                    val player = engine.masterPlayer
+                    val currentItem = player.currentMediaItem
+                    val sameSong = currentItem != null &&
+                        scheduledPlayer === player &&
+                        scheduledMediaId == currentItem.mediaId
+                    val hasTime = hasTimeToRescheduleTransition(
+                        durationMs = player.duration,
+                        positionMs = player.currentPosition,
+                        speed = player.playbackParameters.speed
+                    )
+                    engine.cancelNext(keepPauseAtEnd = sameSong && hasTime)
+                    if (sameSong && !hasTime) {
+                        Timber.tag("TransitionDebug").d("Too close to the end to crossfade after the queue edit.")
+                        return
+                    }
+                    currentItem?.let { scheduleTransitionFor(it, keepPauseAtEnd = sameSong) }
                 } else if (needsDurationReschedule) {
                     val duration = engine.masterPlayer.duration
                     if (duration != C.TIME_UNSET && duration > 0) {
@@ -175,13 +243,12 @@ class TransitionController @Inject constructor(
         currentObservedPlayer?.addListener(transitionListener!!)
         engine.addPlayerSwapListener(swapListener)
 
-        // A sleep timer that stops at the end of the track must not crossfade into the next
-        // one; once it clears, the current track gets its transition back. A crossfade that
-        // is already running is left alone: the swap reschedules for the incoming track.
+        // A sleep timer that stops at the end of the track, or an A-B loop, must not crossfade
+        // into the next one; once it clears, the current track gets its transition back. A
+        // crossfade that is already running is left alone: the swap reschedules for the
+        // incoming track.
         scope.launch {
-            engine.sleepTimerHold
-                .map { it.suppressCrossfade }
-                .distinctUntilChanged()
+            engine.crossfadeSuppressionChanges
                 .drop(1)
                 .collect {
                     if (engine.isTransitionRunning()) return@collect
@@ -204,7 +271,8 @@ class TransitionController @Inject constructor(
         }
     }
 
-    private fun scheduleTransitionFor(currentMediaItem: MediaItem) {
+    /** [keepPauseAtEnd]: see [DualPlayerEngine.cancelNext]. */
+    private fun scheduleTransitionFor(currentMediaItem: MediaItem, keepPauseAtEnd: Boolean = false) {
         transitionSchedulerJob?.cancel()
         incomingMixJob?.cancel()
         // Mixes announced for other songs are done with. The entry for this song stays: it was
@@ -212,12 +280,16 @@ class TransitionController @Inject constructor(
         // length (the schedule below replaces it with the final values).
         mixPlaybackState.retainOnly(currentMediaItem.mediaId)
         needsDurationReschedule = false
-        engine.setPauseAtEndOfMediaItems(shouldPause = false)
+        scheduledPlayer = engine.masterPlayer
+        scheduledMediaId = currentMediaItem.mediaId
+        scheduleGeneration += 1
+        val generation = scheduleGeneration
+        if (!keepPauseAtEnd) engine.setPauseAtEndOfMediaItems(shouldPause = false)
         // Lanes belong to one song's mix; the schedule below sets this song's own.
         if (!engine.isTransitionRunning()) engine.setOutgoingMixDsp(null)
 
-        if (engine.sleepTimerHold.value.suppressCrossfade) {
-            Timber.tag("TransitionDebug").d("Sleep timer holds playback at track end. No transition.")
+        if (engine.isCrossfadeSuppressed()) {
+            Timber.tag("TransitionDebug").d("Sleep timer or A-B loop holds the track. No transition.")
             // The song now plays to its real end: no mix point for its seek bar to stop at.
             mixPlaybackState.clear()
             if (!engine.isTransitionRunning()) engine.cancelNext()
@@ -233,6 +305,14 @@ class TransitionController @Inject constructor(
             delay(1500)
 
             val player = engine.masterPlayer
+            if (player.currentMediaItem?.mediaId != currentMediaItem.mediaId) {
+                Timber.tag("TransitionDebug").d(
+                    "Track changed while waiting to schedule transition (%s -> %s). Skipping.",
+                    currentMediaItem.mediaId,
+                    player.currentMediaItem?.mediaId,
+                )
+                return@launch
+            }
             val repeatMode = player.repeatMode
             val transitionTarget = engine.getNextTransitionTarget(currentMediaItem, repeatMode)
 
@@ -342,16 +422,13 @@ class TransitionController @Inject constructor(
                 }
 
                 // Smart crossfade: tag-embedded tempo for both sides of the transition
-                // (cached in-memory after the first read â€” never decodes audio).
+                // (cached in-memory after the first read — never decodes audio).
                 // A user-authored per-pair rule (PLAYLIST_SPECIFIC) is explicit intent and
                 // is never overridden by the automatic tempo logic.
                 val smartApplies = snapshot.isSmartEnabled &&
                     resolution.source != TransitionSource.PLAYLIST_SPECIFIC
                 val outgoingBpm = if (smartApplies) trackBpmRepository.bpmFor(currentMediaItem) else null
                 val incomingBpm = if (smartApplies) trackBpmRepository.bpmFor(nextMediaItem) else null
-
-                Timber.tag("TransitionDebug").d("Preparing next track for overlap: %s", nextMediaItem.mediaId)
-                engine.prepareNext(transitionTarget)
 
                 var duration = player.duration
                 var durationWaitAttempts = 0
@@ -400,6 +477,7 @@ class TransitionController @Inject constructor(
                     .coerceAtMost(maxFadeDuration)
 
                 val transitionPoint = smartPlan?.transitionPointMs ?: (duration - effectiveDuration)
+                val preparePoint = (transitionPoint - PREPARE_NEXT_LEAD_TIME_MS).coerceAtLeast(0L)
 
                 Timber.tag("TransitionDebug").d(
                     "Scheduled %s at %d ms (SongDur: %d). Fade duration: %d ms (smart=%s)",
@@ -410,47 +488,94 @@ class TransitionController @Inject constructor(
                 engine.setPauseAtEndOfMediaItems(shouldPause = true)
                 Timber.tag("TransitionDebug").d("Enabled pauseAtEndOfMediaItems to prevent auto-skip.")
 
-                if (transitionPoint <= player.currentPosition) {
-                    val remaining = (duration - player.currentPosition).coerceAtLeast(0L)
-                    if (remaining > 0L) {
-                        val adjustedDuration = remaining.coerceAtMost(effectiveDuration)
-                        Timber.tag("TransitionDebug").w("Already past transition point! Triggering immediately.")
-                        engine.performTransition(effectiveSettings.copy(durationMs = adjustedDuration.toInt()))
-                    } else {
-                        Timber.tag("TransitionDebug").w("Too close to end (%d ms left). Skipping to avoid glitch.", remaining)
-                        engine.cancelNext()
+                var transitionFired = false
+                try {
+                    if (transitionPoint <= player.currentPosition) {
+                        val remaining = (duration - player.currentPosition).coerceAtLeast(0L)
+                        if (remaining > 0L && player.currentMediaItem?.mediaId == currentMediaItem.mediaId) {
+                            Timber.tag("TransitionDebug").d("Preparing next track for immediate overlap: %s", nextMediaItem.mediaId)
+                            engine.prepareNext(transitionTarget)
+                            val adjustedDuration = remaining.coerceAtMost(effectiveDuration)
+                            Timber.tag("TransitionDebug").w("Already past transition point! Triggering immediately.")
+                            transitionFired = true
+                            engine.performTransition(effectiveSettings.copy(durationMs = adjustedDuration.toInt()))
+                        } else {
+                            Timber.tag("TransitionDebug").w("Too close to end (%d ms left). Skipping to avoid glitch.", remaining)
+                            engine.cancelNext()
+                        }
+                        return@collectLatest
+                    }
+
+                    // Wait until shortly before the transition point before spinning up the auxiliary
+                    // player so audio offload can stay asleep during the track body.
+                    var nextPrepared = false
+                    if (player.currentPosition >= preparePoint) {
+                        Timber.tag("TransitionDebug").d("Preparing next track for overlap: %s", nextMediaItem.mediaId)
+                        engine.prepareNext(transitionTarget)
+                        nextPrepared = true
+                    }
+
+                    while (isActive) {
+                        if (!player.isPlaying) {
+                            // onIsPlayingChanged(true) will reschedule once playback resumes.
+                            return@collectLatest
+                        }
+                        if (player.currentMediaItem?.mediaId != currentMediaItem.mediaId) {
+                            return@collectLatest
+                        }
+                        val currentPos = player.currentPosition
+                        if (currentPos >= transitionPoint) break
+
+                        val speed = player.playbackParameters.speed.coerceAtLeast(0.1f)
+                        if (!nextPrepared) {
+                            val untilPrepare = preparePoint - currentPos
+                            if (untilPrepare <= 0L) {
+                                Timber.tag("TransitionDebug").d("Preparing next track for overlap: %s", nextMediaItem.mediaId)
+                                engine.prepareNext(transitionTarget)
+                                nextPrepared = true
+                                continue
+                            }
+                            val wallDelayMs = (untilPrepare / speed).toLong().coerceAtLeast(50L)
+                            delay(wallDelayMs)
+                            continue
+                        }
+
+                        val mediaRemaining = transitionPoint - currentPos
+                        val wallRemaining = (mediaRemaining / speed).toLong()
+                        val sleepMs = if (wallRemaining > FINAL_WAKE_MARGIN_MS) {
+                            wallRemaining - FINAL_WAKE_MARGIN_MS
+                        } else {
+                            wallRemaining.coerceAtLeast(16L)
+                        }
+                        delay(sleepMs)
+                    }
+
+                    if (isActive &&
+                        player.isPlaying &&
+                        player.currentMediaItem?.mediaId == currentMediaItem.mediaId
+                    ) {
+                        if (!nextPrepared) {
+                            Timber.tag("TransitionDebug").d("Preparing next track for overlap: %s", nextMediaItem.mediaId)
+                            engine.prepareNext(transitionTarget)
+                        }
+                        val remaining = (duration - player.currentPosition).coerceAtLeast(0L)
+                        if (remaining > 0L) {
+                            val adjustedDuration = remaining.coerceAtMost(effectiveDuration)
+                            Timber.tag("TransitionDebug").d("FIRING TRANSITION NOW!")
+                            transitionFired = true
+                            engine.performTransition(effectiveSettings.copy(durationMs = adjustedDuration.toInt()))
+                        } else {
+                            Timber.tag("TransitionDebug").w("Too close to end (%d ms left). Skipping to avoid glitch.", remaining)
+                            engine.cancelNext()
+                        }
+                    }
+                } finally {
+                    // Always release pauseAtEndOfMediaItems unless a transition actually took
+                    // ownership of the outgoing player. Without this, cancelling on pause,
+                    // buffering, or settings change left ExoPlayer stuck paused at track end.
+                    if (!transitionFired && !engine.isTransitionRunning() && generation == scheduleGeneration) {
                         engine.setPauseAtEndOfMediaItems(shouldPause = false)
                     }
-                    return@collectLatest
-                }
-
-                while (player.currentPosition < transitionPoint && isActive) {
-                    val remaining = transitionPoint - player.currentPosition
-                    val sleep = when {
-                        remaining > 5000 -> 1000L
-                        remaining > 1000 -> 250L
-                        else -> 50L
-                    }.coerceAtMost(remaining).coerceAtLeast(1L)
-                    if (remaining < 2000 && remaining % 500 < 50) {
-                        Timber.tag("TransitionDebug").v("Countdown: %d ms to transition", remaining)
-                    }
-                    delay(sleep)
-                }
-
-                if (isActive) {
-                    val remaining = (duration - player.currentPosition).coerceAtLeast(0L)
-                    if (remaining > 0L) {
-                        val adjustedDuration = remaining.coerceAtMost(effectiveDuration)
-                        Timber.tag("TransitionDebug").d("FIRING TRANSITION NOW!")
-                        engine.performTransition(effectiveSettings.copy(durationMs = adjustedDuration.toInt()))
-                    } else {
-                        Timber.tag("TransitionDebug").w("Too close to end (%d ms left). Skipping to avoid glitch.", remaining)
-                        engine.cancelNext()
-                        engine.setPauseAtEndOfMediaItems(shouldPause = false)
-                    }
-                } else {
-                    Timber.tag("TransitionDebug").d("Job cancelled before firing.")
-                    engine.setPauseAtEndOfMediaItems(shouldPause = false)
                 }
             }
         }
@@ -777,6 +902,7 @@ class TransitionController @Inject constructor(
         transitionListener?.let { currentObservedPlayer?.removeListener(it) }
         transitionListener = null
         currentObservedPlayer = null
+        scheduledPlayer = null
         scope.cancel()
     }
 }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <plurals name="cloud_download_selected_started">
+        <item quantity="other">Đang chuẩn bị %1$d bài hát đám mây để phát ngoại tuyến</item>
+    </plurals>
+</resources>

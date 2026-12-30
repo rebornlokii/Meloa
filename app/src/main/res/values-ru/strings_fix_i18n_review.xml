@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <plurals name="cloud_download_selected_started">
+        <item quantity="one">Готовим %1$d трек из облака к прослушиванию офлайн</item>
+        <item quantity="few">Готовим %1$d трека из облака к прослушиванию офлайн</item>
+        <item quantity="many">Готовим %1$d треков из облака к прослушиванию офлайн</item>
+        <item quantity="other">Готовим %1$d трека из облака к прослушиванию офлайн</item>
+    </plurals>
+</resources>

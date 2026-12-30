@@ -28,7 +28,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Dns
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Person
@@ -37,9 +36,7 @@ import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.Icon
@@ -65,6 +62,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
@@ -82,6 +80,7 @@ import com.meloa.music.R
 import com.meloa.music.data.jellyfin.model.JellyfinCredentials
 import com.meloa.music.presentation.components.CloudLibraryPickerItem
 import com.meloa.music.presentation.components.CloudLibraryPickerSheet
+import com.meloa.music.presentation.components.ExpressiveBackButton
 import com.meloa.music.ui.theme.RoundedSans
 import com.meloa.music.ui.theme.MeloaMusicTheme
 import com.meloa.music.data.preferences.InterfaceAppearance
@@ -112,7 +111,7 @@ class JellyfinLoginActivity : ComponentActivity() {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun JellyfinLoginScreen(
     viewModel: JellyfinLoginViewModel = hiltViewModel(),
@@ -164,7 +163,7 @@ fun JellyfinLoginScreen(
                 onClose()
             }
             is JellyfinLoginState.Error -> {
-                snackbarHostState.showSnackbar(state.message)
+                snackbarHostState.showSnackbar(state.message.resolve(context))
                 viewModel.clearError()
             }
             else -> Unit
@@ -207,36 +206,33 @@ fun JellyfinLoginScreen(
         }
     }
 
+    val scrollState = rememberScrollState()
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(scrollState)
+
     Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = {
                     Text(
                         text = stringResource(R.string.auth_jellyfin_title),
-                        fontFamily = RoundedSans,
-                        fontWeight = FontWeight.SemiBold
+                        style = MaterialTheme.typography.titleLargeEmphasized
                     )
                 },
                 navigationIcon = {
-                    FilledIconButton(
-                        modifier = Modifier.padding(start = 6.dp),
+                    // Leaving is blocked while the login request runs.
+                    ExpressiveBackButton(
                         onClick = onClose,
                         enabled = !isLoading,
-                        colors = IconButtonDefaults.filledIconButtonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-                            contentColor = MaterialTheme.colorScheme.onSurface
-                        )
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = stringResource(R.string.auth_cd_back)
-                        )
-                    }
+                        modifier = Modifier.padding(start = 8.dp)
+                    )
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
-                )
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer
+                ),
+                scrollBehavior = scrollBehavior
             )
         }
     ) { paddingValues ->
@@ -245,7 +241,7 @@ fun JellyfinLoginScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
                 .imePadding()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scrollState)
                 .padding(horizontal = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -405,6 +401,7 @@ fun JellyfinLoginScreen(
                         trailingContent = {
                             IconButton(
                                 onClick = { passwordVisible = !passwordVisible },
+                                shapes = IconButtonDefaults.shapes(),
                                 enabled = !isLoading
                             ) {
                                 Icon(

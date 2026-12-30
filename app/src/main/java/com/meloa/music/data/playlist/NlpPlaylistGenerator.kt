@@ -7,9 +7,12 @@ import com.meloa.music.data.model.Song
 import com.meloa.music.data.playlist.nlp.ConceptTable
 import com.meloa.music.data.playlist.nlp.LibraryIndex
 import com.meloa.music.data.playlist.nlp.MixContext
+import com.meloa.music.data.playlist.nlp.MixReason
+import com.meloa.music.data.playlist.nlp.MixReasons
 import com.meloa.music.data.playlist.nlp.NlpLexicon
 import com.meloa.music.data.playlist.nlp.NlpText
 import com.meloa.music.data.playlist.nlp.PlaylistIntentEngine
+import com.meloa.music.data.playlist.nlp.RadioMixRanker
 import com.meloa.music.data.preferences.MixPreferences
 import com.meloa.music.data.preferences.PlaylistPreferencesRepository
 import com.meloa.music.data.repository.MusicRepository
@@ -68,19 +71,27 @@ class NlpPlaylistGenerator @Inject constructor(
     private val bpmMutex = Mutex()
     @Volatile private var cachedBpm: Pair<Long, Map<String, Float>>? = null
 
+    /** A generated mix: its songs in ranked order and why each was picked, by song id. */
+    data class GeneratedMix(val songs: List<Song>, val reasons: Map<String, List<MixReason>>) {
+        companion object {
+            val EMPTY = GeneratedMix(emptyList(), emptyMap())
+        }
+    }
+
     /**
-     * Generates a mix for [description], returning the matched songs in ranked order, and records
-     * it in the freshness memory so the next mix avoids repeating it. Heavy work (indexing,
-     * scoring, tag reads) runs off the main thread.
+     * Generates a mix for [description], returning the matched songs in ranked order with the
+     * reasons for each, and records it in the freshness memory so the next mix avoids repeating
+     * it. Heavy work (indexing, scoring, tag reads) runs off the main thread.
      */
     suspend fun generate(
         description: String,
         minLength: Int = DEFAULT_MIN_LENGTH,
         maxLength: Int = DEFAULT_MAX_LENGTH,
-    ): List<Song> = withContext(Dispatchers.Default) {
+    ): GeneratedMix = withContext(Dispatchers.Default) {
         generationMutex.withLock {
-            val songs = musicRepository.getAllSongsOnce()
-            if (songs.isEmpty()) return@withLock emptyList()
+            // Excluded songs and albums never enter a mix.
+            val songs = mixPreferences.mixExclusions().filter(musicRepository.getAllSongsOnce())
+            if (songs.isEmpty()) return@withLock GeneratedMix.EMPTY
 
             val index = getOrBuildIndex(songs)
             val engagements = loadEngagements()
@@ -135,8 +146,57 @@ class NlpPlaylistGenerator @Inject constructor(
             }
 
             val songsById = songs.associateBy { it.id }
-            resultIds.mapNotNull { songsById[it] }
+            val indexedById = index.songs.associateBy { it.song.id }
+            val similarArtistName = parsed.similarToArtist?.let { seed ->
+                index.songs.firstOrNull { it.normalizedArtist == seed }?.song?.primaryArtist?.name
+            }
+            val recentlyAddedIds = index.songs.asSequence()
+                .sortedByDescending { it.song.dateAdded }
+                .take(RECENTLY_ADDED_POOL)
+                .mapTo(HashSet()) { it.song.id }
+            val picked = ArrayList<Song>(resultIds.size)
+            val reasons = HashMap<String, List<MixReason>>(resultIds.size)
+            for (id in resultIds) {
+                val song = songsById[id] ?: continue
+                val indexed = indexedById[id] ?: continue
+                picked += song
+                reasons[id] = MixReasons.forSmartMix(
+                    indexed = indexed,
+                    parsed = parsed,
+                    playCount = engagements[id]?.playCount ?: 0,
+                    bpm = bpmBySongId[id],
+                    similarArtistName = similarArtistName,
+                    recentlyAddedIds = recentlyAddedIds,
+                )
+            }
+            GeneratedMix(picked, reasons)
         }
+    }
+
+    /**
+     * Up to [count] songs of [songs] that carry on from [seedIds], best first, for Keep playing
+     * and Start radio. [songs] is the library as [MusicRepository.getAllSongsOnce] returns it, so
+     * the index cached for mixes is reused. Records nothing in the mix freshness memory and reads
+     * no tags: tagged tempo is used only when a mix already read it for this library.
+     */
+    suspend fun similarSongs(
+        songs: List<Song>,
+        seedIds: Collection<String>,
+        engagements: Map<String, DailyMixManager.SongEngagementStats>,
+        count: Int,
+        isEligible: (Song) -> Boolean,
+    ): List<Song> = withContext(Dispatchers.Default) {
+        if (songs.isEmpty() || seedIds.isEmpty() || count <= 0) return@withContext emptyList()
+        val index = getOrBuildIndex(songs)
+        val bpm = cachedBpm?.takeIf { (signature, _) -> signature == fileSignatureOf(songs) }?.second.orEmpty()
+        val ids = RadioMixRanker.rank(index, seedIds, isEligible, engagements, count, Random.Default, bpm)
+        if (ids.isEmpty()) return@withContext emptyList()
+        val wanted = ids.toHashSet()
+        val byId = HashMap<String, Song>(ids.size)
+        for (indexed in index.songs) {
+            if (indexed.song.id in wanted) byId[indexed.song.id] = indexed.song
+        }
+        ids.mapNotNull(byId::get)
     }
 
     /** Forgets the freshness memory and recent requests, persisted and in this process. */
@@ -148,7 +208,8 @@ class NlpPlaylistGenerator @Inject constructor(
     /**
      * A side-effect-free check of which requests would produce a mix, for the composer's
      * suggestions. It records nothing and reads no tag BPM: tempo only adds information, so a
-     * request that matches without it still matches with it.
+     * request that matches without it still matches with it. [songs] must already be filtered
+     * by the mix exclusions, as [generate] filters the library, so both share one index.
      */
     suspend fun createMixProbe(songs: List<Song>): MixProbe = withContext(Dispatchers.Default) {
         val index = if (songs.isEmpty()) null else getOrBuildIndex(songs)
@@ -302,6 +363,7 @@ class NlpPlaylistGenerator @Inject constructor(
         const val DEFAULT_MIN_LENGTH = 10
         const val DEFAULT_MAX_LENGTH = 20
         private const val BPM_READ_PARALLELISM = 8
+        private const val RECENTLY_ADDED_POOL = 50
         private const val MAX_SESSION_MIXES = 3
         private const val MAX_EXPOSURE_PER_PLAYLIST = 200
         private const val FRESHNESS_WINDOW_MS = 7L * 24 * 60 * 60 * 1000

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <plurals name="cloud_download_selected_started">
+        <item quantity="other">Menyiapkan %1$d lagu cloud untuk diputar offline</item>
+    </plurals>
+</resources>

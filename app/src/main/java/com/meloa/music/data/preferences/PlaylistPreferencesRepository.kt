@@ -22,7 +22,8 @@ import javax.inject.Singleton
 class PlaylistPreferencesRepository @Inject constructor(
     private val localPlaylistDao: LocalPlaylistDao,
     private val userPreferencesRepository: UserPreferencesRepository,
-    private val transitionDao: TransitionDao
+    private val transitionDao: TransitionDao,
+    private val equalizerPreferencesRepository: EqualizerPreferencesRepository
 ) {
     private val migrationMutex = Mutex()
     @Volatile
@@ -41,6 +42,7 @@ class PlaylistPreferencesRepository @Inject constructor(
     val playlistSongOrderModesFlow: Flow<Map<String, String>> =
         userPreferencesRepository.playlistSongOrderModesFlow
     val playlistsSortOptionFlow: Flow<String> = userPreferencesRepository.playlistsSortOptionFlow
+    val playlistSearchEnabledFlow: Flow<Boolean> = userPreferencesRepository.playlistSearchEnabledFlow
 
     /** Ids of the playlists that are DJ-style mixes; backed up with the playlists themselves. */
     val mixEnabledPlaylistIdsFlow: Flow<Set<String>> = userPreferencesRepository.mixEnabledPlaylistIdsFlow
@@ -89,15 +91,24 @@ class PlaylistPreferencesRepository @Inject constructor(
 
     suspend fun deletePlaylist(playlistId: String) {
         ensureMigratedIfNeeded()
-        localPlaylistDao.deletePlaylist(playlistId)
+        localPlaylistDao.deletePlaylistWithSongs(playlistId)
         transitionDao.deleteRulesForPlaylist(playlistId)
         clearPlaylistSongOrderMode(playlistId)
+        equalizerPreferencesRepository.setPlaylistEqPreset(playlistId, null)
         userPreferencesRepository.setPlaylistMixEnabled(playlistId, false)
+    }
+
+    private suspend fun getPlaylistWithSongsOnce(playlistId: String): Playlist? {
+        val row = localPlaylistDao.getPlaylistWithSongsById(playlistId)
+            ?: return null
+        return row.playlist.toPlaylist(
+            songIds = row.songs.sortedBy { it.sortOrder }.map { it.songId }
+        )
     }
 
     suspend fun renamePlaylist(playlistId: String, newName: String) {
         ensureMigratedIfNeeded()
-        val existing = userPlaylistsFlow.first().find { it.id == playlistId } ?: return
+        val existing = getPlaylistWithSongsOnce(playlistId) ?: return
         val updated = existing.copy(
             name = newName,
             lastModified = System.currentTimeMillis()
@@ -133,7 +144,7 @@ class PlaylistPreferencesRepository @Inject constructor(
 
     suspend fun addSongsToPlaylist(playlistId: String, songIdsToAdd: List<String>) {
         ensureMigratedIfNeeded()
-        val existing = userPlaylistsFlow.first().find { it.id == playlistId } ?: return
+        val existing = getPlaylistWithSongsOnce(playlistId) ?: return
         if (existing.isSmartPlaylist) return
         val merged = (existing.songIds + songIdsToAdd).distinct()
         updatePlaylist(existing.copy(songIds = merged))
@@ -141,19 +152,20 @@ class PlaylistPreferencesRepository @Inject constructor(
 
     suspend fun addOrRemoveSongFromPlaylists(songId: String, playlistIds: List<String>): MutableList<String> {
         ensureMigratedIfNeeded()
+        val targetIds = playlistIds.toHashSet()
         val currentPlaylists = userPlaylistsFlow.first()
         val removedPlaylistIds = mutableListOf<String>()
 
         currentPlaylists.forEach { playlist ->
             if (playlist.isSmartPlaylist) return@forEach
-            val shouldContain = playlist.id in playlistIds
+            val shouldContain = playlist.id in targetIds
             val hasSong = songId in playlist.songIds
             when {
                 shouldContain && !hasSong -> {
-                    addSongsToPlaylist(playlist.id, listOf(songId))
+                    updatePlaylist(playlist.copy(songIds = (playlist.songIds + songId).distinct()))
                 }
                 !shouldContain && hasSong -> {
-                    removeSongFromPlaylist(playlist.id, songId)
+                    updatePlaylist(playlist.copy(songIds = playlist.songIds.filterNot { it == songId }))
                     removedPlaylistIds.add(playlist.id)
                 }
             }
@@ -163,7 +175,7 @@ class PlaylistPreferencesRepository @Inject constructor(
 
     suspend fun removeSongFromPlaylist(playlistId: String, songIdToRemove: String) {
         ensureMigratedIfNeeded()
-        val existing = userPlaylistsFlow.first().find { it.id == playlistId } ?: return
+        val existing = getPlaylistWithSongsOnce(playlistId) ?: return
         if (existing.isSmartPlaylist) return
         updatePlaylist(existing.copy(songIds = existing.songIds.filterNot { it == songIdToRemove }))
     }
@@ -177,7 +189,7 @@ class PlaylistPreferencesRepository @Inject constructor(
      */
     suspend fun reorderSongsInPlaylist(playlistId: String, newSongOrderIds: List<String>): List<String>? {
         ensureMigratedIfNeeded()
-        val existing = userPlaylistsFlow.first().find { it.id == playlistId } ?: return null
+        val existing = getPlaylistWithSongsOnce(playlistId) ?: return null
         if (existing.isSmartPlaylist) return null
         val merged = mergeVisiblePlaylistOrder(existing.songIds, newSongOrderIds) ?: return null
         if (merged != existing.songIds) {
@@ -197,6 +209,9 @@ class PlaylistPreferencesRepository @Inject constructor(
 
     suspend fun setPlaylistsSortOption(optionKey: String) =
         userPreferencesRepository.setPlaylistsSortOption(optionKey)
+
+    suspend fun setPlaylistSearchEnabled(enabled: Boolean) =
+        userPreferencesRepository.setPlaylistSearchEnabled(enabled)
 
     suspend fun getPlaylistsOnce(): List<Playlist> {
         ensureMigratedIfNeeded()

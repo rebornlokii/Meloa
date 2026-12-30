@@ -15,7 +15,9 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -52,10 +54,14 @@ import com.meloa.music.presentation.screens.GenreDetailScreen
 import com.meloa.music.presentation.screens.HomeScreen
 import com.meloa.music.presentation.screens.LibraryScreen
 import com.meloa.music.presentation.screens.MashupScreen
-import com.meloa.music.presentation.screens.NavBarCornerRadiusScreen
+import com.meloa.music.presentation.screens.BlurSettingsScreen
+import com.meloa.music.presentation.screens.NavBarStyleSettingsScreen
+import com.meloa.music.presentation.screens.NowPlayingSettingsScreen
 import com.meloa.music.presentation.screens.PaletteStyleSettingsScreen
+import com.meloa.music.presentation.screens.CollageSettingsScreen
 import com.meloa.music.presentation.screens.PlaylistDetailScreen
 import com.meloa.music.presentation.screens.RecentlyPlayedScreen
+import com.meloa.music.presentation.radio.RadioScreen
 
 import com.meloa.music.presentation.screens.AboutScreen
 import com.meloa.music.presentation.screens.LicensesScreen
@@ -64,10 +70,11 @@ import com.meloa.music.presentation.screens.StatsScreen
 import com.meloa.music.presentation.screens.DuplicateSongsScreen
 import com.meloa.music.presentation.screens.SettingsScreen
 import com.meloa.music.presentation.screens.SettingsCategoryScreen
-import com.meloa.music.presentation.screens.EqualizerScreen
+import com.meloa.music.presentation.equalizer.EqualizerScreen
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
 import com.meloa.music.presentation.viewmodel.PlaylistViewModel
 import com.meloa.music.presentation.viewmodel.RecapViewModel
+import com.meloa.music.presentation.recap.RecapHubScreen
 import com.meloa.music.presentation.recap.RecapScreen
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -75,7 +82,10 @@ import kotlinx.coroutines.flow.map
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.meloa.music.presentation.screens.ExcludedDirectoriesScreen
 import com.meloa.music.presentation.components.ScreenWrapper
+import com.meloa.music.presentation.components.SettingsContentMaxWidth
 import com.meloa.music.presentation.settings.search.ProvideSettingsHighlight
+import com.meloa.music.presentation.utils.rememberSystemAnimationsEnabled
+import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 
 @OptIn(UnstableApi::class)
 @SuppressLint("UnrememberedGetBackStackEntry")
@@ -95,10 +105,40 @@ fun AppNavigation(
             .toRoute()
     }
 
-    startDestination?.let { initialRoute ->
+    val screenMotion = remember(navController) { ScreenMotion(gestureShare = BACK_GESTURE_SHARE) }
+    // Pop transitions follow the side a back swipe started from, and the finger's vertical drift.
+    val backDispatcher = LocalNavigationEventDispatcherOwner.current?.navigationEventDispatcher
+    if (backDispatcher != null) {
+        LaunchedEffect(screenMotion, backDispatcher) { screenMotion.swipeEdge.track(backDispatcher) }
+    }
+    val animationsEnabled = rememberSystemAnimationsEnabled()
+    SideEffect { screenMotion.reducedMotion = !animationsEnabled }
+
+    val initialRoute = startDestination ?: return
+    val backBridge = rememberNavHostBackBridge(BACK_GESTURE_SHARE)
+    CompositionLocalProvider(LocalScreenMotion provides screenMotion, *backBridge) {
         NavHost(
             navController = navController,
-            startDestination = initialRoute
+            startDestination = initialRoute,
+            enterTransition = { screenMotion.enter(initialState.id, targetState.id, isPop = false) },
+            exitTransition = { screenMotion.exit(initialState.id, targetState.id, isPop = false) },
+            popEnterTransition = { screenMotion.enter(initialState.id, targetState.id, isPop = true) },
+            popExitTransition = { screenMotion.exit(initialState.id, targetState.id, isPop = true) },
+            // Used instead of the pop transitions while a back gesture runs, for every destination.
+            predictivePopEnterTransition = { _ ->
+                mainRootEnterTransition(
+                    fromRoute = initialState.destination.route,
+                    toRoute = targetState.destination.route,
+                    fallback = { screenMotion.enter(initialState.id, targetState.id, isPop = true) }
+                )
+            },
+            predictivePopExitTransition = { _ ->
+                mainRootExitTransition(
+                    fromRoute = initialState.destination.route,
+                    toRoute = targetState.destination.route,
+                    fallback = { screenMotion.exit(initialState.id, targetState.id, isPop = true) }
+                )
+            }
         ) {
             composable(
                 Screen.Home.route,
@@ -106,32 +146,32 @@ fun AppNavigation(
                     mainRootEnterTransition(
                         fromRoute = initialState.destination.route,
                         toRoute = targetState.destination.route,
-                        fallback = enterTransition()
+                        fallback = { screenMotion.enter(initialState.id, targetState.id, isPop = false) }
                     )
                 },
                 exitTransition = {
                     mainRootExitTransition(
                         fromRoute = initialState.destination.route,
                         toRoute = targetState.destination.route,
-                        fallback = exitTransition()
+                        fallback = { screenMotion.exit(initialState.id, targetState.id, isPop = false) }
                     )
                 },
                 popEnterTransition = {
                     mainRootEnterTransition(
                         fromRoute = initialState.destination.route,
                         toRoute = targetState.destination.route,
-                        fallback = popEnterTransition()
+                        fallback = { screenMotion.enter(initialState.id, targetState.id, isPop = true) }
                     )
                 },
                 popExitTransition = {
                     mainRootExitTransition(
                         fromRoute = initialState.destination.route,
                         toRoute = targetState.destination.route,
-                        fallback = popExitTransition()
+                        fallback = { screenMotion.exit(initialState.id, targetState.id, isPop = true) }
                     )
                 },
             ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     HomeScreen(
                         navController = navController, 
                         paddingValuesParent = paddingValues, 
@@ -145,32 +185,32 @@ fun AppNavigation(
                     mainRootEnterTransition(
                         fromRoute = initialState.destination.route,
                         toRoute = targetState.destination.route,
-                        fallback = enterTransition()
+                        fallback = { screenMotion.enter(initialState.id, targetState.id, isPop = false) }
                     )
                 },
                 exitTransition = {
                     mainRootExitTransition(
                         fromRoute = initialState.destination.route,
                         toRoute = targetState.destination.route,
-                        fallback = exitTransition()
+                        fallback = { screenMotion.exit(initialState.id, targetState.id, isPop = false) }
                     )
                 },
                 popEnterTransition = {
                     mainRootEnterTransition(
                         fromRoute = initialState.destination.route,
                         toRoute = targetState.destination.route,
-                        fallback = popEnterTransition()
+                        fallback = { screenMotion.enter(initialState.id, targetState.id, isPop = true) }
                     )
                 },
                 popExitTransition = {
                     mainRootExitTransition(
                         fromRoute = initialState.destination.route,
                         toRoute = targetState.destination.route,
-                        fallback = popExitTransition()
+                        fallback = { screenMotion.exit(initialState.id, targetState.id, isPop = true) }
                     )
                 },
             ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     SearchScreen(
                         paddingValues = paddingValues,
                         playerViewModel = playerViewModel,
@@ -185,43 +225,37 @@ fun AppNavigation(
                     mainRootEnterTransition(
                         fromRoute = initialState.destination.route,
                         toRoute = targetState.destination.route,
-                        fallback = enterTransition()
+                        fallback = { screenMotion.enter(initialState.id, targetState.id, isPop = false) }
                     )
                 },
                 exitTransition = {
                     mainRootExitTransition(
                         fromRoute = initialState.destination.route,
                         toRoute = targetState.destination.route,
-                        fallback = exitTransition()
+                        fallback = { screenMotion.exit(initialState.id, targetState.id, isPop = false) }
                     )
                 },
                 popEnterTransition = {
                     mainRootEnterTransition(
                         fromRoute = initialState.destination.route,
                         toRoute = targetState.destination.route,
-                        fallback = popEnterTransition()
+                        fallback = { screenMotion.enter(initialState.id, targetState.id, isPop = true) }
                     )
                 },
                 popExitTransition = {
                     mainRootExitTransition(
                         fromRoute = initialState.destination.route,
                         toRoute = targetState.destination.route,
-                        fallback = popExitTransition()
+                        fallback = { screenMotion.exit(initialState.id, targetState.id, isPop = true) }
                     )
                 },
             ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     LibraryScreen(navController = navController, playerViewModel = playerViewModel)
                 }
             }
-            composable(
-                Screen.Settings.route,
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+            composable(Screen.Settings.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
                     SettingsScreen(
                         navController = navController,
                         playerViewModel = playerViewModel,
@@ -233,13 +267,9 @@ fun AppNavigation(
             }
             composable(
                 route = Screen.Accounts.route,
-                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
+                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null })
             ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
                     AccountsScreen(
                         onBackClick = { navController.popBackStack() },
                         onOpenNavidromeDashboard = {
@@ -257,12 +287,8 @@ fun AppNavigation(
                     navArgument("categoryId") { type = NavType.StringType },
                     navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null }
                 ),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
             ) { backStackEntry ->
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
                     val categoryId = backStackEntry.arguments?.getString("categoryId")
                     val highlightKey = backStackEntry.arguments?.getString("highlightKey")
                     if (categoryId != null) {
@@ -280,13 +306,9 @@ fun AppNavigation(
             }
             composable(
                 route = Screen.PaletteStyle.route,
-                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
+                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null })
             ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
                     PaletteStyleSettingsScreen(
                         playerViewModel = playerViewModel,
                         onBackClick = { navController.popBackStack() }
@@ -294,14 +316,24 @@ fun AppNavigation(
                 }
             }
             composable(
+                route = Screen.CollageSettings.route,
+                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null })
+            ) { backStackEntry ->
+                val highlightKey = backStackEntry.arguments?.getString("highlightKey")
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
+                    ProvideSettingsHighlight(highlightKey) {
+                        CollageSettingsScreen(
+                            highlightKey = highlightKey,
+                            onBackClick = { navController.popBackStack() }
+                        )
+                    }
+                }
+            }
+            composable(
                 route = Screen.Experimental.route,
-                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
+                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null })
             ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
                     ExperimentalSettingsScreen(
                         navController = navController,
                         playerViewModel = playerViewModel,
@@ -311,14 +343,10 @@ fun AppNavigation(
             }
             composable(
                 route = Screen.LyricsSettings.route,
-                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
+                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null })
             ) { backStackEntry ->
                 val highlightKey = backStackEntry.arguments?.getString("highlightKey")
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
                     ProvideSettingsHighlight(highlightKey) {
                         LyricsSettingsScreen(
                             navController = navController,
@@ -328,42 +356,32 @@ fun AppNavigation(
                     }
                 }
             }
-            composable(
-                Screen.DailyMixScreen.route,
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+            composable(Screen.DailyMixScreen.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     DailyMixScreen(
                         playerViewModel = playerViewModel,
                         navController = navController
                     )
                 }
             }
-            composable(
-                Screen.RecentlyPlayed.route,
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+            composable(Screen.RecentlyPlayed.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     RecentlyPlayedScreen(
                         playerViewModel = playerViewModel,
                         navController = navController
                     )
                 }
             }
-            composable(
-                Screen.Stats.route,
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+            composable(Screen.Radio.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
+                    RadioScreen(
+                        navController = navController,
+                        playerViewModel = playerViewModel
+                    )
+                }
+            }
+            composable(Screen.Stats.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     StatsScreen(
                         navController = navController,
                         playerViewModel = playerViewModel
@@ -372,14 +390,18 @@ fun AppNavigation(
             }
             composable(
                 route = Screen.Recap.route,
-                arguments = listOf(navArgument(RecapViewModel.YEAR_ARG) { type = NavType.IntType }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
+                arguments = listOf(navArgument(RecapViewModel.PERIOD_ARG) { type = NavType.StringType })
             ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     RecapScreen(
+                        navController = navController,
+                        playerViewModel = playerViewModel
+                    )
+                }
+            }
+            composable(route = Screen.RecapHub.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
+                    RecapHubScreen(
                         navController = navController,
                         playerViewModel = playerViewModel
                     )
@@ -387,13 +409,9 @@ fun AppNavigation(
             }
             composable(
                 route = Screen.Duplicates.route,
-                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
+                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null })
             ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     DuplicateSongsScreen(
                         navController = navController,
                         playerViewModel = playerViewModel
@@ -402,16 +420,12 @@ fun AppNavigation(
             }
             composable(
                 route = Screen.PlaylistDetail.route,
-                arguments = listOf(navArgument("playlistId") { type = NavType.StringType }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
+                arguments = listOf(navArgument("playlistId") { type = NavType.StringType })
             ) { backStackEntry ->
                 val playlistId = backStackEntry.arguments?.getString("playlistId")
                 val playlistViewModel: PlaylistViewModel = hiltViewModel()
                 if (playlistId != null) {
-                    ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                    ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                         PlaylistDetailScreen(
                             playlistId = playlistId,
                             playerViewModel = playerViewModel,
@@ -424,28 +438,18 @@ fun AppNavigation(
                 }
             }
 
-            composable(
-                Screen.DJSpace.route,
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+            composable(Screen.DJSpace.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     MashupScreen()
                 }
             }
             composable(
                 route = Screen.GenreDetail.route,
-                arguments = listOf(navArgument("genreId") { type = NavType.StringType }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
+                arguments = listOf(navArgument("genreId") { type = NavType.StringType })
             ) { backStackEntry ->
                 val genreId = backStackEntry.arguments?.getString("genreId")
                 if (genreId != null) {
-                    ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                    ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                         GenreDetailScreen(
                             navController = navController,
                             genreId = genreId,
@@ -458,15 +462,11 @@ fun AppNavigation(
             }
             composable(
                 route = Screen.AlbumDetail.route,
-                arguments = listOf(navArgument("albumId") { type = NavType.StringType }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
+                arguments = listOf(navArgument("albumId") { type = NavType.StringType })
             ) { backStackEntry ->
                 val albumId = backStackEntry.arguments?.getString("albumId")
                 if (albumId != null) {
-                    ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                    ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                         AlbumDetailScreen(
                             albumId = albumId,
                             navController = navController,
@@ -477,15 +477,11 @@ fun AppNavigation(
             }
             composable(
                 route = Screen.ArtistDetail.route,
-                arguments = listOf(navArgument("artistId") { type = NavType.StringType }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
+                arguments = listOf(navArgument("artistId") { type = NavType.StringType })
             ) { backStackEntry ->
                 val artistId = backStackEntry.arguments?.getString("artistId")
                 if (artistId != null) {
-                    ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                    ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                         ArtistDetailScreen(
                             artistId = artistId,
                             navController = navController,
@@ -495,15 +491,57 @@ fun AppNavigation(
                 }
             }
             composable(
-                route = Screen.NavBarCrRad.route,
-                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
-                    NavBarCornerRadiusScreen(navController)
+                route = Screen.NavBarStyleSettings.route,
+                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null })
+            ) { backStackEntry ->
+                val highlightKey = backStackEntry.arguments?.getString("highlightKey")
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
+                    ProvideSettingsHighlight(highlightKey) {
+                        NavBarStyleSettingsScreen(
+                            onBackClick = { navController.popBackStack() },
+                            highlightKey = highlightKey
+                        )
+                    }
+                }
+            }
+            composable(
+                route = Screen.NowPlayingSettings.route,
+                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null })
+            ) { backStackEntry ->
+                val highlightKey = backStackEntry.arguments?.getString("highlightKey")
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
+                    ProvideSettingsHighlight(highlightKey) {
+                        NowPlayingSettingsScreen(
+                            navController = navController,
+                            highlightKey = highlightKey
+                        )
+                    }
+                }
+            }
+            composable(
+                route = Screen.BlurSettings.route,
+                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null })
+            ) { backStackEntry ->
+                val highlightKey = backStackEntry.arguments?.getString("highlightKey")
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
+                    ProvideSettingsHighlight(highlightKey) {
+                        BlurSettingsScreen(
+                            onBackClick = { navController.popBackStack() },
+                            highlightKey = highlightKey
+                        )
+                    }
+                }
+            }
+            composable(route = Screen.PlaylistImport.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
+                    com.meloa.music.presentation.importer.PlaylistImportScreen(navController = navController)
+                }
+            }
+            composable(route = Screen.ShuffleModeSettings.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
+                    com.meloa.music.presentation.screens.ShuffleModeSettingsScreen(
+                        onBackClick = { navController.popBackStack() }
+                    )
                 }
             }
             composable(
@@ -512,12 +550,8 @@ fun AppNavigation(
                     type = NavType.StringType
                     nullable = true
                 }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
             ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     EditTransitionScreen(navController = navController)
                 }
             }
@@ -529,23 +563,13 @@ fun AppNavigation(
                         nullable = true
                     }
                 },
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
             ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     MixEditorScreen(navController = navController, playerViewModel = playerViewModel)
                 }
             }
-            composable(
-                Screen.About.route,
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+            composable(Screen.About.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
                     AboutScreen(
                         navController = navController,
                         viewModel = playerViewModel,
@@ -553,27 +577,15 @@ fun AppNavigation(
                     )
                 }
             }
-            composable(
-                Screen.Licenses.route,
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+            composable(Screen.Licenses.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
                     LicensesScreen(
                         onNavigationIconClick = { navController.popBackStack() }
                     )
                 }
             }
-            composable(
-                Screen.EasterEgg.route,
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+            composable(Screen.EasterEgg.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     EasterEggScreen(
                         viewModel = playerViewModel,
                         onNavigationIconClick = { navController.popBackStack() },
@@ -582,14 +594,10 @@ fun AppNavigation(
             }
             composable(
                 route = Screen.ArtistSettings.route,
-                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
+                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null })
             ) { backStackEntry ->
                 val highlightKey = backStackEntry.arguments?.getString("highlightKey")
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
                     ProvideSettingsHighlight(highlightKey) {
                         ArtistSettingsScreen(
                             navController = navController,
@@ -598,35 +606,17 @@ fun AppNavigation(
                     }
                 }
             }
-            composable(
-                Screen.DelimiterConfig.route,
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+            composable(Screen.DelimiterConfig.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
                     DelimiterConfigScreen(navController = navController)
                 }
             }
-            composable(
-                Screen.WordDelimiterConfig.route,
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+            composable(Screen.WordDelimiterConfig.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
                     WordDelimiterConfigScreen(navController = navController)
                 }
             }
-            composable(
-                Screen.ExcludedDirectories.route,
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
+            composable(Screen.ExcludedDirectories.route) {
                 val initialMiniplayerVisible = remember(playerViewModel) {
                     playerViewModel.stablePlayerState.value.currentSong != null
                 }
@@ -635,7 +625,7 @@ fun AppNavigation(
                         .map { state -> state.currentSong != null }
                         .distinctUntilChanged()
                 }.collectAsStateWithLifecycle(initialValue = initialMiniplayerVisible)
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
                     ExcludedDirectoriesScreen(
                         onNavigateBack = {
                             navController.popBackStack(Screen.ExcludedDirectories.route, inclusive = true)
@@ -646,79 +636,95 @@ fun AppNavigation(
             }
             composable(
                 route = Screen.Equalizer.route,
-                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
+                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null })
             ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
                     EqualizerScreen(
-                        navController = navController,
-                        playerViewModel = playerViewModel
+                        onBack = { navController.popBackStack() },
+                        onOpenAdvancedAudio = { navController.navigateSafely(Screen.AdvancedAudio.createRoute()) }
                     )
                 }
             }
             composable(
+                route = Screen.AdvancedAudio.route,
+                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null })
+            ) { backStackEntry ->
+                val highlightKey = backStackEntry.arguments?.getString("highlightKey")
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
+                    ProvideSettingsHighlight(highlightKey) {
+                        com.meloa.music.presentation.equalizer.advanced.AdvancedAudioScreen(
+                            onBack = { navController.popBackStack() },
+                            onOpenHeadphoneCorrection = {
+                                navController.navigateSafely(Screen.HeadphoneCorrection.createRoute())
+                            },
+                            highlightKey = highlightKey
+                        )
+                    }
+                }
+            }
+            composable(
+                route = Screen.HeadphoneCorrection.route,
+                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null })
+            ) { backStackEntry ->
+                val highlightKey = backStackEntry.arguments?.getString("highlightKey")
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this, contentMaxWidth = SettingsContentMaxWidth) {
+                    ProvideSettingsHighlight(highlightKey) {
+                        com.meloa.music.presentation.equalizer.advanced.HeadphoneCorrectionScreen(
+                            onBack = { navController.popBackStack() },
+                            highlightKey = highlightKey
+                        )
+                    }
+                }
+            }
+            composable(
                 route = Screen.DeviceCapabilities.route,
-                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
+                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null })
             ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     com.meloa.music.presentation.screens.DeviceCapabilitiesScreen(
                         navController = navController,
                         playerViewModel = playerViewModel
                     )
                 }
             }
-            composable(
-                Screen.NavidromeDashboard.route,
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+            composable(Screen.NavidromeDashboard.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     com.meloa.music.presentation.navidrome.dashboard.NavidromeDashboardScreen(
-                        onBack = { navController.popBackStack() }
+                        onBack = { navController.popBackStack() },
+                        onOpenStreamingSettings = {
+                            navController.navigateSafely(Screen.NavidromeStreamingSettings.createRoute())
+                        }
                     )
                 }
             }
             composable(
-                Screen.JellyfinDashboard.route,
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                route = Screen.NavidromeStreamingSettings.route,
+                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null })
+            ) { backStackEntry ->
+                val highlightKey = backStackEntry.arguments?.getString("highlightKey")
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
+                    ProvideSettingsHighlight(highlightKey) {
+                        com.meloa.music.presentation.navidrome.streaming.NavidromeStreamingSettingsScreen(
+                            onBack = { navController.popBackStack() },
+                            highlightKey = highlightKey
+                        )
+                    }
+                }
+            }
+            composable(Screen.JellyfinDashboard.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     com.meloa.music.presentation.jellyfin.dashboard.JellyfinDashboardScreen(
                         onBack = { navController.popBackStack() }
                     )
                 }
             }
-            composable(
-                Screen.CloudDownloads.route,
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+            composable(Screen.CloudDownloads.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     CloudDownloadsScreen(onBack = { navController.popBackStack() })
                 }
             }
-            composable(
-                Screen.Updates.route,
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+            composable(Screen.Updates.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
                     UpdatesScreen(
                         onBack = { navController.popBackStack() },
                         onOpenBackup = {
@@ -732,34 +738,27 @@ fun AppNavigation(
                     )
                 }
             }
-            composable(
-                Screen.AudioBookmarks.route,
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
+            composable(Screen.AudioBookmarks.route) {
                 AudioBookmarksScreen(
                     navController = navController,
-                    playerViewModel = playerViewModel
+                    playerViewModel = playerViewModel,
+                    animatedVisibilityScope = this
                 )
             }
             composable(
                 Screen.AudioBookmarkFolder.route,
-                arguments = listOf(navArgument("songId") { type = NavType.StringType }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
+                arguments = listOf(navArgument("songId") { type = NavType.StringType })
             ) { backStackEntry ->
                 AudioBookmarkFolderScreen(
                     songId = backStackEntry.arguments?.getString("songId").orEmpty(),
                     navController = navController,
-                    playerViewModel = playerViewModel
+                    playerViewModel = playerViewModel,
+                    animatedVisibilityScope = this
                 )
             }
         }
     }
+    NavigationTransitionBackGuard(navController)
 }
 
 private fun String.toRoute(): String = when (this) {
@@ -796,7 +795,7 @@ private fun mainRootDirection(
 private fun mainRootEnterTransition(
     fromRoute: String?,
     toRoute: String?,
-    fallback: EnterTransition
+    fallback: () -> EnterTransition
 ): EnterTransition = when (mainRootDirection(fromRoute, toRoute)) {
     MainRootDirection.FORWARD -> {
         slideInHorizontally(
@@ -810,13 +809,13 @@ private fun mainRootEnterTransition(
             initialOffsetX = { -(it * 0.5f).toInt() }
         ) + fadeIn(animationSpec = MAIN_ROOT_FADE_SPEC)
     }
-    null -> fallback
+    null -> fallback()
 }
 
 private fun mainRootExitTransition(
     fromRoute: String?,
     toRoute: String?,
-    fallback: ExitTransition
+    fallback: () -> ExitTransition
 ): ExitTransition = when (mainRootDirection(fromRoute, toRoute)) {
     MainRootDirection.FORWARD -> {
         slideOutHorizontally(
@@ -830,5 +829,5 @@ private fun mainRootExitTransition(
             targetOffsetX = { (it * 0.5f).toInt() }
         ) + fadeOut(animationSpec = MAIN_ROOT_FADE_SPEC)
     }
-    null -> fallback
+    null -> fallback()
 }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <plurals name="cloud_download_selected_started">
+        <item quantity="one">%1$d Cloud-Song wird für die Offline-Wiedergabe vorbereitet</item>
+        <item quantity="other">%1$d Cloud-Songs werden für die Offline-Wiedergabe vorbereitet</item>
+    </plurals>
+</resources>

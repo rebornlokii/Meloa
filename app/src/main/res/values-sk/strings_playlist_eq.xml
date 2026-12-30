@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playlist_action_eq_preset">Predvoľba ekvalizéra</string>
+    <string name="playlist_eq_hint">Počas prehrávania tohto zoznamu skladieb sa použije namiesto vašich nastavení ekvalizéra.</string>
+    <string name="playlist_eq_none">Žiadna</string>
+    <string name="eq_playlist_preset_active">Predvoľba zoznamu: %1$s</string>
+    <string name="eq_playlist_preset_use_personal">Použiť moje nastavenia</string>
+</resources>

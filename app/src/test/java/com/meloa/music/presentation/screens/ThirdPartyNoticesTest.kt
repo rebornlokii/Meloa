@@ -11,7 +11,7 @@ class ThirdPartyNoticesTest {
     private val sample = """
         # Third-Party Notices
 
-        MeloaMusic is licensed under the GPL-3.0.
+        PixelPlayerOSS is licensed under the GPL-3.0.
 
         Bundled fonts:
 

@@ -2,6 +2,7 @@ package com.meloa.music.data.backup
 
 import android.content.Context
 import android.net.Uri
+import com.meloa.music.R
 import com.meloa.music.data.backup.format.BackupReader
 import com.meloa.music.data.backup.format.BackupFormatDetector
 import com.meloa.music.data.backup.format.BackupWriter
@@ -12,12 +13,15 @@ import com.meloa.music.data.backup.model.BackupSection
 import com.meloa.music.data.backup.model.BackupValidationResult
 import com.meloa.music.data.backup.model.DeviceInfo
 import com.meloa.music.data.backup.model.ModuleRestoreDetail
+import com.meloa.music.data.backup.model.RestoreIssue
 import com.meloa.music.data.backup.model.RestorePlan
 import com.meloa.music.data.backup.model.ValidationError
 import com.meloa.music.data.backup.module.BackupModuleHandler
 import com.meloa.music.data.backup.restore.RestoreExecutor
 import com.meloa.music.data.backup.restore.RestorePlanner
 import com.meloa.music.data.backup.validation.ValidationPipeline
+import com.meloa.music.utils.UserTextException
+import com.meloa.music.utils.userText
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
@@ -96,8 +100,12 @@ class BackupManagerTest {
 
         assertEquals(
             listOf(
-                "File extension is not .pxpl.",
-                "Engagement Stats: EngagementStats[0]: missing songId"
+                RestoreIssue(userText(R.string.backup_warning_extension)),
+                RestoreIssue(
+                    userText(R.string.backup_warning_invalid_entries),
+                    BackupSection.ENGAGEMENT_STATS,
+                    entryCount = 1
+                )
             ),
             result.warnings
         )
@@ -117,10 +125,10 @@ class BackupManagerTest {
         val result = manager.inspectBackup(backupUri)
 
         assertTrue(result.isFailure)
-        assertEquals(
-            "Module 'favorites' not found in backup",
-            result.exceptionOrNull()?.message
-        )
+        val error = result.exceptionOrNull() as UserTextException
+        assertEquals(userText(R.string.backup_error_damaged), error.text)
+        // The technical reason stays available for logs.
+        assertEquals("Module 'favorites' not found in backup", error.message)
     }
 
     @Test
@@ -138,7 +146,10 @@ class BackupManagerTest {
         val result = manager.inspectBackup(backupUri).getOrThrow()
 
         assertTrue(
-            result.warnings.any { it.contains("preview validation was skipped", ignoreCase = true) }
+            result.warnings.any {
+                it.section == BackupSection.PLAYBACK_HISTORY &&
+                    it.message.id == R.string.backup_warning_payload_too_large
+            }
         )
     }
 
@@ -162,7 +173,7 @@ class BackupManagerTest {
                 deviceInfo = DeviceInfo(),
                 modules = modules
             ),
-            backupUri = "content://meloa/test-backup",
+            backupUri = "content://pixelplayer/test-backup",
             availableModules = selectedModules,
             selectedModules = selectedModules,
             moduleDetails = selectedModules.associateWith {

@@ -8,6 +8,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkRequest
 import com.meloa.music.R
 import com.meloa.music.data.model.Lyrics
+import com.meloa.music.data.model.LyricsResolution
 import com.meloa.music.data.model.LyricsSourcePreference
 import com.meloa.music.data.model.SearchResultItem
 import com.meloa.music.data.model.Song
@@ -77,12 +78,12 @@ class SharedStateHolderHandoverTest {
             runCurrent()
 
             clear(externalPlayerOwner) { holder.onCleared(it) }
-            session.setTimer(SleepTimerSession.Timer.Duration(endsAtMillis = 0L, minutes = 30))
+            session.setTimer(SleepTimerSession.Timer.Duration(endsAtMillis = 0L, totalMillis = 30 * 60_000L))
             holder.setEndOfTrackTimer(enable = true, currentSongId = null)
             holder.setSleepTimer(durationMinutes = 15)
             runCurrent()
 
-            assertEquals(30, holder.activeTimerDurationMinutes.value)
+            assertEquals(30, holder.activeDurationTimer.value?.totalMinutes)
             assertEquals(listOf("No song playing"), mainToasts)
             assertTrue(externalToasts.isEmpty())
             assertEquals(1, mainControllerRequests)
@@ -98,10 +99,10 @@ class SharedStateHolderHandoverTest {
             runCurrent()
 
             clear(owner) { holder.onCleared(it) }
-            session.setTimer(SleepTimerSession.Timer.Duration(endsAtMillis = 0L, minutes = 30))
+            session.setTimer(SleepTimerSession.Timer.Duration(endsAtMillis = 0L, totalMillis = 30 * 60_000L))
             runCurrent()
 
-            assertEquals(null, holder.activeTimerDurationMinutes.value)
+            assertEquals(null, holder.activeDurationTimer.value)
         }
     }
 
@@ -185,6 +186,7 @@ class SharedStateHolderHandoverTest {
                 musicRepository = mockk(relaxed = true),
                 userPreferencesRepository = mockk(relaxed = true),
                 songMetadataEditor = mockk(relaxed = true),
+                context = mockk(relaxed = true),
             )
             val playerState = MutableStateFlow(StablePlayerState())
             val mainCallback = RecordingLyricsLoadCallback()
@@ -208,12 +210,15 @@ class SharedStateHolderHandoverTest {
         fun `current owner clearing restarts a lyrics load it interrupted`() = runTest {
             val fetchedLyrics = CompletableDeferred<Lyrics?>()
             val musicRepository = mockk<MusicRepository>(relaxed = true) {
-                coEvery { getLyrics(any(), any(), any()) } coAnswers { fetchedLyrics.await() }
+                coEvery { resolveLyrics(any(), any(), any(), any()) } coAnswers {
+                    fetchedLyrics.await()?.let(LyricsResolution::Found) ?: LyricsResolution.NotFound
+                }
             }
             val holder = LyricsStateHolder(
                 musicRepository = musicRepository,
                 userPreferencesRepository = mockk(relaxed = true),
                 songMetadataEditor = mockk(relaxed = true),
+                context = mockk(relaxed = true),
             )
             val playerState = MutableStateFlow(StablePlayerState())
             val mainCallback = RecordingLyricsLoadCallback()
@@ -249,6 +254,7 @@ class SharedStateHolderHandoverTest {
                 dailyMixManager = mockk(relaxed = true),
                 userPreferencesRepository = preferences,
                 musicRepository = mockk(relaxed = true),
+                mixPreferences = mockk(relaxed = true),
             )
             val mainActivityOwner = ownerScope()
             val externalPlayerOwner = ownerScope()

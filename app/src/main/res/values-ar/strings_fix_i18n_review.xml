@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <plurals name="cloud_download_selected_started">
+        <item quantity="zero">لا توجد مسارات سحابية لتجهيزها للتشغيل دون اتصال</item>
+        <item quantity="one">جارٍ تجهيز مسار سحابي واحد للتشغيل دون اتصال</item>
+        <item quantity="two">جارٍ تجهيز مسارين سحابيين للتشغيل دون اتصال</item>
+        <item quantity="few">جارٍ تجهيز %1$d مسارات سحابية للتشغيل دون اتصال</item>
+        <item quantity="many">جارٍ تجهيز %1$d مسارًا سحابيًا للتشغيل دون اتصال</item>
+        <item quantity="other">جارٍ تجهيز %1$d مسار سحابي للتشغيل دون اتصال</item>
+    </plurals>
+</resources>

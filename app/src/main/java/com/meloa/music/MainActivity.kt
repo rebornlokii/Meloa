@@ -10,6 +10,8 @@ import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
 import com.meloa.music.utils.traceSection
+import android.app.SearchManager
+import android.provider.MediaStore
 import android.provider.Settings
 import android.view.WindowManager
 import android.widget.Toast
@@ -58,25 +60,24 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularWavyProgressIndicator
-import androidx.compose.material3.DrawerValue
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
-import androidx.compose.material3.rememberDrawerState
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.animation.core.Animatable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -98,6 +99,9 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectTapGestures
 import com.meloa.music.presentation.viewmodel.PlayerSheetState
+import com.meloa.music.presentation.components.halfResolutionBlur
+import androidx.compose.ui.draw.drawWithContent
+import kotlin.math.roundToInt
 
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -109,8 +113,7 @@ import androidx.media3.session.SessionToken
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
-import com.google.accompanist.permissions.rememberMultiplePermissionsState
+import com.meloa.music.presentation.components.rememberAppMultiplePermissionsState
 import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.MoreExecutors
 import com.meloa.music.data.preferences.AppThemeMode
@@ -121,11 +124,15 @@ import com.meloa.music.data.preferences.ThemePreset
 import com.meloa.music.data.preferences.InterfaceAppearance
 import com.meloa.music.data.preferences.UserPreferencesRepository
 import com.meloa.music.data.service.MusicService
+import com.meloa.music.data.service.auto.AutoMediaBrowseTree
+import com.meloa.music.data.service.auto.AutoVoiceRequest
 import com.meloa.music.data.worker.SyncManager
 import com.meloa.music.data.worker.SyncProgress
 import com.meloa.music.presentation.components.AllFilesAccessDialog
 import com.meloa.music.presentation.components.CrashReportDialog
 import com.meloa.music.presentation.components.DismissUndoBar
+import com.meloa.music.presentation.components.EmbeddedLyricsIssueDialog
+import com.meloa.music.presentation.navidrome.favorites.NavidromeFavoriteLinkPromptHost
 import com.meloa.music.presentation.components.MiniPlayerBottomSpacer
 import com.meloa.music.presentation.components.MiniPlayerHeight
 import com.meloa.music.presentation.components.PlayerInternalNavigationBar
@@ -138,6 +145,7 @@ import com.meloa.music.presentation.components.resolveNavBarSurfaceHeight
 import com.meloa.music.presentation.components.sanitizeNavigationBarBottomInset
 import com.meloa.music.presentation.navigation.AppNavigation
 import com.meloa.music.presentation.navigation.Screen
+import com.meloa.music.presentation.components.WhatsNewDialog
 import com.meloa.music.presentation.screens.SetupScreen
 import com.meloa.music.presentation.viewmodel.MainViewModel
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
@@ -153,8 +161,11 @@ import com.meloa.music.utils.shouldKeepScreenAwake
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.meloa.music.presentation.settings.icons.AppIconSwitcher
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -166,6 +177,7 @@ import com.meloa.music.utils.CrashLogData
 import javax.annotation.concurrent.Immutable
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 
 
@@ -192,6 +204,9 @@ private data class DismissUndoBarSlice(
 
 private const val SYSTEM_SPLASH_HANDOFF_MS = 150L
 
+/** Blur radius, in pixels, behind the fully expanded player when player expansion blur is on. */
+private const val PlayerExpansionBlurMaxPx = 120f
+
 @androidx.annotation.OptIn(UnstableApi::class)
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -199,13 +214,16 @@ class MainActivity : ComponentActivity() {
     private val playerViewModel: PlayerViewModel by viewModels()
     private val mainViewModel: MainViewModel by viewModels()
     private var isUIVisiblyReady = false
-    private var mediaControllerFuture: ListenableFuture<MediaController>? = null
     @Inject
     lateinit var userPreferencesRepository: UserPreferencesRepository
     @Inject
     lateinit var themePreferencesRepository: ThemePreferencesRepository
     @Inject
-    lateinit var syncManager: SyncManager
+    lateinit var syncManager: dagger.Lazy<SyncManager>
+    @Inject
+    lateinit var autoMediaBrowseTree: dagger.Lazy<AutoMediaBrowseTree>
+    @Inject
+    lateinit var appIconSwitcher: dagger.Lazy<AppIconSwitcher>
     private val _pendingPlaylistNavigation = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
     private val _pendingShuffleAll = kotlinx.coroutines.flow.MutableStateFlow(false)
     private val _pendingUpdatesNavigation = kotlinx.coroutines.flow.MutableStateFlow(false)
@@ -221,7 +239,6 @@ class MainActivity : ComponentActivity() {
         super.attachBaseContext(AppLocaleManager.wrapContext(newBase))
     }
 
-    @OptIn(ExperimentalPermissionsApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         LogUtils.d(this, "onCreate")
         val splashScreen = installSplashScreen()
@@ -239,6 +256,9 @@ class MainActivity : ComponentActivity() {
             window.isNavigationBarContrastEnforced = false
         }
         super.onCreate(savedInstanceState)
+
+        // Recents shows this task with MainActivity's (default) icon; match the chosen one.
+        lifecycleScope.launch { appIconSwitcher.get().current().showInRecents(this@MainActivity) }
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -294,7 +314,7 @@ class MainActivity : ComponentActivity() {
             lifecycleScope.launch {
                 userPreferencesRepository.setInitialSetupDone(true)
                 Timber.tag("MeloaBenchmark").i("Enqueueing benchmark database rebuild")
-                syncManager.rebuildDatabase()
+                syncManager.get().rebuildDatabase()
                 delay(1_500L)
                 playerViewModel.prepareBenchmarkPlayerFromLibrary()
             }
@@ -313,44 +333,43 @@ class MainActivity : ComponentActivity() {
             val globalNowPlayingThemeEnabled by themePreferencesRepository
                 .globalNowPlayingThemeEnabledFlow
                 .collectAsStateWithLifecycle(initialValue = false)
-            val activePlayerColorSchemePair by playerViewModel
-                .activePlayerColorSchemePair
-                .collectAsStateWithLifecycle()
-            val themedAlbumArtUri by playerViewModel
-                .currentThemedAlbumArtUri
-                .collectAsStateWithLifecycle()
-            val stablePlayerState by playerViewModel
-                .stablePlayerState
-                .collectAsStateWithLifecycle()
-            val currentSongId = stablePlayerState.currentSong?.id
-            val currentSongScheme = activePlayerColorSchemePair.takeIf {
-                val artworkUri = stablePlayerState.currentSong?.albumArtUriString
-                !artworkUri.isNullOrBlank() && artworkUri == themedAlbumArtUri
-            }
-            var lastValidNowPlayingSongId by remember { mutableStateOf<String?>(null) }
-            var lastValidNowPlayingScheme by remember {
-                mutableStateOf<com.meloa.music.presentation.viewmodel.ColorSchemePair?>(null)
-            }
-            LaunchedEffect(currentSongId, currentSongScheme) {
-                when {
-                    currentSongId == null -> {
-                        lastValidNowPlayingSongId = null
-                        lastValidNowPlayingScheme = null
-                    }
-                    currentSongScheme != null -> {
-                        lastValidNowPlayingSongId = currentSongId
-                        lastValidNowPlayingScheme = currentSongScheme
-                    }
+            val appWideNowPlayingScheme by remember(playerViewModel, globalNowPlayingThemeEnabled) {
+                if (!globalNowPlayingThemeEnabled) {
+                    flowOf<com.meloa.music.presentation.viewmodel.ColorSchemePair?>(null)
+                } else {
+                    var lastValidSongId: String? = null
+                    var lastValidScheme: com.meloa.music.presentation.viewmodel.ColorSchemePair? = null
+                    combine(
+                        playerViewModel.activePlayerColorSchemePair,
+                        playerViewModel.currentThemedAlbumArtUri,
+                        playerViewModel.stablePlayerState
+                            .map { Triple(it.currentSong?.id, it.currentSong?.albumArtUriString, it.isPlaying) }
+                            .distinctUntilChanged()
+                    ) { activeScheme, themedUri, (songId, artworkUri, isPlaying) ->
+                        val currentSongScheme = activeScheme.takeIf {
+                            !artworkUri.isNullOrBlank() && artworkUri == themedUri
+                        }
+                        when {
+                            songId == null -> {
+                                lastValidSongId = null
+                                lastValidScheme = null
+                            }
+                            currentSongScheme != null -> {
+                                lastValidSongId = songId
+                                lastValidScheme = currentSongScheme
+                            }
+                        }
+                        resolveAppWideNowPlayingColorSchemePair(
+                            enabled = true,
+                            currentSongId = songId,
+                            isPlaying = isPlaying,
+                            currentSongScheme = currentSongScheme,
+                            lastValidSongId = lastValidSongId,
+                            lastValidScheme = lastValidScheme
+                        )
+                    }.distinctUntilChanged()
                 }
-            }
-            val appWideNowPlayingScheme = resolveAppWideNowPlayingColorSchemePair(
-                enabled = globalNowPlayingThemeEnabled,
-                currentSongId = currentSongId,
-                isPlaying = stablePlayerState.isPlaying,
-                currentSongScheme = currentSongScheme,
-                lastValidSongId = lastValidNowPlayingSongId,
-                lastValidScheme = lastValidNowPlayingScheme
-            )
+            }.collectAsStateWithLifecycle(initialValue = null)
             val isSetupComplete by mainViewModel.isSetupComplete.collectAsStateWithLifecycle()
             
             var showCrashReportDialog by remember { mutableStateOf(false) }
@@ -361,8 +380,7 @@ class MainActivity : ComponentActivity() {
             } else {
                 listOf(Manifest.permission.READ_EXTERNAL_STORAGE)
             }
-            @OptIn(ExperimentalPermissionsApi::class)
-            val permissionState = rememberMultiplePermissionsState(permissions = permissions)
+            val permissionState = rememberAppMultiplePermissionsState(permissions = permissions)
             val permissionsValid = permissionState.allPermissionsGranted
             val showSetupScreen = remember(isSetupComplete, permissionsValid, isBenchmarkMode) {
                 when {
@@ -380,9 +398,14 @@ class MainActivity : ComponentActivity() {
             }
 
             LaunchedEffect(Unit) {
-                if (!isBenchmarkMode && CrashHandler.hasCrashLog()) {
-                    crashLogData = CrashHandler.getCrashLog()
-                    showCrashReportDialog = true
+                if (!isBenchmarkMode) {
+                    val pendingCrash = withContext(Dispatchers.IO) {
+                        if (CrashHandler.hasCrashLog()) CrashHandler.getCrashLog() else null
+                    }
+                    if (pendingCrash != null) {
+                        crashLogData = pendingCrash
+                        showCrashReportDialog = true
+                    }
                 }
             }
 
@@ -393,7 +416,7 @@ class MainActivity : ComponentActivity() {
                 interfaceAppearance = interfaceAppearance
             ) {
                 var contentVisible by remember { mutableStateOf(false) }
-                val contentAlpha by animateFloatAsState(
+                val contentAlphaState = animateFloatAsState(
                     targetValue = if (contentVisible) 1f else 0f,
                     animationSpec = tween(600, easing = LinearOutSlowInEasing),
                     label = "AppContentAlpha"
@@ -408,7 +431,7 @@ class MainActivity : ComponentActivity() {
 
                 Box(modifier = Modifier.fillMaxSize()) {
                     Surface(
-                        modifier = Modifier.fillMaxSize().graphicsLayer { alpha = contentAlpha },
+                        modifier = Modifier.fillMaxSize().graphicsLayer { alpha = contentAlphaState.value },
                         color = MaterialTheme.colorScheme.background
                     ) {
                         if (showSetupScreen == null) {
@@ -443,6 +466,28 @@ class MainActivity : ComponentActivity() {
                                     crashLogData = null
                                     showCrashReportDialog = false
                                 }
+                            )
+                        } else if (!isBenchmarkMode && !showAnimatedSplash && showSetupScreen == false) {
+                            var showUpdate by rememberSaveable(BuildConfig.VERSION_CODE) { mutableStateOf(false) }
+                            LaunchedEffect(Unit) {
+                                if (showUpdate) return@LaunchedEffect
+                                val upgradedInstall = withContext(Dispatchers.IO) {
+                                    val info = packageManager.getPackageInfo(packageName, 0)
+                                    info.lastUpdateTime > info.firstInstallTime
+                                }
+                                showUpdate = userPreferencesRepository.consumeUpdateNotice(
+                                    BuildConfig.VERSION_CODE,
+                                    upgradedInstall = upgradedInstall
+                                )
+                            }
+                            val whatsNewProgress = remember { Animatable(0f) }
+                            WhatsNewDialog(
+                                open = showUpdate,
+                                anchor = null,
+                                openProgress = whatsNewProgress,
+                                updated = true,
+                                onDismiss = { showUpdate = false },
+                                onClosed = {},
                             )
                         }
                     }
@@ -486,6 +531,11 @@ class MainActivity : ComponentActivity() {
                 intent.action = null
             }
 
+            intent.action == MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH -> {
+                playFromVoiceSearch(intent)
+                intent.action = null
+            }
+
             intent.getBooleanExtra("ACTION_SHOW_PLAYER", false) -> {
                 playerViewModel.showPlayer()
             }
@@ -522,6 +572,31 @@ class MainActivity : ComponentActivity() {
         }
     }
     
+    /**
+     * "Play … on Meloa Music" from a voice assistant, resolved like an Android Auto voice
+     * request. An empty query plays recently played songs, or the library.
+     */
+    private fun playFromVoiceSearch(intent: Intent) {
+        val query = intent.getStringExtra(SearchManager.QUERY).orEmpty().trim()
+        val request = AutoVoiceRequest.from(query, intent.extras)
+        lifecycleScope.launch {
+            val queue = autoMediaBrowseTree.get().voiceQueue(request)
+            if (queue == null) {
+                playerViewModel.sendToast(
+                    if (query.isEmpty()) getString(R.string.no_valid_songs)
+                    else getString(R.string.search_no_results_for_query, query)
+                )
+                return@launch
+            }
+            playerViewModel.playSongs(
+                songsToPlay = queue.songs,
+                startSong = queue.songs[queue.startIndex],
+                queueName = query.ifEmpty { getString(R.string.app_name) },
+                playlistId = queue.playlistId
+            )
+        }
+    }
+
     private fun resolveStreamUri(intent: Intent): android.net.Uri? {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             intent.getParcelableExtra(android.content.Intent.EXTRA_STREAM, android.net.Uri::class.java)?.let { return it }
@@ -564,7 +639,6 @@ class MainActivity : ComponentActivity() {
         intent.removeExtra(android.content.Intent.EXTRA_STREAM)
     }
 
-    @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     @Composable
     private fun SetupGateLoadingScreen() {
         Box(
@@ -697,7 +771,7 @@ class MainActivity : ComponentActivity() {
         val navBackStackEntry by navController.currentBackStackEntryAsState()
         val currentRoute = navBackStackEntry?.destination?.route
         var isSearchBarActive by rememberSaveable { mutableStateOf(false) }
-        val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
+        val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
         val useNavigationRail =
             windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
 
@@ -712,19 +786,28 @@ class MainActivity : ComponentActivity() {
                 Screen.AlbumDetail.route,
                 Screen.ArtistDetail.route,
                 Screen.DJSpace.route,
-                Screen.NavBarCrRad.route,
+                Screen.NavBarStyleSettings.route,
+                Screen.NowPlayingSettings.route,
+                Screen.BlurSettings.route,
+                Screen.ShuffleModeSettings.route,
+                Screen.PlaylistImport.route,
                 Screen.About.route,
                 Screen.Licenses.route,
                 Screen.Stats.route,
+                Screen.Radio.route,
                 Screen.Recap.route,
+                Screen.RecapHub.route,
                 Screen.EditTransition.route,
                 Screen.Experimental.route,
                 Screen.LyricsSettings.route,
                 Screen.ArtistSettings.route,
                 Screen.Equalizer.route,
+                Screen.AdvancedAudio.route,
+                Screen.HeadphoneCorrection.route,
                 Screen.SettingsCategory.route,
                 Screen.DelimiterConfig.route,
                 Screen.PaletteStyle.route,
+                Screen.CollageSettings.route,
                 Screen.RecentlyPlayed.route,
                 Screen.DeviceCapabilities.route,
                 Screen.EasterEgg.route,
@@ -732,6 +815,11 @@ class MainActivity : ComponentActivity() {
                 Screen.ExcludedDirectories.route,
                 Screen.AudioBookmarks.route,
                 Screen.AudioBookmarkFolder.route,
+                Screen.CloudDownloads.route,
+                Screen.Duplicates.route,
+                Screen.NavidromeDashboard.route,
+                Screen.NavidromeStreamingSettings.route,
+                Screen.JellyfinDashboard.route,
                 Screen.Updates.route
             )
         }
@@ -790,11 +878,7 @@ class MainActivity : ComponentActivity() {
         )
         val bottomBarPadding = animatedBottomBarPadding
         val navBarHeight = resolveNavBarSurfaceHeight(navBarStyle, systemNavBarInset, navBarCompactMode)
-        val navBarOccupiedHeight by remember(systemNavBarInset, navBarCompactMode, useNavigationRail) {
-            derivedStateOf {
-                resolveNavBarOccupiedHeight(systemNavBarInset, navBarCompactMode, useNavigationRail)
-            }
-        }
+        val navBarOccupiedHeight = resolveNavBarOccupiedHeight(systemNavBarInset, navBarCompactMode, useNavigationRail)
         val navBarVisibilityProgressState = animateFloatAsState(
             targetValue = if (shouldHideNavigationBar) 0f else 1f,
             animationSpec = tween(
@@ -803,29 +887,14 @@ class MainActivity : ComponentActivity() {
             ),
             label = "NavBarVisibilityProgress"
         )
-        val navBarVisibilityProgress by navBarVisibilityProgressState
-        val visibleNavBarOccupiedHeight by remember(navBarOccupiedHeight, navBarVisibilityProgress) {
-            derivedStateOf { navBarOccupiedHeight * navBarVisibilityProgress }
-        }
-        val miniPlayerBottomMargin by remember(systemNavBarInset, visibleNavBarOccupiedHeight, useNavigationRail) {
+        val shouldRenderNavigationBar by remember(shouldHideNavigationBar, navBarVisibilityProgressState) {
             derivedStateOf {
-                if (useNavigationRail) {
-                    systemNavBarInset
-                } else if (visibleNavBarOccupiedHeight > systemNavBarInset) {
-                    visibleNavBarOccupiedHeight
-                } else {
-                    systemNavBarInset
-                }
+                !shouldHideNavigationBar || navBarVisibilityProgressState.value > 0.01f
             }
         }
-        val shouldRenderNavigationBar by remember(shouldHideNavigationBar, navBarVisibilityProgress) {
+        val isNavBarEffectivelyHidden by remember(shouldHideNavigationBar, navBarVisibilityProgressState, useNavigationRail) {
             derivedStateOf {
-                !shouldHideNavigationBar || navBarVisibilityProgress > 0.01f
-            }
-        }
-        val isNavBarEffectivelyHidden by remember(shouldHideNavigationBar, navBarVisibilityProgress, useNavigationRail) {
-            derivedStateOf {
-                useNavigationRail || (shouldHideNavigationBar && navBarVisibilityProgress <= 0.01f)
+                useNavigationRail || (shouldHideNavigationBar && navBarVisibilityProgressState.value <= 0.01f)
             }
         }
 
@@ -869,29 +938,64 @@ class MainActivity : ComponentActivity() {
                 // The recap story is full screen; its own Play button closes it so the
                 // player shows up again.
                 val routesWithHiddenMiniPlayer = remember {
-                    setOf(Screen.NavBarCrRad.route, Screen.Recap.route)
+                    // The nav bar style screen draws its own stand-in mini player in the preview.
+                    setOf(Screen.NavBarStyleSettings.route, Screen.Recap.route)
                 }
-                val shouldHideMiniPlayer by remember(currentRoute) {
-                    derivedStateOf { currentRoute in routesWithHiddenMiniPlayer }
-                }
+                val shouldHideMiniPlayer = currentRoute in routesWithHiddenMiniPlayer
 
                 val miniPlayerH = with(density) { MiniPlayerHeight.toPx() }
                 val totalSheetHeightWhenContentCollapsedPx = if (showPlayerContentInitially && !shouldHideMiniPlayer) miniPlayerH else 0f
-
-                val bottomMargin = miniPlayerBottomMargin
-
                 val spacerPx = with(density) { MiniPlayerBottomSpacer.toPx() }
-                val bottomMarginPx = with(density) { bottomMargin.toPx() }
-                val sheetCollapsedTargetY = calculatePlayerSheetCollapsedTargetY(
-                    containerHeightPx = screenHeightPx,
-                    collapsedContentHeightPx = totalSheetHeightWhenContentCollapsedPx,
-                    bottomMarginPx = bottomMarginPx,
-                    bottomSpacerPx = spacerPx
-                )
+
+                val blurPreferences by playerViewModel.blurPreferences.collectAsStateWithLifecycle()
+                // Read only in the draw and layer phases below, so a back gesture never
+                // recomposes this tree.
+                val playerSheetState = playerViewModel.sheetState.collectAsStateWithLifecycle()
+                val predictiveBackCollapseFraction =
+                    playerViewModel.predictiveBackCollapseFraction.collectAsStateWithLifecycle()
+                // 2px steps: the blur effect is rebuilt only when the radius crosses a step.
+                val expansionBlurRadiusPx = remember(playerViewModel, predictiveBackCollapseFraction) {
+                    derivedStateOf {
+                        val fraction = (
+                            playerViewModel.playerContentExpansionFraction.value *
+                                (1f - predictiveBackCollapseFraction.value)
+                            ).coerceIn(0f, 1f)
+                        (fraction * PlayerExpansionBlurMaxPx / 2f).roundToInt() * 2f
+                    }
+                }
+                val playerFullyCoversContent = remember(
+                    playerViewModel,
+                    playerSheetState,
+                    predictiveBackCollapseFraction
+                ) {
+                    derivedStateOf {
+                        playerSheetState.value == PlayerSheetState.EXPANDED &&
+                            predictiveBackCollapseFraction.value <= 0f &&
+                            playerViewModel.playerContentExpansionFraction.value >= 0.999f
+                    }
+                }
 
                 Row(
                     modifier = Modifier
                         .fillMaxSize()
+                        .then(
+                            if (blurPreferences.playerExpansionBlurActive &&
+                                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                            ) {
+                                remember(expansionBlurRadiusPx, playerFullyCoversContent) {
+                                    Modifier
+                                        .drawWithContent {
+                                            // Once the player is settled fully open it covers this
+                                            // tree, so skip re-running the blur for content that
+                                            // cannot be seen. Any drag or back gesture draws again.
+                                            if (!playerFullyCoversContent.value) drawContent()
+                                        }
+                                        .halfResolutionBlur(expansionBlurRadiusPx)
+                                }
+                            } else {
+                                Modifier
+                            }
+                        )
                         .background(MaterialTheme.colorScheme.surfaceContainer)
                 ) {
                     if (useNavigationRail) {
@@ -992,6 +1096,18 @@ class MainActivity : ComponentActivity() {
                             )
                         }
 
+                        val embeddedLyricsIssue by playerViewModel.embeddedLyricsIssue.collectAsStateWithLifecycle()
+                        embeddedLyricsIssue?.let { issue ->
+                            EmbeddedLyricsIssueDialog(
+                                issue = issue,
+                                onUseOnline = playerViewModel::useOnlineLyricsForUnreadableEmbedded,
+                                onKeepEmbedded = playerViewModel::keepEmbeddedLyricsOnly,
+                                onDismiss = playerViewModel::dismissEmbeddedLyricsIssue
+                            )
+                        }
+
+                        NavidromeFavoriteLinkPromptHost()
+
                         SmartMixHost(
                             playerViewModel = playerViewModel,
                             modifier = Modifier
@@ -1046,9 +1162,15 @@ class MainActivity : ComponentActivity() {
                     miniPlayerPaddingEnd = horizontalPadding
                 }
 
-                UnifiedPlayerSheetV2(
+                PlayerSheetHost(
                     playerViewModel = playerViewModel,
-                    sheetCollapsedTargetY = sheetCollapsedTargetY,
+                    screenHeightPx = screenHeightPx,
+                    collapsedContentHeightPx = totalSheetHeightWhenContentCollapsedPx,
+                    spacerPx = spacerPx,
+                    useNavigationRail = useNavigationRail,
+                    systemNavBarInset = systemNavBarInset,
+                    navBarOccupiedHeight = navBarOccupiedHeight,
+                    navBarVisibilityProgressState = navBarVisibilityProgressState,
                     collapsedStateHorizontalPadding = miniPlayerPaddingStart,
                     collapsedStateHorizontalPaddingStart = miniPlayerPaddingStart,
                     collapsedStateHorizontalPaddingEnd = miniPlayerPaddingEnd,
@@ -1068,12 +1190,7 @@ class MainActivity : ComponentActivity() {
                             .align(Alignment.BottomCenter)
                             .fillMaxWidth()
                     ) {
-                        val currentSongId by remember {
-                            playerViewModel.stablePlayerState
-                                .map { it.currentSong?.id }
-                                .distinctUntilChanged()
-                        }.collectAsStateWithLifecycle(initialValue = null)
-                        val showPlayerContentArea = currentSongId != null
+                        val showPlayerContentArea = showPlayerContentInitially
                         val navBarElevation = 3.dp
 
                         val animatedNavBarCornerRadius = animateDpAsState(
@@ -1170,7 +1287,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     @Composable
     private fun LoadingOverlay(syncProgress: SyncProgress) {
         val animatedProgress by androidx.compose.animation.core.animateFloatAsState(
@@ -1223,27 +1339,64 @@ class MainActivity : ComponentActivity() {
     }
 
 
-    @androidx.annotation.OptIn(UnstableApi::class)
+    @Composable
+    private fun PlayerSheetHost(
+        playerViewModel: PlayerViewModel,
+        screenHeightPx: Float,
+        collapsedContentHeightPx: Float,
+        spacerPx: Float,
+        useNavigationRail: Boolean,
+        systemNavBarInset: Dp,
+        navBarOccupiedHeight: Dp,
+        navBarVisibilityProgressState: State<Float>,
+        collapsedStateHorizontalPadding: Dp,
+        collapsedStateHorizontalPaddingStart: Dp,
+        collapsedStateHorizontalPaddingEnd: Dp,
+        hideMiniPlayer: Boolean,
+        containerHeight: Dp,
+        containerWidth: Dp,
+        navController: NavHostController,
+        isNavBarHidden: Boolean
+    ) {
+        val density = LocalDensity.current
+        val visibleNavBarOccupiedHeight = navBarOccupiedHeight * navBarVisibilityProgressState.value
+        val bottomMargin = if (useNavigationRail) {
+            systemNavBarInset
+        } else if (visibleNavBarOccupiedHeight > systemNavBarInset) {
+            visibleNavBarOccupiedHeight
+        } else {
+            systemNavBarInset
+        }
+        val bottomMarginPx = with(density) { bottomMargin.toPx() }
+        val sheetCollapsedTargetY = calculatePlayerSheetCollapsedTargetY(
+            containerHeightPx = screenHeightPx,
+            collapsedContentHeightPx = collapsedContentHeightPx,
+            bottomMarginPx = bottomMarginPx,
+            bottomSpacerPx = spacerPx
+        )
+        UnifiedPlayerSheetV2(
+            playerViewModel = playerViewModel,
+            sheetCollapsedTargetY = sheetCollapsedTargetY,
+            collapsedStateHorizontalPadding = collapsedStateHorizontalPadding,
+            collapsedStateHorizontalPaddingStart = collapsedStateHorizontalPaddingStart,
+            collapsedStateHorizontalPaddingEnd = collapsedStateHorizontalPaddingEnd,
+            hideMiniPlayer = hideMiniPlayer,
+            containerHeight = containerHeight,
+            containerWidth = containerWidth,
+            navController = navController,
+            isNavBarHidden = isNavBarHidden
+        )
+    }
+
     override fun onStart() {
         super.onStart()
         LogUtils.d(this, "onStart")
         playerViewModel.onMainActivityStart()
-
-        if (intent.getBooleanExtra("is_benchmark", false)) {
-        }
-
-        val sessionToken = SessionToken(this, ComponentName(this, MusicService::class.java))
-        mediaControllerFuture = MediaController.Builder(this, sessionToken).buildAsync()
-        mediaControllerFuture?.addListener({
-        }, MoreExecutors.directExecutor())
     }
 
     override fun onStop() {
         super.onStop()
         LogUtils.d(this, "onStop")
-        mediaControllerFuture?.let {
-            MediaController.releaseFuture(it)
-        }
     }
 
     override fun onResume() {

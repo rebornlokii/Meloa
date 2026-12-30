@@ -9,7 +9,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,18 +17,23 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.AutoAwesomeMotion
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.GraphicEq
@@ -38,27 +42,19 @@ import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -68,13 +64,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
@@ -83,14 +77,20 @@ import com.meloa.music.data.model.Curve
 import com.meloa.music.data.model.TransitionMode
 import com.meloa.music.data.model.TransitionSettings
 import com.meloa.music.presentation.viewmodel.TransitionViewModel
+import com.meloa.music.presentation.components.CollapsibleCommonTopBar
+import com.meloa.music.presentation.components.MiniPlayerHeight
+import com.meloa.music.presentation.components.rememberCollapsibleTopBarState
 import com.meloa.music.presentation.components.rememberSyncedSliderState
+import com.meloa.music.ui.theme.SegmentedRowCorner
+import com.meloa.music.ui.theme.SegmentedRowGap
+import com.meloa.music.ui.theme.SegmentedGroupCorner
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
-import java.util.concurrent.TimeUnit
+import kotlin.math.roundToInt
 import androidx.compose.ui.res.stringResource
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun EditTransitionScreen(
     navController: NavController,
@@ -109,7 +109,13 @@ fun EditTransitionScreen(
     val hasCustomRule = uiState.rule != null && !uiState.useGlobalDefaults
     val isCrossfadeEnabled = displayedSettings.mode != TransitionMode.NONE
 
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val lazyListState = rememberLazyListState()
+    val topBarState = rememberCollapsibleTopBarState(
+        lazyListState = lazyListState,
+        minHeight = 64.dp + WindowInsets.statusBars.asPaddingValues().calculateTopPadding(),
+        maxHeight = 180.dp
+    )
+    val topBarHeight = with(LocalDensity.current) { topBarState.heightPx.toDp() }
 
     LaunchedEffect(uiState.isSaved, isPlaylistScope, uiState.useGlobalDefaults) {
         if (uiState.isSaved) {
@@ -122,62 +128,26 @@ fun EditTransitionScreen(
         }
     }
 
-    Scaffold(
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        snackbarHost = { SnackbarHost(snackbarHostState) },
-        topBar = {
-            LargeTopAppBar(
-                title = {
-                    Text(
-                        modifier = Modifier.padding(start = 4.dp),
-                        text = if (isPlaylistScope) {
-                            stringResource(R.string.transition_title_playlist_rules)
-                        } else {
-                            stringResource(R.string.transition_title_global)
-                        },
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                },
-                navigationIcon = {
-                    FilledIconButton(
-                        modifier = Modifier
-                            .padding(start = 10.dp),
-                        onClick = { navController.navigateUp() },
-                        colors = IconButtonDefaults.filledIconButtonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
-                    ) {
-                        Icon(painterResource(R.drawable.rounded_arrow_back_24), contentDescription = stringResource(R.string.auth_cd_back), tint = MaterialTheme.colorScheme.onSurface)
-                    }
-                },
-                actions = {
-                    FilledTonalIconButton(
-                        modifier = Modifier.padding(end = 10.dp),
-                        onClick = { viewModel.saveSettings() },
-                        enabled = !uiState.isLoading,
-                        colors = IconButtonDefaults.filledIconButtonColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer, contentColor = MaterialTheme.colorScheme.onTertiaryContainer)
-                    ){
-                        Icon(Icons.Rounded.Save, contentDescription = stringResource(R.string.transition_save_cd))
-                    }
-                },
-                scrollBehavior = scrollBehavior,
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer
-                )
-            )
-        }
-    ) { paddingValues ->
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .nestedScroll(topBarState.nestedScrollConnection)
+    ) {
         if (uiState.isLoading) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Box(Modifier.fillMaxSize().padding(top = topBarHeight), contentAlignment = Alignment.Center) {
                 ContainedLoadingIndicator()
             }
         } else {
             LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(top = paddingValues.calculateTopPadding())
-                    .padding(horizontal = 16.dp),
-                contentPadding = PaddingValues(bottom = 100.dp),
+                state = lazyListState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(
+                    start = 16.dp,
+                    top = topBarHeight + 8.dp,
+                    end = 16.dp,
+                    bottom = MiniPlayerHeight +
+                        WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 16.dp
+                ),
                 verticalArrangement = Arrangement.spacedBy(24.dp)
             ) {
                 item {
@@ -199,8 +169,7 @@ fun EditTransitionScreen(
                         hasCustomRule = hasCustomRule,
                         followingGlobal = uiState.useGlobalDefaults,
                         onResetToGlobal = { viewModel.useGlobalDefaults() },
-                        onEnableOverride = { viewModel.enablePlaylistOverride() },
-                        enabled = isPlaylistScope
+                        onEnableOverride = { viewModel.enablePlaylistOverride() }
                     )
                 }
 
@@ -218,8 +187,10 @@ fun EditTransitionScreen(
                 item {
                     AnimatedVisibility(
                         visible = isCrossfadeEnabled,
-                        enter = expandVertically(tween(300)) + fadeIn(tween(300)),
-                        exit = shrinkVertically(tween(300)) + fadeOut(tween(300))
+                        enter = expandVertically(MaterialTheme.motionScheme.defaultSpatialSpec()) +
+                            fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()),
+                        exit = shrinkVertically(MaterialTheme.motionScheme.defaultSpatialSpec()) +
+                            fadeOut(MaterialTheme.motionScheme.defaultEffectsSpec())
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
                             TransitionDurationSection(
@@ -237,6 +208,39 @@ fun EditTransitionScreen(
                 }
             }
         }
+
+        CollapsibleCommonTopBar(
+            title = stringResource(
+                if (isPlaylistScope) R.string.presentation_batch_d_transition_title_playlist_rules
+                else R.string.presentation_batch_d_transition_title_global
+            ),
+            collapseFraction = topBarState.collapseFraction,
+            headerHeight = topBarHeight,
+            onBackClick = { navController.navigateUp() },
+            // Keeps the collapsed title clear of the save button.
+            collapsedTitleEndPadding = 68.dp,
+            actions = {
+                FilledTonalIconButton(
+                    onClick = { viewModel.saveSettings() },
+                    shapes = IconButtonDefaults.shapes(),
+                    modifier = Modifier.padding(end = 12.dp),
+                    enabled = !uiState.isLoading,
+                    colors = IconButtonDefaults.filledTonalIconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onTertiaryContainer
+                    )
+                ) {
+                    Icon(Icons.Rounded.Save, contentDescription = stringResource(R.string.presentation_batch_d_transition_save_cd))
+                }
+            }
+        )
+
+        SnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+        )
     }
 }
 
@@ -246,18 +250,19 @@ private fun TransitionSummaryCard(
     hasCustomRule: Boolean,
     followingGlobal: Boolean,
     onResetToGlobal: () -> Unit,
-    onEnableOverride: () -> Unit,
-    enabled: Boolean
+    onEnableOverride: () -> Unit
 ) {
-    ElevatedCard(
-        shape = RoundedCornerShape(28.dp),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer
-        ),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Column(modifier = Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+    ExpressiveSettingsGroup {
+        Surface(
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            shape = RoundedCornerShape(SegmentedRowCorner),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(16.dp)
+            ) {
                 Box(
                     modifier = Modifier
                         .size(48.dp)
@@ -291,44 +296,16 @@ private fun TransitionSummaryCard(
                     )
                 }
             }
+        }
 
-            AnimatedVisibility(visible = isPlaylistScope) {
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = MaterialTheme.colorScheme.surface,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp)
-                    ) {
-                        Column(modifier = Modifier
-                            .weight(1f)
-                            .padding(end = 16.dp)) {
-                            Text(stringResource(R.string.transition_custom_override_title), style = MaterialTheme.typography.titleMedium)
-                            Text(
-                                text = stringResource(R.string.transition_custom_override_body),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        Switch(
-                            checked = !followingGlobal,
-                            onCheckedChange = { isEnabled -> if (isEnabled) onEnableOverride() else onResetToGlobal() },
-                            enabled = enabled,
-                            colors = SwitchDefaults.colors(
-                                checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                                checkedTrackColor = MaterialTheme.colorScheme.primary,
-                                uncheckedBorderColor = MaterialTheme.colorScheme.outline,
-                                uncheckedThumbColor = MaterialTheme.colorScheme.outline
-                            )
-                        )
-                    }
-                }
-            }
+        if (isPlaylistScope) {
+            Spacer(Modifier.height(SegmentedRowGap))
+            SwitchSettingItem(
+                title = stringResource(R.string.presentation_batch_d_transition_custom_override_title),
+                subtitle = stringResource(R.string.presentation_batch_d_transition_custom_override_body),
+                checked = !followingGlobal,
+                onCheckedChange = { isEnabled -> if (isEnabled) onEnableOverride() else onResetToGlobal() }
+            )
         }
     }
 }
@@ -381,7 +358,7 @@ private fun ExpressiveMorphingToggle(
         val maxWidth = maxWidth
         val indicatorWidth = maxWidth / 2
 
-        val indicatorOffset by animateDpAsState(
+        val indicatorOffsetState = animateDpAsState(
             targetValue = if (selectedIndex == 1) indicatorWidth else 0.dp,
             animationSpec = tween(durationMillis = 300),
             label = "offset"
@@ -391,7 +368,7 @@ private fun ExpressiveMorphingToggle(
             modifier = Modifier
                 .width(indicatorWidth)
                 .fillMaxSize()
-                .offset(x = indicatorOffset)
+                .offset { androidx.compose.ui.unit.IntOffset(indicatorOffsetState.value.roundToPx(), 0) }
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.secondaryContainer)
         )
@@ -425,18 +402,17 @@ private fun ExpressiveMorphingToggle(
 }
 
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TransitionDurationSection(
     settings: TransitionSettings,
     onDurationChange: (Int) -> Unit
 ) {
-    val durationInSeconds = TimeUnit.MILLISECONDS.toSeconds(settings.durationMs.toLong()).toInt()
+    val durationInSeconds = (settings.durationMs / 1000f).roundToInt()
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(24.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(SegmentedGroupCorner))
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
@@ -455,6 +431,7 @@ private fun TransitionDurationSection(
             }
             FilledIconButton(
                 onClick = { onDurationChange(TransitionSettings().durationMs) },
+                shapes = IconButtonDefaults.shapes(),
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.surfaceVariant,
                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant
@@ -472,7 +449,10 @@ private fun TransitionDurationSection(
                 steps = 11,
                 valueRange = 0f..12000f
             ),
-            onValueChange = { onDurationChange(it.toInt()) },
+            onValueChange = {
+                val snappedMs = ((it / 1000f).roundToInt() * 1000).coerceIn(0, 12000)
+                onDurationChange(snappedMs)
+            },
             colors = SliderDefaults.colors(
                 thumbColor = MaterialTheme.colorScheme.primary,
                 activeTrackColor = MaterialTheme.colorScheme.primary,
@@ -606,8 +586,8 @@ private fun CrossfadeVisualizer(durationMs: Int) {
 
         Text(
             text = stringResource(
-                R.string.transition_overlap_explanation_format,
-                TimeUnit.MILLISECONDS.toSeconds(durationMs.toLong()).toInt()
+                R.string.presentation_batch_d_transition_overlap_explanation_format,
+                (durationMs / 1000f).roundToInt()
             ),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -668,7 +648,7 @@ private fun CurveSelectionColumn(
 ) {
     ElevatedCard(
         modifier = modifier,
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(SegmentedGroupCorner),
         colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
     ) {
         Column(modifier = Modifier.padding(12.dp)) {

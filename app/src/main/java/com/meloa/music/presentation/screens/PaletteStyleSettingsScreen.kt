@@ -29,7 +29,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
@@ -72,9 +71,10 @@ import com.meloa.music.presentation.viewmodel.SettingsViewModel
 import com.meloa.music.ui.theme.LocalMeloaMusicDarkTheme
 import com.meloa.music.ui.theme.generateColorSchemeFromSeed
 import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 
 @androidx.annotation.OptIn(UnstableApi::class)
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PaletteStyleSettingsScreen(
     playerViewModel: PlayerViewModel,
@@ -82,7 +82,14 @@ fun PaletteStyleSettingsScreen(
     onBackClick: () -> Unit
 ) {
     val uiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
-    val stablePlayerState by playerViewModel.stablePlayerState.collectAsStateWithLifecycle()
+    val initialCurrentSong = remember(playerViewModel) {
+        playerViewModel.stablePlayerState.value.currentSong
+    }
+    val currentSong by remember(playerViewModel.stablePlayerState) {
+        playerViewModel.stablePlayerState
+            .map { it.currentSong }
+            .distinctUntilChanged()
+    }.collectAsStateWithLifecycle(initialValue = initialCurrentSong)
     val isDarkTheme = LocalMeloaMusicDarkTheme.current
     val albumSchemePair by playerViewModel.currentAlbumArtColorSchemePair.collectAsStateWithLifecycle()
 
@@ -91,7 +98,6 @@ fun PaletteStyleSettingsScreen(
         albumSchemePair?.let { pair -> if (isDarkTheme) pair.dark else pair.light } ?: baseScheme
     }
 
-    val currentSong = stablePlayerState.currentSong
     val isMiniPlayerVisible = currentSong != null
     val seedKey = currentSong?.albumArtUriString ?: currentSong?.id ?: "system"
     var seedColor by remember(seedKey) { mutableStateOf<Color?>(null) }
@@ -532,7 +538,6 @@ private fun MiniFullPlayerSkeletonPreview(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PaletteSwatchSquare(
     scheme: ColorScheme,
@@ -615,7 +620,6 @@ private fun PaletteSwatchSquare(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PaletteAccuracySlider(
     scheme: ColorScheme,
@@ -731,7 +735,7 @@ private fun albumArtPaletteStyleDescription(style: AlbumArtPaletteStyle): String
     )
 
 @Composable
-private fun albumArtPaletteStyleLabel(style: AlbumArtPaletteStyle): String =
+internal fun albumArtPaletteStyleLabel(style: AlbumArtPaletteStyle): String =
     stringResource(
         when (style) {
             AlbumArtPaletteStyle.TONAL_SPOT -> R.string.palette_label_tonal_spot

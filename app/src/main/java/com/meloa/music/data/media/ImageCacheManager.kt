@@ -24,6 +24,7 @@ class ImageCacheManager @Inject constructor(
         val imageLoader = context.imageLoader
         imageLoader.memoryCache?.clear()
         imageLoader.diskCache?.clear()
+        com.meloa.music.data.image.RemoteArtworkCache.clearCache(context.cacheDir)
     }
 
     @OptIn(ExperimentalCoilApi::class)

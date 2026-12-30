@@ -14,14 +14,28 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
 @Immutable
+data class HomeCollageSettings(
+    val pattern: com.meloa.music.data.preferences.CollagePattern =
+        com.meloa.music.data.preferences.CollagePattern.default,
+    val autoRotate: Boolean = false,
+    val motion: com.meloa.music.data.preferences.CollageMotion =
+        com.meloa.music.data.preferences.CollageMotion.default,
+    val spacing: com.meloa.music.data.preferences.CollageSpacing =
+        com.meloa.music.data.preferences.CollageSpacing.default,
+)
+
+@Immutable
 data class PlayerUiState(
     val currentPlaybackQueue: ImmutableList<Song> = persistentListOf(),
-    val currentQueueSourceName: String = "All Songs",
+    /** Empty until playback names its queue; the UI then falls back to a localized label. */
+    val currentQueueSourceName: String = "",
+    /** Page the queue was started from, so the player can link back to it. */
+    val currentQueueSource: PlaybackQueueSource? = null,
     val searchResults: ImmutableList<SearchResultItem> = persistentListOf(),
     val musicFolders: ImmutableList<MusicFolder> = persistentListOf(),
     val sortOption: SortOption = SortOption.SongDefaultOrder,
-    val isLoadingInitialSongs: Boolean = true,
-    val isLoadingLibrary: Boolean = true,
+    val isLoadingInitialSongs: Boolean = false,
+    val isLoadingLibrary: Boolean = false,
     val filteredSongs: ImmutableList<Song> = persistentListOf(),
     val isFiltering: Boolean = false,
     val showDismissUndoBar: Boolean = false,
@@ -39,7 +53,7 @@ data class PlayerUiState(
     val isFolderFilterActive: Boolean = false,
     val isFoldersPlaylistView: Boolean = false,
     val preparingSongId: String? = null,
-    val isLoadingLibraryCategories: Boolean = true,
+    val isLoadingLibraryCategories: Boolean = false,
     val isAlbumsListView: Boolean = false,
     val isPlaylistsGridView: Boolean = false,
     val currentFavoriteSortOption: SortOption = SortOption.LikedSongDateLiked,

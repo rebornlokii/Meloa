@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <plurals name="cloud_download_selected_started">
+        <item quantity="other">오프라인 재생을 위해 클라우드 곡 %1$d개를 준비하는 중입니다</item>
+    </plurals>
+</resources>

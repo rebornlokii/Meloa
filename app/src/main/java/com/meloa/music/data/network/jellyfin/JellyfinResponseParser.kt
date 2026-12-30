@@ -3,6 +3,9 @@ package com.meloa.music.data.network.jellyfin
 import com.meloa.music.data.jellyfin.model.JellyfinAlbum
 import com.meloa.music.data.jellyfin.model.JellyfinArtist
 import com.meloa.music.data.jellyfin.model.JellyfinLibrary
+import com.meloa.music.data.jellyfin.model.JellyfinLyricCue
+import com.meloa.music.data.jellyfin.model.JellyfinLyricLine
+import com.meloa.music.data.jellyfin.model.JellyfinLyrics
 import com.meloa.music.data.jellyfin.model.JellyfinPlaylist
 import com.meloa.music.data.jellyfin.model.JellyfinSong
 import com.meloa.music.utils.GenreParser
@@ -26,6 +29,13 @@ object JellyfinResponseParser {
             }
         }
         val albumArtist = json.optString("AlbumArtist").takeIf { it.isNotBlank() }
+        val albumArtistNames = buildList {
+            json.optJSONArray("AlbumArtists")?.let { arr ->
+                for (i in 0 until arr.length()) {
+                    arr.optJSONObject(i)?.optString("Name")?.takeIf { it.isNotBlank() }?.let { add(it) }
+                }
+            }
+        }
         val artist = artistNames.joinToString(", ").ifBlank {
             albumArtist ?: "Unknown Artist"
         }
@@ -70,7 +80,9 @@ object JellyfinResponseParser {
             size = firstSource?.optLong("Size"),
             playCount = userData?.optInt("PlayCount", 0) ?: 0,
             isFavorite = userData?.optBoolean("IsFavorite", false) ?: false,
-            dateAdded = parseTimestamp(json.optString("DateCreated"))
+            dateAdded = parseTimestamp(json.optString("DateCreated")),
+            artists = artistNames,
+            albumArtists = albumArtistNames
         )
     }
 
@@ -174,6 +186,39 @@ object JellyfinResponseParser {
         return json.optString("MediaType").equals("Audio", ignoreCase = true) ||
             json.optString("Type").equals("Audio", ignoreCase = true)
     }
+
+    /** A `LyricDto` from `/Audio/{itemId}/Lyrics`; Jellyfin sends times in 100 ns ticks. */
+    fun parseLyrics(json: JSONObject): JellyfinLyrics {
+        val metadata = json.optJSONObject("Metadata")
+        val lyrics = json.optJSONArray("Lyrics")
+        val lines = (0 until (lyrics?.length() ?: 0)).mapNotNull { index ->
+            val line = lyrics?.optJSONObject(index) ?: return@mapNotNull null
+            val cues = line.optJSONArray("Cues")
+            JellyfinLyricLine(
+                text = line.optString("Text", ""),
+                startMs = line.optTicksAsMs("Start"),
+                cues = (0 until (cues?.length() ?: 0)).mapNotNull { cueIndex ->
+                    val cue = cues?.optJSONObject(cueIndex) ?: return@mapNotNull null
+                    JellyfinLyricCue(
+                        position = cue.optInt("Position", 0),
+                        endPosition = cue.optInt("EndPosition", 0),
+                        startMs = cue.optTicksAsMs("Start") ?: return@mapNotNull null,
+                        endMs = cue.optTicksAsMs("End")
+                    )
+                }
+            )
+        }
+        return JellyfinLyrics(
+            lines = lines,
+            offsetMs = metadata?.optTicksAsMs("Offset") ?: 0L,
+            isSynced = metadata?.takeIf { it.has("IsSynced") && !it.isNull("IsSynced") }?.optBoolean("IsSynced")
+        )
+    }
+
+    private fun JSONObject.optTicksAsMs(key: String): Long? =
+        if (has(key) && !isNull(key)) optLong(key) / TICKS_PER_MS else null
+
+    private const val TICKS_PER_MS = 10_000L
 
     private fun containerToMimeType(container: String?): String? {
         if (container.isNullOrBlank()) return null

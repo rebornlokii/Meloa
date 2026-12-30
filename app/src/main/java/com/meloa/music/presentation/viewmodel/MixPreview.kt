@@ -2,6 +2,7 @@ package com.meloa.music.presentation.viewmodel
 
 import androidx.compose.runtime.Immutable
 import com.meloa.music.data.model.Song
+import com.meloa.music.data.playlist.nlp.MixReason
 import kotlinx.collections.immutable.ImmutableList
 
 /** A generated selection has no playback or persistence effect until an action is chosen. */
@@ -13,5 +14,7 @@ data class MixPreview(
     val songs: ImmutableList<Song>,
     val requestedCount: Int?,
     val isDailyMix: Boolean,
+    /** Why each song was picked, by song id, for "Why this song?". */
+    val reasons: Map<String, List<MixReason>> = emptyMap(),
     val savedName: String? = null,
 )

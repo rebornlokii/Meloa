@@ -6,7 +6,6 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -18,29 +17,25 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.NewReleases
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -62,9 +57,12 @@ import com.meloa.music.data.update.AppRelease
 import com.meloa.music.data.update.UpdateChannel
 import com.meloa.music.data.update.UpdateError
 import com.meloa.music.data.update.UpdateStatus
+import com.meloa.music.presentation.components.CollapsibleTopBarScreen
 import com.meloa.music.presentation.components.MiniPlayerHeight
 import com.meloa.music.presentation.viewmodel.UpdatesUiState
 import com.meloa.music.presentation.viewmodel.UpdatesViewModel
+import com.meloa.music.ui.theme.SegmentedGroupCorner
+import com.meloa.music.ui.theme.SegmentedRowGap
 import timber.log.Timber
 
 @Composable
@@ -79,31 +77,18 @@ fun UpdatesScreen(
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onResume() }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(text = stringResource(R.string.updates_title), fontWeight = FontWeight.Bold) },
-                navigationIcon = {
-                    FilledTonalIconButton(
-                        onClick = onBack,
-                        colors = IconButtonDefaults.filledTonalIconButtonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
-                        )
-                    ) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.auth_cd_back))
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
-            )
-        }
-    ) { scaffoldPadding ->
+    val lazyListState = rememberLazyListState()
+    CollapsibleTopBarScreen(
+        title = stringResource(R.string.updates_title),
+        onBackClick = onBack,
+        lazyListState = lazyListState
+    ) { topBarHeight ->
         LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background),
+            state = lazyListState,
+            modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 start = 16.dp,
-                top = scaffoldPadding.calculateTopPadding() + 12.dp,
+                top = topBarHeight + 8.dp,
                 end = 16.dp,
                 bottom = MiniPlayerHeight + 24.dp
             ),
@@ -152,7 +137,7 @@ fun UpdatesScreen(
                             Icon(Icons.Rounded.NewReleases, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
                         }
                     )
-                    Spacer(Modifier.height(4.dp))
+                    Spacer(Modifier.height(SegmentedRowGap))
                     SwitchSettingItem(
                         title = stringResource(R.string.updates_auto_check_title),
                         subtitle = stringResource(R.string.updates_auto_check_subtitle),
@@ -203,7 +188,7 @@ private fun UpdateStatusCard(
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(SegmentedGroupCorner),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -250,9 +235,9 @@ private fun UpdateStatusCard(
                 }
                 is UpdateStatus.Downloading -> {
                     if (status.progress != null) {
-                        LinearProgressIndicator(progress = { status.progress }, modifier = Modifier.fillMaxWidth())
+                        LinearWavyProgressIndicator(progress = { status.progress }, modifier = Modifier.fillMaxWidth())
                     } else {
-                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                        LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth())
                     }
                     SecondaryAction(stringResource(R.string.updates_action_cancel), onCancel)
                 }
@@ -263,7 +248,7 @@ private fun UpdateStatusCard(
                 // The committed session is decided in the system prompt (its Cancel aborts it).
                 is UpdateStatus.AwaitingConfirmation ->
                     PrimaryAction(stringResource(R.string.updates_action_open_prompt)) { onOpenPrompt(status.confirmIntent) }
-                is UpdateStatus.Installing -> LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                is UpdateStatus.Installing -> LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth())
                 is UpdateStatus.Failed -> {
                     PrimaryAction(stringResource(R.string.updates_action_check_again), onCheck)
                     SecondaryAction(stringResource(R.string.updates_action_dismiss), onDismiss)
@@ -275,12 +260,12 @@ private fun UpdateStatusCard(
 
 @Composable
 private fun PrimaryAction(label: String, onClick: () -> Unit) {
-    Button(onClick = onClick, modifier = Modifier.fillMaxWidth()) { Text(label) }
+    Button(onClick = onClick, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) { Text(label) }
 }
 
 @Composable
 private fun SecondaryAction(label: String, onClick: () -> Unit) {
-    OutlinedButton(onClick = onClick, modifier = Modifier.fillMaxWidth()) { Text(label) }
+    OutlinedButton(onClick = onClick, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) { Text(label) }
 }
 
 @Composable
@@ -293,11 +278,6 @@ private fun statusMessage(state: UpdatesUiState): String = when (val status = st
     )
     is UpdateStatus.Available -> when {
         !status.requiresReinstall -> stringResource(R.string.updates_status_available, status.release.versionName)
-        status.release.channel != state.installedChannel -> stringResource(
-            R.string.updates_status_reinstall,
-            status.release.versionName,
-            stringResource(channelLabel(status.release.channel))
-        )
         else -> stringResource(R.string.updates_status_reinstall_signature, status.release.versionName)
     }
     is UpdateStatus.Downloading -> status.progress
@@ -333,7 +313,7 @@ private fun ChannelSwitchDialog(
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(stringResource(R.string.updates_switch_dialog_body))
                 Text(stringResource(R.string.updates_switch_step_backup))
-                FilledTonalButton(onClick = onBackup, modifier = Modifier.fillMaxWidth()) {
+                FilledTonalButton(onClick = onBackup, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.updates_switch_action_backup))
                 }
                 if (release.channel == UpdateChannel.STABLE) {

@@ -37,7 +37,6 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilledIconButton
@@ -82,11 +81,21 @@ import java.util.Locale
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.ui.res.stringResource
 
-@OptIn(
-    ExperimentalAnimationApi::class,
-    ExperimentalMaterial3Api::class,
-    ExperimentalMaterial3ExpressiveApi::class
-)
+private val BackupDialogDateFormatters =
+    java.util.concurrent.ConcurrentHashMap<Locale, java.time.format.DateTimeFormatter>()
+
+private fun formatBackupTimestamp(epochMs: Long): String {
+    val formatter = BackupDialogDateFormatters.computeIfAbsent(Locale.getDefault()) {
+        java.time.format.DateTimeFormatter
+            .ofLocalizedDateTime(java.time.format.FormatStyle.MEDIUM, java.time.format.FormatStyle.SHORT)
+            .withLocale(it)
+    }
+    return java.time.Instant.ofEpochMilli(epochMs)
+        .atZone(java.time.ZoneId.systemDefault())
+        .format(formatter)
+}
+
+@OptIn(ExperimentalAnimationApi::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun BackupModuleSelectionDialog(
     plan: RestorePlan,
@@ -100,8 +109,7 @@ fun BackupModuleSelectionDialog(
     val selectedCount = plan.selectedModules.size
     val availableCount = plan.availableModules.size
     val dateText = remember(plan.manifest.createdAt) {
-        SimpleDateFormat("MMM d, yyyy 'at' h:mm a", Locale.getDefault())
-            .format(Date(plan.manifest.createdAt))
+        formatBackupTimestamp(plan.manifest.createdAt)
     }
     val transitionState = remember { MutableTransitionState(false) }
     var shouldShowDialog by remember { mutableStateOf(true) }
@@ -398,9 +406,8 @@ fun BackupModuleSelectionDialog(
                                                 tint = MaterialTheme.colorScheme.error,
                                                 modifier = Modifier.size(18.dp)
                                             )
-                                            Text(
-                                                text = warning,
-                                                style = MaterialTheme.typography.bodySmall,
+                                            RestoreIssueText(
+                                                issue = warning,
                                                 color = MaterialTheme.colorScheme.onErrorContainer
                                             )
                                         }
@@ -414,7 +421,7 @@ fun BackupModuleSelectionDialog(
                                 contentPadding = PaddingValues(bottom = 18.dp),
                                 verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                items(plan.availableModules.toList(), key = { it.key }) { section ->
+                                items(plan.availableModules.toList(), key = { it.key }, contentType = { "backup_section" }) { section ->
                                     val isSelected = section in plan.selectedModules
                                     val detail = plan.moduleDetails[section]
                                     BackupSectionSelectableCardShared(
@@ -532,7 +539,7 @@ private fun BackupSectionSelectableCardShared(
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     Text(
-                        text = section.label,
+                        text = stringResource(section.labelRes),
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontFamily = RoundedSans
                         ),
@@ -540,7 +547,7 @@ private fun BackupSectionSelectableCardShared(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = section.description,
+                        text = stringResource(section.descriptionRes),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

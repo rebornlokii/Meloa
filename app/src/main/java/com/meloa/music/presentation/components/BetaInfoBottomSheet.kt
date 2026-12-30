@@ -35,7 +35,6 @@ import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.rounded.Whatshot
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
@@ -62,15 +61,17 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.meloa.music.BuildConfig
 import com.meloa.music.R
+import com.meloa.music.data.update.UpdateChannel
 import com.meloa.music.presentation.components.subcomps.SineWaveLine
 import com.meloa.music.ui.theme.ExpTitleTypography
 import com.meloa.music.ui.theme.RoundedSans
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun BetaInfoBottomSheet(modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val isStable = BuildConfig.BUILD_TYPE == "release" &&
+        UpdateChannel.ofVersionName(BuildConfig.VERSION_NAME) == UpdateChannel.STABLE
     val issuesUrl = "https://github.com/rebornlokii/Meloa/issues"
     val reportUrl = "https://github.com/rebornlokii/Meloa/issues/new/choose"
 
@@ -147,10 +148,10 @@ fun BetaInfoBottomSheet(modifier: Modifier = Modifier) {
                             )
                             Text(
                                 text = stringResource(
-                                    if (BuildConfig.BUILD_TYPE == "release") {
-                                        R.string.beta_sheet_welcome_body_stable
-                                    } else {
-                                        R.string.beta_sheet_welcome_body
+                                    when {
+                                        isStable -> R.string.presentation_batch_g_beta_sheet_welcome_body_stable
+                                        BuildConfig.BUILD_TYPE == "release" -> R.string.updates_channel_alpha_description
+                                        else -> R.string.presentation_batch_g_beta_sheet_welcome_body
                                     }
                                 ),
                                 style = MaterialTheme.typography.bodyMedium,
@@ -168,7 +169,7 @@ fun BetaInfoBottomSheet(modifier: Modifier = Modifier) {
                 )
             }
 
-            if (BuildConfig.BUILD_TYPE != "release") {
+            if (!isStable) {
                 item(key = "section-expect") {
                     BetaFaqSection(
                         title = stringResource(R.string.beta_sheet_expect_title),

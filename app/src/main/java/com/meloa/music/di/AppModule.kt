@@ -1,5 +1,6 @@
 package com.meloa.music.di
 
+import android.app.ActivityManager
 import android.content.Context
 import androidx.annotation.OptIn
 import androidx.datastore.core.DataStore
@@ -30,14 +31,18 @@ import com.meloa.music.data.database.MIGRATION_3_4
 import com.meloa.music.data.database.MIGRATION_4_5
 import com.meloa.music.data.database.MIGRATION_5_6
 import com.meloa.music.data.database.MIGRATION_6_7
+import com.meloa.music.data.database.MIGRATION_7_8
 import com.meloa.music.data.database.MusicDao
 import com.meloa.music.data.database.OfflineTrackDao
 import com.meloa.music.data.database.MeloaMusicDatabase
+import com.meloa.music.data.database.PlaybackEventDao
 import com.meloa.music.data.database.SearchHistoryDao
 import com.meloa.music.data.database.TransitionDao
 import com.meloa.music.data.preferences.UserPreferencesRepository
 import com.meloa.music.data.preferences.PlaylistPreferencesRepository
+import com.meloa.music.data.preferences.EqualizerDataStore
 import com.meloa.music.data.preferences.dataStore
+import com.meloa.music.data.preferences.equalizerDataStore
 import com.meloa.music.data.media.SongMetadataEditor
 import com.meloa.music.data.network.deezer.DeezerApiService
 import com.meloa.music.data.network.lyrics.LrcLibApiService
@@ -45,6 +50,7 @@ import com.meloa.music.data.network.openrouter.OpenRouterApiService
 import com.meloa.music.data.repository.ArtistImageRepository
 import com.meloa.music.data.repository.AudioBookmarkRepository
 import com.meloa.music.data.repository.AudioBookmarkRepositoryImpl
+import com.meloa.music.data.repository.CloudSongLyricsSource
 import com.meloa.music.data.repository.LyricsRepository
 import com.meloa.music.data.repository.LyricsRepositoryImpl
 import com.meloa.music.data.repository.MediaStoreSongRepository
@@ -103,6 +109,13 @@ object AppModule {
         @ApplicationContext context: Context
     ): DataStore<Preferences> = context.dataStore
 
+    @Provides
+    @Singleton
+    @EqualizerDataStore
+    fun provideEqualizerPreferencesDataStore(
+        @ApplicationContext context: Context
+    ): DataStore<Preferences> = context.equalizerDataStore
+
     @Singleton
     @Provides
     fun provideJson(): Json {
@@ -142,6 +155,7 @@ object AppModule {
                 MIGRATION_4_5,
                 MIGRATION_5_6,
                 MIGRATION_6_7,
+                MIGRATION_7_8,
             )
             .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
 
@@ -230,25 +244,56 @@ object AppModule {
         return database.offlineTrackDao()
     }
 
+    @Singleton
+    @Provides
+    fun providePlaybackEventDao(database: MeloaMusicDatabase): PlaybackEventDao {
+        return database.playbackEventDao()
+    }
+
     @Provides
     @Singleton
     fun provideImageLoader(
         @ApplicationContext context: Context,
-        okHttpClient: OkHttpClient
+        okHttpClient: dagger.Lazy<OkHttpClient>,
+        localArtworkCoilFetcherFactory: com.meloa.music.data.image.LocalArtworkCoilFetcher.Factory,
+        navidromeCoilFetcherFactory: com.meloa.music.data.image.NavidromeCoilFetcher.Factory,
+        jellyfinCoilFetcherFactory: com.meloa.music.data.image.JellyfinCoilFetcher.Factory
     ): ImageLoader {
+        val activityManager = context.getSystemService(ActivityManager::class.java)
+        val isLowRamDevice = activityManager?.isLowRamDevice == true
+        val memoryClassMb = activityManager?.memoryClass ?: 256
+        val memoryCacheBytes = when {
+            isLowRamDevice -> 16 * 1024 * 1024
+            memoryClassMb <= 256 -> 28 * 1024 * 1024
+            else -> 40 * 1024 * 1024
+        }
+        val diskCacheBytes = when {
+            isLowRamDevice -> 50L * 1024 * 1024
+            memoryClassMb <= 256 -> 80L * 1024 * 1024
+            else -> 100L * 1024 * 1024
+        }
         return ImageLoader.Builder(context)
-            .okHttpClient(okHttpClient)
-            .dispatcher(Dispatchers.Default)
+            .okHttpClient { okHttpClient.get() }
+            .fetcherDispatcher(Dispatchers.IO)
+            .decoderDispatcher(Dispatchers.Default)
             .allowHardware(true)
+            .allowRgb565(true)
+            .components {
+                add(com.meloa.music.data.image.SharedCloudArtworkStringMapper(context.packageName))
+                add(com.meloa.music.data.image.SharedCloudArtworkUriMapper(context.packageName))
+                add(localArtworkCoilFetcherFactory)
+                add(navidromeCoilFetcherFactory)
+                add(jellyfinCoilFetcherFactory)
+            }
             .memoryCache {
                 MemoryCache.Builder(context)
-                    .maxSizeBytes(40 * 1024 * 1024)
+                    .maxSizeBytes(memoryCacheBytes)
                     .build()
             }
             .diskCache {
                 DiskCache.Builder()
                     .directory(context.cacheDir.resolve("image_cache"))
-                    .maxSizeBytes(100L * 1024 * 1024)
+                    .maxSizeBytes(diskCacheBytes)
                     .build()
             }
             .respectCacheHeaders(false)
@@ -259,17 +304,21 @@ object AppModule {
     @Singleton
     fun provideLyricsRepository(
         @ApplicationContext context: Context,
-        lrcLibApiService: LrcLibApiService,
+        lrcLibApiService: dagger.Lazy<LrcLibApiService>,
         lyricsDao: LyricsDao,
-        okHttpClient: OkHttpClient,
-        userPreferencesRepository: UserPreferencesRepository
+        okHttpClient: dagger.Lazy<OkHttpClient>,
+        userPreferencesRepository: UserPreferencesRepository,
+        cloudSongLyrics: CloudSongLyricsSource,
+        gson: dagger.Lazy<com.google.gson.Gson>
     ): LyricsRepository {
         return LyricsRepositoryImpl(
             context = context,
-            lrcLibApiService = lrcLibApiService,
+            lrcLibApiServiceProvider = lrcLibApiService,
             lyricsDao = lyricsDao,
-            okHttpClient = okHttpClient,
-            userPreferencesRepository = userPreferencesRepository
+            okHttpClientProvider = okHttpClient,
+            userPreferencesRepository = userPreferencesRepository,
+            cloudSongLyrics = cloudSongLyrics,
+            gsonProvider = gson
         )
     }
 
@@ -280,14 +329,16 @@ object AppModule {
         mediaStoreObserver: com.meloa.music.data.observer.MediaStoreObserver,
         favoritesDao: FavoritesDao,
         userPreferencesRepository: UserPreferencesRepository,
-        musicDao: MusicDao
+        musicDao: MusicDao,
+        database: MeloaMusicDatabase
     ): SongRepository {
         return MediaStoreSongRepository(
             context = context,
             mediaStoreObserver = mediaStoreObserver,
             favoritesDao = favoritesDao,
             userPreferencesRepository = userPreferencesRepository,
-            musicDao = musicDao
+            musicDao = musicDao,
+            database = database
         )
     }
 
@@ -311,7 +362,8 @@ object AppModule {
         favoritesDao: FavoritesDao,
         artistImageRepository: ArtistImageRepository,
         folderTreeBuilder: FolderTreeBuilder,
-        jellyfinRepository: com.meloa.music.data.jellyfin.JellyfinRepository
+        jellyfinRepository: dagger.Lazy<com.meloa.music.data.jellyfin.JellyfinRepository>,
+        navidromeAccounts: dagger.Lazy<com.meloa.music.data.navidrome.NavidromeAccounts>
     ): MusicRepository {
         return MusicRepositoryImpl(
             context = context,
@@ -325,7 +377,8 @@ object AppModule {
             favoritesDao = favoritesDao,
             artistImageRepository = artistImageRepository,
             folderTreeBuilder = folderTreeBuilder,
-            jellyfinRepository = jellyfinRepository
+            jellyfinRepositoryProvider = jellyfinRepository::get,
+            navidromeAccountsProvider = navidromeAccounts::get
         )
 
     }
@@ -467,11 +520,14 @@ object AppModule {
      */
     @Provides
     @Singleton
-    fun provideRetrofit(@FastOkHttpClient okHttpClient: OkHttpClient): Retrofit {
+    fun provideRetrofit(
+        @FastOkHttpClient okHttpClient: OkHttpClient,
+        gson: com.google.gson.Gson
+    ): Retrofit {
         return Retrofit.Builder()
             .baseUrl("https://lrclib.net/")
             .client(okHttpClient)
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(GsonConverterFactory.create(gson))
             .build()
     }
 
@@ -490,11 +546,14 @@ object AppModule {
     @Provides
     @Singleton
     @DeezerRetrofit
-    fun provideDeezerRetrofit(okHttpClient: OkHttpClient): Retrofit {
+    fun provideDeezerRetrofit(
+        okHttpClient: OkHttpClient,
+        gson: com.google.gson.Gson
+    ): Retrofit {
         return Retrofit.Builder()
             .baseUrl("https://api.deezer.com/")
             .client(okHttpClient)
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(GsonConverterFactory.create(gson))
             .build()
     }
 
@@ -549,7 +608,7 @@ object AppModule {
     @Provides
     @Singleton
     fun provideArtistImageRepository(
-        deezerApiService: DeezerApiService,
+        deezerApiService: dagger.Lazy<DeezerApiService>,
         musicDao: MusicDao,
         userPreferencesRepository: UserPreferencesRepository,
         @ApplicationContext context: Context

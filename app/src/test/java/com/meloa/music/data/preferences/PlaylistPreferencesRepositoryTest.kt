@@ -23,6 +23,7 @@ class PlaylistPreferencesRepositoryTest {
     private val playlistDao = mockk<LocalPlaylistDao>(relaxed = true)
     private val transitionDao = mockk<TransitionDao>(relaxed = true)
     private val userPreferences = mockk<UserPreferencesRepository>(relaxed = true)
+    private val equalizerPreferences = mockk<EqualizerPreferencesRepository>(relaxed = true)
 
     private fun repository(
         storedIds: List<String>,
@@ -31,17 +32,15 @@ class PlaylistPreferencesRepositoryTest {
         val rows = storedIds.mapIndexed { index, songId ->
             PlaylistSongEntity(playlistId = PLAYLIST_ID, songId = songId, sortOrder = index)
         }
-        coEvery { playlistDao.getPlaylistCount() } returns 1
-        every { playlistDao.observePlaylistsWithSongs() } returns flowOf(
-            listOf(
-                PlaylistWithSongsEntity(
-                    playlist = PlaylistEntity(id = PLAYLIST_ID, name = "Mix", source = source),
-                    songs = rows,
-                )
-            )
+        val playlistWithSongs = PlaylistWithSongsEntity(
+            playlist = PlaylistEntity(id = PLAYLIST_ID, name = "Mix", source = source),
+            songs = rows,
         )
+        coEvery { playlistDao.getPlaylistCount() } returns 1
+        every { playlistDao.observePlaylistsWithSongs() } returns flowOf(listOf(playlistWithSongs))
+        coEvery { playlistDao.getPlaylistWithSongsById(PLAYLIST_ID) } returns playlistWithSongs
         every { playlistDao.observePlaylistSongs(PLAYLIST_ID) } returns flowOf(rows)
-        return PlaylistPreferencesRepository(playlistDao, userPreferences, transitionDao)
+        return PlaylistPreferencesRepository(playlistDao, userPreferences, transitionDao, equalizerPreferences)
     }
 
     @Test
@@ -120,7 +119,7 @@ class PlaylistPreferencesRepositoryTest {
 
         repository.deletePlaylist(PLAYLIST_ID)
 
-        coVerify(exactly = 1) { playlistDao.deletePlaylist(PLAYLIST_ID) }
+        coVerify(exactly = 1) { playlistDao.deletePlaylistWithSongs(PLAYLIST_ID) }
         coVerify(exactly = 1) { transitionDao.deleteRulesForPlaylist(PLAYLIST_ID) }
     }
 
@@ -152,6 +151,15 @@ class PlaylistPreferencesRepositoryTest {
 
         coVerify(exactly = 1) { playlistDao.replaceSongsOfExistingPlaylist(PLAYLIST_ID, listOf("a", "b")) }
         coVerify(exactly = 0) { playlistDao.upsertPlaylist(any()) }
+    }
+
+    @Test
+    fun `deleting a playlist forgets its equalizer preset`() = runTest {
+        val repository = repository(storedIds = listOf("a"))
+
+        repository.deletePlaylist(PLAYLIST_ID)
+
+        coVerify(exactly = 1) { equalizerPreferences.setPlaylistEqPreset(PLAYLIST_ID, null) }
     }
 
     private fun playlist(songIds: List<String>) = Playlist(id = PLAYLIST_ID, name = "Mix", songIds = songIds)

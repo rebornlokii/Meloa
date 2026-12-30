@@ -12,6 +12,7 @@ import androidx.media3.common.MediaMetadata
 import androidx.media3.common.util.UnstableApi
 import com.meloa.music.data.provider.SharedArtworkContentProvider
 import com.meloa.music.data.model.Song
+import com.meloa.music.data.radio.RadioStationMedia
 import java.io.File
 
 object MediaItemBuilder {
@@ -310,6 +311,11 @@ object MediaItemBuilder {
             .setTitle(song.title)
             .setArtist(song.displayArtist)
             .setAlbumTitle(song.album)
+        if (RadioStationMedia.isStation(song.id)) {
+            metadataBuilder
+                .setMediaType(MediaMetadata.MEDIA_TYPE_RADIO_STATION)
+                .setStation(song.album)
+        }
 
         exposedArtworkUri?.let { artworkUri ->
             metadataBuilder.setArtworkUri(artworkUri)
@@ -378,12 +384,22 @@ object MediaItemBuilder {
         }.getOrNull()
     }
 
-    private fun isInsideAppStorage(context: Context, file: File): Boolean {
-        val storageRoots = listOf(context.cacheDir, context.filesDir)
-            .mapNotNull { root -> runCatching { root.canonicalFile }.getOrNull() }
+    @Volatile
+    private var cachedStorageRoots: Pair<String, List<String>>? = null
 
-        return storageRoots.any { root ->
-            file.path == root.path || file.path.startsWith(root.path + File.separator)
+    private fun isInsideAppStorage(context: Context, file: File): Boolean {
+        val cacheDirPath = context.cacheDir.path
+        val filesDirPath = context.filesDir.path
+        val cacheKey = "$cacheDirPath|$filesDirPath"
+        val storageRootPaths = cachedStorageRoots
+            ?.takeIf { it.first == cacheKey }
+            ?.second
+            ?: listOf(context.cacheDir, context.filesDir)
+                .mapNotNull { root -> runCatching { root.canonicalFile.path }.getOrNull() }
+                .also { cachedStorageRoots = cacheKey to it }
+
+        return storageRootPaths.any { rootPath ->
+            file.path == rootPath || file.path.startsWith(rootPath + File.separator)
         }
     }
 }

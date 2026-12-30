@@ -4,11 +4,6 @@ package com.meloa.music.presentation.recap
 
 import com.meloa.music.ui.theme.rememberDisplayFont
 
-import android.content.ContentResolver
-import android.database.ContentObserver
-import android.os.Handler
-import android.os.Looper
-import android.provider.Settings
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.LinearEasing
@@ -39,15 +34,12 @@ import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -61,7 +53,6 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.ExperimentalTextApi
@@ -83,8 +74,6 @@ import androidx.compose.ui.unit.sp
 import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
 import androidx.graphics.shapes.toPath
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LifecycleEventEffect
 import com.meloa.music.R
 import com.meloa.music.presentation.components.SmartImage
 import java.text.NumberFormat
@@ -144,21 +133,10 @@ internal fun rememberRecapPalettes(): ImmutableList<RecapPalette> {
 /** Palettes cycle by page, so neighbouring slides always differ whichever slides are present. */
 internal fun ImmutableList<RecapPalette>.forPage(page: Int): RecapPalette = this[page.mod(size)]
 
-@OptIn(ExperimentalTextApi::class)
 @Composable
 internal fun rememberRecapFlexFont(weight: Int, width: Float = 100f, rond: Float = 100f): FontFamily =
     rememberDisplayFont(weight, width, rond) {
-        FontFamily(
-            Font(
-                resId = R.font.gflex_variable,
-                weight = FontWeight(weight),
-                variationSettings = FontVariation.Settings(
-                    FontVariation.weight(weight),
-                    FontVariation.width(width.coerceIn(25f, 151f)),
-                    FontVariation.Setting("ROND", rond)
-                )
-            )
-        )
+        com.meloa.music.ui.theme.cachedGflexFont(weight = weight, width = width, rond = rond)
     }
 
 /**
@@ -184,38 +162,6 @@ internal fun Modifier.recapReveal(progress: () -> Float, order: Int, distance: D
         alpha = fraction
         translationY = (1f - fraction) * distance.toPx()
     }
-
-/**
- * False when the user turned animations off (animator duration scale 0). Follows the setting
- * while shown, since changing it does not recreate the activity: an open recap must stop moving
- * on by itself as soon as animations are switched off.
- */
-@Composable
-internal fun rememberRecapMotionEnabled(): Boolean {
-    val resolver = LocalContext.current.contentResolver
-    var enabled by remember(resolver) { mutableStateOf(resolver.isRecapMotionEnabled()) }
-    DisposableEffect(resolver) {
-        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
-            override fun onChange(selfChange: Boolean) {
-                enabled = resolver.isRecapMotionEnabled()
-            }
-        }
-        resolver.registerContentObserver(
-            Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE),
-            false,
-            observer
-        )
-        onDispose { resolver.unregisterContentObserver(observer) }
-    }
-    // A change made while the app sat in the background may not have been delivered.
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        enabled = resolver.isRecapMotionEnabled()
-    }
-    return enabled
-}
-
-private fun ContentResolver.isRecapMotionEnabled(): Boolean =
-    Settings.Global.getFloat(this, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
 
 /**
  * A slowly growing angle in degrees while [active]; it holds still otherwise. Callers pass
@@ -594,6 +540,7 @@ internal fun RecapMorphBlob(
 ) {
     val morphs = remember(shapes) { (shapes + shapes.first()).zipWithNext { a, b -> Morph(a, b) } }
     val scratch = remember { android.graphics.Path() }
+    val composeScratch = remember(scratch) { scratch.asComposePath() }
     val spin = rememberSpin(active = active, periodMillis = periodMillis)
     Canvas(modifier = modifier.clearAndSetSemantics { }) {
         // One full turn walks through every morph once and returns to the first shape.
@@ -609,7 +556,7 @@ internal fun RecapMorphBlob(
             scale(diameter, diameter, pivot = Offset.Zero)
             translate(-0.5f, -0.5f)
         }) {
-            drawPath(scratch.asComposePath(), color)
+            drawPath(composeScratch, color)
         }
     }
 }

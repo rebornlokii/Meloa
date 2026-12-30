@@ -6,7 +6,6 @@ import android.content.ContextWrapper
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.Shapes
@@ -17,10 +16,12 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
@@ -58,22 +59,27 @@ fun MeloaMusicStatusBarStyle(
     if (view.isInEditMode) return
 
     val updateNavigationBar = navigationColor != null
-    SideEffect {
-        val window = view.context.findActivity()?.window ?: return@SideEffect
-        window.statusBarColor = android.graphics.Color.TRANSPARENT
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            window.isStatusBarContrastEnforced = false
-        }
+    // enableEdgeToEdge re-applies its system-theme bar style on every configuration change the
+    // activity handles itself (rotation, fold), which leaves dark icons on a dark app theme.
+    // Keying on the configuration re-asserts this style after it.
+    key(LocalConfiguration.current) {
+        SideEffect {
+            val window = view.context.findActivity()?.window ?: return@SideEffect
+            window.statusBarColor = android.graphics.Color.TRANSPARENT
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                window.isStatusBarContrastEnforced = false
+            }
 
-        WindowCompat.getInsetsController(window, view).run {
-            isAppearanceLightStatusBars = useDarkIcons
+            WindowCompat.getInsetsController(window, view).run {
+                isAppearanceLightStatusBars = useDarkIcons
 
-            if (updateNavigationBar) {
-                window.navigationBarColor = android.graphics.Color.TRANSPARENT
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    window.isNavigationBarContrastEnforced = false
+                if (updateNavigationBar) {
+                    window.navigationBarColor = android.graphics.Color.TRANSPARENT
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        window.isNavigationBarContrastEnforced = false
+                    }
+                    isAppearanceLightNavigationBars = useDarkNavigationIcons
                 }
-                isAppearanceLightNavigationBars = useDarkNavigationIcons
             }
         }
     }
@@ -159,7 +165,6 @@ fun getAmoledColorScheme(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MeloaMusicTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

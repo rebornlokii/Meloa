@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="dj_mix_bars_option">
+        <item quantity="one">%d bar</item>
+        <item quantity="other">%d bars</item>
+    </plurals>
+    <plurals name="dj_mix_loop_beats">
+        <item quantity="one">%d-beat loop</item>
+        <item quantity="other">%d-beat loop</item>
+    </plurals>
+    <plurals name="dj_mix_seconds_option">
+        <item quantity="one">%d sec</item>
+        <item quantity="other">%d sec</item>
+    </plurals>
+    <plurals name="n_songs_selected">
+        <item quantity="one">%d canción seleccionada</item>
+        <item quantity="other">%d canciones seleccionadas</item>
+    </plurals>
+    <plurals name="queue_tracks_lined_up">
+        <item quantity="one">1 pista en cola.</item>
+        <item quantity="other">%d pistas en cola.</item>
+    </plurals>
+    <plurals name="songs_dot_duration">
+        <item quantity="one">%1$d canción • %2$s</item>
+        <item quantity="other">%1$d canciones • %2$s</item>
+    </plurals>
+</resources>

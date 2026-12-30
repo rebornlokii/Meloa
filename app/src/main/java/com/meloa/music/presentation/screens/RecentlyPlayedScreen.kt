@@ -4,6 +4,7 @@ import com.meloa.music.ui.theme.withInterfaceFont
 
 import com.meloa.music.presentation.components.rememberSwipeToQueue
 import com.meloa.music.presentation.navigation.navigateSafely
+import com.meloa.music.presentation.stats.displayNameRes
 
 import com.meloa.music.utils.traceSection
 import androidx.compose.foundation.background
@@ -30,7 +31,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.Button
@@ -39,10 +39,8 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -75,6 +73,7 @@ import androidx.navigation.NavController
 import com.meloa.music.R
 import com.meloa.music.data.model.Song
 import com.meloa.music.data.stats.StatsTimeRange
+import com.meloa.music.presentation.components.ExpressiveBackButton
 import com.meloa.music.presentation.components.MiniPlayerHeight
 import com.meloa.music.presentation.components.PlaylistBottomSheet
 import com.meloa.music.presentation.components.RecentlyPlayedRangeSelector
@@ -257,7 +256,7 @@ fun RecentlyPlayedScreen(
                                 isCurrentSong = currentSongId == item.song.id,
                                 isPlaying = currentSongId == item.song.id && isPlaying,
                                 onClick = {
-                                    playerViewModel.playSongs(
+                                    playerViewModel.onSongListTapPlaySongs(
                                         songsToPlay = queueSongs,
                                         startSong = item.song,
                                         queueName = queueRecentlyPlayed
@@ -355,22 +354,13 @@ fun RecentlyPlayedScreen(
             }
         }
 
-        FilledIconButton(
+        ExpressiveBackButton(
             onClick = { navController.popBackStack() },
-            colors = IconButtonDefaults.filledIconButtonColors(
-                containerColor = MaterialTheme.colorScheme.surface,
-                contentColor = MaterialTheme.colorScheme.onSurface
-            ),
             modifier = Modifier
                 .statusBarsPadding()
-                .padding(start = 10.dp, top = 8.dp)
-                .clip(CircleShape)
-        ) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                contentDescription = stringResource(R.string.auth_cd_back)
-            )
-        }
+                .padding(start = 12.dp, top = 4.dp),
+            containerColor = MaterialTheme.colorScheme.surface
+        )
     }
 }
 
@@ -636,8 +626,8 @@ private fun RecentlyPlayedEmptyState(
         ) {
             Text(
                 text = stringResource(
-                    R.string.recent_empty_title,
-                    range.displayName.lowercase()
+                    R.string.presentation_batch_b_recent_empty_title,
+                    stringResource(range.displayNameRes())
                 ),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold
@@ -728,20 +718,17 @@ private fun resolveTimestampBucket(
     val zonedDateTime = Instant.ofEpochMilli(safeTimestamp).atZone(zoneId)
     val date = zonedDateTime.toLocalDate()
     val nowDate = Instant.ofEpochMilli(safeNow).atZone(zoneId).toLocalDate()
+    val locale = Locale.getDefault()
 
     if (range == StatsTimeRange.DAY) {
         val hourStart = zonedDateTime
             .withMinute(0)
             .withSecond(0)
             .withNano(0)
+        val skeleton = if (android.text.format.DateFormat.is24HourFormat(context)) "Hm" else "ha"
         return TimestampBucket(
             key = hourStart.toInstant().toEpochMilli().toString(),
-            label = hourStart.format(
-                DateTimeFormatter.ofPattern(
-                    if (android.text.format.DateFormat.is24HourFormat(context)) "HH:mm" else "h a",
-                    Locale.getDefault()
-                )
-            ),
+            label = hourStart.format(cachedRecentlyPlayedDateFormatter(skeleton, locale)),
             isHourBucket = true
         )
     }
@@ -764,16 +751,24 @@ private fun resolveTimestampBucket(
         range == StatsTimeRange.YEAR || range == StatsTimeRange.ALL -> {
             TimestampBucket(
                 key = date.toString(),
-                label = date.format(DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.getDefault())),
+                label = date.format(cachedRecentlyPlayedDateFormatter("yMMMd", locale)),
                 isHourBucket = false
             )
         }
         else -> {
             TimestampBucket(
                 key = date.toString(),
-                label = date.format(DateTimeFormatter.ofPattern("EEE, MMM d", Locale.getDefault())),
+                label = date.format(cachedRecentlyPlayedDateFormatter("EEEMMMd", locale)),
                 isHourBucket = false
             )
         }
     }
 }
+
+private val RecentlyPlayedDateFormatters =
+    java.util.concurrent.ConcurrentHashMap<Pair<String, Locale>, DateTimeFormatter>()
+
+private fun cachedRecentlyPlayedDateFormatter(skeleton: String, locale: Locale): DateTimeFormatter =
+    RecentlyPlayedDateFormatters.computeIfAbsent(skeleton to locale) { (p, l) ->
+        DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(l, p), l)
+    }

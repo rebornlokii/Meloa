@@ -1,5 +1,6 @@
 package com.meloa.music.data.model
 
+import androidx.compose.runtime.Immutable
 import androidx.room.Embedded
 
 /**
@@ -53,6 +54,7 @@ enum class TransitionSource {
  * @param curveIn The curve to use for the incoming track's volume.
  * @param curveOut The curve to use for the outgoing track's volume.
  */
+@Immutable
 data class TransitionSettings(
     val mode: TransitionMode = TransitionMode.OVERLAP,
     val durationMs: Int = 2000,
@@ -63,6 +65,7 @@ data class TransitionSettings(
 /**
  * Wraps transition settings with the source they were resolved from.
  */
+@Immutable
 data class TransitionResolution(
     val settings: TransitionSettings,
     val source: TransitionSource,
@@ -77,6 +80,7 @@ data class TransitionResolution(
  * @param settings The transition settings to apply for this rule.
  * @param mix The DJ-style mix transition for a pair rule in a mix playlist, if one was authored.
  */
+@Immutable
 data class TransitionRule(
     val id: Long = 0,
     val playlistId: String,

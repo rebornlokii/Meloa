@@ -2,12 +2,13 @@ package com.meloa.music.presentation.components
 
 import com.meloa.music.presentation.navigation.navigateSafely
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.animateColor
+import androidx.compose.animation.core.animateDp
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -49,7 +51,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ContainedLoadingIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -63,6 +64,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -93,7 +95,8 @@ import com.meloa.music.R
 import com.meloa.music.data.model.Playlist
 import com.meloa.music.data.model.Song
 import com.meloa.music.data.model.SortOption
-import com.meloa.music.presentation.components.subcomps.SineWaveLine
+import com.meloa.music.presentation.components.expressive.ExpressiveEmptyState
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.meloa.music.presentation.navigation.Screen
 import com.meloa.music.presentation.utils.SegmentedItemShapeDefaults
 import com.meloa.music.presentation.utils.getSegmentedItemShape
@@ -111,7 +114,7 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
 @androidx.annotation.OptIn(UnstableApi::class)
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PlaylistContainer(
     playlistUiState: PlaylistUiState,
@@ -128,7 +131,8 @@ fun PlaylistContainer(
     onPlaylistLongPress: (Playlist) -> Unit = {},
     onPlaylistSelectionToggle: (Playlist) -> Unit = {},
     playlistSelectionStateHolder: PlaylistSelectionStateHolder? = null,
-    isGridView: Boolean = false
+    isGridView: Boolean = false,
+    onCreatePlaylist: (() -> Unit)? = null
 ) {
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -143,44 +147,17 @@ fun PlaylistContainer(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(16.dp),
-                contentAlignment = Alignment.TopCenter
+                    .padding(start = 28.dp, end = 28.dp, top = 16.dp, bottom = bottomBarHeight + MiniPlayerHeight),
+                contentAlignment = if (isAddingToPlaylist) Alignment.TopCenter else Alignment.Center
             ) {
-                Column(
-                    modifier = Modifier.padding(top = 28.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    SineWaveLine(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(32.dp)
-                            .padding(horizontal = 8.dp),
-                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.8f),
-                        alpha = 0.95f,
-                        strokeWidth = 3.dp,
-                        amplitude = 4.dp,
-                        waves = 7.6f,
-                        phase = 0f
-                    )
-                    Spacer(Modifier.height(16.dp))
-                    Icon(
-                        Icons.AutoMirrored.Rounded.PlaylistPlay,
-                        contentDescription = null,
-                        modifier = Modifier.size(48.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        stringResource(R.string.no_playlist_created),
-                        style = MaterialTheme.typography.titleMedium
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        stringResource(R.string.new_playlist_hint),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+                ExpressiveEmptyState(
+                    icon = rememberVectorPainter(Icons.AutoMirrored.Rounded.PlaylistPlay),
+                    title = stringResource(R.string.lib_empty_playlists_title),
+                    body = stringResource(R.string.presentation_batch_e_new_playlist_hint),
+                    iconContainerSize = if (isAddingToPlaylist) 88.dp else 112.dp,
+                    actionLabel = stringResource(R.string.library_m3e_new_playlist),
+                    onAction = onCreatePlaylist
+                )
             }
         } else {
             val playlistItems: @Composable () -> Unit = {
@@ -264,12 +241,20 @@ fun PlaylistItems(
     onPlaylistLongPress: (Playlist) -> Unit = {},
     onPlaylistSelectionToggle: (Playlist) -> Unit = {}
 ) {
-    val hasCurrentSong by remember(playerViewModel) {
-        playerViewModel.stablePlayerState
-            .map { it.currentSong != null && it.currentSong != Song.emptySong() }
-            .distinctUntilChanged()
-    }.collectAsStateWithLifecycle(initialValue = false)
+    val hasCurrentSong by playerViewModel.hasCurrentSongState.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
+    val selectionIndexById = remember(isSelectionMode, selectedPlaylistIds) {
+        if (!isSelectionMode || selectedPlaylistIds.isEmpty()) {
+            emptyMap()
+        } else {
+            val map = HashMap<String, Int>(selectedPlaylistIds.size)
+            selectedPlaylistIds.forEachIndexed { idx, id -> map[id] = idx }
+            map
+        }
+    }
+    val canScrollList by remember(listState) {
+        derivedStateOf { listState.canScrollForward || listState.canScrollBackward }
+    }
     val playlistFastScrollLabelProvider = remember(filteredPlaylists, currentSortOption) {
         { index: Int ->
             playlistFastScrollLabel(
@@ -298,21 +283,19 @@ fun PlaylistItems(
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier
-                .padding(start = 12.dp, end = animatedScrollbarInset(LocalShowScrollbar.current && (listState.canScrollForward || listState.canScrollBackward), 22.dp, 12.dp), bottom = 6.dp)
+                .padding(start = 12.dp, end = animatedScrollbarInset(LocalShowScrollbar.current && canScrollList, 22.dp, 12.dp), bottom = 6.dp)
                 .fillMaxSize()
                 .clip(SegmentedItemShapeDefaults.LibraryContainerShape),
             state = listState,
             verticalArrangement = Arrangement.spacedBy(4.dp),
             contentPadding = PaddingValues(bottom = bottomBarHeight + MiniPlayerHeight + 30.dp)
         ) {
-            itemsIndexed(filteredPlaylists, key = { _, playlist -> playlist.id }) { index, playlist ->
-                val selectionIndex = remember(playlist.id, isSelectionMode, selectedPlaylistIds) {
-                    if (isSelectionMode && playlist.id in selectedPlaylistIds) {
-                        selectedPlaylistIds.toList().indexOf(playlist.id)
-                    } else {
-                        -1
-                    }
-                }
+            itemsIndexed(
+                filteredPlaylists,
+                key = { _, playlist -> playlist.id },
+                contentType = { _, _ -> "playlist_item" }
+            ) { index, playlist ->
+                val selectionIndex = selectionIndexById[playlist.id] ?: -1
                 PlaylistItem(
                     playlist = playlist,
                     playerViewModel = playerViewModel,
@@ -363,12 +346,17 @@ private fun PlaylistGridItems(
     onPlaylistLongPress: (Playlist) -> Unit,
     onPlaylistSelectionToggle: (Playlist) -> Unit
 ) {
-    val hasCurrentSong by remember(playerViewModel) {
-        playerViewModel.stablePlayerState
-            .map { it.currentSong != null && it.currentSong != Song.emptySong() }
-            .distinctUntilChanged()
-    }.collectAsStateWithLifecycle(initialValue = false)
+    val hasCurrentSong by playerViewModel.hasCurrentSongState.collectAsStateWithLifecycle()
     val gridState = rememberLazyGridState()
+    val selectionIndexById = remember(isSelectionMode, selectedPlaylistIds) {
+        if (!isSelectionMode || selectedPlaylistIds.isEmpty()) {
+            emptyMap()
+        } else {
+            val map = HashMap<String, Int>(selectedPlaylistIds.size)
+            selectedPlaylistIds.forEachIndexed { idx, id -> map[id] = idx }
+            map
+        }
+    }
     var lastHandledPlaylistSortKey by remember { mutableStateOf(currentSortOption?.storageKey) }
 
     LaunchedEffect(currentSortOption, filteredPlaylists) {
@@ -379,8 +367,10 @@ private fun PlaylistGridItems(
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        val showScrollbar = LocalShowScrollbar.current &&
-            (gridState.canScrollForward || gridState.canScrollBackward)
+        val canScrollGrid by remember(gridState) {
+            derivedStateOf { gridState.canScrollForward || gridState.canScrollBackward }
+        }
+        val showScrollbar = LocalShowScrollbar.current && canScrollGrid
         LazyVerticalGrid(
             columns = GridCells.Adaptive(minSize = if (isAddingToPlaylist) 130.dp else 150.dp),
             state = gridState,
@@ -392,15 +382,13 @@ private fun PlaylistGridItems(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             contentPadding = PaddingValues(bottom = bottomBarHeight + MiniPlayerHeight + 30.dp)
         ) {
-            items(filteredPlaylists.size, key = { filteredPlaylists[it].id }) { index ->
+            items(
+                filteredPlaylists.size,
+                key = { filteredPlaylists[it].id },
+                contentType = { "playlist_grid_item" }
+            ) { index ->
                 val playlist = filteredPlaylists[index]
-                val selectionIndex = remember(playlist.id, isSelectionMode, selectedPlaylistIds) {
-                    if (isSelectionMode && playlist.id in selectedPlaylistIds) {
-                        selectedPlaylistIds.toList().indexOf(playlist.id)
-                    } else {
-                        -1
-                    }
-                }
+                val selectionIndex = selectionIndexById[playlist.id] ?: -1
                 PlaylistGridItem(
                     playlist = playlist,
                     playerViewModel = playerViewModel,
@@ -451,29 +439,35 @@ private fun PlaylistGridItem(
         playerViewModel.observeSongs(playlistPreviewSongIds)
     }.collectAsStateWithLifecycle(initialValue = emptyList())
 
-    val selectionScale by animateFloatAsState(
-        targetValue = if (isSelected) 0.97f else 1f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessLow
-        ),
-        label = "playlistGridSelectionScale"
+    val selectionTransition = updateTransition(
+        targetState = isSelected,
+        label = "playlistGridSelection"
     )
-    val containerColor by animateColorAsState(
-        targetValue = if (isSelected) {
+    val selectionScaleState = selectionTransition.animateFloat(
+        transitionSpec = {
+            spring(
+                dampingRatio = Spring.DampingRatioMediumBouncy,
+                stiffness = Spring.StiffnessLow
+            )
+        },
+        label = "playlistGridSelectionScale"
+    ) { selected -> if (selected) 0.97f else 1f }
+    val containerColor by selectionTransition.animateColor(
+        transitionSpec = { tween(durationMillis = 300) },
+        label = "playlistGridContainerColor"
+    ) { selected ->
+        if (selected) {
             MaterialTheme.colorScheme.secondaryContainer
         } else {
             MaterialTheme.colorScheme.surfaceContainerLow
-        },
-        animationSpec = tween(durationMillis = 300),
-        label = "playlistGridContainerColor"
-    )
+        }
+    }
     val cardShape = SegmentedItemShapeDefaults.LibraryContainerShape
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .seamlessSelectionScale(selectionScale)
+            .seamlessSelectionScale { selectionScaleState.value }
             .then(
                 if (isSelected) {
                     Modifier.border(2.5.dp, MaterialTheme.colorScheme.primary, cardShape)
@@ -494,13 +488,15 @@ private fun PlaylistGridItem(
     ) {
         Box {
             Column(modifier = Modifier.padding(10.dp)) {
-                BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-                    PlaylistCover(
-                        playlist = playlist,
-                        playlistSongs = remember(playlistSongs) { playlistSongs.toImmutableList() },
-                        size = maxWidth
-                    )
-                }
+                PlaylistCover(
+                    playlist = playlist,
+                    playlistSongs = remember(playlistSongs) { playlistSongs.toImmutableList() },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .aspectRatio(1f),
+                    size = 160.dp,
+                    fillParent = true
+                )
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
                     text = playlist.name,
@@ -573,43 +569,51 @@ fun PlaylistItem(
             .map<List<Song>, List<Song>?> { it }
     }.collectAsStateWithLifecycle(initialValue = playlistSongsInitialValue)
 
-    val selectionScale by animateFloatAsState(
-        targetValue = if (isSelected && !isAddingToPlaylist) 0.98f else 1f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessLow
-        ),
-        label = "playlistSelectionScaleAnimation"
+    val showRowSelection = isSelected && !isAddingToPlaylist
+    val selectionTransition = updateTransition(
+        targetState = showRowSelection,
+        label = "playlistItemSelection"
     )
 
-    val selectionBorderWidth by animateDpAsState(
-        targetValue = if (isSelected && !isAddingToPlaylist) 2.5.dp else 0.dp,
-        animationSpec = tween(durationMillis = 250),
-        label = "playlistSelectionBorderAnimation"
-    )
-
-    val containerColor by animateColorAsState(
-        targetValue = when {
-            isAddingToPlaylist -> MaterialTheme.colorScheme.surfaceContainerHigh
-            isSelected -> MaterialTheme.colorScheme.secondaryContainer
-            else -> MaterialTheme.colorScheme.surfaceContainerLow
+    val selectionScaleState = selectionTransition.animateFloat(
+        transitionSpec = {
+            spring(
+                dampingRatio = Spring.DampingRatioMediumBouncy,
+                stiffness = Spring.StiffnessLow
+            )
         },
-        animationSpec = tween(durationMillis = 300),
-        label = "playlistContainerColorAnimation"
-    )
+        label = "playlistSelectionScaleAnimation"
+    ) { selected -> if (selected) 0.98f else 1f }
 
-    val selectionBorderColor by animateColorAsState(
-        targetValue = if (isSelected && !isAddingToPlaylist) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = 0f),
-        animationSpec = tween(durationMillis = 250),
+    val selectionBorderWidth by selectionTransition.animateDp(
+        transitionSpec = { tween(durationMillis = 250) },
+        label = "playlistSelectionBorderAnimation"
+    ) { selected -> if (selected) 2.5.dp else 0.dp }
+
+    val containerColor by selectionTransition.animateColor(
+        transitionSpec = { tween(durationMillis = 300) },
+        label = "playlistContainerColorAnimation"
+    ) { selected ->
+        when {
+            isAddingToPlaylist -> MaterialTheme.colorScheme.surfaceContainerHigh
+            selected -> MaterialTheme.colorScheme.secondaryContainer
+            else -> MaterialTheme.colorScheme.surfaceContainerLow
+        }
+    }
+
+    val selectionBorderColor by selectionTransition.animateColor(
+        transitionSpec = { tween(durationMillis = 250) },
         label = "playlistBorderColorAnimation"
-    )
+    ) { selected ->
+        if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = 0f)
+    }
 
     val cardShape = remember(customShape) { customShape ?: RoundedCornerShape(12.dp) }
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .scale(selectionScale)
+            .seamlessSelectionScale { selectionScaleState.value }
             .then(
                 if (isSelected && !isAddingToPlaylist) {
                     Modifier.border(
@@ -711,7 +715,6 @@ fun PlaylistItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CreatePlaylistDialogRedesigned(
     onDismiss: () -> Unit,

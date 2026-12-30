@@ -1,5 +1,8 @@
 package com.meloa.music.presentation.viewmodel
 
+import com.meloa.music.data.navidrome.NavidromeAccounts
+import com.meloa.music.data.navidrome.NavidromeSongUri
+
 import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
@@ -23,6 +26,7 @@ import com.meloa.music.data.musicbrainz.MusicBrainzMatch
 import com.meloa.music.data.musicbrainz.MusicBrainzRepository
 import com.meloa.music.data.offline.CloudOfflineRepository
 import com.meloa.music.data.offline.OfflineDownload
+import com.meloa.music.data.preferences.MixPreferences
 import com.meloa.music.utils.AudioMeta
 import com.meloa.music.utils.AudioMetaUtils
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -31,8 +35,10 @@ import java.io.File
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -47,7 +53,9 @@ class SongInfoBottomSheetViewModel @Inject constructor(
     private val musicDao: MusicDao,
     private val cloudOfflineRepository: CloudOfflineRepository,
     private val musicBrainzRepository: MusicBrainzRepository,
+    private val mixPreferences: MixPreferences,
     @ApplicationContext private val appContext: Context,
+    private val navidromeAccounts: dagger.Lazy<NavidromeAccounts>,
 ) : ViewModel() {
 
     data class SongLocationInfo(
@@ -86,6 +94,14 @@ class SongInfoBottomSheetViewModel @Inject constructor(
     val audioMeta: StateFlow<AudioMeta?> = _audioMeta.asStateFlow()
     val offlineDownload: StateFlow<OfflineDownload?> = _offlineDownload.asStateFlow()
     val musicBrainzState: StateFlow<MusicBrainzUiState> = _musicBrainzState.asStateFlow()
+    val excludedSongIds: StateFlow<Set<String>> = mixPreferences.excludedSongIdsFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
+
+    fun toggleSongMixExclusion(song: Song) {
+        viewModelScope.launch {
+            mixPreferences.toggleSongExcludedFromMix(song.id)
+        }
+    }
 
     fun bindSong(song: Song) {
         offlineObservationJob?.cancel()
@@ -205,7 +221,7 @@ class SongInfoBottomSheetViewModel @Inject constructor(
         return if (provider != null) {
             SongLocationInfo(
                 labelRes = R.string.song_info_label_provider,
-                value = provider,
+                value = navidromeSourceLabel(song.contentUriString)?.let { "$provider · $it" } ?: provider,
                 isCloud = true,
             )
         } else {
@@ -246,6 +262,14 @@ class SongInfoBottomSheetViewModel @Inject constructor(
 
         val uri = song.contentUriString
         return uri.startsWith("content://") || uri.startsWith("file://")
+    }
+
+    /** "<account> on <server>" for a Navidrome / Subsonic song, so songs of several servers can be told apart. */
+    private fun navidromeSourceLabel(contentUriString: String): String? {
+        val ref = NavidromeSongUri.parse(contentUriString) ?: return null
+        val accounts = navidromeAccounts.get()
+        val summary = accounts.get(accounts.accountIdOf(ref))?.accountFlow?.value ?: return null
+        return appContext.getString(R.string.navidrome_accounts_source_badge, summary.displayName, summary.serverHost)
     }
 
     private fun getCloudProviderLabel(contentUriString: String): String? {

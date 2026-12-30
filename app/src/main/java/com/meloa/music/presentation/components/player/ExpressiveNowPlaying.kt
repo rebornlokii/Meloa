@@ -55,6 +55,7 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -80,6 +81,7 @@ import com.meloa.music.R
 import com.meloa.music.data.model.Artist
 import com.meloa.music.data.model.Song
 import com.meloa.music.data.preferences.AlbumArtQuality
+import com.meloa.music.data.preferences.PlayPauseShapeStyle
 import com.meloa.music.presentation.components.LocalMaterialTheme
 import com.meloa.music.presentation.components.MaxSafeAlbumArtDimensionPx
 import com.meloa.music.presentation.components.player.BottomToggleRow
@@ -90,6 +92,7 @@ import com.meloa.music.presentation.viewmodel.PlayerViewModel
 import com.meloa.music.presentation.viewmodel.PlaylistViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -154,9 +157,24 @@ internal fun ExpressiveNowPlayingContent(
     onPlayPause: () -> Unit,
     onNext: () -> Unit,
     onShuffleToggle: () -> Unit,
-    onRepeatToggle: () -> Unit
+    onRepeatToggle: () -> Unit,
+    menuActions: ImmutableList<PlayerToolbarAction> = persistentListOf()
 ) {
     var showPlaylistSheet by rememberSaveable(song.id) { mutableStateOf(false) }
+    val expressiveColors = LocalMaterialTheme.current
+    val addToPlaylistIcon = rememberVectorPainter(Icons.Rounded.Add)
+    val addToPlaylistLabel = stringResource(R.string.cd_add_to_playlist)
+    val addToPlaylistAction = PlayerToolbarAction(
+        icon = addToPlaylistIcon,
+        label = addToPlaylistLabel,
+        checked = false,
+        checkedContainerColor = expressiveColors.primaryFixed,
+        checkedContentColor = expressiveColors.onPrimaryFixed,
+        onClick = { showPlaylistSheet = true }
+    )
+    val expressiveMenuActions = remember(menuActions, addToPlaylistAction) {
+        (listOf(addToPlaylistAction) + menuActions).toImmutableList()
+    }
     val layoutCoordinates = remember { ExpressiveLayoutCoordinates() }
     var trackInfoTopPx by remember { mutableFloatStateOf(Float.NaN) }
     val artworkTailPx = with(LocalDensity.current) { 28.dp.toPx() }
@@ -257,7 +275,7 @@ internal fun ExpressiveNowPlayingContent(
                 onRepeatToggle = onRepeatToggle,
                 onFavoriteToggle = onFavoriteToggle,
                 onLyricsClick = onLyricsClick,
-                onAddToPlaylistClick = { showPlaylistSheet = true }
+                menuActions = expressiveMenuActions
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -597,7 +615,7 @@ private fun ExpressiveTransportControls(
             expansionWeight = 1.12f,
             compressionWeight = 0.85f,
             pressAnimationSpec = tween(durationMillis = 240, easing = FastOutSlowInEasing),
-            playPauseCornerPaused = 24.dp,
+            playPauseShapeStyle = PlayPauseShapeStyle.DEFAULT,
             colorPlayPause = colors.tertiaryFixedDim,
             tintPlayPauseIcon = colors.onTertiaryFixed,
             colorOtherButtons = colors.secondaryFixedDim,
@@ -618,7 +636,7 @@ private fun ExpressiveBottomActions(
     onRepeatToggle: () -> Unit,
     onFavoriteToggle: () -> Unit,
     onLyricsClick: () -> Unit,
-    onAddToPlaylistClick: () -> Unit
+    menuActions: List<PlayerToolbarAction>
 ) {
     val colors = LocalMaterialTheme.current
 
@@ -634,7 +652,7 @@ private fun ExpressiveBottomActions(
         onRepeatToggle = onRepeatToggle,
         onFavoriteToggle = onFavoriteToggle,
         onLyricsClick = onLyricsClick,
-        onAddToPlaylistClick = onAddToPlaylistClick,
+        menuActions = menuActions,
         showFavoriteToggle = false,
         activeColorMain = colors.primaryFixed,
         activeColorSecondary = colors.secondaryFixed,

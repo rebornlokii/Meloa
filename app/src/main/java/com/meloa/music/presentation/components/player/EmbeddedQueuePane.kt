@@ -32,14 +32,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.filled.ClearAll
 import androidx.compose.material.icons.filled.LibraryAdd
 import androidx.compose.material.icons.rounded.DragIndicator
 import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.MyLocation
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -73,7 +72,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.core.view.HapticFeedbackConstantsCompat
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.Player
 import com.meloa.music.R
@@ -82,9 +81,9 @@ import com.meloa.music.presentation.components.ExpressiveScrollBar
 import com.meloa.music.presentation.components.QueueControlsToolbar
 import com.meloa.music.presentation.components.QueueHeader
 import com.meloa.music.presentation.components.QueuePlaylistSongItem
+import com.meloa.music.presentation.components.QueueRowGap
 import com.meloa.music.presentation.components.QueueToolbarMenuButton
 import com.meloa.music.presentation.components.SaveQueueAsPlaylistSheet
-import com.meloa.music.presentation.components.TimerOptionsBottomSheet
 import com.meloa.music.presentation.utils.LocalAppHapticsConfig
 import com.meloa.music.presentation.utils.performAppCompatHapticFeedback
 import com.meloa.music.presentation.viewmodel.PlayerViewModel
@@ -96,6 +95,7 @@ import kotlinx.coroutines.flow.map
 import com.meloa.music.presentation.viewmodel.PlaylistViewModel
 import com.meloa.music.presentation.viewmodel.SettingsViewModel
 import com.meloa.music.presentation.viewmodel.sharedPlayerViewModel
+import com.meloa.music.presentation.navidrome.playqueue.ContinueFromServerMenuButton
 import com.meloa.music.utils.PlaybackSpeedUtils
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.launch
@@ -116,7 +116,6 @@ private fun PlayerUiState.toEmbeddedQueueUndoBarProjection(): EmbeddedQueueUndoB
         removedSongTitle = lastRemovedQueueSong?.title.orEmpty()
     )
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun EmbeddedQueuePane(
     queue: ImmutableList<Song>,
@@ -135,9 +134,11 @@ fun EmbeddedQueuePane(
     onToggleRepeat: () -> Unit = {},
     playerViewModel: PlayerViewModel = sharedPlayerViewModel(),
     playlistViewModel: PlaylistViewModel = hiltViewModel(),
-    settingsViewModel: SettingsViewModel = hiltViewModel(),
+    keepPlayingViewModel: com.meloa.music.presentation.viewmodel.KeepPlayingViewModel = hiltViewModel(),
     modifier: Modifier = Modifier
 ) {
+    val keepPlayingAddedIds by keepPlayingViewModel.addedMediaIds.collectAsStateWithLifecycle()
+    val showKeepPlayingReasons = com.meloa.music.presentation.components.rememberWhyThisSong(keepPlayingViewModel::reasonsFor)
     val currentSongIndex = remember(queue, currentSongId, currentMediaItemIndex) {
         if (currentMediaItemIndex in queue.indices && queue[currentMediaItemIndex].id == currentSongId) {
             currentMediaItemIndex
@@ -146,8 +147,7 @@ fun EmbeddedQueuePane(
         }
     }
 
-    val settingsState by settingsViewModel.uiState.collectAsStateWithLifecycle()
-    val showQueueHistory = settingsState.showQueueHistory
+    val showQueueHistory by playerViewModel.showQueueHistory.collectAsStateWithLifecycle()
     val queueIndexOffset = if (showQueueHistory || currentSongIndex < 0) 0 else currentSongIndex
 
     val displaySongs = remember(queue, queueIndexOffset) {
@@ -181,10 +181,11 @@ fun EmbeddedQueuePane(
     }.collectAsStateWithLifecycle(initialValue = EmbeddedQueueUndoBarProjection())
 
     val activeTimerValueDisplay = playerViewModel.activeTimerValueDisplay.collectAsStateWithLifecycle()
-    val activeTimerDurationMinutes = playerViewModel.activeTimerDurationMinutes.collectAsStateWithLifecycle()
-    val playCount = playerViewModel.playCount.collectAsStateWithLifecycle()
-    val isEndOfTrackTimerActive = playerViewModel.isEndOfTrackTimerActive.collectAsStateWithLifecycle()
-    val playbackSpeed = settingsViewModel.playbackSpeed.collectAsStateWithLifecycle()
+    val defaultPlaybackSpeed = playerViewModel.defaultPlaybackSpeed.collectAsStateWithLifecycle()
+    val currentSongPlaybackSpeed = playerViewModel.currentSongPlaybackSpeed.collectAsStateWithLifecycle()
+    val playbackSpeed = remember {
+        derivedStateOf { currentSongPlaybackSpeed.value ?: defaultPlaybackSpeed.value }
+    }
 
     BackHandler(enabled = isFabExpanded) {
         isFabExpanded = false
@@ -209,6 +210,9 @@ fun EmbeddedQueuePane(
     var lastMovedTo by remember { mutableStateOf<Int?>(null) }
     var reorderHandleInUse by remember { mutableStateOf(false) }
 
+    val keyToLocalIndexCache = remember { HashMap<Long, Int>() }
+    val keyIndexSourceRef = remember { arrayOfNulls<List<Long>>(1) }
+
     val reorderableState = rememberReorderableLazyListState(
         lazyListState = listState,
         onMove = { from, to ->
@@ -221,16 +225,18 @@ fun EmbeddedQueuePane(
                 ?: committedDisplayKeys.takeIf { it.size == displaySongCount }
                 ?: List(displaySongCount) { (queueIndexOffset + it).toLong() }
 
-            val keyToLocalIndex = HashMap<Long, Int>(displaySongCount).apply {
+            if (keyIndexSourceRef[0] !== currentKeys || keyToLocalIndexCache.size != displaySongCount) {
+                keyToLocalIndexCache.clear()
                 for (index in 0 until displaySongCount) {
                     val stableKey = currentKeys.getOrNull(index) ?: (queueIndexOffset + index).toLong()
-                    put(stableKey, index)
+                    keyToLocalIndexCache[stableKey] = index
                 }
+                keyIndexSourceRef[0] = currentKeys
             }
 
             fun resolveKeyToIndex(key: Any?): Int? {
                 val stableKey = key as? Long ?: return null
-                keyToLocalIndex[stableKey]?.let { return it }
+                keyToLocalIndexCache[stableKey]?.let { return it }
                 val defaultIndex = (stableKey - queueIndexOffset).toInt()
                 return defaultIndex.takeIf { it in 0 until displaySongCount }
             }
@@ -239,12 +245,20 @@ fun EmbeddedQueuePane(
             val toLocalIndex = resolveKeyToIndex(to.key) ?: return@rememberReorderableLazyListState
             if (fromLocalIndex == toLocalIndex) return@rememberReorderableLazyListState
 
-            reorderPreviewOrder = currentOrder.toMutableList().apply {
+            val updatedOrder = currentOrder.toMutableList().apply {
                 add(toLocalIndex, removeAt(fromLocalIndex))
             }
-            reorderPreviewKeys = currentKeys.toMutableList().apply {
+            val updatedKeys = currentKeys.toMutableList().apply {
                 add(toLocalIndex, removeAt(fromLocalIndex))
             }
+            val rangeStart = minOf(fromLocalIndex, toLocalIndex)
+            val rangeEnd = maxOf(fromLocalIndex, toLocalIndex)
+            for (index in rangeStart..rangeEnd) {
+                keyToLocalIndexCache[updatedKeys[index]] = index
+            }
+            keyIndexSourceRef[0] = updatedKeys
+            reorderPreviewOrder = updatedOrder
+            reorderPreviewKeys = updatedKeys
             if (lastMovedFrom == null) {
                 lastMovedFrom = fromLocalIndex
             }
@@ -448,10 +462,12 @@ fun EmbeddedQueuePane(
                         .padding(32.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = stringResource(R.string.queue_empty),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        style = MaterialTheme.typography.bodyLarge
+                    com.meloa.music.presentation.components.expressive.ExpressiveEmptyState(
+                        icon = androidx.compose.ui.graphics.vector.rememberVectorPainter(
+                            Icons.AutoMirrored.Rounded.QueueMusic
+                        ),
+                        title = stringResource(R.string.library_m3e_queue_empty_title),
+                        body = stringResource(R.string.library_m3e_queue_empty_body)
                     )
                 }
             } else {
@@ -468,7 +484,7 @@ fun EmbeddedQueuePane(
                         state = listState,
                         modifier = Modifier.fillMaxSize(),
                         userScrollEnabled = !(isReordering || reorderHandleInUse),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(QueueRowGap),
                         contentPadding = PaddingValues(
                             start = 8.dp,
                             end = 8.dp,
@@ -504,7 +520,7 @@ fun EmbeddedQueuePane(
                                     )
                                 }
                             ) { isDragging ->
-                                val scale by animateFloatAsState(
+                                val scaleState = animateFloatAsState(
                                     targetValue = if (isDragging) 1.015f else 1f,
                                     animationSpec = spring(
                                         dampingRatio = Spring.DampingRatioNoBouncy,
@@ -517,8 +533,9 @@ fun EmbeddedQueuePane(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .graphicsLayer {
-                                            scaleX = scale
-                                             scaleY = scale
+                                            val s = scaleState.value
+                                            scaleX = s
+                                            scaleY = s
                                         },
                                     onClick = { onPlaySong(song, queueIndex) },
                                     onLongClick = { onSongInfoClick(song) },
@@ -526,6 +543,8 @@ fun EmbeddedQueuePane(
                                     isCurrentSong = index == currentSongDisplayIndex,
                                     isPlaying = isPlaying,
                                     isDragging = isDragging,
+                                    isFirst = index == 0,
+                                    isLast = index == displaySongCount - 1,
                                     onRemoveClick = { onRemoveSong(song.id) },
                                     isReorderModeEnabled = false,
                                     isDragHandleVisible = canReorder,
@@ -535,6 +554,8 @@ fun EmbeddedQueuePane(
                                     onDismissSong = { onRemoveSong(song.id) },
                                     isFromPlaylist = false,
                                     onMoreOptionsClick = { onSongInfoClick(song) },
+                                    addedByKeepPlaying = song.id in keepPlayingAddedIds,
+                                    onKeepPlayingInfoClick = showKeepPlayingReasons,
                                     dragHandle = {
                                         IconButton(
                                             onClick = {},
@@ -768,6 +789,10 @@ fun EmbeddedQueuePane(
                                         showSavePlaylistSheet = true
                                     }
                                 )
+                                ContinueFromServerMenuButton(
+                                    onClick = { isFabExpanded = false },
+                                    playerViewModel = playerViewModel
+                                )
                             }
                         }
                     }
@@ -776,27 +801,24 @@ fun EmbeddedQueuePane(
         }
 
         if (showTimerOptions) {
-            TimerOptionsBottomSheet(
-                onPlayCounter = { count -> playerViewModel.playCounted(count) },
-                activeTimerValueDisplay = activeTimerValueDisplay.value,
-                activeTimerDurationMinutes = activeTimerDurationMinutes.value,
-                playCount = playCount.value,
-                isEndOfTrackTimerActive = isEndOfTrackTimerActive.value,
-                onDismiss = { showTimerOptions = false },
-                onCancelCountedPlay = { playerViewModel.cancelCountedPlay() },
-                onSetPredefinedTimer = { minutes -> playerViewModel.setSleepTimer(minutes) },
-                onSetEndOfTrackTimer = { enable -> playerViewModel.setEndOfTrackTimer(enable) },
-                onOpenCustomTimePicker = {},
-                onCancelTimer = { playerViewModel.cancelSleepTimer() }
+            PlayerSleepTimerSheet(
+                playerViewModel = playerViewModel,
+                onDismiss = { showTimerOptions = false }
             )
         }
 
         if (showSpeedSheet) {
-            PlaybackSpeedBottomSheet(
-                speed = playbackSpeed.value,
-                onSpeedChange = settingsViewModel::setPlaybackSpeed,
-                onDismiss = { showSpeedSheet = false }
-            )
+            PlayerSheetTheme {
+                PlaybackSpeedBottomSheet(
+                    speed = playbackSpeed.value,
+                    currentSongOnly = currentSongPlaybackSpeed.value != null,
+                    onSpeedChange = playerViewModel::setPlaybackSpeed,
+                    onCurrentSongOnlyChange = { enabled ->
+                        playerViewModel.setPlaybackSpeedCurrentSongOnly(enabled, playbackSpeed.value)
+                    },
+                    onDismiss = { showSpeedSheet = false }
+                )
+            }
         }
 
         if (showClearQueueDialog) {
@@ -827,10 +849,11 @@ fun EmbeddedQueuePane(
         if (showSavePlaylistSheet) {
             val context = LocalContext.current
             val defaultName = remember(currentQueueSourceName) {
-                if (currentQueueSourceName.isNotBlank()) {
+                val queueLabel = displayQueueName(currentQueueSourceName)
+                if (queueLabel.isNotEmpty()) {
                     context.resources.getString(
-                        R.string.queue_named_suffix,
-                        currentQueueSourceName
+                        R.string.presentation_batch_e_queue_named_suffix,
+                        queueLabel
                     )
                 } else {
                     context.resources.getString(R.string.queue_current)

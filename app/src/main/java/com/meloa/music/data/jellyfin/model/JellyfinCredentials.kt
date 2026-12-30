@@ -1,6 +1,7 @@
 package com.meloa.music.data.jellyfin.model
 
 import com.meloa.music.data.stream.CloudStreamSecurity
+import com.meloa.music.data.stream.ServerUrlError
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
@@ -51,18 +52,18 @@ data class JellyfinCredentials(
     val requiresLocalNetworkAccess: Boolean
         get() = normalizedHttpUrlOrNull?.host?.let(CloudStreamSecurity::isLocalServerHost) == true
 
-    fun connectionValidationError(): String? {
+    fun connectionValidationError(): ServerUrlError? {
         val parsed = normalizedHttpUrlOrNull
-            ?: return "Invalid server URL format"
+            ?: return ServerUrlError.INVALID
 
         if (parsed.username.isNotEmpty() || parsed.password.isNotEmpty()) {
-            return "Server URL must not contain embedded credentials"
+            return ServerUrlError.CONTAINS_CREDENTIALS
         }
 
         if (!parsed.isHttps) {
             val host = parsed.host.lowercase()
             if (!isHttpAllowedHost(host)) {
-                return "Use https:// for remote Jellyfin servers. HTTP is only allowed for local network addresses."
+                return ServerUrlError.HTTPS_REQUIRED
             }
         }
 

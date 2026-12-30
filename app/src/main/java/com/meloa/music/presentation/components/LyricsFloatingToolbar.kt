@@ -16,8 +16,6 @@ import androidx.compose.material.icons.rounded.Lyrics
 import androidx.compose.material.icons.rounded.TextFormat
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -53,7 +51,6 @@ import androidx.compose.ui.util.lerp
 
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun LyricsFloatingToolbar(
     modifier: Modifier = Modifier,
@@ -79,7 +76,7 @@ fun LyricsFloatingToolbar(
         val backInteractionSource = remember { MutableInteractionSource() }
         val isBackPressed by backInteractionSource.collectIsPressedAsState()
 
-        val backPressScale by animateFloatAsState(
+        val backPressScaleState = animateFloatAsState(
             targetValue = if (isBackPressed) 0.82f else 1f,
             animationSpec = spring(
                 stiffness = Spring.StiffnessMedium,
@@ -91,7 +88,7 @@ fun LyricsFloatingToolbar(
         IconButton(
             modifier = Modifier.graphicsLayer {
                 val gestureScale = lerp(1f, 0.7f, backProgressProvider())
-                val combined = backPressScale * gestureScale
+                val combined = backPressScaleState.value * gestureScale
                 scaleX = combined
                 scaleY = combined
             },

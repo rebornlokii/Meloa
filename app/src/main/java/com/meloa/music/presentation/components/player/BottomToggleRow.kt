@@ -3,11 +3,21 @@ package com.meloa.music.presentation.components.player
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.material3.DropdownMenuGroup
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MenuDefaults
+import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -26,7 +36,7 @@ import com.meloa.music.presentation.components.ToggleSegmentButton
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 
 @Composable
-fun BottomToggleRow(
+internal fun BottomToggleRow(
     modifier: Modifier,
     isShuffleEnabled: Boolean,
     isShuffleTransitionInProgress: Boolean = false,
@@ -36,7 +46,7 @@ fun BottomToggleRow(
     onRepeatToggle: () -> Unit,
     onFavoriteToggle: () -> Unit,
     onLyricsClick: (() -> Unit)? = null,
-    onAddToPlaylistClick: (() -> Unit)? = null,
+    menuActions: List<PlayerToolbarAction> = emptyList(),
     showFavoriteToggle: Boolean = true,
     activeColorMain: Color = MaterialTheme.colorScheme.primary,
     activeColorSecondary: Color = MaterialTheme.colorScheme.secondary,
@@ -51,7 +61,7 @@ fun BottomToggleRow(
     val isFavorite = isFavoriteProvider()
     val rowCorners = 60.dp
     val lyricsDescription = stringResource(R.string.player_cd_lyrics)
-    val addToPlaylistDescription = stringResource(R.string.cd_add_to_playlist)
+    val moreOptionsDescription = stringResource(R.string.presentation_batch_b_more_options)
 
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -163,21 +173,46 @@ fun BottomToggleRow(
             }
         }
 
-        if (onAddToPlaylistClick != null) {
-            Box(
-                modifier = Modifier
-                    .size(58.dp)
-                    .clip(CircleShape)
-                    .background(containerColor)
-                    .clickable(onClick = onAddToPlaylistClick)
-                    .semantics { contentDescription = addToPlaylistDescription },
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Add,
-                    contentDescription = null,
-                    tint = inactiveContentColor
-                )
+        if (menuActions.isNotEmpty()) {
+            var isMenuOpen by remember { mutableStateOf(false) }
+            val activeAction = menuActions.firstOrNull { it.checked }
+            Box(modifier = Modifier.size(58.dp)) {
+                Box(
+                    modifier = Modifier
+                        .size(58.dp)
+                        .clip(CircleShape)
+                        .background(containerColor)
+                        .clickable { isMenuOpen = true }
+                        .semantics { contentDescription = moreOptionsDescription },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.MoreHoriz,
+                        contentDescription = null,
+                        tint = if (activeAction != null) activeAction.checkedContentColor else inactiveContentColor
+                    )
+                }
+                DropdownMenuPopup(expanded = isMenuOpen, onDismissRequest = { isMenuOpen = false }) {
+                    DropdownMenuGroup(shapes = MenuDefaults.groupShape(index = 0, count = 1)) {
+                        menuActions.forEachIndexed { index, action ->
+                            DropdownMenuItem(
+                                onClick = {
+                                    isMenuOpen = false
+                                    action.onClick()
+                                },
+                                text = { Text(action.label) },
+                                shape = MenuDefaults.itemShape(index = index, count = menuActions.size).shape,
+                                leadingIcon = { Icon(action.icon, contentDescription = null) },
+                                trailingContent = if (action.checked) {
+                                    { Icon(Icons.Rounded.Check, contentDescription = null) }
+                                } else {
+                                    null
+                                },
+                                enabled = action.enabled
+                            )
+                        }
+                    }
+                }
             }
         }
     }

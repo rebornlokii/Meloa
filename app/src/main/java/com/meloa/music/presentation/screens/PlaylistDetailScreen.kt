@@ -8,7 +8,34 @@ import com.meloa.music.presentation.navigation.navigateSafelyReplacing
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.offset
+import androidx.compose.material.icons.rounded.SearchOff
+import androidx.compose.material3.MotionScheme
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.offset
+import com.meloa.music.data.playlist.PlaylistSongSearch
+import com.meloa.music.presentation.components.ExpandingSearchFab
+import com.meloa.music.presentation.components.ExpandingSearchFabSize
+import com.meloa.music.presentation.components.LibrarySheetToggleCard
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -35,14 +62,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.paddingFromBaseline
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.DeleteOutline
@@ -53,6 +79,7 @@ import androidx.compose.material.icons.filled.RemoveCircleOutline
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.DragIndicator
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -88,6 +115,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -129,10 +157,18 @@ import com.meloa.music.presentation.components.DetailSongSelectionControls
 import com.meloa.music.presentation.components.DetailSongSelectionControlsHeight
 import com.meloa.music.presentation.components.MiniPlayerHeight
 import com.meloa.music.presentation.components.PlaylistBottomSheet
+import com.meloa.music.presentation.components.CollectionShuffleButton
+import com.meloa.music.presentation.components.HeroPlayState
+import com.meloa.music.presentation.components.expressive.CollectionPlaySplitButton
+import com.meloa.music.presentation.components.expressive.LocateCurrentSongButton
+import com.meloa.music.presentation.components.expressive.rememberCollectionPlayMenuActions
+import com.meloa.music.presentation.components.expressive.rememberCollectionRadioStarter
 import com.meloa.music.presentation.components.PlaylistCover
 import com.meloa.music.presentation.components.PlayerSheetAwareBackHandler
 import com.meloa.music.presentation.components.QueuePlaylistSongItem
+import com.meloa.music.presentation.components.QueueRowGap
 import com.meloa.music.presentation.components.SongPickerBottomSheet
+import com.meloa.music.presentation.components.ExpressiveBackButton
 import com.meloa.music.presentation.components.ExpressiveScrollBar
 import com.meloa.music.presentation.components.animatedScrollbarInset
 import com.meloa.music.ui.theme.LocalShowScrollbar
@@ -140,7 +176,7 @@ import com.meloa.music.presentation.components.SmartImage
 import com.meloa.music.presentation.components.SongInfoBottomSheet
 import com.meloa.music.presentation.components.subcomps.TightWrapText
 import com.meloa.music.presentation.components.resolveNavBarOccupiedHeight
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.window.core.layout.WindowSizeClass
 import com.meloa.music.presentation.navigation.Screen
 import com.meloa.music.presentation.selection.DetailSongSelection
@@ -163,10 +199,13 @@ import com.meloa.music.presentation.components.LibrarySortBottomSheet
 import com.meloa.music.data.model.SortOption
 import com.meloa.music.data.model.PlaylistShapeType
 import com.meloa.music.data.model.isSmartPlaylist
+import com.meloa.music.data.jellyfin.playlist.JellyfinPlaylistWriteBack
+import com.meloa.music.data.navidrome.playlist.NavidromePlaylistWriteBack
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import com.meloa.music.presentation.components.rememberModalSheetState
+import com.meloa.music.presentation.components.PlaylistEqSheet
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 
@@ -186,10 +225,8 @@ fun PlaylistDetailScreen(
     navController: NavController
 ) {
     val uiState by playlistViewModel.uiState.collectAsStateWithLifecycle()
-    val playerStableState by playerViewModel.stablePlayerState.collectAsStateWithLifecycle()
-    val hasCurrentSong by remember {
-        derivedStateOf { playerStableState.currentSong != null }
-    }
+    val playbackHighlightState = playerViewModel.playbackHighlightState.collectAsStateWithLifecycle()
+    val hasCurrentSong by playerViewModel.hasCurrentSongState.collectAsStateWithLifecycle()
     val selection = remember(playlistId) { DetailSongSelection<Pair<Int, String>>() }
     val isSelectionMode = selection.isActive
     PlayerSheetAwareBackHandler(
@@ -199,12 +236,10 @@ fun PlaylistDetailScreen(
     )
     val context = LocalContext.current
     val fallbackPlaylistName = stringResource(R.string.shortcut_playlist_short)
-    val sortSongsLabel = stringResource(R.string.sort_songs)
-    val moreOptionsLabel = stringResource(R.string.more_options)
-    val playItLabel = stringResource(R.string.play_it)
-    val shuffleLabel = stringResource(R.string.shortcut_shuffle_short)
-    val addSongsCd = stringResource(R.string.playlist_add_songs)
-    val addLabel = stringResource(R.string.add)
+    val sortSongsLabel = stringResource(R.string.presentation_batch_b_sort_songs)
+    val moreOptionsLabel = stringResource(R.string.presentation_batch_b_more_options)
+    val addSongsCd = stringResource(R.string.presentation_batch_b_add_songs)
+    val addLabel = stringResource(R.string.presentation_batch_b_add)
     val removeLabel = stringResource(R.string.cd_remove)
     val removeSongsCd = stringResource(R.string.remove_songs)
     val reorderLabel = stringResource(R.string.reorder)
@@ -221,15 +256,26 @@ fun PlaylistDetailScreen(
     val mixToggleOffLabel = stringResource(R.string.dj_mix_playlist_turn_off)
     val exportPlaylistLabel = stringResource(R.string.export_playlist)
     val downloadPlaylistLabel = stringResource(R.string.cloud_playlist_download)
-    val deletePlaylistConfirmTitle = stringResource(R.string.delete_playlist_confirm_title)
-    val deletePlaylistConfirmBody = stringResource(R.string.delete_playlist_confirm_body)
-    val sortSheetTitle = stringResource(R.string.sort_songs)
+    val playlistEqPresetLabel = stringResource(R.string.playlist_action_eq_preset)
+    val deletePlaylistConfirmTitle = stringResource(R.string.presentation_batch_b_delete_playlist_confirm_title)
+    val localDeleteConfirmBody = stringResource(R.string.presentation_batch_b_delete_playlist_confirm_body)
+    val sortSheetTitle = stringResource(R.string.presentation_batch_b_sort_songs)
     val toastAddedToQueue = stringResource(R.string.toast_added_to_queue)
     val toastPlayingNext = stringResource(R.string.toast_playing_next)
     val currentPlaylist = uiState.currentPlaylistDetails
     val isFolderPlaylist = currentPlaylist?.id?.startsWith(FOLDER_PLAYLIST_PREFIX) == true
     val isSmartPlaylist = currentPlaylist?.isSmartPlaylist == true
-    val isEditablePlaylist = !isFolderPlaylist && !isSmartPlaylist
+    val readOnlyServerPlaylistIds by playlistViewModel.readOnlyServerPlaylistIds.collectAsStateWithLifecycle()
+    // Navidrome/Subsonic playlists of other users, and server smart playlists.
+    val isReadOnlyServerPlaylist = currentPlaylist?.id in readOnlyServerPlaylistIds
+    val isEditablePlaylist = !isFolderPlaylist && !isSmartPlaylist && !isReadOnlyServerPlaylist
+    val deletePlaylistConfirmBody = when {
+        currentPlaylist?.id?.startsWith(NavidromePlaylistWriteBack.APP_PLAYLIST_PREFIX) == true ->
+            stringResource(R.string.subsonic_playlist_delete_confirm_body, currentPlaylist.name)
+        currentPlaylist?.id?.startsWith(JellyfinPlaylistWriteBack.APP_PLAYLIST_PREFIX) == true ->
+            stringResource(R.string.jellyfin_playlist_delete_confirm_body, currentPlaylist.name)
+        else -> localDeleteConfirmBody
+    }
     val songsInPlaylist = uiState.currentPlaylistSongs
     val cloudSongsInPlaylist = remember(songsInPlaylist) {
         CloudOfflineRepository.downloadCandidates(songsInPlaylist)
@@ -250,6 +296,7 @@ fun PlaylistDetailScreen(
     var isRemoveModeEnabled by remember { mutableStateOf(false) }
     var showSongInfoBottomSheet by remember { mutableStateOf(false) }
     var showPlaylistOptionsSheet by remember { mutableStateOf(false) }
+    var showPlaylistEqSheet by remember { mutableStateOf(false) }
     var showEditPlaylistDialog by remember { mutableStateOf(false) }
     var showDeleteConfirmation by remember { mutableStateOf(false) }
 
@@ -276,10 +323,13 @@ fun PlaylistDetailScreen(
     val listBottomPadding = MiniPlayerHeight + systemNavBarInset + 16.dp
     val selectionBottomPadding = if (hasCurrentSong) listBottomPadding else systemNavBarInset + 16.dp
     val navBarCompactMode by playerViewModel.navBarCompactMode.collectAsStateWithLifecycle()
-    val useNavigationRail = currentWindowAdaptiveInfo().windowSizeClass
+    val useNavigationRail = currentWindowAdaptiveInfoV2().windowSizeClass
         .isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
     val bottomBarHeightDp = resolveNavBarOccupiedHeight(systemNavBarInset, navBarCompactMode, useNavigationRail)
     var showPlaylistBottomSheet by remember { mutableStateOf(false) }
+    // "Add to playlist" from the play split button: the whole playlist, not one song.
+    var showCollectionPlaylistSheet by remember { mutableStateOf(false) }
+    val startCollectionRadio = rememberCollectionRadioStarter(playerViewModel)
     // The initial position identifies an occurrence, even when the same song appears twice.
     // Move the entry with its key so dragging never changes a row's identity.
     var localReorderableEntries by remember(songsInPlaylist) {
@@ -288,8 +338,37 @@ fun PlaylistDetailScreen(
     val localReorderableSongs = remember(localReorderableEntries) {
         localReorderableEntries.map { it.value }
     }
-    val visibleSongs = remember(localReorderableEntries) {
-        derivedStateOf { localReorderableEntries.associate { (it.index to it.value.id) to it.value } }
+
+    // In-playlist search. The list filters only while the bar is open and holds text; rows keep
+    // their keys, so selection and playback work on the results as on the full list.
+    var isSearchVisible by rememberSaveable { mutableStateOf(false) }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    val isFiltering = isSearchVisible && searchQuery.isNotBlank()
+    val searchHaystacks by produceState<Map<String, String>>(
+        initialValue = emptyMap(),
+        key1 = songsInPlaylist,
+        key2 = isSearchVisible
+    ) {
+        value = if (!isSearchVisible || songsInPlaylist.isEmpty()) {
+            emptyMap()
+        } else {
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                songsInPlaylist.associate { song -> song.id to PlaylistSongSearch.haystackOf(song) }
+            }
+        }
+    }
+    val displayedEntries = remember(localReorderableEntries, searchHaystacks, searchQuery, isFiltering) {
+        if (!isFiltering) {
+            localReorderableEntries
+        } else {
+            PlaylistSongSearch.filter(localReorderableEntries, searchQuery) { entry ->
+                searchHaystacks[entry.value.id] ?: PlaylistSongSearch.haystackOf(entry.value)
+            }
+        }
+    }
+
+    val visibleSongs = remember(displayedEntries) {
+        displayedEntries.associate { (it.index to it.value.id) to it.value }
     }
     LaunchedEffect(localReorderableEntries.isEmpty()) {
         if (localReorderableEntries.isEmpty()) selection.clear()
@@ -328,7 +407,62 @@ fun PlaylistDetailScreen(
         }
     }
 
-    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
+    // While searching the bar stays collapsed: the results need the room.
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(
+        state = rememberTopAppBarState(),
+        canScroll = { !isSearchVisible }
+    )
+    val searchMotion = remember { MotionScheme.expressive() }
+    val focusManager = LocalFocusManager.current
+    val closeSearch: () -> Unit = {
+        focusManager.clearFocus()
+        isSearchVisible = false
+        searchQuery = ""
+    }
+    // Opening the search collapses the top bar and leaves reorder mode; closing it brings the
+    // bar back. Coming back to the screen must not replay either.
+    var appliedSearchVisibility by rememberSaveable { mutableStateOf(isSearchVisible) }
+    LaunchedEffect(isSearchVisible) {
+        if (appliedSearchVisibility == isSearchVisible) return@LaunchedEffect
+        appliedSearchVisibility = isSearchVisible
+        if (isSearchVisible) isReorderModeEnabled = false
+        val appBarState = scrollBehavior.state
+        // Not laid out yet: there is no collapsed height to travel to.
+        if (appBarState.heightOffsetLimit == -Float.MAX_VALUE) return@LaunchedEffect
+        val target = if (isSearchVisible) appBarState.heightOffsetLimit else 0f
+        animate(
+            initialValue = appBarState.heightOffset,
+            targetValue = target,
+            animationSpec = searchMotion.defaultSpatialSpec()
+        ) { value, _ -> appBarState.heightOffset = value }
+    }
+    LaunchedEffect(searchQuery, isFiltering) {
+        if (isFiltering && (listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0)) {
+            listState.scrollToItem(0)
+        }
+    }
+    val isSearchEnabled = uiState.isPlaylistSearchEnabled
+    val hasSongs = localReorderableEntries.isNotEmpty()
+    // Turning the feature off from the options sheet, or emptying the playlist, takes an open
+    // search bar down with it.
+    LaunchedEffect(isSearchEnabled, hasSongs) {
+        if ((!isSearchEnabled || !hasSongs) && isSearchVisible) closeSearch()
+    }
+    // Registered after the selection handler: while selecting, back clears the selection first.
+    PlayerSheetAwareBackHandler(
+        coordinator = playerViewModel.playerSheetBackCoordinator,
+        enabled = isSearchVisible && !isSelectionMode,
+        onBack = closeSearch
+    )
+    val showSearchControl = isSearchEnabled && hasSongs && !isSelectionMode
+    val imeInsets = WindowInsets.ime
+    val density = LocalDensity.current
+    // Level with the space above the mini player, or just above the keyboard while it is up.
+    // Read only in layout, so the keyboard animation relayouts instead of recomposing.
+    val searchControlBottomPadding: () -> Dp = {
+        val imeBottom = with(density) { imeInsets.getBottom(density).toDp() }
+        maxOf(selectionBottomPadding, imeBottom + SearchControlGap)
+    }
     // The cover would leave no room for the songs on short (landscape phone) windows.
     val hasRoomForCover = LocalWindowInfo.current.containerDpSize.height >= 560.dp
     // The same first songs the library thumbnail uses, so the collage matches it.
@@ -403,16 +537,10 @@ fun PlaylistDetailScreen(
                     )
                 },
                 navigationIcon = {
-                    FilledTonalIconButton(
-                        modifier = Modifier.padding(start = 10.dp),
-                        colors = IconButtonDefaults.filledIconButtonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            contentColor = MaterialTheme.colorScheme.onSurface
-                        ),
-                        onClick = { if (selection.isActive) selection.clear() else onBackClick() }
-                    ) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.auth_cd_back))
-                    }
+                    ExpressiveBackButton(
+                        onClick = { if (selection.isActive) selection.clear() else onBackClick() },
+                        modifier = Modifier.padding(start = 12.dp)
+                    )
                 },
                 actions = {
                     IconButton(
@@ -468,57 +596,41 @@ fun PlaylistDetailScreen(
             ) {
                 val actionButtonsHeight = 42.dp
                 val playbackControlBottomPadding = if (isFolderPlaylist) 8.dp else 6.dp
+                val playlistSongIds = remember(localReorderableSongs) {
+                    localReorderableSongs.mapTo(HashSet()) { it.id }
+                }
+                val playlistPlayState by remember(playlistSongIds, playbackHighlightState) {
+                    derivedStateOf {
+                        val highlight = playbackHighlightState.value
+                        val playingSongId = highlight.currentSongId
+                        when {
+                            playingSongId == null || playingSongId !in playlistSongIds -> HeroPlayState.Idle
+                            highlight.isPlaying -> HeroPlayState.Playing
+                            else -> HeroPlayState.Paused
+                        }
+                    }
+                }
+                val playlistMenuActions = rememberCollectionPlayMenuActions(
+                    onPlayNext = {
+                        if (localReorderableSongs.isNotEmpty()) playerViewModel.addSelectedAsNext(localReorderableSongs)
+                    },
+                    onAddToQueue = {
+                        if (localReorderableSongs.isNotEmpty()) playerViewModel.addSelectedToQueue(localReorderableSongs)
+                    },
+                    onStartRadio = { startCollectionRadio(localReorderableSongs, currentPlaylist.name) },
+                    onAddToPlaylist = { showCollectionPlaylistSheet = true }
+                )
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(62.dp)
                         .padding(horizontal = 20.dp)
                         .padding(bottom = playbackControlBottomPadding),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Button(
-                        onClick = {
-                            if (localReorderableSongs.isNotEmpty()) {
-                                playerViewModel.playSongs(
-                                    localReorderableSongs,
-                                    localReorderableSongs.first(),
-                                    currentPlaylist.name,
-                                    currentPlaylist.id,
-                                )
-                                if (playerStableState.isShuffleEnabled) playerViewModel.toggleShuffle()
-                            }
-                        },
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(76.dp),
-                        enabled = !isSelectionMode && localReorderableSongs.isNotEmpty(),
-                        shape = AbsoluteSmoothCornerShape(
-                            cornerRadiusTL = 60.dp,
-                            smoothnessAsPercentTR = 60,
-                            cornerRadiusTR = 14.dp,
-                            smoothnessAsPercentTL = 60,
-                            cornerRadiusBL = 60.dp,
-                            smoothnessAsPercentBR = 60,
-                            cornerRadiusBR = 14.dp,
-                            smoothnessAsPercentBL = 60
-                        ),
-                        contentPadding = PaddingValues(horizontal = 10.dp)
-                    ) {
-                        Icon(
-                            Icons.Rounded.PlayArrow,
-                            contentDescription = stringResource(R.string.cd_play),
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                        TightWrapText(
-                            text = playItLabel,
-                            modifier = Modifier.padding(end = 4.dp),
-                            overflow = TextOverflow.Ellipsis,
-                            maxLines = 2,
-                            lineHeight = 20.sp
-                        )
-                    }
-                    FilledTonalButton(
+                    val playbackEnabled = !isSelectionMode && localReorderableSongs.isNotEmpty()
+                    CollectionShuffleButton(
                         onClick = {
                             if (localReorderableSongs.isNotEmpty()) {
                                 playerViewModel.playSongsShuffled(
@@ -529,39 +641,39 @@ fun PlaylistDetailScreen(
                                 )
                             }
                         },
+                        enabled = playbackEnabled,
                         modifier = Modifier
-                            .weight(1f)
-                            .height(76.dp),
-                        enabled = !isSelectionMode && localReorderableSongs.isNotEmpty(),
-                        shape = AbsoluteSmoothCornerShape(
-                            cornerRadiusTL = 14.dp,
-                            smoothnessAsPercentTR = 60,
-                            cornerRadiusTR = 60.dp,
-                            smoothnessAsPercentTL = 60,
-                            cornerRadiusBL = 14.dp,
-                            smoothnessAsPercentBR = 60,
-                            cornerRadiusBR = 60.dp,
-                            smoothnessAsPercentBL = 60
-                        ),
-                        contentPadding = PaddingValues(horizontal = 10.dp)
-                    ) {
-                        Icon(
-                            Icons.Rounded.Shuffle,
-                            contentDescription = shuffleLabel,
-                            modifier = Modifier.size(ButtonDefaults.IconSize)
-                        )
-                        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                        TightWrapText(
-                            text = shuffleLabel,
-                            modifier = Modifier.padding(end = 4.dp),
-                            overflow = TextOverflow.Ellipsis,
-                            maxLines = 2,
-                            lineHeight = 20.sp
-                        )
-                    }
+                            .width(76.dp)
+                            .fillMaxHeight()
+                    )
+                    CollectionPlaySplitButton(
+                        playState = playlistPlayState,
+                        onPlay = {
+                            if (playlistPlayState != HeroPlayState.Idle) {
+                                playerViewModel.playPause()
+                            } else if (localReorderableSongs.isNotEmpty()) {
+                                playerViewModel.playSongs(
+                                    localReorderableSongs,
+                                    localReorderableSongs.first(),
+                                    currentPlaylist.name,
+                                    currentPlaylist.id,
+                                )
+                                if (playerViewModel.stablePlayerState.value.isShuffleEnabled) playerViewModel.toggleShuffle()
+                            }
+                        },
+                        menuActions = playlistMenuActions,
+                        enabled = playbackEnabled,
+                        modifier = Modifier.weight(1f)
+                    )
                 }
 
-                if (isEditablePlaylist) {
+                // Editing actions step aside while searching: reordering a filtered subset is
+                // ambiguous, and the results need the room.
+                AnimatedVisibility(
+                    visible = isEditablePlaylist && !isSearchVisible,
+                    enter = expandVertically(searchMotion.defaultSpatialSpec()) + fadeIn(searchMotion.defaultEffectsSpec()),
+                    exit = shrinkVertically(searchMotion.defaultSpatialSpec()) + fadeOut(searchMotion.fastEffectsSpec())
+                ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -811,43 +923,61 @@ fun PlaylistDetailScreen(
                                     )
                                 )
                                 .background(color = MaterialTheme.colorScheme.surfaceContainerHigh),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(QueueRowGap),
                             contentPadding = run {
                                 val scrollbarEnd = animatedScrollbarInset(
                                     LocalShowScrollbar.current && (listState.canScrollForward || listState.canScrollBackward),
                                     24.dp,
                                     0.dp
                                 )
-                                PaddingValues(
+                                DeferredBottomPaddingValues(
                                     top = 12.dp,
-                                    bottom = listBottomPadding +
-                                        if (isSelectionMode) DetailSongSelectionControlsHeight else 0.dp,
-                                    end = scrollbarEnd
+                                    end = scrollbarEnd,
+                                    bottom = {
+                                        when {
+                                            isSelectionMode -> listBottomPadding + DetailSongSelectionControlsHeight
+                                            showSearchControl -> searchControlBottomPadding() + ExpandingSearchFabSize + 16.dp
+                                            else -> listBottomPadding
+                                        }
+                                    }
                                 )
                             }
                         ) {
+                            if (isFiltering && displayedEntries.isEmpty()) {
+                                item(key = "playlist_search_no_results", contentType = "search_empty") {
+                                    PlaylistSearchNoResults(
+                                        query = searchQuery.trim(),
+                                        modifier = Modifier.animateItem(
+                                            fadeInSpec = searchMotion.defaultEffectsSpec(),
+                                            placementSpec = searchMotion.defaultSpatialSpec(),
+                                            fadeOutSpec = searchMotion.fastEffectsSpec(),
+                                        )
+                                    )
+                                }
+                            }
                             items(
-                                localReorderableEntries,
+                                displayedEntries,
                                 key = { it.index },
                                 contentType = { "playlist_song" }) { entry ->
                                 val song = entry.value
                                 val selectionKey = entry.index to song.id
-                                val playbackUiState by remember(song.id, playerViewModel) {
-                                    playerViewModel.stablePlayerState
-                                        .map { state ->
-                                            val isCurrent = state.currentSong?.id == song.id
-                                            LibrarySongPlaybackUiState(
-                                                isCurrentSong = isCurrent,
-                                                isPlaying = isCurrent && state.isPlaying
-                                            )
-                                        }
-                                        .distinctUntilChanged()
-                                }.collectAsStateWithLifecycle(initialValue = LibrarySongPlaybackUiState())
+                                val playbackUiState by remember(song.id, playbackHighlightState) {
+                                    derivedStateOf {
+                                        val state = playbackHighlightState.value
+                                        val isCurrent = state.currentSongId == song.id
+                                        LibrarySongPlaybackUiState(
+                                            isCurrentSong = isCurrent,
+                                            isPlaying = isCurrent && state.isPlaying
+                                        )
+                                    }
+                                }
                                 ReorderableItem(
                                     state = reorderableState,
                                     key = entry.index,
+                                    // Drag indices refer to the full list, never to search results.
+                                    enabled = !isFiltering,
                                 ) { isDragging ->
-                                    val scale by animateFloatAsState(
+                                    val scaleState = animateFloatAsState(
                                         if (isDragging) 1.05f else 1f,
                                         label = "scale"
                                     )
@@ -869,18 +999,21 @@ fun PlaylistDetailScreen(
                                         modifier = Modifier.fillMaxWidth()
                                     ) { rowModifier ->
                                         QueuePlaylistSongItem(
+                                            isFirst = entry.index == displayedEntries.first().index,
+                                            isLast = entry.index == displayedEntries.last().index,
                                             modifier = rowModifier
                                                 .fillMaxWidth()
                                                 .padding(horizontal = 0.dp)
                                                 .graphicsLayer {
-                                                    scaleX = scale
-                                                    scaleY = scale
+                                                    val s = scaleState.value
+                                                    scaleX = s
+                                                    scaleY = s
                                                 },
                                             onClick = {
                                                 if (isSelectionMode) {
                                                     selection.toggle(selectionKey)
                                                 } else {
-                                                    playerViewModel.playSongs(
+                                                    playerViewModel.onSongListTapPlaySongs(
                                                         localReorderableSongs,
                                                         song,
                                                         currentPlaylist.name,
@@ -960,16 +1093,19 @@ fun PlaylistDetailScreen(
                             listState = listState,
                             modifier = Modifier
                                 .align(Alignment.CenterEnd)
-                                .padding(
-                                    bottom = selectionBottomPadding +
-                                        if (isSelectionMode) DetailSongSelectionControlsHeight else if (hasCurrentSong) 4.dp else 0.dp,
-                                    end = 14.dp,
-                                    top = 18.dp
-                                )
+                                .padding(end = 14.dp, top = 18.dp)
+                                // Ends above the search control, never behind it.
+                                .deferredBottomPadding {
+                                    when {
+                                        isSelectionMode -> selectionBottomPadding + DetailSongSelectionControlsHeight
+                                        showSearchControl -> searchControlBottomPadding() + ExpandingSearchFabSize + 12.dp
+                                        else -> selectionBottomPadding + if (hasCurrentSong) 4.dp else 0.dp
+                                    }
+                                }
                         )
                         DetailSongSelectionControls(
                             selection = selection,
-                            visibleSongs = { visibleSongs.value },
+                            visibleSongs = { visibleSongs },
                             favoriteSongIds = favoriteIds,
                             playerViewModel = playerViewModel,
                             playlistViewModel = playlistViewModel,
@@ -979,6 +1115,56 @@ fun PlaylistDetailScreen(
                             modifier = Modifier
                                 .align(Alignment.BottomCenter)
                                 .padding(bottom = selectionBottomPadding)
+                        )
+                        // Qualified: inside this Box the Column's scoped overload is out of reach.
+                        androidx.compose.animation.AnimatedVisibility(
+                            visible = showSearchControl,
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .padding(horizontal = 16.dp)
+                                .offset { IntOffset(0, -searchControlBottomPadding().roundToPx()) },
+                            enter = scaleIn(searchMotion.defaultSpatialSpec(), initialScale = 0.4f, transformOrigin = TransformOrigin(1f, 1f)) +
+                                fadeIn(searchMotion.defaultEffectsSpec()),
+                            exit = scaleOut(searchMotion.defaultSpatialSpec(), targetScale = 0.4f, transformOrigin = TransformOrigin(1f, 1f)) +
+                                fadeOut(searchMotion.defaultEffectsSpec())
+                        ) {
+                            ExpandingSearchFab(
+                                expanded = isSearchVisible,
+                                query = searchQuery,
+                                onQueryChange = { searchQuery = it },
+                                onExpand = {
+                                    performAppCompatHapticFeedback(view, appHapticsConfig, HapticFeedbackConstantsCompat.CONTEXT_CLICK)
+                                    isSearchVisible = true
+                                },
+                                onCollapse = closeSearch,
+                                placeholder = stringResource(R.string.playlist_search_placeholder),
+                                searchContentDescription = stringResource(R.string.playlist_search_open_cd),
+                                closeContentDescription = stringResource(R.string.playlist_search_close_cd),
+                                clearContentDescription = stringResource(R.string.cd_clear_search),
+                            )
+                        }
+                        val playingEntryIndex by remember(displayedEntries, playbackHighlightState) {
+                            derivedStateOf {
+                                val playingSongId = playbackHighlightState.value.currentSongId
+                                if (playingSongId == null) -1 else displayedEntries.indexOfFirst { it.value.id == playingSongId }
+                            }
+                        }
+                        LocateCurrentSongButton(
+                            listState = listState,
+                            targetIndex = playingEntryIndex,
+                            enabled = !isSelectionMode && !isSearchVisible && !isReorderModeEnabled,
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                // Centred over the search FAB.
+                                .padding(end = 16.dp + (ExpandingSearchFabSize - 40.dp) / 2)
+                                .offset {
+                                    val bottom = if (showSearchControl) {
+                                        searchControlBottomPadding() + ExpandingSearchFabSize + 12.dp
+                                    } else {
+                                        selectionBottomPadding
+                                    }
+                                    IntOffset(0, -bottom.roundToPx())
+                                }
                         )
                     }
                 }
@@ -1033,7 +1219,10 @@ fun PlaylistDetailScreen(
                     }
                 }
                 // One segmented group: 4dp apart, only the group's outer corners round.
-                val optionCount = if (cloudSongsInPlaylist.isNotEmpty()) 6 else 5
+                // A read-only server playlist can't be deleted; the rows after Delete move up.
+                val canDeletePlaylist = !isReadOnlyServerPlaylist
+                val deleteSlots = if (canDeletePlaylist) 1 else 0
+                val optionCount = (if (cloudSongsInPlaylist.isNotEmpty()) 5 else 4) + deleteSlots
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -1049,22 +1238,33 @@ fun PlaylistDetailScreen(
                             showEditPlaylistDialog = true
                         }
                     )
-                    PlaylistActionItem(
-                        icon = painterResource(R.drawable.rounded_delete_24),
-                        label = deletePlaylistLabel,
-                        shape = getSegmentedItemShape(1, optionCount),
-                        onClick = {
-                            showPlaylistOptionsSheet = false
-                            showDeleteConfirmation = true
-                        }
-                    )
+                    if (canDeletePlaylist) {
+                        PlaylistActionItem(
+                            icon = painterResource(R.drawable.rounded_delete_24),
+                            label = deletePlaylistLabel,
+                            shape = getSegmentedItemShape(1, optionCount),
+                            onClick = {
+                                showPlaylistOptionsSheet = false
+                                showDeleteConfirmation = true
+                            }
+                        )
+                    }
                     PlaylistActionItem(
                         icon = painterResource(R.drawable.outline_graph_1_24),
                         label = setDefaultTransitionLabel,
-                        shape = getSegmentedItemShape(2, optionCount),
+                        shape = getSegmentedItemShape(1 + deleteSlots, optionCount),
                         onClick = {
                             showPlaylistOptionsSheet = false
                             navController.navigateSafely(Screen.EditTransition.createRoute(playlistId))
+                        }
+                    )
+                    PlaylistActionItem(
+                        icon = rememberVectorPainter(Icons.Rounded.GraphicEq),
+                        label = playlistEqPresetLabel,
+                        shape = getSegmentedItemShape(2 + deleteSlots, optionCount),
+                        onClick = {
+                            showPlaylistOptionsSheet = false
+                            showPlaylistEqSheet = true
                         }
                     )
                     PlaylistActionItem(
@@ -1080,7 +1280,7 @@ fun PlaylistDetailScreen(
                         PlaylistActionItem(
                             icon = rememberVectorPainter(Icons.Rounded.CloudDownload),
                             label = downloadPlaylistLabel,
-                            shape = getSegmentedItemShape(4, optionCount),
+                            shape = getSegmentedItemShape(3 + deleteSlots, optionCount),
                             onClick = {
                                 showPlaylistOptionsSheet = false
                                 cloudDownloadsViewModel.downloadSelected(cloudSongsInPlaylist)
@@ -1109,10 +1309,41 @@ fun PlaylistDetailScreen(
                         }
                     )
                 }
+                // Same card as the library's view toggles: tertiary and squarer while on.
+                val searchToggleOn = uiState.isPlaylistSearchEnabled
+                val searchToggleColor by animateColorAsState(
+                    targetValue = if (searchToggleOn) {
+                        MaterialTheme.colorScheme.tertiary
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerHigh
+                    },
+                    label = "playlistSearchToggleColor"
+                )
+                val searchToggleCorner by animateDpAsState(
+                    targetValue = if (searchToggleOn) 18.dp else 50.dp,
+                    label = "playlistSearchToggleCorner"
+                )
+                Box(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp)) {
+                    LibrarySheetToggleCard(
+                        label = stringResource(R.string.playlist_search_toggle_label),
+                        checked = searchToggleOn,
+                        boxBackgroundColor = searchToggleColor,
+                        boxCornerRadius = searchToggleCorner,
+                        onCheckedChange = playlistViewModel::setPlaylistSearchEnabled
+                    )
+                }
             }
         }
     }
     
+    if (showPlaylistEqSheet && !isFolderPlaylist) {
+        PlaylistEqSheet(
+            playlistId = playlistId,
+            playlistName = currentPlaylist?.name,
+            onDismiss = { showPlaylistEqSheet = false }
+        )
+    }
+
     if (showEditPlaylistDialog && currentPlaylist != null) {
         val initialShapeType = try {
             currentPlaylist.coverShapeType?.let { PlaylistShapeType.valueOf(it) } ?: PlaylistShapeType.Circle
@@ -1285,6 +1516,18 @@ fun PlaylistDetailScreen(
         }
     }
 
+    if (showCollectionPlaylistSheet && songsInPlaylist.isNotEmpty()) {
+        val playlistUiState by playlistViewModel.uiState.collectAsStateWithLifecycle()
+        PlaylistBottomSheet(
+            playlistUiState = playlistUiState,
+            songs = remember(songsInPlaylist) { songsInPlaylist.toImmutableList() },
+            onDismiss = { showCollectionPlaylistSheet = false },
+            currentPlaylistId = playlistId,
+            bottomBarHeight = bottomBarHeightDp,
+            playerViewModel = playerViewModel,
+        )
+    }
+
     val isSortSheetVisible by playerViewModel.isSortingSheetVisible.collectAsStateWithLifecycle()
 
     if (isSortSheetVisible) {
@@ -1416,7 +1659,6 @@ private fun PlaylistActionItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RenamePlaylistDialog(currentName: String, onDismiss: () -> Unit, onRename: (String) -> Unit) {
     var newName by remember { mutableStateOf(TextFieldValue(currentName)) }
@@ -1444,4 +1686,68 @@ fun RenamePlaylistDialog(currentName: String, onDismiss: () -> Unit, onRename: (
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel), maxLines = 1, overflow = TextOverflow.Ellipsis) } }
     )
+}
+
+/** Gap between the search control and the space it sits on: the mini player or the keyboard. */
+private val SearchControlGap = 8.dp
+
+/**
+ * Content padding whose bottom is read at measure time (lazy lists read their padding while
+ * measuring), so an inset that moves every frame relayouts the list instead of recomposing it.
+ */
+@Stable
+private class DeferredBottomPaddingValues(
+    private val top: Dp,
+    private val end: Dp,
+    private val bottom: () -> Dp,
+) : PaddingValues {
+    override fun calculateLeftPadding(layoutDirection: LayoutDirection): Dp =
+        if (layoutDirection == LayoutDirection.Ltr) 0.dp else end
+    override fun calculateTopPadding(): Dp = top
+    override fun calculateRightPadding(layoutDirection: LayoutDirection): Dp =
+        if (layoutDirection == LayoutDirection.Ltr) end else 0.dp
+    override fun calculateBottomPadding(): Dp = bottom().coerceAtLeast(0.dp)
+}
+
+/** Bottom padding read in the layout phase, for insets that change every frame. */
+private fun Modifier.deferredBottomPadding(bottom: () -> Dp): Modifier = layout { measurable, constraints ->
+    val bottomPx = bottom().roundToPx().coerceAtLeast(0)
+    val placeable = measurable.measure(constraints.offset(vertical = -bottomPx))
+    layout(placeable.width, constraints.constrainHeight(placeable.height + bottomPx)) {
+        placeable.place(0, 0)
+    }
+}
+
+@Composable
+private fun PlaylistSearchNoResults(query: String, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 32.dp, vertical = 48.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(56.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.secondaryContainer),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.SearchOff,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.size(28.dp)
+            )
+        }
+        Text(
+            text = stringResource(R.string.playlist_search_no_results, query),
+            style = MaterialTheme.typography.bodyLarge.copy(fontFamily = RoundedSans),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
 }

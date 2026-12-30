@@ -2,11 +2,14 @@ package com.meloa.music.presentation.viewmodel
 
 import com.meloa.music.data.DailyMixManager
 import com.meloa.music.data.model.Song
+import com.meloa.music.data.preferences.MixPreferences
 import com.meloa.music.data.preferences.UserPreferencesRepository
 import com.meloa.music.data.repository.MusicRepository
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -39,11 +42,13 @@ import javax.inject.Singleton
 class DailyMixStateHolder @Inject constructor(
     private val dailyMixManager: DailyMixManager,
     private val userPreferencesRepository: UserPreferencesRepository,
-    private val musicRepository: MusicRepository
+    private val musicRepository: MusicRepository,
+    private val mixPreferences: MixPreferences
 ) {
     private var scope: CoroutineScope? = null
     private var updateJob: Job? = null
     private var checkJob: Job? = null
+    private var exclusionsJob: Job? = null
 
     /** Set by every [checkAndUpdateIfNeeded] call; the running check repeats until it is clear. */
     @Volatile
@@ -81,14 +86,58 @@ class DailyMixStateHolder @Inject constructor(
     fun initialize(coroutineScope: CoroutineScope) {
         owners.push(coroutineScope)
         scope = coroutineScope
+        observeExclusionsIn(coroutineScope)
     }
 
+    private fun observeExclusionsIn(owner: CoroutineScope?) {
+        exclusionsJob?.cancel()
+        exclusionsJob = owner?.launch { observeExclusions() }
+    }
+
+    /** Excluding a song or album removes it from the mixes already shown, at once. */
+    private suspend fun observeExclusions() {
+        mixPreferences.mixExclusionsFlow.collect { exclusions ->
+            val (dailyIds, replacements) = synchronized(dailyMixLock) {
+                val filtered = exclusions.filter(_dailyMixSongs.value)
+                val changed = filtered.size != _dailyMixSongs.value.size
+                if (changed) _dailyMixSongs.value = filtered.toImmutableList()
+                // Only persist when something was removed: the first emission must
+                // not overwrite saved ids with the still-empty shown mix.
+                (if (changed) filtered.map { it.id } else null) to dailyMixReplacements
+            }
+            val yourFiltered = exclusions.filter(_yourMixSongs.value)
+            val yourChanged = yourFiltered.size != _yourMixSongs.value.size
+            if (yourChanged) _yourMixSongs.value = yourFiltered.toImmutableList()
+            if (dailyIds != null) {
+                dailyMixSaveMutex.withLock {
+                    // A newer replacement saves its own songs; this pass filters it next.
+                    if (replacements == synchronized(dailyMixLock) { dailyMixReplacements }) {
+                        userPreferencesRepository.saveDailyMixSongIds(dailyIds)
+                    }
+                }
+            }
+            if (yourChanged) {
+                userPreferencesRepository.saveYourMixSongIds(yourFiltered.map { it.id })
+            }
+        }
+    }
+
+    /** [songs] minus the excluded songs and albums, for mix playback paths. */
+    suspend fun eligibleMixSongs(songs: List<Song>): List<Song> =
+        mixPreferences.mixExclusions().filter(songs)
+
     /**
-     * Remove a song from the daily mix.
+     * Remove a song from the daily mix using structural sharing.
      */
     fun removeFromDailyMix(songId: String) {
         _dailyMixSongs.update { currentList ->
-            currentList.filterNot { it.id == songId }.toImmutableList()
+            val index = currentList.indexOfFirst { it.id == songId }
+            if (index == -1) {
+                currentList
+            } else {
+                val persistent = currentList as? PersistentList<Song> ?: currentList.toPersistentList()
+                persistent.removingAt(index)
+            }
         }
     }
 
@@ -128,7 +177,7 @@ class DailyMixStateHolder @Inject constructor(
         keepReplacedDailyMix: Boolean
     ) {
         val replacementsBefore = synchronized(dailyMixLock) { dailyMixReplacements }
-        val allSongs = musicRepository.getAllSongsOnce()
+        val allSongs = mixPreferences.mixExclusions().filter(musicRepository.getAllSongsOnce())
         if (allSongs.isNotEmpty()) {
             val favoriteIds = favoriteSongIdsFlow.first()
 
@@ -150,24 +199,37 @@ class DailyMixStateHolder @Inject constructor(
             _yourMixSongs.value = yourMix.toImmutableList()
             userPreferencesRepository.saveYourMixSongIds(yourMix.map { it.id })
         } else {
+            // Nothing eligible remains: clear both shown and saved mixes, unless a
+            // replacement arrived while generating (it wins and is filtered live).
+            dailyMixSaveMutex.withLock {
+                val cleared = synchronized(dailyMixLock) {
+                    (dailyMixReplacements == replacementsBefore).also { unchanged ->
+                        if (unchanged) _dailyMixSongs.value = persistentListOf()
+                    }
+                }
+                if (cleared) userPreferencesRepository.saveDailyMixSongIds(emptyList())
+            }
             _yourMixSongs.value = persistentListOf()
+            userPreferencesRepository.saveYourMixSongIds(emptyList())
         }
     }
 
     /**
      * Load persisted daily mix from storage using direct DB queries by IDs
      * instead of combining with the full allSongs flow.
+     * Songs in folders excluded since the mix was saved are left out.
      */
     fun loadPersistedDailyMix() {
         scope?.launch {
             val dailyMixIds = userPreferencesRepository.dailyMixSongIdsFlow.first()
             if (dailyMixIds.isNotEmpty() && _dailyMixSongs.value.isEmpty()) {
                 val songs = withContext(Dispatchers.IO) {
-                    musicRepository.getSongsByIds(dailyMixIds).first()
+                    musicRepository.getSongsByIdsOnce(dailyMixIds)
                 }
                 if (songs.isNotEmpty()) {
                     val songMap = songs.associateBy { it.id }
-                    val orderedSongs = dailyMixIds.mapNotNull { songMap[it] }
+                    val orderedSongs = mixPreferences.mixExclusions()
+                        .filter(dailyMixIds.mapNotNull { songMap[it] })
                     _dailyMixSongs.value = orderedSongs.toImmutableList()
                 }
             }
@@ -177,11 +239,12 @@ class DailyMixStateHolder @Inject constructor(
             val yourMixIds = userPreferencesRepository.yourMixSongIdsFlow.first()
             if (yourMixIds.isNotEmpty() && _yourMixSongs.value.isEmpty()) {
                 val songs = withContext(Dispatchers.IO) {
-                    musicRepository.getSongsByIds(yourMixIds).first()
+                    musicRepository.getSongsByIdsOnce(yourMixIds)
                 }
                 if (songs.isNotEmpty()) {
                     val songMap = songs.associateBy { it.id }
-                    val orderedSongs = yourMixIds.mapNotNull { songMap[it] }
+                    val orderedSongs = mixPreferences.mixExclusions()
+                        .filter(yourMixIds.mapNotNull { songMap[it] })
                     _yourMixSongs.value = orderedSongs.toImmutableList()
                 }
             }
@@ -243,19 +306,21 @@ class DailyMixStateHolder @Inject constructor(
         val replacementIds = _dailyMixSongs.value.map { it.id }
             .ifEmpty { userPreferencesRepository.dailyMixSongIdsFlow.first() }
         return replacementIds.isNotEmpty() &&
-            musicRepository.getSongsByIds(replacementIds).first().isNotEmpty()
+            musicRepository.getSongsByIdsOnce(replacementIds).isNotEmpty()
     }
 
     private suspend fun hasDailyMixInLibrary(): Boolean {
         val dailyMixIds = userPreferencesRepository.dailyMixSongIdsFlow.first()
-        return dailyMixIds.isNotEmpty() && musicRepository.getSongsByIds(dailyMixIds).first().isNotEmpty()
+        return dailyMixIds.isNotEmpty() && musicRepository.getSongsByIdsOnce(dailyMixIds).isNotEmpty()
     }
 
-    /** Keeps today's picks and their order, minus songs a sync removed, with current details. */
+    /** Keeps today's picks and their order, minus songs now removed or in an excluded folder, with current details. */
     private suspend fun refreshTodaysMixes() {
         val shownIds = (_dailyMixSongs.value + _yourMixSongs.value).map { it.id }.distinct()
         if (shownIds.isEmpty()) return
-        val inLibrary = musicRepository.getSongsByIds(shownIds).first().associateBy { it.id }
+        val inLibrary = mixPreferences.mixExclusions()
+            .filter(musicRepository.getSongsByIdsOnce(shownIds))
+            .associateBy { it.id }
         val checkedIds = shownIds.toSet()
         // A song that joined a mix after the read (e.g. the saved mix finished loading) stays.
         fun List<Song>.refreshed() = mapNotNull { song ->
@@ -277,6 +342,8 @@ class DailyMixStateHolder @Inject constructor(
                 checkJob?.cancel()
             }
             scope = next
+            // The observer ran in the cleared owner's scope; carry it over to the next one.
+            observeExclusionsIn(next)
         }
     }
 }

@@ -5,6 +5,7 @@ import com.meloa.music.R
 import com.meloa.music.data.model.Song
 import com.meloa.music.data.stats.PlaybackStatsRepository
 import com.meloa.music.data.stats.PlaybackStatsRepository.PlaybackEvent
+import com.meloa.music.data.stats.RecapPeriod
 import com.meloa.music.data.stats.StatsTimeRange
 import com.meloa.music.utils.GenreParser
 import io.mockk.every
@@ -29,7 +30,7 @@ class RecapStatsParityTest {
     private val repository = PlaybackStatsRepository(
         mockk(relaxed = true) {
             every { filesDir } returns createTempDirectory("recap-stats-parity-test-").toFile()
-            every { getString(R.string.stats_week_label, *anyVararg()) } returns "Week"
+            every { getString(R.string.presentation_batch_g_stats_week_label, *anyVararg()) } returns "Week"
         }
     )
 
@@ -68,7 +69,7 @@ class RecapStatsParityTest {
 
     private val slides = buildRecapSlides(
         recap = repository.buildRecapFromEvents(
-            year = 2026,
+            period = RecapPeriod.Year(2026),
             songs = songs,
             nowMillis = nowMillis,
             allEvents = events,
@@ -76,7 +77,7 @@ class RecapStatsParityTest {
         )!!,
         isSoFar = true,
         artistImages = emptyMap(),
-        canPlayTopSongs = true
+        hasMix = true
     )
 
     private inline fun <reified T : RecapSlide> slide(): T = slides.filterIsInstance<T>().single()

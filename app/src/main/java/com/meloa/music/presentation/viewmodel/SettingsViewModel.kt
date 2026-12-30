@@ -17,10 +17,20 @@ import com.meloa.music.data.backup.model.ValidationError
 import com.meloa.music.data.model.AudioOutputMode
 import com.meloa.music.data.preferences.AppLanguage
 import com.meloa.music.data.preferences.AppThemeMode
+import com.meloa.music.data.preferences.BlurPreferences
 import com.meloa.music.data.preferences.CarouselStyle
+import com.meloa.music.data.preferences.MiniPlayerProgressStyle
+import com.meloa.music.data.preferences.NowPlayingControlsPreferences
+import com.meloa.music.data.preferences.PlayPauseShapeStyle
+import com.meloa.music.data.preferences.PlayerToolbarButton
+import com.meloa.music.data.preferences.ShuffleMode
 import com.meloa.music.data.preferences.LibraryNavigationMode
 import com.meloa.music.data.preferences.PreviousButtonBehavior
+import com.meloa.music.data.preferences.AutoPlaySource
+import com.meloa.music.data.preferences.PlaylistPreferencesRepository
+import com.meloa.music.data.preferences.SongTapAction
 import com.meloa.music.data.preferences.SwipeToQueueAction
+import com.meloa.music.data.preferences.DEFAULT_PLAY_PAUSE_FADE_DURATION_MS
 import com.meloa.music.data.preferences.DEFAULT_LYRICS_DUET_LAYOUT_ENABLED
 import com.meloa.music.data.preferences.DEFAULT_LYRICS_FONT_SIZE_SP
 import com.meloa.music.data.preferences.DEFAULT_SHOW_LYRICS_BACKGROUND_VOCALS
@@ -30,14 +40,18 @@ import com.meloa.music.data.preferences.ThemePreset
 import com.meloa.music.data.preferences.InterfaceAppearance
 import com.meloa.music.data.preferences.UserPreferencesRepository
 import com.meloa.music.utils.FolderArtworkSettingsCoordinator
+import com.meloa.music.utils.userText
 import com.meloa.music.data.preferences.AlbumArtQuality
 import com.meloa.music.data.preferences.AlbumArtColorAccuracy
 import com.meloa.music.data.preferences.AlbumArtPaletteStyle
+import com.meloa.music.data.preferences.CollageMotion
 import com.meloa.music.data.preferences.CollagePattern
+import com.meloa.music.data.preferences.CollageSpacing
 import com.meloa.music.data.preferences.FullPlayerLoadingTweaks
 import com.meloa.music.data.preferences.ThemePreferencesRepository
 import com.meloa.music.data.repository.LyricsRepository
 import com.meloa.music.data.repository.MusicRepository
+import com.meloa.music.data.model.EmbeddedLyricsFallbackPolicy
 import com.meloa.music.data.model.LyricsSourcePreference
 import com.meloa.music.data.worker.SyncManager
 import com.meloa.music.data.worker.SyncProgress
@@ -72,6 +86,7 @@ data class SettingsUiState(
     val globalNowPlayingThemeEnabled: Boolean = false,
     val themePreset: String = ThemePreset.DEFAULT,
     val interfaceAppearance: InterfaceAppearance = InterfaceAppearance(),
+    val blurPreferences: BlurPreferences = BlurPreferences(),
     val playerThemePreference: String = ThemePreference.ALBUM_ART,
     val albumArtPaletteStyle: AlbumArtPaletteStyle = AlbumArtPaletteStyle.default,
     val albumArtColorAccuracy: Int = AlbumArtColorAccuracy.DEFAULT,
@@ -85,6 +100,12 @@ data class SettingsUiState(
     val keepPlayingInBackground: Boolean = true,
     val keepScreenAwakeWhilePlaying: Boolean = false,
     val resumeOnHeadsetReconnect: Boolean = false,
+    val bluetoothAutoPlay: Boolean = false,
+    val bluetoothAutoPlaySource: AutoPlaySource = AutoPlaySource.DEFAULT,
+    val qsTilePlaySource: AutoPlaySource = AutoPlaySource.DEFAULT,
+    val allowAutomationApps: Boolean = false,
+    val shuffleFavorLiked: Boolean = false,
+    val shuffleSpreadArtists: Boolean = false,
     val showQueueHistory: Boolean = true,
     val isCrossfadeEnabled: Boolean = false,
     val smartCrossfadeEnabled: Boolean = false,
@@ -92,7 +113,10 @@ data class SettingsUiState(
     val pcmFloatOutputSupported: Boolean = true,
     val bitPerfectUsbOutputSupported: Boolean = false,
     val crossfadeDuration: Int = 2000,
+    val playPauseFadeDurationMs: Int = DEFAULT_PLAY_PAUSE_FADE_DURATION_MS,
     val persistentShuffleEnabled: Boolean = false,
+    val shuffleMode: ShuffleMode = ShuffleMode.CURRENT_QUEUE,
+    val searchContinuousPlayback: Boolean = false,
     val folderBackGestureNavigation: Boolean = true,
     val lyricsSourcePreference: LyricsSourcePreference = LyricsSourcePreference.EMBEDDED_FIRST,
     val autoScanLrcFiles: Boolean = false,
@@ -108,9 +132,13 @@ data class SettingsUiState(
     val albumArtCacheLimitMb: Int = 200,
     val tapBackgroundClosesPlayer: Boolean = false,
     val miniPlayerSwipeToSkip: Boolean = false,
+    val nowPlayingControls: NowPlayingControlsPreferences = NowPlayingControlsPreferences(),
     val autoplayOnSkip: Boolean = true,
+    val circularQueuePlayback: Boolean = false,
+    val keepPlayingSimilarSongs: Boolean = false,
     val previousButtonBehavior: PreviousButtonBehavior = PreviousButtonBehavior.DEFAULT,
     val swipeToQueueAction: SwipeToQueueAction = SwipeToQueueAction.DEFAULT,
+    val songTapAction: SongTapAction = SongTapAction.DEFAULT,
     val hapticsEnabled: Boolean = true,
     val immersiveLyricsEnabled: Boolean = false,
     val immersiveLyricsTimeout: Long = 4000L,
@@ -132,13 +160,21 @@ data class SettingsUiState(
     val wrongBackupPassword: Boolean = false,
     val collagePattern: CollagePattern = CollagePattern.default,
     val collageAutoRotate: Boolean = false,
+    val collageMotion: CollageMotion = CollageMotion.default,
+    val collageSpacing: CollageSpacing = CollageSpacing.default,
     val minSongDuration: Int = 10000,
     val minTracksPerAlbum: Int = 1,
     val groupLocalAlbumsByTitle: Boolean = false,
     val minTracksPerArtist: Int = 1,
     val replayGainEnabled: Boolean = false,
-    val replayGainUseAlbumGain: Boolean = false
+    val replayGainUseAlbumGain: Boolean = false,
+    val loudnessAnalysisEnabled: Boolean = false,
+    val skipSilenceEnabled: Boolean = false,
+    val rhythmHapticsEnabled: Boolean = false
 )
+
+/** A user playlist that Bluetooth auto play or the Play music tile can start. */
+data class AutoPlayPlaylistOption(val id: String, val name: String)
 
 data class FailedSongInfo(
     val id: String,
@@ -207,6 +243,7 @@ class SettingsViewModel @Inject constructor(
     private val syncManager: SyncManager,
     private val lyricsRepository: LyricsRepository,
     private val musicRepository: MusicRepository,
+    private val playlistPreferencesRepository: PlaylistPreferencesRepository,
     private val backupManager: BackupManager,
     private val folderArtworkSettingsCoordinator: FolderArtworkSettingsCoordinator,
     @ApplicationContext private val context: Context,
@@ -249,6 +286,26 @@ class SettingsViewModel @Inject constructor(
             initialValue = SyncProgress()
         )
 
+    /** Recent settings searches, newest first. */
+    val settingsSearchHistory: StateFlow<List<String>> = userPreferencesRepository.settingsSearchHistoryFlow
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptyList()
+        )
+
+    fun recordSettingsSearch(query: String) {
+        viewModelScope.launch { userPreferencesRepository.addSettingsSearchHistory(query) }
+    }
+
+    fun removeSettingsSearch(query: String) {
+        viewModelScope.launch { userPreferencesRepository.removeSettingsSearchHistory(query) }
+    }
+
+    fun clearSettingsSearchHistory() {
+        viewModelScope.launch { userPreferencesRepository.clearSettingsSearchHistory() }
+    }
+
     private val _dataTransferEvents = Channel<String>(Channel.BUFFERED)
     val dataTransferEvents: Flow<String> = _dataTransferEvents.receiveAsFlow()
 
@@ -272,6 +329,18 @@ class SettingsViewModel @Inject constructor(
         }
 
         viewModelScope.launch {
+            userPreferencesRepository.collageMotionFlow.collect { motion ->
+                _uiState.update { it.copy(collageMotion = motion) }
+            }
+        }
+
+        viewModelScope.launch {
+            userPreferencesRepository.collageSpacingFlow.collect { spacing ->
+                _uiState.update { it.copy(collageSpacing = spacing) }
+            }
+        }
+
+        viewModelScope.launch {
             themePreferencesRepository.themePresetFlow.collect { preset ->
                 _uiState.update { it.copy(themePreset = preset) }
             }
@@ -280,6 +349,11 @@ class SettingsViewModel @Inject constructor(
             themePreferencesRepository.interfaceAppearanceFlow.collect { appearance ->
                 _uiState.update { it.copy(interfaceAppearance = appearance) }
             }
+        }
+        viewModelScope.launch {
+            themePreferencesRepository.blurPreferencesFlow
+                .distinctUntilChanged()
+                .collect { blur -> _uiState.update { it.copy(blurPreferences = blur) } }
         }
     }
 
@@ -419,6 +493,24 @@ class SettingsViewModel @Inject constructor(
         }
 
         viewModelScope.launch {
+            userPreferencesRepository.playPauseFadeDurationMsFlow.collect { durationMs ->
+                _uiState.update { it.copy(playPauseFadeDurationMs = durationMs) }
+            }
+        }
+
+        viewModelScope.launch {
+            userPreferencesRepository.shuffleModeFlow.collect { mode ->
+                _uiState.update { it.copy(shuffleMode = mode) }
+            }
+        }
+
+        viewModelScope.launch {
+            userPreferencesRepository.searchContinuousPlaybackFlow.collect { enabled ->
+                _uiState.update { it.copy(searchContinuousPlayback = enabled) }
+            }
+        }
+
+        viewModelScope.launch {
             userPreferencesRepository.keepScreenAwakeWhilePlayingFlow.collect { enabled ->
                 _uiState.update { it.copy(keepScreenAwakeWhilePlaying = enabled) }
             }
@@ -515,8 +607,26 @@ class SettingsViewModel @Inject constructor(
         }
 
         viewModelScope.launch {
+            userPreferencesRepository.nowPlayingControlsFlow.collect { controls ->
+                _uiState.update { it.copy(nowPlayingControls = controls) }
+            }
+        }
+
+        viewModelScope.launch {
             userPreferencesRepository.autoplayOnSkipFlow.collect { enabled ->
                 _uiState.update { it.copy(autoplayOnSkip = enabled) }
+            }
+        }
+
+        viewModelScope.launch {
+            userPreferencesRepository.circularQueuePlaybackFlow.collect { enabled ->
+                _uiState.update { it.copy(circularQueuePlayback = enabled) }
+            }
+        }
+
+        viewModelScope.launch {
+            userPreferencesRepository.keepPlayingSimilarSongsFlow.collect { enabled ->
+                _uiState.update { it.copy(keepPlayingSimilarSongs = enabled) }
             }
         }
 
@@ -529,6 +639,46 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             userPreferencesRepository.swipeToQueueActionFlow.collect { action ->
                 _uiState.update { it.copy(swipeToQueueAction = action) }
+            }
+        }
+
+        viewModelScope.launch {
+            userPreferencesRepository.songTapActionFlow.collect { action ->
+                _uiState.update { it.copy(songTapAction = action) }
+            }
+        }
+
+        viewModelScope.launch {
+            combine(
+                userPreferencesRepository.bluetoothAutoPlayFlow,
+                userPreferencesRepository.bluetoothAutoPlaySourceFlow,
+                userPreferencesRepository.qsTilePlaySourceFlow,
+                ::Triple
+            ).collect { (enabled, bluetoothSource, tileSource) ->
+                _uiState.update {
+                    it.copy(
+                        bluetoothAutoPlay = enabled,
+                        bluetoothAutoPlaySource = bluetoothSource,
+                        qsTilePlaySource = tileSource
+                    )
+                }
+            }
+        }
+
+        viewModelScope.launch {
+            combine(
+                userPreferencesRepository.allowAutomationAppsFlow,
+                userPreferencesRepository.shuffleFavorLikedFlow,
+                userPreferencesRepository.shuffleSpreadArtistsFlow,
+                ::Triple
+            ).collect { (automation, favorLiked, spreadArtists) ->
+                _uiState.update {
+                    it.copy(
+                        allowAutomationApps = automation,
+                        shuffleFavorLiked = favorLiked,
+                        shuffleSpreadArtists = spreadArtists
+                    )
+                }
             }
         }
 
@@ -565,6 +715,24 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             userPreferencesRepository.replayGainUseAlbumGainFlow.collect { useAlbum ->
                 _uiState.update { it.copy(replayGainUseAlbumGain = useAlbum) }
+            }
+        }
+
+        viewModelScope.launch {
+            userPreferencesRepository.loudnessAnalysisEnabledFlow.collect { enabled ->
+                _uiState.update { it.copy(loudnessAnalysisEnabled = enabled) }
+            }
+        }
+
+        viewModelScope.launch {
+            userPreferencesRepository.skipSilenceEnabledFlow.collect { enabled ->
+                _uiState.update { it.copy(skipSilenceEnabled = enabled) }
+            }
+        }
+
+        viewModelScope.launch {
+            userPreferencesRepository.rhythmHapticsEnabledFlow.collect { enabled ->
+                _uiState.update { it.copy(rhythmHapticsEnabled = enabled) }
             }
         }
 
@@ -671,6 +839,22 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch { themePreferencesRepository.setInterfaceScale(scalePercent) }
     }
 
+    fun setBlurEnabled(enabled: Boolean) {
+        viewModelScope.launch { themePreferencesRepository.setBlurEnabled(enabled) }
+    }
+
+    fun setPlayerExpansionBlur(enabled: Boolean) {
+        viewModelScope.launch { themePreferencesRepository.setPlayerExpansionBlur(enabled) }
+    }
+
+    fun setNavigationBlur(enabled: Boolean) {
+        viewModelScope.launch { themePreferencesRepository.setNavigationBlur(enabled) }
+    }
+
+    fun setPlayerCoverBackground(enabled: Boolean) {
+        viewModelScope.launch { themePreferencesRepository.setPlayerCoverBackground(enabled) }
+    }
+
     fun setAlbumArtPaletteStyle(style: AlbumArtPaletteStyle) {
         viewModelScope.launch {
             themePreferencesRepository.setAlbumArtPaletteStyle(style)
@@ -707,6 +891,18 @@ class SettingsViewModel @Inject constructor(
     fun setCollageAutoRotate(enabled: Boolean) {
         viewModelScope.launch {
             userPreferencesRepository.setCollageAutoRotate(enabled)
+        }
+    }
+
+    fun setCollageMotion(motion: CollageMotion) {
+        viewModelScope.launch {
+            userPreferencesRepository.setCollageMotion(motion)
+        }
+    }
+
+    fun setCollageSpacing(spacing: CollageSpacing) {
+        viewModelScope.launch {
+            userPreferencesRepository.setCollageSpacing(spacing)
         }
     }
 
@@ -788,6 +984,33 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    /** User playlists Bluetooth auto play and the Play music tile can start; read only while shown. */
+    val autoPlayPlaylistOptions: StateFlow<List<AutoPlayPlaylistOption>> =
+        playlistPreferencesRepository.userPlaylistsFlow
+            .map { playlists ->
+                playlists.filterNot { it.isQueueGenerated }.map { AutoPlayPlaylistOption(it.id, it.name) }
+            }
+            .distinctUntilChanged()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    fun setBluetoothAutoPlay(enabled: Boolean) {
+        viewModelScope.launch {
+            userPreferencesRepository.setBluetoothAutoPlay(enabled)
+        }
+    }
+
+    fun setBluetoothAutoPlaySource(source: AutoPlaySource) {
+        viewModelScope.launch {
+            userPreferencesRepository.setBluetoothAutoPlaySource(source)
+        }
+    }
+
+    fun setQsTilePlaySource(source: AutoPlaySource) {
+        viewModelScope.launch {
+            userPreferencesRepository.setQsTilePlaySource(source)
+        }
+    }
+
     fun setAudioOutputMode(mode: AudioOutputMode) {
         viewModelScope.launch {
             userPreferencesRepository.setAudioOutputMode(supportedOrDefault(mode))
@@ -818,11 +1041,20 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    fun setPlayPauseFadeDurationMs(durationMs: Int) {
+        viewModelScope.launch {
+            userPreferencesRepository.setPlayPauseFadeDurationMs(durationMs)
+        }
+    }
+
     fun setSmartCrossfadeEnabled(enabled: Boolean) {
         viewModelScope.launch {
             userPreferencesRepository.setSmartCrossfadeEnabled(enabled)
         }
     }
+
+    val showQueueHistory: StateFlow<Boolean> = userPreferencesRepository.showQueueHistoryFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
 
     val playbackSpeed: StateFlow<Float> = userPreferencesRepository.playbackSpeedFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 1.0f)
@@ -833,9 +1065,39 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    fun setAllowAutomationApps(enabled: Boolean) {
+        viewModelScope.launch {
+            userPreferencesRepository.setAllowAutomationApps(enabled)
+        }
+    }
+
+    fun setShuffleFavorLiked(enabled: Boolean) {
+        viewModelScope.launch {
+            userPreferencesRepository.setShuffleFavorLiked(enabled)
+        }
+    }
+
+    fun setShuffleSpreadArtists(enabled: Boolean) {
+        viewModelScope.launch {
+            userPreferencesRepository.setShuffleSpreadArtists(enabled)
+        }
+    }
+
     fun setPersistentShuffleEnabled(enabled: Boolean) {
         viewModelScope.launch {
             userPreferencesRepository.setPersistentShuffleEnabled(enabled)
+        }
+    }
+
+    fun setShuffleMode(mode: ShuffleMode) {
+        viewModelScope.launch {
+            userPreferencesRepository.setShuffleMode(mode)
+        }
+    }
+
+    fun setSearchContinuousPlayback(enabled: Boolean) {
+        viewModelScope.launch {
+            userPreferencesRepository.setSearchContinuousPlayback(enabled)
         }
     }
 
@@ -848,6 +1110,16 @@ class SettingsViewModel @Inject constructor(
     fun setLyricsSourcePreference(preference: LyricsSourcePreference) {
         viewModelScope.launch {
             userPreferencesRepository.setLyricsSourcePreference(preference)
+        }
+    }
+
+    val embeddedLyricsFallbackPolicy: StateFlow<EmbeddedLyricsFallbackPolicy> =
+        userPreferencesRepository.embeddedLyricsFallbackPolicyFlow
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), EmbeddedLyricsFallbackPolicy.ASK)
+
+    fun setEmbeddedLyricsFallbackPolicy(policy: EmbeddedLyricsFallbackPolicy) {
+        viewModelScope.launch {
+            userPreferencesRepository.setEmbeddedLyricsFallbackPolicy(policy)
         }
     }
 
@@ -1040,6 +1312,24 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    fun setLoudnessAnalysisEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            userPreferencesRepository.setLoudnessAnalysisEnabled(enabled)
+        }
+    }
+
+    fun setSkipSilenceEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            userPreferencesRepository.setSkipSilenceEnabled(enabled)
+        }
+    }
+
+    fun setRhythmHapticsEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            userPreferencesRepository.setRhythmHapticsEnabled(enabled)
+        }
+    }
+
     fun setImmersiveLyricsEnabled(enabled: Boolean) {
         viewModelScope.launch {
             userPreferencesRepository.setImmersiveLyricsEnabled(enabled)
@@ -1129,9 +1419,51 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    fun setMiniPlayerProgressStyle(style: MiniPlayerProgressStyle) {
+        viewModelScope.launch {
+            userPreferencesRepository.setMiniPlayerProgressStyle(style)
+        }
+    }
+
+    fun setPlayPauseShapeStyle(style: PlayPauseShapeStyle) {
+        viewModelScope.launch {
+            userPreferencesRepository.setPlayPauseShapeStyle(style)
+        }
+    }
+
+    fun setCoverDoubleTapSeek(enabled: Boolean) {
+        viewModelScope.launch {
+            userPreferencesRepository.setCoverDoubleTapSeek(enabled)
+        }
+    }
+
+    fun setPlayerToolbarButtons(buttons: List<PlayerToolbarButton>) {
+        viewModelScope.launch {
+            userPreferencesRepository.setPlayerToolbarButtons(buttons)
+        }
+    }
+
+    fun resetPlayerToolbarButtons() {
+        viewModelScope.launch {
+            userPreferencesRepository.resetPlayerToolbarButtons()
+        }
+    }
+
     fun setAutoplayOnSkip(enabled: Boolean) {
         viewModelScope.launch {
             userPreferencesRepository.setAutoplayOnSkip(enabled)
+        }
+    }
+
+    fun setCircularQueuePlayback(enabled: Boolean) {
+        viewModelScope.launch {
+            userPreferencesRepository.setCircularQueuePlayback(enabled)
+        }
+    }
+
+    fun setKeepPlayingSimilarSongs(enabled: Boolean) {
+        viewModelScope.launch {
+            userPreferencesRepository.setKeepPlayingSimilarSongs(enabled)
         }
     }
 
@@ -1144,6 +1476,12 @@ class SettingsViewModel @Inject constructor(
     fun setSwipeToQueueAction(action: SwipeToQueueAction) {
         viewModelScope.launch {
             userPreferencesRepository.setSwipeToQueueAction(action)
+        }
+    }
+
+    fun setSongTapAction(action: SongTapAction) {
+        viewModelScope.launch {
+            userPreferencesRepository.setSongTapAction(action)
         }
     }
 
@@ -1173,8 +1511,8 @@ class SettingsViewModel @Inject constructor(
                 operation = BackupOperationType.EXPORT,
                 step = 0,
                 totalSteps = 1,
-                title = context.getString(R.string.backup_progress_preparing_backup),
-                detail = context.getString(R.string.backup_progress_starting_backup_task),
+                title = userText(R.string.backup_progress_preparing_backup),
+                detail = userText(R.string.backup_progress_starting_backup_task),
             )
             val result = backupManager.export(uri, sections, passphrase) { progress ->
                 _dataTransferProgress.value = progress
@@ -1185,7 +1523,7 @@ class SettingsViewModel @Inject constructor(
                     _dataTransferEvents.send(
                         context.getString(
                             R.string.export_failed_format,
-                            it.localizedMessage ?: context.getString(R.string.error_unknown),
+                            it.userText(fallback = R.string.error_unknown).resolve(context),
                         ),
                     )
                 },
@@ -1235,7 +1573,7 @@ class SettingsViewModel @Inject constructor(
                             _dataTransferEvents.send(
                                 context.getString(
                                     R.string.backup_invalid_format,
-                                    error.localizedMessage ?: context.getString(R.string.error_unknown),
+                                    error.userText(fallback = R.string.error_unknown).resolve(context),
                                 ),
                             )
                             _uiState.update { it.copy(isInspectingBackup = false) }
@@ -1273,8 +1611,8 @@ class SettingsViewModel @Inject constructor(
                 operation = BackupOperationType.IMPORT,
                 step = 0,
                 totalSteps = 1,
-                title = context.getString(R.string.backup_progress_preparing_restore),
-                detail = context.getString(R.string.backup_progress_starting_task),
+                title = userText(R.string.backup_progress_preparing_restore),
+                detail = userText(R.string.backup_progress_starting_task),
             )
             val result = backupManager.restore(uri, plan) { progress ->
                 _dataTransferProgress.value = progress
@@ -1285,7 +1623,7 @@ class SettingsViewModel @Inject constructor(
                     syncManager.sync()
                 }
                 is RestoreResult.PartialFailure -> {
-                    val failedNames = result.failed.entries.joinToString { "${it.key.label}: ${it.value}" }
+                    val failedNames = result.failed.entries.joinToString { "${context.getString(it.key.labelRes)}: ${it.value.resolve(context)}" }
                     _dataTransferEvents.send(
                         context.getString(R.string.restore_partial_unresolved_format, failedNames),
                     )
@@ -1294,7 +1632,7 @@ class SettingsViewModel @Inject constructor(
                     }
                 }
                 is RestoreResult.TotalFailure -> {
-                    _dataTransferEvents.send(context.getString(R.string.restore_failed_format, result.error))
+                    _dataTransferEvents.send(context.getString(R.string.restore_failed_format, result.error.resolve(context)))
                 }
             }
             delay(300)

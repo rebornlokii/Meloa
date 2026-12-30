@@ -1,9 +1,18 @@
 package com.meloa.music.data.stats
 
+import android.content.Context
 import com.google.common.truth.Truth.assertThat
+import com.google.gson.Gson
 import com.meloa.music.R
+import com.meloa.music.data.database.PlaybackEventDao
+import com.meloa.music.data.database.PlaybackEventEntity
+import com.meloa.music.data.database.PlaybackHistoryRow
 import com.meloa.music.data.model.ArtistRef
 import com.meloa.music.data.model.Song
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.runBlocking
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
@@ -263,8 +272,7 @@ class PlaybackStatsRepositoryTest {
         val genres = summary.topGenres.associate { it.genre to it.totalDurationMs }
         assertThat(genres).containsExactly(
             "House", 90_000L,
-            "Electronic", 60_000L,
-            "Unknown Genre", 10_000L
+            "Electronic", 60_000L
         )
         assertThat(summary.topGenres.single { it.genre == "House" }.playCount).isEqualTo(2)
     }
@@ -447,7 +455,7 @@ class PlaybackStatsRepositoryTest {
         val testContext = mockk<android.content.Context>(relaxed = true)
         every { testContext.filesDir } returns uniqueDir
         every {
-            testContext.getString(R.string.stats_week_label, *anyVararg())
+            testContext.getString(R.string.presentation_batch_g_stats_week_label, *anyVararg())
         } answers {
             // MockK may hand the vararg over as one array argument or as separate arguments.
             val formatArgs = args.drop(1).flatMap { arg ->
@@ -458,19 +466,159 @@ class PlaybackStatsRepositoryTest {
         return PlaybackStatsRepository(testContext)
     }
 
+    @Test
+    fun `unknown buckets from deleted songs stay out of rankings but count in totals`() = runTest {
+        val repository = createRepository()
+        val zoneId = ZoneId.systemDefault()
+        val start = LocalDate.of(2026, 4, 10)
+            .atTime(10, 0)
+            .atZone(zoneId)
+            .toInstant()
+            .toEpochMilli()
+        fun event(songId: String, offsetMs: Long) = PlaybackStatsRepository.PlaybackEvent(
+            songId = songId,
+            timestamp = start + offsetMs + 60_000L,
+            durationMs = 60_000L,
+            startTimestamp = start + offsetMs,
+            endTimestamp = start + offsetMs + 60_000L
+        )
+
+        val summary = repository.buildSummaryFromEvents(
+            range = StatsTimeRange.DAY,
+            songs = listOf(song("song-1", genre = "Rock")),
+            allEvents = listOf(event("song-1", 0L), event("deleted-song", 120_000L)),
+            nowMillis = start + 300_000L
+        )
+
+        assertThat(summary.totalPlayCount).isEqualTo(2)
+        assertThat(summary.topArtists.map { it.artist }).containsExactly("Artist")
+        assertThat(summary.topAlbums.map { it.album }).containsExactly("Album")
+        assertThat(summary.topGenres.map { it.genre }).containsExactly("Rock")
+    }
+
+    @Test
+    fun `missing tag placeholders from untagged songs stay out of rankings`() = runTest {
+        val repository = createRepository()
+        val zoneId = ZoneId.systemDefault()
+        val start = LocalDate.of(2026, 4, 10)
+            .atTime(10, 0)
+            .atZone(zoneId)
+            .toInstant()
+            .toEpochMilli()
+        fun event(songId: String, offsetMs: Long) = PlaybackStatsRepository.PlaybackEvent(
+            songId = songId,
+            timestamp = start + offsetMs + 60_000L,
+            durationMs = 60_000L,
+            startTimestamp = start + offsetMs,
+            endTimestamp = start + offsetMs + 60_000L
+        )
+
+        val summary = repository.buildSummaryFromEvents(
+            range = StatsTimeRange.DAY,
+            songs = listOf(
+                song("song-1", genre = "Rock"),
+                song("untagged-1", artist = "<unknown>", album = "unknown", genre = "<unknown>"),
+                song("untagged-2", artist = "unknown", album = "<unknown>", genre = "unknown")
+            ),
+            allEvents = listOf(
+                event("song-1", 0L),
+                event("untagged-1", 120_000L),
+                event("untagged-2", 240_000L)
+            ),
+            nowMillis = start + 420_000L
+        )
+
+        assertThat(summary.totalPlayCount).isEqualTo(3)
+        assertThat(summary.topArtists.map { it.artist }).containsExactly("Artist")
+        assertThat(summary.topAlbums.map { it.album }).containsExactly("Album")
+        assertThat(summary.topGenres.map { it.genre }).containsExactly("Rock")
+    }
+
+    @Test
+    fun `concurrent recordPlayback and loadPlayedSongIds or loadSummary never throw ConcurrentModificationException`() {
+        val tempDir = createTempDirectory("stats-concurrency").toFile()
+        try {
+            val context = mockk<Context>(relaxed = true) {
+                every { filesDir } returns tempDir
+                every { getString(any()) } returns ""
+                every { getString(any(), *anyVararg()) } returns ""
+            }
+            val rows = java.util.Collections.synchronizedList(mutableListOf<PlaybackEventEntity>())
+            val fakeDao = object : PlaybackEventDao {
+                override suspend fun insert(event: PlaybackEventEntity): Long {
+                    rows.add(event)
+                    return rows.size.toLong()
+                }
+                override suspend fun insertAll(events: List<PlaybackEventEntity>) {
+                    rows.addAll(events)
+                }
+                override suspend fun getAllOrdered(): List<PlaybackEventEntity> = synchronized(rows) { rows.toList() }
+                override suspend fun getDistinctSongIds(): List<String> = synchronized(rows) { rows.map { it.songId }.distinct() }
+                override suspend fun getRecentHistory(limit: Int): List<PlaybackHistoryRow> =
+                    synchronized(rows) { rows.takeLast(limit).reversed().map { PlaybackHistoryRow(it.songId, it.timestamp) } }
+                override suspend fun count(): Int = rows.size
+                override suspend fun deleteOlderThan(cutoffMs: Long) {
+                    synchronized(rows) { rows.removeAll { it.endTimestamp < cutoffMs } }
+                }
+                override suspend fun deleteAll() {
+                    rows.clear()
+                }
+            }
+
+            val repository = PlaybackStatsRepository(
+                context = context,
+                gsonProvider = dagger.Lazy { Gson() },
+                playbackEventDao = fakeDao
+            )
+            val baseTime = 1_770_000_000_000L
+            runBlocking {
+                // Prime cachedEvents via readEvents()
+                repository.recordPlayback("seed", 30_000L, baseTime)
+                assertThat(repository.loadSummary(StatsTimeRange.ALL, listOf(song("seed")), baseTime).totalPlayCount).isEqualTo(1)
+
+                coroutineScope {
+                    val writer = async(Dispatchers.IO) {
+                        repeat(400) { i ->
+                            repository.recordPlayback("song-$i", 20_000L, baseTime + (i + 1) * 60_000L)
+                        }
+                    }
+                    val idReader = async(Dispatchers.IO) {
+                        repeat(400) {
+                            val ids = repository.loadPlayedSongIds()
+                            assertThat(ids).contains("seed")
+                        }
+                    }
+                    val summaryReader = async(Dispatchers.IO) {
+                        repeat(100) {
+                            val summary = repository.loadSummary(StatsTimeRange.ALL, listOf(song("seed")), baseTime + 50_000_000L)
+                            assertThat(summary.totalPlayCount).isAtLeast(1)
+                        }
+                    }
+                    writer.await()
+                    idReader.await()
+                    summaryReader.await()
+                }
+                assertThat(repository.loadPlayedSongIds()).hasSize(401)
+            }
+        } finally {
+            tempDir.deleteRecursively()
+        }
+    }
+
     private fun song(
         songId: String,
         durationMs: Long = 5 * 60 * 1000L,
         artist: String = "Artist",
         artists: List<ArtistRef> = emptyList(),
-        genre: String? = null
+        genre: String? = null,
+        album: String = "Album"
     ): Song = Song(
         id = songId,
         title = "Song $songId",
         artist = artist,
         artistId = 1L,
         artists = artists,
-        album = "Album",
+        album = album,
         albumId = 1L,
         path = "/music/$songId.mp3",
         contentUriString = "content://media/external/audio/media/$songId",

@@ -1,12 +1,12 @@
 package com.meloa.music.presentation.components.player
 
 import androidx.compose.animation.core.AnimationSpec
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.InteractionSource
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,21 +15,21 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -38,14 +38,25 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.meloa.music.R
+import com.meloa.music.data.preferences.PlayPauseShapeStyle
 import com.meloa.music.presentation.components.LocalMaterialTheme
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
+import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
-private enum class PlaybackButtonType { NONE, PREVIOUS, PLAY_PAUSE, NEXT }
+private enum class PlaybackButtonType { PREVIOUS, PLAY_PAUSE, NEXT }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+/**
+ * The transport buttons. While a finger is on one of them it widens and its neighbours give way.
+ *
+ * @param playPauseWeight width of play/pause at rest, relative to its neighbours.
+ * @param expansionWeight what the pressed button's width is multiplied by.
+ * @param compressionWeight what the widths of its neighbours are multiplied by.
+ * @param releaseDelay how long a skip keeps the play/pause icon from following the player, which
+ * briefly reports "not playing" between two songs.
+ */
 @Composable
 fun AnimatedPlaybackControls(
     isPlayingProvider: () -> Boolean,
@@ -60,8 +71,8 @@ fun AnimatedPlaybackControls(
     compressionWeight: Float = 0.65f,
     pressAnimationSpec: AnimationSpec<Float>,
     releaseDelay: Long = 220L,
-    playPauseCornerPlaying: Dp = 60.dp,
-    playPauseCornerPaused: Dp = 26.dp,
+    playPauseShapeStyle: PlayPauseShapeStyle = PlayPauseShapeStyle.DEFAULT,
+    spinAllowed: Boolean = false,
     colorOtherButtons: Color = LocalMaterialTheme.current.secondaryContainer,
     colorPlayPause: Color = LocalMaterialTheme.current.primary,
     tintPlayPauseIcon: Color = LocalMaterialTheme.current.onPrimary,
@@ -83,6 +94,17 @@ fun AnimatedPlaybackControls(
     var pendingPlayPauseState by remember { mutableStateOf<Boolean?>(null) }
     var playPauseTapCount by remember { mutableIntStateOf(0) }
     val hapticFeedback = LocalHapticFeedback.current
+    val previousInteraction = remember { MutableInteractionSource() }
+    val playPauseInteraction = remember { MutableInteractionSource() }
+    val nextInteraction = remember { MutableInteractionSource() }
+    val squeezeScope = rememberCoroutineScope()
+    val squeeze = remember(squeezeScope) { TransportSqueeze(squeezeScope) }
+
+    LaunchedEffect(squeeze) {
+        launch { squeeze.follow(previousInteraction, PlaybackButtonType.PREVIOUS) }
+        launch { squeeze.follow(playPauseInteraction, PlaybackButtonType.PLAY_PAUSE) }
+        launch { squeeze.follow(nextInteraction, PlaybackButtonType.NEXT) }
+    }
 
     LaunchedEffect(lastClicked) {
         if (lastClicked != null) {
@@ -128,10 +150,10 @@ fun AnimatedPlaybackControls(
     fun weightFor(button: PlaybackButtonType): Float {
         val restingWeight =
             if (button == PlaybackButtonType.PLAY_PAUSE) playPauseBaseWeight else baseWeight
-        val scale = when (lastClicked) {
-            button -> expansionWeight / baseWeight
+        val scale = when (squeeze.button) {
             null -> 1f
-            else -> compressionWeight / baseWeight
+            button -> expansionWeight / baseWeight.coerceAtLeast(0.01f)
+            else -> compressionWeight / baseWeight.coerceAtLeast(0.01f)
         }
         return restingWeight * scale
     }
@@ -161,8 +183,10 @@ fun AnimatedPlaybackControls(
                 modifier = Modifier
                     .clip(CircleShape)
                     .background(colorPreviousButton)
-                    .clickable {
+                    .clickable(interactionSource = previousInteraction) {
                         lastClicked = PlaybackButtonType.PREVIOUS
+                        squeeze.click(PlaybackButtonType.PREVIOUS)
+                        hapticFeedback.performHapticFeedback(HapticFeedbackType.VirtualKey)
                         onPrevious()
                     },
                 contentAlignment = Alignment.Center
@@ -175,53 +199,38 @@ fun AnimatedPlaybackControls(
                 )
             }
 
-            val playCorner by animateDpAsState(
-                targetValue = if (!playPauseVisualState) playPauseCornerPlaying else playPauseCornerPaused,
-                animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing),
-                label = "playCorner"
+            // The container morphs pill (paused) ↔ rounded square / cookie (playing) in the
+            // draw phase, so neither the morph nor the press stretch recomposes the controls.
+            PlayPauseMorphButton(
+                isPlaying = playPauseVisualState,
+                onClick = {
+                    lastClicked = PlaybackButtonType.PLAY_PAUSE
+                    squeeze.click(PlaybackButtonType.PLAY_PAUSE)
+                    playPauseVisualState = !playPauseVisualState
+                    // A state held back by a skip predates this tap.
+                    pendingPlayPauseState = null
+                    playPauseTapCount++
+                    hapticFeedback.performHapticFeedback(
+                        if (playPauseVisualState) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff
+                    )
+                    onPlayPause()
+                },
+                containerColor = colorPlayPause,
+                contentColor = tintPlayPauseIcon,
+                iconSize = playPauseIconSize,
+                shapeStyle = playPauseShapeStyle,
+                spinAllowed = spinAllowed,
+                interactionSource = playPauseInteraction
             )
-            Box(
-                modifier = Modifier
-                    // Read the animated corner in the draw phase so the play/pause morph
-                    // doesn't recompose the controls on every frame.
-                    .graphicsLayer {
-                        clip = true
-                        shape = AbsoluteSmoothCornerShape(
-                            cornerRadiusTL = playCorner,
-                            smoothnessAsPercentTR = 60,
-                            cornerRadiusBL = playCorner,
-                            smoothnessAsPercentTL = 60,
-                            cornerRadiusTR = playCorner,
-                            smoothnessAsPercentBL = 60,
-                            cornerRadiusBR = playCorner,
-                            smoothnessAsPercentBR = 60
-                        )
-                    }
-                    .background(colorPlayPause)
-                    .clickable {
-                        lastClicked = PlaybackButtonType.PLAY_PAUSE
-                        playPauseVisualState = !playPauseVisualState
-                        // A state held back by a skip predates this tap.
-                        pendingPlayPauseState = null
-                        playPauseTapCount++
-                        hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onPlayPause()
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                MorphingPlayPauseIcon(
-                    isPlaying = playPauseVisualState,
-                    tint = tintPlayPauseIcon,
-                    size = playPauseIconSize
-                )
-            }
 
             Box(
                 modifier = Modifier
                     .clip(CircleShape)
                     .background(colorNextButton)
-                    .clickable {
+                    .clickable(interactionSource = nextInteraction) {
                         lastClicked = PlaybackButtonType.NEXT
+                        squeeze.click(PlaybackButtonType.NEXT)
+                        hapticFeedback.performHapticFeedback(HapticFeedbackType.VirtualKey)
                         onNext()
                     },
                 contentAlignment = Alignment.Center
@@ -260,6 +269,52 @@ fun AnimatedPlaybackControls(
     }
 }
 
+/**
+ * Tracks which button is squeezing its neighbours: from finger-down until the finger lifts, but
+ * for at least [SQUEEZE_MIN_HOLD_MS] so a quick tap still shows. It listens to the interactions
+ * themselves because a tap that starts and ends within one frame never reaches composition as a
+ * pressed state.
+ */
+@Stable
+private class TransportSqueeze(private val scope: CoroutineScope) {
+    var button by mutableStateOf<PlaybackButtonType?>(null)
+        private set
+    private var pressedButton: PlaybackButtonType? = null
+    private var holdJob: Job? = null
+
+    suspend fun follow(interactionSource: InteractionSource, target: PlaybackButtonType) {
+        interactionSource.interactions.collect { interaction ->
+            when (interaction) {
+                is PressInteraction.Press -> {
+                    pressedButton = target
+                    hold(target)
+                }
+                is PressInteraction.Release, is PressInteraction.Cancel -> {
+                    if (pressedButton == target) {
+                        pressedButton = null
+                        if (holdJob?.isActive != true) button = null
+                    }
+                }
+            }
+        }
+    }
+
+    /** Shows a click that came without a press, such as one from TalkBack. */
+    fun click(target: PlaybackButtonType) {
+        if (pressedButton != target) hold(target)
+    }
+
+    private fun hold(target: PlaybackButtonType) {
+        button = target
+        holdJob?.cancel()
+        holdJob = scope.launch {
+            delay(SQUEEZE_MIN_HOLD_MS)
+            if (pressedButton == null) button = null
+        }
+    }
+}
+
 private val ButtonGap = 6.dp
+private const val SQUEEZE_MIN_HOLD_MS = 150L
 private const val PLAY_PAUSE_CONFIRM_TIMEOUT_MS = 1_000L
 

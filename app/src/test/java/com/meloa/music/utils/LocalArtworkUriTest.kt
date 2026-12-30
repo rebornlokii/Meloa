@@ -59,20 +59,6 @@ class LocalArtworkUriTest {
     }
 
     @Test
-    fun parseSongId_readsPixelPlayerLocalArtworkUriFromOldBackups() {
-        val songId = LocalArtworkUri.parseSongId("pixelplayer_local_art://song/77?t=1234")
-
-        assertThat(songId).isEqualTo(77L)
-    }
-
-    @Test
-    fun parseSongId_readsPixelPlayLocalArtworkUriFromOldBackups() {
-        val songId = LocalArtworkUri.parseSongId("pixelplay_local_art://song/88")
-
-        assertThat(songId).isEqualTo(88L)
-    }
-
-    @Test
     fun parseSongIdFromVolatileArtworkUri_readsLegacyCacheFileName() {
         val songId = LocalArtworkUri.parseSongIdFromVolatileArtworkUri(
             "content://com.meloa.music.provider/cache/song_art_77_v2.jpg"
@@ -84,7 +70,7 @@ class LocalArtworkUriTest {
     @Test
     fun extractCacheBustToken_readsTimestampQuery() {
         val cacheBustToken = LocalArtworkUri.extractCacheBustToken(
-            "meloa_local_art://song/99?t=456"
+            "pixelplayer_local_art://song/99?t=456"
         )
 
         assertThat(cacheBustToken).isEqualTo("456")

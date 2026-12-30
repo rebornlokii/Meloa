@@ -23,7 +23,6 @@ import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -37,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.meloa.music.R
 import com.meloa.music.data.stats.PlaybackStatsRepository
@@ -56,7 +56,6 @@ private enum class OverviewContentKey { Loading, Empty, Ready }
  * Home entry point to the Stats screen. It is shown in every state, including before any
  * listening history exists, and opens Stats when tapped.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StatsOverviewCard(
     state: HomeStatsOverviewState,
@@ -212,8 +211,9 @@ private fun OverviewContent(summary: PlaybackStatsRepository.PlaybackStatsSummar
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = stringResource(
-                        R.string.stats_overview_top_track_line,
+                    text = pluralStringResource(
+                        R.plurals.presentation_batch_g_stats_overview_top_track_line,
+                        topTrack.playCount,
                         topTrack.artist,
                         topTrack.playCount
                     ),

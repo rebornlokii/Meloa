@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.RoundedCorner
@@ -25,14 +24,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.IconButtonDefaults.iconButtonColors
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
@@ -43,7 +36,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -55,45 +47,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.navigation.NavController
 import com.meloa.music.R
 import com.meloa.music.data.preferences.MAX_NAV_BAR_CORNER_RADIUS
 import com.meloa.music.data.preferences.MIN_NAV_BAR_CORNER_RADIUS
-import com.meloa.music.presentation.viewmodel.SettingsViewModel
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 import com.meloa.music.data.preferences.NavBarStyle
+import com.meloa.music.presentation.components.ExpressiveBackButton
 import com.meloa.music.presentation.components.resolveNavBarSurfaceHeight
 import com.meloa.music.presentation.components.rememberSyncedSliderState
 import androidx.compose.ui.res.stringResource
 
 const val DEFAULT_NAV_BAR_CORNER_RADIUS = 28f
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-fun NavBarCornerRadiusScreen(
-    navController: NavController, settingsViewModel: SettingsViewModel = hiltViewModel()
-) {
-    val uiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
-    val isFullWidth = uiState.navBarStyle == NavBarStyle.FULL_WIDTH
-    
-    NavBarCornerRadiusContent(
-        initialRadius = uiState.navBarCornerRadius.toFloat(),
-        onRadiusChange = { settingsViewModel.setNavBarCornerRadius(it) },
-        onDone = { navController.popBackStack() },
-        onBack = { navController.popBackStack() },
-        isFullWidth = isFullWidth,
-        isCompactMode = uiState.navBarCompactMode
-    )
-}
-
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+/**
+ * Full-screen corner radius picker for the setup flow. Settings use [NavBarStyleSettingsScreen],
+ * which adjusts the radius together with the style and compact mode.
+ */
 @Composable
 fun NavBarCornerRadiusContent(
     initialRadius: Float,
@@ -124,18 +98,10 @@ fun NavBarCornerRadiusContent(
             TopAppBar(
                 title = { },
                 navigationIcon = {
-                    FilledIconButton(
-                        modifier =
-                            Modifier
-                                .padding(start = 12.dp, top = 4.dp), 
+                    ExpressiveBackButton(
                         onClick = onBack,
-                        colors =
-                            IconButtonDefaults.filledIconButtonColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                            )
-                    ) {
-                        Icon(painterResource(R.drawable.rounded_arrow_back_24), contentDescription = stringResource(R.string.auth_cd_back), tint = MaterialTheme.colorScheme.onSurface)
-                    }
+                        modifier = Modifier.padding(start = 8.dp)
+                    )
                 },
                 actions = {
                     Button(
@@ -143,6 +109,7 @@ fun NavBarCornerRadiusContent(
                             onRadiusChange(sliderValue.toInt().coerceIn(MIN_NAV_BAR_CORNER_RADIUS, MAX_NAV_BAR_CORNER_RADIUS))
                             onDone()
                         },
+                        shapes = ButtonDefaults.shapes(),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.primaryContainer,
                             contentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -159,7 +126,7 @@ fun NavBarCornerRadiusContent(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
+                    containerColor = MaterialTheme.colorScheme.surface
                 )
             )
         }
@@ -237,6 +204,7 @@ fun NavBarCornerRadiusContent(
                                         sliderValue = DEFAULT_NAV_BAR_CORNER_RADIUS.safeRadius()
                                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                     },
+                                    shapes = ButtonDefaults.shapes(),
                                     colors = ButtonDefaults.filledTonalButtonColors(
                                         containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                                         contentColor = MaterialTheme.colorScheme.onTertiaryContainer

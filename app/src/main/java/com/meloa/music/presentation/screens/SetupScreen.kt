@@ -8,7 +8,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.Settings
@@ -93,7 +92,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.LinearWavyProgressIndicator
@@ -152,8 +150,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
-import com.google.accompanist.permissions.rememberMultiplePermissionsState
+import com.meloa.music.presentation.components.rememberAppMultiplePermissionsState
 import com.meloa.music.R
 import com.meloa.music.data.backup.model.BackupSection
 import com.meloa.music.data.backup.model.BackupTransferProgressUpdate
@@ -162,6 +159,8 @@ import com.meloa.music.data.preferences.AppLanguage
 import com.meloa.music.data.preferences.AppThemeMode
 import com.meloa.music.presentation.components.PermissionIconCollage
 import com.meloa.music.presentation.components.BackupModuleSelectionDialog
+import com.meloa.music.presentation.components.BackupPasswordPromptDialog
+import com.meloa.music.presentation.components.RestoreIssueText
 import com.meloa.music.presentation.components.subcomps.MaterialYouVectorDrawable
 import com.meloa.music.presentation.components.subcomps.SineWaveLine
 import com.meloa.music.presentation.components.FileExplorerDialog
@@ -173,12 +172,15 @@ import com.meloa.music.ui.theme.ExpTitleTypography
 import com.meloa.music.ui.theme.RoundedSans
 import com.meloa.music.utils.AppLocaleManager
 import com.meloa.music.utils.StorageInfo
+import com.meloa.music.utils.asString
 import com.meloa.music.utils.isIgnoringBatteryOptimizations
 import com.meloa.music.utils.openBatteryOptimizationSettings
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 import java.io.File
 import java.text.SimpleDateFormat
@@ -188,7 +190,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.text.style.TextOverflow
 
-@OptIn(ExperimentalPermissionsApi::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun SetupScreen(
     setupViewModel: SetupViewModel = hiltViewModel(),
@@ -204,13 +206,11 @@ fun SetupScreen(
     val isExplorerPriming by setupViewModel.isExplorerPriming.collectAsStateWithLifecycle()
     val isExplorerReady by setupViewModel.isExplorerReady.collectAsStateWithLifecycle()
     val isCurrentDirectoryResolved by setupViewModel.isCurrentDirectoryResolved.collectAsStateWithLifecycle()
-    var selectedBackupUri by remember { mutableStateOf<Uri?>(null) }
     
     var showCornerRadiusOverlay by remember { mutableStateOf(false) }
     val backupPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri ->
-        selectedBackupUri = uri
         if (uri != null) {
             setupViewModel.inspectBackupFile(uri)
         }
@@ -235,7 +235,10 @@ fun SetupScreen(
     val pagerState = rememberPagerState(pageCount = { pages.size })
     val scope = rememberCoroutineScope()
     val currentPage = pages[pagerState.currentPage]
-    val isNextButtonEnabled = isPermissionGateSatisfied(context, currentPage, uiState)
+    val petalStage by remember(setupViewModel) {
+        setupViewModel.syncProgress.map(::setupPetalStage).distinctUntilChanged()
+    }.collectAsStateWithLifecycle(initialValue = 0)
+    val isNextButtonEnabled = !uiState.isBackupInProgress && isPermissionGateSatisfied(context, currentPage, uiState)
     var previousPageIndex by remember { mutableStateOf(0) }
     val navigateToPage: (Int) -> Unit = { targetPage ->
         scope.launch {
@@ -301,7 +304,7 @@ fun SetupScreen(
         }
     }
     BackHandler {
-        if (pagerState.currentPage > 0) {
+        if (!uiState.isBackupInProgress && pagerState.currentPage > 0) {
             navigateToPage(pagerState.currentPage - 1)
         }
     }
@@ -313,6 +316,7 @@ fun SetupScreen(
                 isNextButtonEnabled = isNextButtonEnabled,
                 isFinishButtonEnabled = uiState.allPermissionsGranted,
                 onNextClicked = {
+                    if (uiState.isBackupInProgress) return@SetupBottomBar
                     val page = pages[pagerState.currentPage]
                     if (isPermissionGateSatisfied(context, page, uiState)) {
                         navigateToPage(pagerState.currentPage + 1)
@@ -333,135 +337,139 @@ fun SetupScreen(
             )
         }
     ) { paddingValues ->
-        HorizontalPager(
-            state = pagerState,
-            userScrollEnabled = false,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-        ) { pageIndex ->
-            val page = pages[pageIndex]
-            val pageOffset = pagerState.currentPageOffsetFraction
-
-            Box(
+        Box(modifier = Modifier.fillMaxSize()) {
+            SetupHeroBackdrop(
+                page = currentPage,
+                petalStage = petalStage,
+                modifier = Modifier.matchParentSize()
+            )
+            HorizontalPager(
+                state = pagerState,
+                userScrollEnabled = false,
                 modifier = Modifier
                     .fillMaxSize()
-                    .graphicsLayer {
-                        alpha = 1f - pageOffset.coerceIn(0f, 1f)
-                        translationX = size.width * pageOffset
-                    },
-                contentAlignment = Alignment.Center
-            ) {
+                    .padding(paddingValues)
+            ) { pageIndex ->
+                val page = pages[pageIndex]
+                val pageOffset = pagerState.currentPageOffsetFraction
+
                 Box(
                     modifier = Modifier
-                        .fillMaxHeight()
-                        .widthIn(max = 640.dp)
-                        .fillMaxWidth(),
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            alpha = 1f - pageOffset.coerceIn(0f, 1f)
+                            translationX = size.width * pageOffset
+                        },
                     contentAlignment = Alignment.Center
                 ) {
-                when (page) {
-                    SetupPage.Welcome -> WelcomePage()
-                    SetupPage.MediaPermission -> MediaPermissionPage(
-                        uiState = uiState,
-                        onPermissionStateUpdated = { setupViewModel.checkPermissions(context) }
-                    )
-                    SetupPage.BackupRestore -> BackupRestorePage(
-                        uiState = uiState,
-                        onImportClicked = { backupPickerLauncher.launch("*/*") },
-                        onSkip = {
-                            setupViewModel.clearRestorePlan()
-                            selectedBackupUri = null
-                            navigateToPage(pagerState.currentPage + 1)
-                        }
-                    )
-                    SetupPage.DirectorySelection -> DirectorySelectionPage(
-                        uiState = uiState,
-                        currentPath = currentPath,
-                        directoryChildren = directoryChildren,
-                        availableStorages = availableStorages,
-                        selectedStorageIndex = selectedStorageIndex,
-                        isExplorerPriming = isExplorerPriming,
-                        isExplorerReady = isExplorerReady,
-                        isCurrentDirectoryResolved = isCurrentDirectoryResolved,
-                        isAtRoot = setupViewModel.isAtRoot(),
-                        explorerRoot = setupViewModel.explorerRoot(),
-                        onOpenExplorer = setupViewModel::openExplorer,
-                        onNavigateTo = setupViewModel::loadDirectory,
-                        onNavigateUp = setupViewModel::navigateUp,
-                        onRefresh = setupViewModel::refreshCurrentDirectory,
-                        onPrimeExplorer = setupViewModel::primeExplorer,
-                        onSkip = {
-                            navigateToPage(pagerState.currentPage + 1)
-                        },
-                        onToggleAllowed = setupViewModel::toggleDirectoryAllowed,
-                        onSelectionFinished = setupViewModel::applyPendingDirectoryRuleChanges,
-                        onStorageSelected = setupViewModel::selectStorage
-                    )
-                    SetupPage.NotificationsPermission -> NotificationsPermissionPage(
-                        uiState = uiState,
-                        onPermissionStateUpdated = { setupViewModel.checkPermissions(context) }
-                    )
-                    SetupPage.AlarmsPermission -> AlarmsPermissionPage(
-                        uiState = uiState,
-                        onSkip = {
-                            navigateToPage(pagerState.currentPage + 1)
-                        }
-                    )
-                    SetupPage.BatteryOptimization -> BatteryOptimizationPage(
-                        onSkip = {
-                            navigateToPage(pagerState.currentPage + 1)
-                        }
-                    )
-                    SetupPage.ThemeSelection -> ThemeSelectionPage(
-                        uiState = uiState,
-                        onModeSelected = setupViewModel::setAppThemeMode
-                    )
-                    SetupPage.ExternalServices -> ExternalServicesPage(
-                        uiState = uiState,
-                        onExternalLyricsChanged = setupViewModel::setExternalLyricsEnabled,
-                        onExternalArtistImagesChanged = setupViewModel::setExternalArtistImagesEnabled
-                    )
-                    SetupPage.Finish -> FinishPage()
-                    SetupPage.LibraryLayout -> LibraryLayoutPage(
-                        uiState = uiState,
-                        onModeSelected = setupViewModel::setLibraryNavigationMode,
-                        onSkip = {
-                            navigateToPage(pagerState.currentPage + 1)
-                        }
-                    )
-                    SetupPage.NavBarLayout -> NavBarLayoutPage(
-                        uiState = uiState,
-                        onModeSelected = setupViewModel::setNavBarStyle,
-                        onCustomizeRadius = { showCornerRadiusOverlay = true },
-                        onSkip = {
-                            navigateToPage(pagerState.currentPage + 1)
-                        }
-                    )
-                }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .widthIn(max = 640.dp)
+                            .fillMaxWidth(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                    when (page) {
+                        SetupPage.Welcome -> WelcomePage()
+                        SetupPage.MediaPermission -> MediaPermissionPage(
+                            uiState = uiState,
+                            onPermissionStateUpdated = { setupViewModel.checkPermissions(context) }
+                        )
+                        SetupPage.BackupRestore -> BackupRestorePage(
+                            uiState = uiState,
+                            onImportClicked = { backupPickerLauncher.launch("*/*") },
+                            onSkip = {
+                                setupViewModel.clearRestorePlan()
+                                navigateToPage(pagerState.currentPage + 1)
+                            }
+                        )
+                        SetupPage.DirectorySelection -> DirectorySelectionPage(
+                            uiState = uiState,
+                            currentPath = currentPath,
+                            directoryChildren = directoryChildren,
+                            availableStorages = availableStorages,
+                            selectedStorageIndex = selectedStorageIndex,
+                            isExplorerPriming = isExplorerPriming,
+                            isExplorerReady = isExplorerReady,
+                            isCurrentDirectoryResolved = isCurrentDirectoryResolved,
+                            isAtRoot = setupViewModel.isAtRoot(),
+                            explorerRoot = setupViewModel.explorerRoot(),
+                            onOpenExplorer = setupViewModel::openExplorer,
+                            onNavigateTo = setupViewModel::loadDirectory,
+                            onNavigateUp = setupViewModel::navigateUp,
+                            onRefresh = setupViewModel::refreshCurrentDirectory,
+                            onPrimeExplorer = setupViewModel::primeExplorer,
+                            onSkip = {
+                                navigateToPage(pagerState.currentPage + 1)
+                            },
+                            onToggleAllowed = setupViewModel::toggleDirectoryAllowed,
+                            onSelectionFinished = setupViewModel::applyPendingDirectoryRuleChanges,
+                            onStorageSelected = setupViewModel::selectStorage
+                        )
+                        SetupPage.NotificationsPermission -> NotificationsPermissionPage(
+                            uiState = uiState,
+                            onPermissionStateUpdated = { setupViewModel.checkPermissions(context) }
+                        )
+                        SetupPage.AlarmsPermission -> AlarmsPermissionPage(
+                            uiState = uiState,
+                            onSkip = {
+                                navigateToPage(pagerState.currentPage + 1)
+                            }
+                        )
+                        SetupPage.BatteryOptimization -> BatteryOptimizationPage(
+                            onSkip = {
+                                navigateToPage(pagerState.currentPage + 1)
+                            }
+                        )
+                        SetupPage.ThemeSelection -> ThemeSelectionPage(
+                            uiState = uiState,
+                            onModeSelected = setupViewModel::setAppThemeMode
+                        )
+                        SetupPage.ExternalServices -> ExternalServicesPage(
+                            uiState = uiState,
+                            onExternalLyricsChanged = setupViewModel::setExternalLyricsEnabled,
+                            onExternalArtistImagesChanged = setupViewModel::setExternalArtistImagesEnabled
+                        )
+                        SetupPage.Finish -> FinishPage()
+                        SetupPage.LibraryLayout -> LibraryLayoutPage(
+                            uiState = uiState,
+                            onModeSelected = setupViewModel::setLibraryNavigationMode,
+                            onSkip = {
+                                navigateToPage(pagerState.currentPage + 1)
+                            }
+                        )
+                        SetupPage.NavBarLayout -> NavBarLayoutPage(
+                            uiState = uiState,
+                            onModeSelected = setupViewModel::setNavBarStyle,
+                            onCustomizeRadius = { showCornerRadiusOverlay = true },
+                            onSkip = {
+                                navigateToPage(pagerState.currentPage + 1)
+                            }
+                        )
+                    }
+                    }
                 }
             }
         }
     }
 
-    val restorePlan = uiState.restorePlan
-    if (restorePlan != null && selectedBackupUri != null) {
+    uiState.backupPasswordRequest?.let { request ->
+        BackupPasswordPromptDialog(
+            wrongPassword = request.wrongPassword,
+            isInspecting = uiState.isInspectingBackup,
+            onDismiss = setupViewModel::clearRestorePlan,
+            onConfirm = { password -> setupViewModel.inspectBackupFile(request.uri, password) }
+        )
+    }
+
+    uiState.restorePlan?.let { restorePlan ->
         BackupModuleSelectionDialog(
             plan = restorePlan,
             inProgress = uiState.isRestoringBackup,
-            onDismiss = {
-                setupViewModel.clearRestorePlan()
-                selectedBackupUri = null
-            },
-            onBack = {
-                setupViewModel.clearRestorePlan()
-                selectedBackupUri = null
-            },
+            onDismiss = setupViewModel::clearRestorePlan,
+            onBack = setupViewModel::clearRestorePlan,
             onSelectionChanged = setupViewModel::updateRestorePlanSelection,
-            onConfirm = {
-                val uri = selectedBackupUri ?: return@BackupModuleSelectionDialog
-                selectedBackupUri = null
-                setupViewModel.restoreFromPlan(uri)
-            }
+            onConfirm = setupViewModel::restoreFromPlan
         )
     }
 
@@ -483,7 +491,6 @@ fun SetupScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DirectorySelectionPage(
     uiState: SetupUiState,
@@ -573,6 +580,7 @@ fun DirectorySelectionPage(
     )
 }
 
+@androidx.compose.runtime.Immutable
 sealed class SetupPage {
     object Welcome : SetupPage()
     object MediaPermission : SetupPage()
@@ -872,7 +880,6 @@ private fun SetupLanguagePill() {
     }
 }
 
-@OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun MediaPermissionPage(
     uiState: SetupUiState,
@@ -883,7 +890,7 @@ fun MediaPermissionPage(
     } else {
         listOf(Manifest.permission.READ_EXTERNAL_STORAGE)
     }
-    val permissionState = rememberMultiplePermissionsState(permissions = permissions)
+    val permissionState = rememberAppMultiplePermissionsState(permissions = permissions)
     val mediaIcons = persistentListOf(
         R.drawable.rounded_music_note_24,
         R.drawable.rounded_album_24,
@@ -913,7 +920,6 @@ fun MediaPermissionPage(
     )
 }
 
-@OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun NotificationsPermissionPage(
     uiState: SetupUiState,
@@ -921,7 +927,7 @@ fun NotificationsPermissionPage(
 ) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
 
-    val permissionState = rememberMultiplePermissionsState(permissions = listOf(Manifest.permission.POST_NOTIFICATIONS))
+    val permissionState = rememberAppMultiplePermissionsState(permissions = listOf(Manifest.permission.POST_NOTIFICATIONS))
     val notificationIcons = persistentListOf(
         R.drawable.rounded_circle_notifications_24,
         R.drawable.rounded_skip_next_24,
@@ -1048,7 +1054,6 @@ fun BackupRestorePage(
     onImportClicked: () -> Unit,
     onSkip: () -> Unit
 ) {
-    val isBusy = uiState.isInspectingBackup || uiState.isRestoringBackup
     val progress = uiState.backupTransferProgress
 
     PermissionPageLayout(
@@ -1059,7 +1064,7 @@ fun BackupRestorePage(
             uiState.isRestoringBackup -> stringResource(R.string.setup_restoring_backup)
             else -> stringResource(R.string.setup_import_backup)
         },
-        buttonEnabled = !isBusy,
+        buttonEnabled = !uiState.isBackupInProgress,
         icons = persistentListOf(
             R.drawable.rounded_upload_file_24,
             R.drawable.rounded_playlist_play_24,
@@ -1099,12 +1104,12 @@ fun BackupRestorePage(
 
                     if (progress != null) {
                         Text(
-                            text = progress.title,
+                            text = progress.title.asString(),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold
                         )
                         Text(
-                            text = progress.detail,
+                            text = progress.detail.asString(),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -1119,7 +1124,7 @@ fun BackupRestorePage(
 
         TextButton(
             onClick = onSkip,
-            enabled = !uiState.isRestoringBackup
+            enabled = !uiState.isBackupInProgress
         ) {
             Text(stringResource(R.string.skip_not_now), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
@@ -1134,7 +1139,7 @@ private data class ThemeOptionItem(
     val recommended: Boolean = false
 )
 
-@OptIn(ExperimentalAnimationApi::class, ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalAnimationApi::class)
 @Composable
 fun ThemeSelectionPage(
     uiState: SetupUiState,
@@ -1219,7 +1224,6 @@ fun ThemeSelectionPage(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ThemeModeOptionCard(
     option: ThemeOptionItem,
@@ -2054,6 +2058,9 @@ private fun HeroFillLayout(
     }
 }
 
+private val SetupRestoreDateFormatters =
+    java.util.concurrent.ConcurrentHashMap<Locale, java.time.format.DateTimeFormatter>()
+
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun SetupRestoreDialog(
@@ -2066,8 +2073,14 @@ private fun SetupRestoreDialog(
 ) {
     val context = LocalContext.current
     val dateText = remember(plan.manifest.createdAt) {
-        SimpleDateFormat("MMM d, yyyy 'at' h:mm a", Locale.getDefault())
-            .format(Date(plan.manifest.createdAt))
+        val formatter = SetupRestoreDateFormatters.computeIfAbsent(Locale.getDefault()) {
+            java.time.format.DateTimeFormatter
+            .ofLocalizedDateTime(java.time.format.FormatStyle.MEDIUM, java.time.format.FormatStyle.SHORT)
+            .withLocale(it)
+        }
+        java.time.Instant.ofEpochMilli(plan.manifest.createdAt)
+            .atZone(java.time.ZoneId.systemDefault())
+            .format(formatter)
     }
     val availableModules = remember(plan.availableModules) {
         plan.availableModules.toList().sortedBy { it.ordinal }
@@ -2186,12 +2199,12 @@ private fun SetupRestoreDialog(
                             if (progress != null) {
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = progress.title,
+                                    text = progress.title.asString(),
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.SemiBold
                                 )
                                 Text(
-                                    text = progress.detail,
+                                    text = progress.detail.asString(),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -2210,9 +2223,8 @@ private fun SetupRestoreDialog(
                                 shape = RoundedCornerShape(18.dp),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
-                                Text(
-                                    text = warning,
-                                    style = MaterialTheme.typography.bodySmall,
+                                RestoreIssueText(
+                                    issue = warning,
                                     color = MaterialTheme.colorScheme.onErrorContainer,
                                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
                                 )
@@ -2225,7 +2237,11 @@ private fun SetupRestoreDialog(
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                         contentPadding = PaddingValues(bottom = 12.dp)
                     ) {
-                        items(availableModules) { section ->
+                        items(
+                            items = availableModules,
+                            key = { it.key },
+                            contentType = { "restore_module" }
+                        ) { section ->
                             val detail = plan.moduleDetails[section]
                             val selected = section in plan.selectedModules
                             SetupRestoreSectionRow(
@@ -2302,12 +2318,12 @@ private fun SetupRestoreSectionRow(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = section.label,
+                    text = stringResource(section.labelRes),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
-                    text = section.description,
+                    text = stringResource(section.descriptionRes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -2443,7 +2459,7 @@ fun LibraryNavigationPillSetupShow(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    modifier = Modifier.rotate(arrowRotation),
+                    modifier = Modifier.graphicsLayer { rotationZ = arrowRotation },
                     imageVector = Icons.Rounded.KeyboardArrowDown,
                     contentDescription = stringResource(R.string.cd_expand_menu),
                     tint = MaterialTheme.colorScheme.onPrimaryContainer
@@ -2462,9 +2478,7 @@ fun LibraryNavigationPillSetupShow(
  * @param onNextClicked Lambda invoked when the "Next" button is pressed.
  * @param onFinishClicked Lambda invoked when the "Finish" button is pressed.
  */
-@OptIn(ExperimentalFoundationApi::class, ExperimentalAnimationApi::class,
-    ExperimentalMaterial3ExpressiveApi::class
-)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalAnimationApi::class)
 @Composable
 fun SetupBottomBar(
     modifier: Modifier = Modifier,
@@ -2489,7 +2503,7 @@ fun SetupBottomBar(
     val animatedBottomStart by animateFloatAsState(targetShapeValues[2], morphAnimationSpec, label = "BottomStart")
     val animatedBottomEnd by animateFloatAsState(targetShapeValues[3], morphAnimationSpec, label = "BottomEnd")
 
-    val animatedRotation by animateFloatAsState(
+    val animatedRotationState = animateFloatAsState(
         targetValue = pagerState.currentPage * 360f,
         animationSpec = rotationAnimationSpec,
         label = "Rotation"
@@ -2597,11 +2611,11 @@ fun SetupBottomBar(
                     containerColor = containerColor,
                     contentColor = contentColor,
                     modifier = Modifier
-                        .rotate(animatedRotation)
+                        .graphicsLayer { rotationZ = animatedRotationState.value }
                         .padding(end = 0.dp)
                 ) {
                     AnimatedContent(
-                        modifier = Modifier.rotate(-animatedRotation),
+                        modifier = Modifier.graphicsLayer { rotationZ = -animatedRotationState.value },
                         targetState = pagerState.currentPage < pagerState.pageCount - 1,
                         transitionSpec = {
                             ContentTransform(

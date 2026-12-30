@@ -1,11 +1,14 @@
 package com.meloa.music.presentation.recap
 
 import androidx.compose.runtime.Immutable
+import com.meloa.music.data.preferences.RecapChapter
 import com.meloa.music.data.stats.ListeningPersonality
 import com.meloa.music.data.stats.ListeningRecap
+import com.meloa.music.data.stats.RecapPeriod
 import com.meloa.music.data.stats.PlaybackStatsRepository
 import com.meloa.music.data.stats.PlaybackStatsRepository.SongPlaybackSummary
 import com.meloa.music.data.stats.peakIndex
+import com.meloa.music.presentation.viewmodel.ColorSchemePair
 import com.meloa.music.utils.GenreParser
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -19,17 +22,21 @@ internal const val RECAP_RANKING_SIZE = 5
 sealed interface RecapUiState {
     data object Loading : RecapUiState
 
-    /** The year has too little listening (or none) for a story. */
-    data class NotEnoughData(val year: Int) : RecapUiState
+    /** The period has too little listening (or none) for a story. */
+    data class NotEnoughData(val period: RecapPeriod) : RecapUiState
 
     data class Ready(val model: RecapUiModel) : RecapUiState
 }
 
 @Immutable
 data class RecapUiModel(
-    val year: Int,
+    val period: RecapPeriod,
     val isSoFar: Boolean,
-    val slides: ImmutableList<RecapSlide>
+    val slides: ImmutableList<RecapSlide>,
+    /** Whether slides may move on by themselves (the recap setting; motion and a11y can still stop it). */
+    val autoAdvance: Boolean = true,
+    /** Colours from the top song's artwork, when that colour source is chosen and available. */
+    val artworkScheme: ColorSchemePair? = null
 )
 
 @Immutable
@@ -68,22 +75,23 @@ data class RecapGenreItem(
     val share: Float
 )
 
-/** One page of the recap story. Each kind appears at most once, so [key] is stable. */
+/** One page of the recap story. Each chapter appears at most once, so [key] is stable. */
 @Immutable
 sealed interface RecapSlide {
-    val key: String
+    val chapter: RecapChapter
+    val key: String get() = chapter.name
 
-    data class Intro(val year: Int, val isSoFar: Boolean) : RecapSlide {
-        override val key: String get() = "intro"
+    data class Intro(val period: RecapPeriod, val isSoFar: Boolean) : RecapSlide {
+        override val chapter: RecapChapter get() = RecapChapter.INTRO
     }
 
     data class Minutes(
-        val year: Int,
+        val period: RecapPeriod,
         val totalMs: Long,
         val activeDays: Int,
         val averageDailyMs: Long
     ) : RecapSlide {
-        override val key: String get() = "minutes"
+        override val chapter: RecapChapter get() = RecapChapter.MINUTES
     }
 
     data class Months(
@@ -91,7 +99,7 @@ sealed interface RecapSlide {
         val monthlyMs: ImmutableList<Long>,
         val peakMonthIndex: Int
     ) : RecapSlide {
-        override val key: String get() = "months"
+        override val chapter: RecapChapter get() = RecapChapter.MONTHS
     }
 
     data class Clock(
@@ -100,50 +108,51 @@ sealed interface RecapSlide {
         val personality: ListeningPersonality,
         val favoriteDay: DayOfWeek?
     ) : RecapSlide {
-        override val key: String get() = "clock"
+        override val chapter: RecapChapter get() = RecapChapter.CLOCK
     }
 
     data class Dedication(
+        val period: RecapPeriod,
         val longestStreakDays: Int,
         val longestSessionMs: Long,
         val biggestDay: LocalDate,
         val biggestDayMs: Long,
         val firstSong: RecapSongItem?
     ) : RecapSlide {
-        override val key: String get() = "dedication"
+        override val chapter: RecapChapter get() = RecapChapter.DEDICATION
     }
 
     data class Genres(val genres: ImmutableList<RecapGenreItem>) : RecapSlide {
-        override val key: String get() = "genres"
+        override val chapter: RecapChapter get() = RecapChapter.GENRES
     }
 
     data class Decade(val decade: Int, val share: Float) : RecapSlide {
-        override val key: String get() = "decade"
+        override val chapter: RecapChapter get() = RecapChapter.DECADE
     }
 
     data class TopAlbums(
         val albums: ImmutableList<RecapAlbumItem>,
         val uniqueAlbums: Int
     ) : RecapSlide {
-        override val key: String get() = "albums"
+        override val chapter: RecapChapter get() = RecapChapter.TOP_ALBUMS
     }
 
     data class TopArtists(
         val artists: ImmutableList<RecapArtistItem>,
         val uniqueArtists: Int
     ) : RecapSlide {
-        override val key: String get() = "artists"
+        override val chapter: RecapChapter get() = RecapChapter.TOP_ARTISTS
     }
 
     data class TopSongs(
         val songs: ImmutableList<RecapSongItem>,
         val uniqueSongs: Int
     ) : RecapSlide {
-        override val key: String get() = "songs"
+        override val chapter: RecapChapter get() = RecapChapter.TOP_SONGS
     }
 
     data class Summary(
-        val year: Int,
+        val period: RecapPeriod,
         val isSoFar: Boolean,
         val totalMs: Long,
         val topArtist: RecapArtistItem?,
@@ -151,31 +160,35 @@ sealed interface RecapSlide {
         val topGenre: String?,
         val topAlbum: RecapAlbumItem?,
         val personality: ListeningPersonality,
-        val canPlayTopSongs: Boolean
+        /** Whether the period's recap mix has any song still in the library to play or save. */
+        val hasMix: Boolean
     ) : RecapSlide {
-        override val key: String get() = "summary"
+        override val chapter: RecapChapter get() = RecapChapter.SUMMARY
     }
 }
 
 /**
  * The story for [recap]: intro, minutes and summary always, every other slide only when it has
- * something to show. The repository's "unknown" buckets are grouping keys, never shown, and
- * neither are the cloud source placeholders ([GenreParser.isSourcePlaceholder]) among genres.
+ * something to show and is not in [hiddenChapters]. The repository already keeps its "unknown"
+ * buckets out of the rankings; the cloud source placeholders
+ * ([GenreParser.isSourcePlaceholder]) are dropped from genres here.
  *
  * @param artistImages picture per artist name, see [RecapArtistItem.imageUri].
- * @param canPlayTopSongs whether any top song is still in the library to play.
+ * @param hasMix whether the recap mix has any song still in the library.
+ * @param hiddenChapters chapters the user switched off; [RecapChapter.alwaysOn] ones still show.
  */
 internal fun buildRecapSlides(
     recap: ListeningRecap,
     isSoFar: Boolean,
     artistImages: Map<String, String>,
-    canPlayTopSongs: Boolean
+    hasMix: Boolean,
+    hiddenChapters: Set<RecapChapter> = emptySet()
 ): List<RecapSlide> {
     val summary = recap.summary
     val totalMs = summary.totalDurationMs
 
     val artists = summary.topArtists
-        .filter { it.artist != PlaybackStatsRepository.UNKNOWN_ARTIST && it.totalDurationMs > 0L }
+        .filter { it.totalDurationMs > 0L }
         .take(RECAP_RANKING_SIZE)
         .map {
             RecapArtistItem(
@@ -186,7 +199,7 @@ internal fun buildRecapSlides(
             )
         }
     val albums = summary.topAlbums
-        .filter { it.album != PlaybackStatsRepository.UNKNOWN_ALBUM && it.totalDurationMs > 0L }
+        .filter { it.totalDurationMs > 0L }
         .take(RECAP_RANKING_SIZE)
         .map {
             RecapAlbumItem(
@@ -198,11 +211,7 @@ internal fun buildRecapSlides(
         }
     // Jellyfin and Navidrome songs without a genre are stored under the source's name.
     val genres = summary.topGenres
-        .filter {
-            it.genre != PlaybackStatsRepository.UNKNOWN_GENRE &&
-                !GenreParser.isSourcePlaceholder(it.genre) &&
-                it.totalDurationMs > 0L
-        }
+        .filter { !GenreParser.isSourcePlaceholder(it.genre) && it.totalDurationMs > 0L }
         .take(RECAP_RANKING_SIZE)
         .map {
             RecapGenreItem(
@@ -217,10 +226,10 @@ internal fun buildRecapSlides(
         .map { it.toRecapItem() }
 
     return buildList {
-        add(RecapSlide.Intro(year = recap.year, isSoFar = isSoFar))
+        add(RecapSlide.Intro(period = recap.period, isSoFar = isSoFar))
         add(
             RecapSlide.Minutes(
-                year = recap.year,
+                period = recap.period,
                 totalMs = totalMs,
                 activeDays = summary.activeDays,
                 // The Stats year view's own per-day figure, so the two screens agree.
@@ -242,6 +251,7 @@ internal fun buildRecapSlides(
         recap.biggestDay?.let { biggestDay ->
             add(
                 RecapSlide.Dedication(
+                    period = recap.period,
                     longestStreakDays = summary.longestStreakDays,
                     longestSessionMs = summary.longestSessionDurationMs,
                     biggestDay = biggestDay,
@@ -272,7 +282,7 @@ internal fun buildRecapSlides(
         }
         add(
             RecapSlide.Summary(
-                year = recap.year,
+                period = recap.period,
                 isSoFar = isSoFar,
                 totalMs = totalMs,
                 topArtist = artists.firstOrNull(),
@@ -280,10 +290,10 @@ internal fun buildRecapSlides(
                 topGenre = genres.firstOrNull()?.name,
                 topAlbum = albums.firstOrNull(),
                 personality = recap.personality,
-                canPlayTopSongs = canPlayTopSongs
+                hasMix = hasMix
             )
         )
-    }
+    }.filter { it.chapter.alwaysOn || it.chapter !in hiddenChapters }
 }
 
 private fun SongPlaybackSummary.toRecapItem() = RecapSongItem(

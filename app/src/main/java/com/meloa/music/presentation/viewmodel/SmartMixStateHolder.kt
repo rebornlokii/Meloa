@@ -123,7 +123,8 @@ class SmartMixStateHolder @Inject constructor(
         suggestionsJob?.cancel()
         suggestionsJob = scope.launch(Dispatchers.Default) {
             try {
-                val songs = musicRepository.getAllSongsOnce()
+                // Excluded songs and albums never enter a mix, so they suggest nothing either.
+                val songs = mixPreferences.mixExclusions().filter(musicRepository.getAllSongsOnce())
                 val plays = dailyMixManager.getAllEngagementStats()
                     .mapValues { (_, stats) -> MixSuggestionPlays(stats.playCount, stats.lastPlayedTimestamp) }
                 // Only offer what would actually produce a mix from this library.
@@ -169,7 +170,8 @@ class SmartMixStateHolder @Inject constructor(
             // animation; cancellation cancels the timer too.
             val thinkingWindow = launch(start = CoroutineStart.UNDISPATCHED) { delay(MIX_MIN_THINKING_MS) }
             try {
-                val songs = generator.generate(prompt, length, length).distinctBy { it.id }.take(length)
+                val mix = generator.generate(prompt, length, length)
+                val songs = mix.songs.distinctBy { it.id }.take(length)
                 thinkingWindow.join()
                 if (requestId != mixRequestId) return@launch
                 if (songs.isEmpty()) {
@@ -194,6 +196,7 @@ class SmartMixStateHolder @Inject constructor(
                     suggestedName = request.replace(WHITESPACE, " ").take(MAX_NAME_LENGTH)
                         .replaceFirstChar { it.titlecase() },
                     songs = songs.toImmutableList(),
+                    reasons = mix.reasons,
                     requestedCount = requestedCount,
                     isDailyMix = target == SmartMixTarget.DailyMix,
                 )

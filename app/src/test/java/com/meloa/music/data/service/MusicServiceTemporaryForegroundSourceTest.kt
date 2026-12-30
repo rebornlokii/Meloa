@@ -95,6 +95,33 @@ class MusicServiceTemporaryForegroundSourceTest {
         assertThat(source.substring(startIndex, unmarkIndex)).contains("catch (")
     }
 
+    @Test
+    fun `already foreground check requires active foreground service state`() {
+        val source = sourceFile("data/service/MusicService.kt").readText()
+        val helperBody = kotlinFunction(source, "private fun isServiceAlreadyForeground(): Boolean")
+
+        assertThat(helperBody).contains("isPlaybackOngoing()")
+        assertThat(helperBody).contains("hasForegroundPlaybackIntent()")
+    }
+
+    @Test
+    fun `cold widget playback defers until queue restores and falls back to library on empty queue`() {
+        val source = sourceFile("data/service/MusicService.kt").readText()
+        val widgetActionBody = kotlinFunction(source, "private fun launchWidgetPlaybackAction(")
+
+        assertThat(widgetActionBody).contains("playbackRestoreJob?.join()")
+        assertThat(widgetActionBody).contains("restorePlaybackQueueSnapshotIfNeeded()")
+        assertThat(widgetActionBody).contains("playAutoPlaySource(AutoPlaySource.ShuffleAll)")
+    }
+
+    @Test
+    fun `onDestroy clears any lingering temporary foreground notification`() {
+        val source = sourceFile("data/service/MusicService.kt").readText()
+        val onDestroyBody = kotlinFunction(source, "override fun onDestroy()")
+
+        assertThat(onDestroyBody).contains("clearTemporaryForegroundNotification()")
+    }
+
     private fun sourceFile(relativePath: String): File {
         val workingDirectory = File(System.getProperty("user.dir") ?: ".")
         return sequenceOf(
